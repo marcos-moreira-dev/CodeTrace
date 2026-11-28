@@ -46,6 +46,7 @@ import com.mmdev.codetrace.ui.PracticeLibraryDialog;
 import com.mmdev.codetrace.symbols.SymbolCatalog.Layout;
 import com.mmdev.codetrace.sound.TypingSounds;
 import com.mmdev.codetrace.sound.CompletionSound;
+import com.mmdev.codetrace.sound.NotificationSounds;
 import com.mmdev.codetrace.practice.CompletionTransition;
 import com.mmdev.codetrace.practice.CompletionSummary;
 import com.mmdev.codetrace.practice.DependencyDeclarationRules;
@@ -925,7 +926,7 @@ public final class CodeTraceApp extends Application {
                             setStatus("No se pudo reproducir el sonido de finalización.");
                         }
                         if (settings.completionDialog()) {
-                            ProductDialogs.success(stage, "Archivo terminado",
+                            ProductDialogs.completion(stage, "Archivo terminado",
                                     CompletionSummary.message(
                                             file.getFileName().toString(),
                                             current, activeEditor.get().practiceElapsedMillis(),
@@ -1812,6 +1813,7 @@ public final class CodeTraceApp extends Application {
             dirty = false;
             updateTitle();
             setStatus("Proyecto guardado: " + destination.getFileName());
+            NotificationSounds.play(NotificationSounds.Cue.SUCCESS);
             return true;
         } catch (IOException failure) {
             showFailure("No se pudo guardar el proyecto", failure.getMessage());

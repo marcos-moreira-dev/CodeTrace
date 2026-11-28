@@ -51,7 +51,7 @@ public final class TypingSounds {
         AudioClip selected = succeeded ? correct : wrong;
         if (selected == null) return false;
         try {
-            selected.play();
+            selected.play((succeeded ? 0.9 : 0.8) * SoundPreferences.current().gain());
             return true;
         } catch (RuntimeException audioProblem) {
             failure = audioProblem.getMessage();
