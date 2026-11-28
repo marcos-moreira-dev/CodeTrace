@@ -16,17 +16,20 @@ namespace CodeTrace.Practica.Grafo;
 public sealed class Grafo
 {
     private readonly Dictionary<string, Dictionary<string, double>> _ady = new();
+    // Crea un vértice solo si no existe; conserva sus aristas cuando ya está registrado.
     public void Vertice(string id)
     {
         if (string.IsNullOrWhiteSpace(id)) throw new ArgumentException("Vértice");
         _ady.TryAdd(id, new());
     }
+    // Registra un arco dirigido con peso finito, creando los extremos si faltan.
     public void Conectar(string a, string b, double peso)
     {
         if (a == b || !double.IsFinite(peso)) throw new ArgumentException("Arista");
         Vertice(a); Vertice(b);
         _ady[a][b] = peso;
     }
+    // Devuelve una copia de los vecinos salientes para proteger la adyacencia interna.
     public IReadOnlyDictionary<string, double> Vecinos(string id) =>
         new Dictionary<string, double>(_ady[id]);
 }
