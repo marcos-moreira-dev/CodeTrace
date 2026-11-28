@@ -72,7 +72,9 @@ class CodeTraceAppSmokeTest {
     void launchesAndShowsTheMainWindow() throws Exception {
         CountDownLatch finished = new CountDownLatch(1);
         AtomicReference<Throwable> failure = new AtomicReference<>();
-        Platform.startup(() -> {
+        // Let the toolkit finish startup before exercising or closing windows.
+        Platform.startup(() -> Platform.setImplicitExit(false));
+        Platform.runLater(() -> {
             Stage stage = new Stage();
             try {
                 CodeTraceApp application = new CodeTraceApp();
@@ -1229,15 +1231,21 @@ class CodeTraceAppSmokeTest {
                 // This smoke test verifies synchronous JavaFX integration.
                 // A deferred projection is covered by ExplorerRowsTest and
                 // must be accepted visually on actual Windows hardware.
-                stage.close();
-                Platform.exit();
-                finished.countDown();
+                try {
+                    stage.close();
+                } finally {
+                    finished.countDown();
+                }
             }
         });
-        assertTrue(finished.await(25, TimeUnit.SECONDS),
-                "JavaFX startup did not finish");
-        if (failure.get() != null) {
-            fail("JavaFX startup failed", failure.get());
+        try {
+            assertTrue(finished.await(25, TimeUnit.SECONDS),
+                    "JavaFX startup did not finish");
+            if (failure.get() != null) {
+                fail("JavaFX startup failed", failure.get());
+            }
+        } finally {
+            Platform.exit();
         }
     }
 }
