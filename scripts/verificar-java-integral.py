@@ -18,7 +18,7 @@ assert actual == declared, (actual - declared, declared - actual)
 assert len({c["path"] for c in cases}) == len(cases)
 
 # The agreed inventory is the source of coverage, including documentary units.
-with (repo / "docs/JAVA-INTEGRAL-INVENTARIO.tsv").open(encoding="utf-8", newline="") as f:
+with (repo / "scripts/test-data/JAVA-INTEGRAL-INVENTARIO.tsv").open(encoding="utf-8", newline="") as f:
     inventory = list(csv.DictReader(f, delimiter="\t"))
 planned = ["/".join((row["area"], row["unidad"], row["archivo"])) for row in inventory]
 assert len(planned) == len(set(planned)) == 525

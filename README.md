@@ -44,11 +44,9 @@ programa es **Marcos Moreira**, también identificado en sus metadatos.
 
 ![Biblioteca Java con fundamentos, estructuras de datos, algoritmos y patrones](docs/media/01-biblioteca-java.jpg)
 
-La biblioteca integrada comprende **14 lenguajes y 1.037 archivos de referencia**. Son *archivos*, no 1.037 ejercicios independientes. Sus contenidos cubren fundamentos, estructuras de datos, algoritmos y patrones de diseño; los ejemplos incluyen guías de consola y salidas esperadas, algunas todavía pendientes de validación cruzada en todos los entornos.
+La biblioteca offline reúne fundamentos, estructuras de datos, algoritmos, patrones y arquitecturas de software en 14 lenguajes. El catálogo candidato v40 contiene 3.203 archivos de referencia (no 3.203 programas independientes), incluyendo Java 21, C# 14/.NET 10, Python, C, C++ y TypeScript. Los fragmentos originales de TypeScript se conservan con su atribución y no todos son programas autónomos.
 
-**En v0.3.5**, el catálogo interno `v15` incluye **1037 archivos**, con contratos, `record`, `enum` y clases colaboradoras Java 21 separados donde aportan claridad. Los otros lenguajes conservan las estructuras idiomáticas de sus módulos. [Auditoría de los ejemplos y criterio didáctico](docs/AUDITORIA-EJEMPLOS-V035.md). Los ejemplos Java 21 y Python de patrones comparten el universo ficticio **Arena Táctica**, con [glosario y correspondencias](docs/ARENA-TACTICA-PATRONES.md).
-
-En **Java 21** existe además la nueva colección independiente **`05-patrones-diseno-counter-strike/`**: 13 ejercicios de patrones o variantes y una partida integradora, 79 archivos y ejemplos de consola comentados paso a paso, todos ambientados explícitamente en Counter-Strike. [Guía y glosario de Counter-Strike](docs/COUNTER-STRIKE-PATRONES-JAVA.md). La colección general `04` no se reemplaza. La misma carpeta `05` incorpora además **`MainCounterStrike.java`**, una simulación automática de tres rondas en `cs_office`, apoyada por clases `infraestructura/` (modelo, vista de consola y controlador), con rehenes, jugadores y estado de partida explicados en comentarios. El cliente raíz usa ahora el patrón **Facade** (`facade/FachadaCounterStrike.java`) como entrada al subsistema MVC; los trece clientes individuales se conservan.
+[Guía de la biblioteca](docs/BIBLIOTECA-PRACTICA.md) · [Patrones de Counter-Strike](docs/COUNTER-STRIKE-PATRONES-JAVA.md).
 
 ### Consulta documentación directamente dentro del proyecto
 
@@ -78,9 +76,7 @@ En **Java 21** existe además la nueva colección independiente **`05-patrones-d
 - **Archivo `.zip` portable:** descomprime y ejecuta `CodeTrace.exe` sin instalar Java por separado.
 - **SHA-256:** se publica junto a ambos archivos para verificar sus descargas.
 
-La versión anterior 0.3.4 corrigió la coherencia de **Reglas de práctica**: la barra de progreso utiliza como denominador únicamente los caracteres realmente exigidos, incluyendo las omisiones por Turbo, comentarios y dependencias. «Omitir dependencias de código» se convierte en una opción reversible con estado visible; desaparece el control redundante «Todos». Al desactivar «Autocrear archivos y carpetas» se retiran solo los nodos virtuales creados automáticamente durante la sesión actual que estén vacíos y sin trabajo del usuario. Las sesiones `.ctrace` siguen siendo compatibles y los archivos reales no se modifican.
-
-CodeTrace v0.3.5 es una **versión oficial**, sin certificación exhaustiva de compatibilidad. El instalador no tiene firma digital; Windows puede mostrar advertencias de SmartScreen. Se han realizado pruebas automatizadas y uso real del autor, pero no una certificación exhaustiva en todos los equipos. Consulta [los límites y las pruebas](docs/CIERRE-V0.3.md).
+La versión publicada sigue siendo v0.3.5 hasta que se apruebe y publique el siguiente instalador. El instalador no tiene firma digital; Windows puede mostrar advertencias de SmartScreen.
 
 Para probar el código fuente necesitas **Eclipse Temurin JDK 21**, **Maven** y un entorno gráfico de Windows:
 
@@ -100,7 +96,6 @@ El diagnóstico ejecuta las pruebas, abre la interfaz y produce un paquete de re
 - [Contrato de producto](docs/PRODUCTO.md)
 - [Versiones y comandos de la biblioteca](docs/LENGUAJES-Y-COMANDOS.md)
 - [Pruebas de aceptación Windows](docs/QA-WINDOWS.md)
-- [Condiciones para publicación](docs/CIERRE-V0.3.md)
 
 Para compilar y verificar, en el entorno configurado:
 
@@ -118,7 +113,7 @@ Para generar un ZIP portable, y opcionalmente el instalador con las herramientas
 
 ## Estado del proyecto
 
-**CodeTrace v0.3.5 — versión pública oficial.** El autor verificó informalmente las funciones habituales y el repositorio realiza pruebas automatizadas; no se afirma aceptación exhaustiva en todos los equipos Windows. La biblioteca contiene 1.037 archivos de referencia en 14 lenguajes, con anotaciones de consola. Algunas salidas de otros lenguajes se infirieron a partir del código y requieren comprobación en su entorno específico.
+**Versión pública:** v0.3.5. **Catálogo del código fuente candidato:** v40, sujeto a pruebas automatizadas y aceptación Windows. Consulta las [versiones publicadas](https://github.com/marcos-moreira-dev/CodeTrace/releases) para obtener el instalador oficial.
 
 **Código fuente original:** licencia [MIT](LICENSE), © 2026 Marcos Moreira. Puedes usarlo, modificarlo y distribuirlo, incluso comercialmente, conservando el aviso y la licencia; no debes mostrar ningún contacto personal. Los elementos gráficos originales y los componentes de terceros tienen alcances distintos: [identidad y recursos](LICENSING.md) y [avisos de terceros](THIRD-PARTY-NOTICES.md). El nombre CodeTrace no se declara marca registrada.
 
@@ -132,8 +127,3 @@ Desarrollado por Marcos Moreira.
 
 </div>
 
-### Counter-Strike en cinco lenguajes
-
-La pista `05-patrones-diseno-counter-strike/` ahora también existe en C# 12/.NET 8, Python 3.12 y C++20. Cada una ofrece trece demostraciones de patrones o variantes y una partida automática con Facade y MVC. Conserva los ejercicios generales `04` y toda la pista Java. [Guía comparativa y comandos](docs/COUNTER-STRIKE-MULTILENGUAJE.md).
-
-TypeScript 5.9 se incorpora a la pista 05 con 13 clientes independientes, fachada y MVC. C++20 separa las operaciones principales de cada patrón en cabeceras `.hpp` y fuentes `.cpp`. Kotlin y el resto de pistas generales permanecen sin cambios.

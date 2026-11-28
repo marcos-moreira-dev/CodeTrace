@@ -15,7 +15,8 @@ import sys
 root=Path(sys.argv[1])
 items=[x.split("\t",1) for x in (root/"catalog.tsv").read_text(encoding="utf-8").splitlines()
        if x and not x.startswith("#")]
-added=set(Path("scripts/cierre-recursos.tsv").read_text(encoding="utf-8").splitlines())
+import json
+added={r["path"] for r in json.loads(Path("scripts/test-data/practice-resources.json").read_text(encoding="utf-8"))}
 assert len(items)==2122+len(added), len(items)
 assert len({p for p,_ in items})==14
 assert len(set(map(tuple,items)))==len(items)

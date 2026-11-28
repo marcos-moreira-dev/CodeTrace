@@ -130,12 +130,14 @@ class PracticeCurriculumStructureAuditTest {
     @Test
     void tacticalThemeIsExplainedInBothLanguagePatternPacks() throws Exception {
         BuiltInLibrary library = new BuiltInLibrary(temp.resolve("tactical-patterns"));
+        var independent = PracticeFixtures.addedPaths();
         for (String packId : List.of("java21", "python")) {
             BuiltInLibrary.Pack pack = library.packs().stream()
                     .filter(p -> p.id().equals(packId)).findFirst().orElseThrow();
             Path root = library.open(pack);
             List<String> patternFiles = library.entries(pack).stream()
-                    .filter(p -> p.startsWith("04-patrones-diseno/")).toList();
+                    .filter(p -> p.startsWith("04-patrones-diseno/"))
+                    .filter(p -> !independent.contains(packId + "/" + p)).toList();
             assertTrue(patternFiles.size() >= 22);
             for (String relative : patternFiles) {
                 String body = Files.readString(root.resolve(relative));

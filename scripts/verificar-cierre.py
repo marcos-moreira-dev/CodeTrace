@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "scripts/cierre-unidades.json"
+MANIFEST = ROOT / "scripts/test-data/practice-units.json"
 LANGUAGES = ("c", "cpp", "csharp", "python", "typescript")
 ENV = {**os.environ, "PYTHONUTF8": "1", "PYTHONDONTWRITEBYTECODE": "1",
        "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1",
@@ -163,15 +163,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lenguaje", action="append", choices=LANGUAGES)
     parser.add_argument("--jobs", type=int, default=2)
-    parser.add_argument("--pendientes", action="store_true",
-                        help="Solo unidades C# sin evidencia V7/V8.")
     parser.add_argument("--output", type=Path, default=ROOT / "resultados-cierre.json")
     args = parser.parse_args()
     units = json.loads(MANIFEST.read_text(encoding="utf-8"))
     assert len(units) == 498
     units = [u for u in units if not args.lenguaje or u["lenguaje"] in args.lenguaje]
-    if args.pendientes:
-        units = [u for u in units if u["lenguaje"] == "csharp" and "V7/V8" not in u["estado"]]
     if not units:
         parser.error("La selección no contiene unidades.")
     tools = {name: shutil.which(name) for name in ("gcc", "g++", "dotnet", "tsc", "node")}

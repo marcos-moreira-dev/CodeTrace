@@ -57,3 +57,5 @@ de distribuirlo.
 `NOTICE` de los artefactos efectivamente empaquetados, incluidos
 componentes transitivos y recursos, y acompañarlos con todos los
 textos y obligaciones de distribución exigidos.
+
+**Biblioteca TypeScript:** fragmentos de *The Concise TypeScript Book*, © Simone Poggiali y colaboradores, edición libre `typescript-7-book-v1-4` (commit `859f4c958bc9bc45a904a8c7a4d34f6d76b50bec`), bajo CC BY 4.0. Fuente: https://github.com/gibbok/typescript-book/tree/typescript-7-book-v1-4. Se conservaron los bloques originales, con nombres, organización y comentarios introductorios en español. Atribución y licencia incluidas en `src/main/resources/practice/typescript/00-libro-typescript/00-documentacion/`.

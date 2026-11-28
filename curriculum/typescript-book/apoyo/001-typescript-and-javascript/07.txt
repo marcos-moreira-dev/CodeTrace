@@ -1,1 +1,0 @@
-Operator '+' cannot be applied to types 'number' and 'boolean'.

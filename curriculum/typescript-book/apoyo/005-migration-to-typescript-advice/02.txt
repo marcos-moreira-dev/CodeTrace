@@ -1,1 +1,0 @@
-yarn add --dev @types/package-name

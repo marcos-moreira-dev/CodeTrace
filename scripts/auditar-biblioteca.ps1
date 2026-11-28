@@ -24,8 +24,9 @@ if (-not (Test-Path -LiteralPath $catalogo -PathType Leaf)) {
 }
 
 $nuevas = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
-foreach ($rutaNueva in (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'cierre-recursos.tsv') -Encoding UTF8)) {
-    if ($rutaNueva) { [void]$nuevas.Add($rutaNueva) }
+$manifiesto = ConvertFrom-Json -InputObject ([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'test-data\practice-resources.json')))
+foreach ($referenciaNueva in $manifiesto) {
+    if ($referenciaNueva.path) { [void]$nuevas.Add([string]$referenciaNueva.path) }
 }
 $referencias = New-Object 'System.Collections.Generic.List[object]'
 $rutasVistas = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)

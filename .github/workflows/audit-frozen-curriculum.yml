@@ -6,8 +6,7 @@ on:
   pull_request:
     paths:
       - 'src/main/resources/practice/**'
-      - 'scripts/cierre-*.json'
-      - 'scripts/cierre-recursos.tsv'
+      - 'scripts/test-data/practice-*.json'
       - 'scripts/verificar-cierre.py'
       - 'scripts/validar-recursos-cierre.py'
       - '.github/workflows/audit-frozen-curriculum.yml'

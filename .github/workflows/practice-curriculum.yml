@@ -10,7 +10,7 @@ on:
       - 'scripts/jls21-casos.json'
       - 'scripts/java-integral-casos.json'
       - 'scripts/verificar-java-integral.py'
-      - 'docs/JAVA-INTEGRAL-INVENTARIO.tsv'
+      - 'scripts/test-data/JAVA-INTEGRAL-INVENTARIO.tsv'
       - 'scripts/auditar-biblioteca.ps1'
       - 'scripts/verificar-counter-strike.py'
       - '.github/workflows/practice-curriculum.yml'

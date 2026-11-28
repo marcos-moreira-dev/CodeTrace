@@ -36,12 +36,12 @@ El diagnóstico **no adjunta los proyectos fuente**, las sesiones *.ctrace ni ot
 
 Si faltan herramientas o falla la compilación, el informe se genera de todos modos, con los datos disponibles y un mensaje de error. El código de salida será distinto de cero en ese caso.
 
-## Auditoría de biblioteca de práctica v4
+## Biblioteca de práctica
 
-Para revisar las 387 referencias, sus carpetas y cabeceras sin ejecutar código ni modificar originales, usa:
+`python scripts/validar-recursos-cierre.py` verifica el catálogo y las huellas de los recursos incorporados. `python scripts/verificar-cierre.py` compila y ejecuta las unidades independientes de C, C++, C#, Python y TypeScript; requiere las herramientas correspondientes. Los verificadores de Java y las pruebas de Maven se ejecutan por separado. Los resultados JSON se generan localmente o como artefactos de CI, no forman parte de la biblioteca.
 
 ```powershell
 .\scripts\auditar-biblioteca.ps1
 ```
 
-Para compilar con JDK 21 y ejecutar clientes seleccionados de grafos y patrones, agrega `-EjecutarClientes`. Los archivos compilados van a una carpeta temporal única que se elimina al terminar. Esta prueba no sustituye la verificación Maven ni la aceptación visual del programa.
+Añade `-EjecutarClientes` para comprobar clientes Java seleccionados. Los artefactos de compilación se crean en directorios temporales.

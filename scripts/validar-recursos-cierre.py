@@ -4,10 +4,9 @@ from pathlib import Path
 repo=Path(__file__).resolve().parents[1]
 base=repo/'src/main/resources/practice'
 scripts=repo/'scripts'
-rows=json.loads((scripts/'cierre-recursos.json').read_text(encoding='utf-8'))
+rows=json.loads((scripts/'test-data/practice-resources.json').read_text(encoding='utf-8'))
 paths=[r['path'] for r in rows]
 assert len(paths)==len(set(paths))==len(set(p.casefold() for p in paths))
-assert set(paths)==set((scripts/'cierre-recursos.tsv').read_text(encoding='utf-8').splitlines())
 catalog_lines=[line.replace('\t','/',1) for line in (base/'catalog.tsv').read_text(encoding='utf-8').splitlines() if line and not line.startswith('#')]
 catalog=set(catalog_lines)
 assert len(catalog)==len(catalog_lines)==len(set(p.casefold() for p in catalog))

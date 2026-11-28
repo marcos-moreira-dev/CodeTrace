@@ -14,9 +14,7 @@ import org.junit.jupiter.api.io.TempDir;
 class BuiltInLibraryTest {
     @TempDir Path temp;
 
-    private static java.util.Set<String> cierre() throws java.io.IOException {
-        return new java.util.HashSet<>(Files.readAllLines(Path.of("scripts/cierre-recursos.tsv")));
-    }
+
 
     @Test
     void allPacksAreBundledOfflineAndHaveRealCodeExtensions() throws Exception {
@@ -114,7 +112,7 @@ class BuiltInLibraryTest {
     void everyExerciseDocumentsItsVersionAndCompilingOrCheckingCommand()
             throws Exception {
         var library = new BuiltInLibrary(temp.resolve("versions"));
-        var nuevos = cierre();
+        var nuevos = PracticeFixtures.addedPaths();
         for (var pack : library.packs()) {
             Path root = library.open(pack);
             for (String relative : library.entries(pack)) {
@@ -156,7 +154,7 @@ class BuiltInLibraryTest {
     void allFourCurriculumPurposesAndDocumentedJavaClientsArePresent() throws Exception {
         var library = new BuiltInLibrary(temp.resolve("curriculum"));
         assertEquals("v40", BuiltInLibrary.CATALOG_VERSION);
-        assertEquals(2122 + cierre().size(), library.packs().stream().mapToInt(library::size).sum());
+        assertEquals(2122 + PracticeFixtures.addedPaths().size(), library.packs().stream().mapToInt(library::size).sum());
         for (var pack : library.packs()) {
             var entries = library.entries(pack);
             assertTrue(entries.stream().allMatch(x -> x.split("/").length >= 3
@@ -290,7 +288,7 @@ class BuiltInLibraryTest {
                 "03-algoritmos/euclides/euclides.asm"));
         assertTrue(library.entries(all.get("java21")).contains(
                 "03-algoritmos/dijkstra/Dijkstra.java"));
-        assertEquals(2122 + cierre().size(), library.packs().stream().mapToInt(library::size).sum());
+        assertEquals(2122 + PracticeFixtures.addedPaths().size(), library.packs().stream().mapToInt(library::size).sum());
     }
 
 }
