@@ -1,6 +1,7 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar desde COPIA de java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-curso-java" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp "$env:TEMP\ct-curso-java" codetrace.practica.algoritmos.burbuja.MainBurbuja
+// Compilar: javac --release 21 -encoding UTF-8 -d . BurbujaOptimizada.java MainBurbuja.java
+// Ejecutar: java codetrace.practica.algoritmos.burbuja.MainBurbuja
+// Desde la carpeta del ejercicio, en una copia.
 
 package codetrace.practica.algoritmos.burbuja;
 import java.util.Arrays;
@@ -13,6 +14,7 @@ import java.util.Arrays;
  * no confundirla con milisegundos de ejecucion.
  */
 public final class MainBurbuja {
+    // Contrasta el costo en comparaciones para una entrada ordenada y otra invertida.
     public static void main(String[] args){
         int[] asc={1,2,3,4,5}, desc={5,4,3,2,1};
         int mejor=BurbujaOptimizada.ordenar(asc);
@@ -27,18 +29,4 @@ public final class MainBurbuja {
  * Salida esperada:
  * Ordenado: [1, 2, 3, 4, 5]
  * Comparaciones: mejor=4, peor=10
- */
-
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.algoritmos.burbuja.MainBurbuja
- * Salida esperada:
- *   Ordenado: [1, 2, 3, 4, 5]
- *   Comparaciones: mejor=4, peor=10
- * CodeTrace | FIN EJEMPLO DE CONSOLA
  */

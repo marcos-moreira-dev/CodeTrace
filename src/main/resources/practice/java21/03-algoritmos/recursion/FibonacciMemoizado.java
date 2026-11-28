@@ -1,6 +1,7 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar desde copia del paquete (PowerShell): New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: java -cp "$env:TEMP\ct-java21" codetrace.practica.fibonacci.FibonacciMemoizado
+// Compilar: javac --release 21 -encoding UTF-8 -d . FibonacciMemoizado.java
+// Ejecutar: java codetrace.practica.fibonacci.FibonacciMemoizado
+// Desde la carpeta del ejercicio, en una copia.
 
 package codetrace.practica.fibonacci;
 
@@ -18,12 +19,16 @@ import java.util.Arrays;
 public final class FibonacciMemoizado {
     private FibonacciMemoizado() {}
 
+    // Resuelve la recurrencia y reutiliza subproblemas ya calculados.
     private static long calcular(int n, long[] cache) {
+        // Los casos base cierran las ramas recursivas sin generar nuevos subproblemas.
         if (n < 2) return n;
+        // Una entrada calculada evita reconstruir el mismo árbol recursivo.
         if (cache[n] >= 0) return cache[n];
         return cache[n] = Math.addExact(calcular(n - 1, cache), calcular(n - 2, cache));
     }
 
+    // Prepara una tabla de memoización independiente y valida el rango representable.
     public static long fibonacci(int n) {
         if (n < 0 || n > 92) throw new IllegalArgumentException("0 <= n <= 92");
         long[] cache = new long[n + 1];
@@ -31,20 +36,11 @@ public final class FibonacciMemoizado {
         return calcular(n, cache);
     }
 
+    // Muestra una instancia en la que la memoización evita trabajo exponencial.
     public static void main(String[] args) {
         System.out.println("F(40) = " + fibonacci(40));
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.fibonacci.FibonacciMemoizado
- * Salida esperada:
- *   F(40) = 102334155
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   F(40) = 102334155
