@@ -92,8 +92,7 @@ El diagnóstico ejecuta las pruebas, abre la interfaz y produce un paquete de re
 
 **Stack:** Java 21, JavaFX 21, Maven, JUnit 5 y `jpackage` para Windows. El proyecto distingue los archivos fuente de referencia del estado de reconstrucción virtual y conserva sesiones de trabajo en archivos propios.
 
-- [Guía de arquitectura y Javadoc](docs/GUIA-DE-ARQUITECTURA-CODETRACE.md)
-- [Contrato de producto](docs/PRODUCTO.md)
+- [Arquitectura y Javadoc](docs/ARQUITECTURA.md)
 - [Versiones y comandos de la biblioteca](docs/LENGUAJES-Y-COMANDOS.md)
 - [Pruebas de aceptación Windows](docs/QA-WINDOWS.md)
 
