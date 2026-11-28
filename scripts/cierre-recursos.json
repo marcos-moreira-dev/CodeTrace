@@ -625,8 +625,9 @@
     "sha256": "30e2c2856bd6333e911eba72a86d0e3df29021147ac9e2f826332198233defee"
   },
   {
-    "path": "csharp/01-fundamentos/08-arreglos/08-inicializacion-por-indice/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/08-arreglos/08-inicializacion-por-indice/Practica.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/08-arreglos/09-igualdad-elemento-a-elemento/Program.cs",
@@ -634,8 +635,9 @@
     "sha256": "6a307650bf74d633d35eff4ebbf7b22e17eca6f2a0b3b3c6abb7171681f88f1d"
   },
   {
-    "path": "csharp/01-fundamentos/08-arreglos/09-igualdad-elemento-a-elemento/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/08-arreglos/09-igualdad-elemento-a-elemento/Practica.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/08-arreglos/10-orden-lexicografico/Program.cs",
@@ -643,8 +645,9 @@
     "sha256": "e1234be49281ccff6ce2fe11fcc0c6d5abdf386281453c3f548532639250e1f3"
   },
   {
-    "path": "csharp/01-fundamentos/08-arreglos/10-orden-lexicografico/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/08-arreglos/10-orden-lexicografico/Practica.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/08-arreglos/11-racha-igual/Program.cs",
@@ -652,8 +655,9 @@
     "sha256": "4412563a4b9fd925662c3ef6355d88bf90ec7555a734091f5a0044f8a70f4d1e"
   },
   {
-    "path": "csharp/01-fundamentos/08-arreglos/11-racha-igual/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/08-arreglos/11-racha-igual/Practica.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/08-arreglos/12-racha-creciente/Program.cs",
@@ -661,8 +665,9 @@
     "sha256": "2e517148f97668c86c547e786411ad476fa9cc8cb10d207c58af8e8fb6db5c28"
   },
   {
-    "path": "csharp/01-fundamentos/08-arreglos/12-racha-creciente/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/08-arreglos/12-racha-creciente/Practica.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/08-arreglos/13-ventana-suma-maxima/Program.cs",
@@ -670,8 +675,9 @@
     "sha256": "ceffc646722dc02fc8793219c8572e6771d448ab38cd1e1e66405833c6692a85"
   },
   {
-    "path": "csharp/01-fundamentos/08-arreglos/13-ventana-suma-maxima/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/08-arreglos/13-ventana-suma-maxima/Practica.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/08-arreglos/14-elemento-mas-frecuente/Program.cs",
@@ -679,8 +685,9 @@
     "sha256": "1e77a45c9a66b9c7adcda1a5d43b4c6fbd75e687e566cdf8dbd91fa51798547c"
   },
   {
-    "path": "csharp/01-fundamentos/08-arreglos/14-elemento-mas-frecuente/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/08-arreglos/14-elemento-mas-frecuente/Practica.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/09-matrices/01-matriz-rectangular/Program.cs",
@@ -718,8 +725,9 @@
     "sha256": "0d1a2ffb178a7ed94c6af9b46847845825d992b0103342b08448683a9aaaafd6"
   },
   {
-    "path": "csharp/01-fundamentos/09-matrices/04-relleno-por-columnas/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/09-matrices/04-relleno-por-columnas/Practica.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/09-matrices/05-columnas-alternadas/Program.cs",
@@ -727,8 +735,9 @@
     "sha256": "65bf8bd620267baa63586b118eeabde66e2b974f54032eca9ccb3b922a4e704b"
   },
   {
-    "path": "csharp/01-fundamentos/09-matrices/05-columnas-alternadas/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/09-matrices/05-columnas-alternadas/Practica.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/09-matrices/06-submatriz-maxima/Program.cs",
@@ -736,8 +745,9 @@
     "sha256": "e1076809acd0c0d46820e5cd1182f4332a63ae7239d5adaf8529e6d42bc44309"
   },
   {
-    "path": "csharp/01-fundamentos/09-matrices/06-submatriz-maxima/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/09-matrices/06-submatriz-maxima/Practica.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/09-matrices/07-espiral/Program.cs",
@@ -795,8 +805,9 @@
     "sha256": "6fc25b61b36d4c906128adc4c62e40047a8535d8f1528c4b6c73fef9d70c087c"
   },
   {
-    "path": "csharp/01-fundamentos/10-sistemas-numericos/05-decimal-a-binario-manual/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/10-sistemas-numericos/05-decimal-a-binario-manual/Practica.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/10-sistemas-numericos/06-binario-a-decimal-horner/Program.cs",
@@ -804,8 +815,9 @@
     "sha256": "4eb99bc572b2063066cfd5889b5ba8d25adf112d0be8d419e7b30061c8ab0af9"
   },
   {
-    "path": "csharp/01-fundamentos/10-sistemas-numericos/06-binario-a-decimal-horner/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/10-sistemas-numericos/06-binario-a-decimal-horner/Practica.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/10-sistemas-numericos/07-decimal-a-hexadecimal-manual/Program.cs",
@@ -813,8 +825,9 @@
     "sha256": "13cdea724ecaf265dd4d826bcfba417ca555feefef01b2d5bd84026ac758228a"
   },
   {
-    "path": "csharp/01-fundamentos/10-sistemas-numericos/07-decimal-a-hexadecimal-manual/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/10-sistemas-numericos/07-decimal-a-hexadecimal-manual/Practica.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/10-sistemas-numericos/08-hexadecimal-a-decimal-manual/Program.cs",
@@ -822,8 +835,9 @@
     "sha256": "a3ebf7e74c8090ed599850b8ca1148a2f9d95999dd9df933b8d7aee6dde1a3b1"
   },
   {
-    "path": "csharp/01-fundamentos/10-sistemas-numericos/08-hexadecimal-a-decimal-manual/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/10-sistemas-numericos/08-hexadecimal-a-decimal-manual/Practica.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/10-sistemas-numericos/09-hexadecimal-a-binario/Program.cs",
@@ -831,8 +845,9 @@
     "sha256": "eb5fa4a692b6b966e01302b25bc329173b96d0cbd9699c03cad5222e8c277a0d"
   },
   {
-    "path": "csharp/01-fundamentos/10-sistemas-numericos/09-hexadecimal-a-binario/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/10-sistemas-numericos/09-hexadecimal-a-binario/Practica.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/11-metodos/01-sin-parametros/Program.cs",
@@ -950,8 +965,9 @@
     "sha256": "6a2089d73a9fbf0bbb698e92a95f131e5b179094f8e76d973e090add8ab6adc9"
   },
   {
-    "path": "csharp/01-fundamentos/11-metodos/12-maximo-de-tres/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/11-metodos/12-maximo-de-tres/Practica.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/11-metodos/13-contar-apariciones/Program.cs",
@@ -959,8 +975,9 @@
     "sha256": "aba21118d38dec9d435aceb328c22fac3659abbe8c4fac244adfddb98988188e"
   },
   {
-    "path": "csharp/01-fundamentos/11-metodos/13-contar-apariciones/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/11-metodos/13-contar-apariciones/Practica.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/11-metodos/14-pico-local/Program.cs",
@@ -968,8 +985,9 @@
     "sha256": "7f88ee11f8b945403b4e7e4b4475020fc50cb5a0826a034cbf36f4a94073e9d5"
   },
   {
-    "path": "csharp/01-fundamentos/11-metodos/14-pico-local/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/11-metodos/14-pico-local/Practica.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/11-metodos/15-primer-pico/Program.cs",
@@ -977,8 +995,9 @@
     "sha256": "bb4c16b63b7a78795dc48a78678499583a0074fe9391c464957971cfee125dc3"
   },
   {
-    "path": "csharp/01-fundamentos/11-metodos/15-primer-pico/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/11-metodos/15-primer-pico/Practica.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/11-metodos/16-invertir-digitos/Program.cs",
@@ -986,8 +1005,9 @@
     "sha256": "06b172dd2ab0a484dd6afcb90f4befbeecaf3c7bb24c3f3d1c813c39008a3325"
   },
   {
-    "path": "csharp/01-fundamentos/11-metodos/16-invertir-digitos/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/11-metodos/16-invertir-digitos/Practica.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/12-recursividad/01-caso-base/Program.cs",
@@ -2045,8 +2065,9 @@
     "sha256": "191ae20982b9b29f1a1c87bbecbb7ebf7a8371bc5c1bdbe4a200f3e2849611f0"
   },
   {
-    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/04-colecciones-expresiones/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/04-colecciones-expresiones/Practice.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/28-caracteristicas-modernas/05-constructor-primario/Program.cs",
@@ -2054,8 +2075,9 @@
     "sha256": "01b48501fcabbef40739da0bf62226ea56cc4d58bfddfd03df4ed8f7f8e99b1d"
   },
   {
-    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/05-constructor-primario/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/05-constructor-primario/Practice.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/28-caracteristicas-modernas/06-record-with/Program.cs",
@@ -2063,8 +2085,9 @@
     "sha256": "7549f0b0da346332f273e7bf9c9d465f071c0dbc77c99d326e91ce989fecd176"
   },
   {
-    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/06-record-with/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/06-record-with/Practice.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/28-caracteristicas-modernas/07-patron-lista/Program.cs",
@@ -2072,8 +2095,9 @@
     "sha256": "905c8bc753aa751e0d45326156b93e5552b9de51558a208e7e814054521edf69"
   },
   {
-    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/07-patron-lista/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/07-patron-lista/Practice.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/28-caracteristicas-modernas/08-params-span/Program.cs",
@@ -2081,8 +2105,9 @@
     "sha256": "cd0e6173d8f2083fcc087e60062f5120679ba822e3e8f3a6a8d473c21b692221"
   },
   {
-    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/08-params-span/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/08-params-span/Practice.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/28-caracteristicas-modernas/09-lock/Program.cs",
@@ -2090,8 +2115,9 @@
     "sha256": "a1fc56e5ea74d08e1717e27a5d9d31abf13178ab3095a3e6a9fa5538c9788771"
   },
   {
-    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/09-lock/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/09-lock/Practice.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/28-caracteristicas-modernas/10-field/Program.cs",
@@ -2099,8 +2125,9 @@
     "sha256": "1ea99dd2aaf8a6663a744e2ee6415f4b07f730534f236e05e43f2aca9622ced7"
   },
   {
-    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/10-field/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/10-field/Practice.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/28-caracteristicas-modernas/11-extension-metodo/Program.cs",
@@ -2108,8 +2135,9 @@
     "sha256": "c48eaeb19e49056599885520f8998e12ccf3d0c5e81664e68e181aba44d389c3"
   },
   {
-    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/11-extension-metodo/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/11-extension-metodo/Practice.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/28-caracteristicas-modernas/12-extension-propiedad/Program.cs",
@@ -2117,8 +2145,9 @@
     "sha256": "91e0b813cea8bb7e06c0b8a5ce431f94b8812a970c9dd21ab3ad9fc8df09a8b6"
   },
   {
-    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/12-extension-propiedad/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/12-extension-propiedad/Practice.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/28-caracteristicas-modernas/13-asignacion-condicional-nula/Program.cs",
@@ -2126,8 +2155,9 @@
     "sha256": "77423e97979edc328f8fa051964e7d9a24d35bd92c6cede1a0823f6241310640"
   },
   {
-    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/13-asignacion-condicional-nula/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/13-asignacion-condicional-nula/Practice.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/28-caracteristicas-modernas/14-nameof-generico/Program.cs",
@@ -2135,8 +2165,9 @@
     "sha256": "0f168647fe9618931e90f90b7fbee9ad433fd3d057577ca45ab744a7d6f8ca01"
   },
   {
-    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/14-nameof-generico/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/14-nameof-generico/Practice.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "csharp/01-fundamentos/28-caracteristicas-modernas/15-lambda-parametro-modificado/Program.cs",
@@ -2144,8 +2175,9 @@
     "sha256": "ade3f5001464501aeb850ed8b5f6079526a9578ec1a52f3c997ed7598461fe5b"
   },
   {
-    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/15-lambda-parametro-modificado/Ejercicio.csproj",
-    "origin": "v11"
+    "path": "csharp/01-fundamentos/28-caracteristicas-modernas/15-lambda-parametro-modificado/Practice.csproj",
+    "origin": "v11",
+    "sha256": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
   },
   {
     "path": "typescript/00-libro-typescript/001-typescript-and-javascript/01.ts",
