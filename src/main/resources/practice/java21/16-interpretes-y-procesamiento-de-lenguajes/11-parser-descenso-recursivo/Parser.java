@@ -6,18 +6,24 @@
 
 import java.util.List;
 
+// Construye un árbol sintáctico a partir de los tokens del analizador léxico.
 public class Parser {
     private final List<Token> tokens;
     private int i;
+    // Separa el texto en tokens antes de aplicar las reglas de la gramática.
     public Parser(String fuente) { tokens = Lexer.analizar(fuente); }
+    // Consulta el token actual sin consumirlo.
     private Token actual() { return tokens.get(i); }
+    // Permite elegir una producción según el tipo del siguiente token.
     private boolean es(String tipo) { return actual().tipo().equals(tipo); }
 
+    // Analiza toda la entrada; un token sobrante significa que no se reconoció la expresión completa.
     public Nodo analizar() {
         Nodo n = expresion();
         if (!es("EOF")) throw new IllegalArgumentException("Token sobrante");
         return n;
     }
+    // Reconoce sumas y restas. El subárbol acumulado queda a la izquierda.
     private Nodo expresion() {
         Nodo n = termino();
         while (es("+") || es("-")) {
@@ -26,6 +32,7 @@ public class Parser {
         }
         return n;
     }
+    // Reconoce multiplicaciones y divisiones antes de volver al nivel de sumas.
     private Nodo termino() {
         Nodo n = factor();
         while (es("*") || es("/")) {
@@ -34,6 +41,7 @@ public class Parser {
         }
         return n;
     }
+    // Reconoce hojas o una expresión entre paréntesis; los paréntesis reinician la precedencia.
     private Nodo factor() {
         if (es("NUM") || es("ID")) return Nodo.hoja(tokens.get(i++).texto());
         if (es("(")) {
