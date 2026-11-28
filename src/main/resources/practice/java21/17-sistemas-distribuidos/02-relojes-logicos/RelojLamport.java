@@ -6,8 +6,11 @@
 
 public class RelojLamport {
     private long tiempo;
+    // Asigna una marca lógica creciente a un evento local.
     public long evento() { return ++tiempo; }
+    // El mensaje lleva la marca del envío, que también cuenta como evento.
     public long enviar() { return evento(); }
+    // Respeta el orden causal del envío: avanza más allá de ambas marcas.
     public long recibir(long marca) { tiempo = Math.max(tiempo, marca) + 1; return tiempo; }
 }
 
