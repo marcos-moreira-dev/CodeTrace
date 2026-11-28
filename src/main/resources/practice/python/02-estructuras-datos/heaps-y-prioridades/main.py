@@ -1,7 +1,6 @@
 # CodeTrace | Referencia: Python 3.12
-# Comprobar en COPIA: python -c "import ast,pathlib; ast.parse(pathlib.Path('main.py').read_text(encoding='utf-8'))"
-# Ejecutar desde la carpeta de unidad: python -B main.py
-# Con -B no se generan archivos __pycache__ en el proyecto.
+# Ejecutar: python -B main.py
+# Desde la carpeta del ejercicio, en una copia.
 
 """Cliente de heap: prioridad distinta del orden FIFO.
 
@@ -13,6 +12,7 @@ Esto conecta con Dijkstra, que utiliza una cola de prioridades.
 from cola_prioridad import ColaPrioridad
 
 
+# Demuestra que la prioridad manda y que los empates respetan el orden de llegada.
 def main() -> None:
     cola = ColaPrioridad()
     cola.encolar("informe", 3)
@@ -26,10 +26,5 @@ def main() -> None:
 if __name__ == "__main__":
     main()
 
-# CodeTrace | EJEMPLO DE CONSOLA (practica)
-# 
-# Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
-#   python -B .\02-estructuras-datos\heaps-y-prioridades\main.py
 # Salida esperada:
 #   ['factura', 'correo', 'informe']
-# CodeTrace | FIN EJEMPLO DE CONSOLA
