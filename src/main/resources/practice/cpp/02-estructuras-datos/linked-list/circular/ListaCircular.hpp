@@ -1,7 +1,7 @@
 // CodeTrace | Referencia: C++20 / g++ 13+ / STL
-// Compilar en COPIA desde la carpeta: g++ -std=c++20 -Wall -Wextra -Werror main.cpp -o ejemplo
-// Ejecutar: ./ejemplo en Linux/WSL (ejemplo.exe en Windows)
-// Para unidades con .cpp de implementación: compilar main.cpp + *.cpp.
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp -o ejemplo
+// Ejecutar: ./ejemplo (Linux/WSL; ejemplo.exe en Windows)
+// Comandos desde la carpeta del ejercicio, en una copia.
 
 #pragma once
 #include <memory>
@@ -16,6 +16,7 @@
  */
 template<class T>
 class ListaCircular {
+    // El enlace siguiente no es propietario: la memoria pertenece al almacenamiento.
     struct Nodo {
         T dato;
         Nodo* siguiente=nullptr;
@@ -24,15 +25,19 @@ class ListaCircular {
     std::vector<std::unique_ptr<Nodo>> almacenamiento;
     Nodo* ultimo=nullptr;
 public:
+    // Crea un nodo bajo propiedad única y conserva el anillo mediante enlaces no propietarios.
     void agregar(T valor){
         auto n=std::make_unique<Nodo>(std::move(valor));
         Nodo* raw=n.get();
         raw->siguiente=ultimo?ultimo->siguiente:raw;
         if(ultimo)ultimo->siguiente=raw;
         ultimo=raw;
+        // Transfiere la propiedad al vector sin cambiar la dirección del nodo reservado.
         almacenamiento.push_back(std::move(n));
     }
+    // Avanza el inicio lógico del ciclo en O(1), sin mover objetos.
     void rotar(){if(ultimo)ultimo=ultimo->siguiente;}
+    // Visita exactamente los nodos que posee el vector; el anillo no termina en nullptr.
     std::vector<T> valores()const{
         std::vector<T> r;
         if(!ultimo)return r;
@@ -42,14 +47,5 @@ public:
     }
 };
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\02-estructuras-datos\linked-list\circular\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Nota: ListaCircular.hpp es un componente; la salida corresponde al cliente main.cpp.
- * Salida esperada:
- *   Lista circular OK
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Lista circular OK

@@ -1,16 +1,18 @@
 # CodeTrace | Referencia: Ruby 3.3
-# Comprobar en COPIA desde esta carpeta: ruby -c lista.rb
-# Ejecutar desde el cliente: ruby main.rb
+# Ejecutar: ruby main.rb
+# Comandos desde la carpeta del ejercicio, en una copia.
 
 # Linked List simple CIRCULAR: tail.next enlaza con head.
 # Insertar/rotar O(1), recorrer O(n) con contador.
 class ListaCircular
   Nodo = Struct.new(:valor, :siguiente)
+  # El anillo vacío no tiene último nodo; la cantidad permite limitar el recorrido.
   def initialize
     @ultimo = nil
     @cantidad = 0
   end
 
+  # Añade un último nodo en O(1) preservando el enlace circular.
   def agregar(valor)
     n = Nodo.new(valor, nil)
     if @ultimo.nil?
@@ -23,10 +25,12 @@ class ListaCircular
     @cantidad += 1
   end
 
+  # Avanza el inicio lógico sin modificar los enlaces ni copiar los valores.
   def rotar
     @ultimo = @ultimo.siguiente unless @ultimo.nil?
   end
 
+  # Recorre una sola vuelta; buscar nil no terminaría en un anillo no vacío.
   def valores
     return [] if @ultimo.nil?
     n = @ultimo.siguiente
@@ -38,11 +42,5 @@ class ListaCircular
   end
 end
 
-# CodeTrace | EJEMPLO DE CONSOLA (practica)
-# 
-# Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
-#   ruby .\02-estructuras-datos\linked-list\circular\main.rb
-# Nota: lista.rb es un componente; la salida corresponde al cliente main.rb.
 # Salida esperada:
 #   ["Luis", "Mia", "Ana"]
-# CodeTrace | FIN EJEMPLO DE CONSOLA

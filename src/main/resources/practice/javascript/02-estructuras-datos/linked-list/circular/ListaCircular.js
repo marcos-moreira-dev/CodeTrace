@@ -1,12 +1,14 @@
 // CodeTrace | Referencia: JavaScript ES2022 / Node.js 24
-// Comprobar desde COPIA: node --check ListaCircular.js
-// Ejecutar: node main.js desde el cliente de esta carpeta
-// Módulos locales CommonJS, sin instalar paquetes npm.
+// Ejecutar: node main.js
+// Comandos desde la carpeta del ejercicio, en una copia.
 
 /** Lista circular simple: último.siguiente apunta al primero. */
+// El nodo aislado se enlaza consigo mismo y ya satisface la invariante circular.
 class Nodo{constructor(valor){this.valor=valor;this.siguiente=this;}}
 class ListaCircular{
+    // La lista vacía se representa sin último nodo.
     constructor(){this.ultimo=null;this.cantidad=0;}
+    // Inserta al final en O(1) manteniendo el enlace del último con la cabeza.
     agregar(valor){
         const n=new Nodo(valor);
         if(this.ultimo){
@@ -15,7 +17,9 @@ class ListaCircular{
         }
         this.ultimo=n;this.cantidad++;
     }
+    // Avanza el inicio lógico del anillo sin copiar datos.
     rotar(){if(this.ultimo)this.ultimo=this.ultimo.siguiente;}
+    // Recorre exactamente la cantidad de nodos para evitar vueltas infinitas.
     valores(){
         const r=[];
         if(!this.ultimo)return r;
@@ -26,13 +30,5 @@ class ListaCircular{
 }
 module.exports={ListaCircular};
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   node .\02-estructuras-datos\linked-list\circular\main.js
- * Nota: ListaCircular.js es un componente; la salida corresponde al cliente main.js.
- * Salida esperada:
- *   [ 'Luis', 'Mia', 'Ana' ]
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   [ 'Luis', 'Mia', 'Ana' ]
