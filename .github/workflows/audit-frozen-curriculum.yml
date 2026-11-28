@@ -1,0 +1,77 @@
+name: Audit frozen curriculum
+on:
+  workflow_dispatch:
+  push:
+    branches: ['release/codetrace-cierre-rc1']
+  pull_request:
+    paths:
+      - 'src/main/resources/practice/**'
+      - 'scripts/cierre-*.json'
+      - 'scripts/cierre-recursos.tsv'
+      - 'scripts/verificar-cierre.py'
+      - 'scripts/validar-recursos-cierre.py'
+      - '.github/workflows/audit-frozen-curriculum.yml'
+
+concurrency:
+  group: frozen-curriculum-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python scripts/validar-recursos-cierre.py
+  units:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: c
+            os: ubuntu-latest
+          - language: cpp
+            os: ubuntu-latest
+          - language: python
+            os: ubuntu-latest
+          - language: typescript
+            os: ubuntu-latest
+          - language: csharp
+            os: windows-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install GCC 14
+        if: matrix.language == 'c' || matrix.language == 'cpp'
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y gcc-14 g++-14
+      - uses: actions/setup-node@v4
+        if: matrix.language == 'typescript'
+        with:
+          node-version: '24'
+      - name: Install TypeScript compiler
+        if: matrix.language == 'typescript'
+        run: npm install --global typescript@5.9.3
+      - uses: actions/setup-dotnet@v4
+        if: matrix.language == 'csharp'
+        with:
+          dotnet-version: '10.0.x'
+      - name: Compile and run independently
+        env:
+          CT_GCC: ${{ (matrix.language == 'c' || matrix.language == 'cpp') && 'gcc-14' || '' }}
+          CT_GXX: ${{ (matrix.language == 'c' || matrix.language == 'cpp') && 'g++-14' || '' }}
+        run: python scripts/verificar-cierre.py --lenguaje ${{ matrix.language }} --jobs 2 --output reports/cierre-${{ matrix.language }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cierre-${{ matrix.language }}
+          path: reports/cierre-${{ matrix.language }}.json
+          if-no-files-found: warn

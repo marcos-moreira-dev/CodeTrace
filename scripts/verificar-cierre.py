@@ -175,6 +175,9 @@ def main():
     if not units:
         parser.error("La selección no contiene unidades.")
     tools = {name: shutil.which(name) for name in ("gcc", "g++", "dotnet", "tsc", "node")}
+    for name, key in (("gcc", "CT_GCC"), ("g++", "CT_GXX")):
+        if os.environ.get(key):
+            tools[name] = shutil.which(os.environ[key])
     sdk = sdk10(tools["dotnet"])
     report = {"total": len(units), "versiones": {name: version(exe) for name, exe in tools.items()},
               "sdk_dotnet": sdk, "python": sys.version.split()[0], "resultados": []}
