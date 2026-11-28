@@ -290,7 +290,7 @@ class BuiltInLibraryTest {
                 "03-algoritmos/euclides/euclides.asm"));
         assertTrue(library.entries(all.get("java21")).contains(
                 "03-algoritmos/dijkstra/Dijkstra.java"));
-        assertEquals(2122, library.packs().stream().mapToInt(library::size).sum());
+        assertEquals(2122 + cierre().size(), library.packs().stream().mapToInt(library::size).sum());
     }
 
 }
