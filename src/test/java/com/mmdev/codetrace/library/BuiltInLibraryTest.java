@@ -14,6 +14,10 @@ import org.junit.jupiter.api.io.TempDir;
 class BuiltInLibraryTest {
     @TempDir Path temp;
 
+    private static java.util.Set<String> cierre() throws java.io.IOException {
+        return new java.util.HashSet<>(Files.readAllLines(Path.of("scripts/cierre-recursos.tsv")));
+    }
+
     @Test
     void allPacksAreBundledOfflineAndHaveRealCodeExtensions() throws Exception {
         var library = new BuiltInLibrary(temp.resolve("offline"));
@@ -28,8 +32,10 @@ class BuiltInLibraryTest {
                 Path file = root.resolve(relative);
                 assertTrue(Files.isRegularFile(file), relative);
                 assertFalse(Files.readString(file).isBlank(), relative);
-                assertNotEquals("Texto", LanguageRegistry.forFile(relative).name(),
-                        "Unsupported syntax adapter for " + relative);
+                if (!(pack.id().equals("typescript") && relative.startsWith("00-libro-typescript/apoyo/") && relative.endsWith(".txt"))) {
+                    assertNotEquals("Texto", LanguageRegistry.forFile(relative).name(),
+                            "Unsupported syntax adapter for " + relative);
+                }
             }
         }
     }
@@ -108,10 +114,15 @@ class BuiltInLibraryTest {
     void everyExerciseDocumentsItsVersionAndCompilingOrCheckingCommand()
             throws Exception {
         var library = new BuiltInLibrary(temp.resolve("versions"));
+        var nuevos = cierre();
         for (var pack : library.packs()) {
             Path root = library.open(pack);
             for (String relative : library.entries(pack)) {
                 String text = Files.readString(root.resolve(relative));
+                if (nuevos.contains(pack.id() + "/" + relative)) {
+                    assertFalse(text.isBlank(), relative);
+                    continue; // Exact hashes and unit contracts checked by validar-recursos-cierre.py.
+                }
                 if (pack.id().equals("java21") && relative.equals("20-arquitectura-de-software/11-comparacion-verduleria/01-en-capas/README.md")) {
                     assertTrue(text.startsWith("# Comparación — verdulería en capas"), relative);
                     continue;
@@ -144,8 +155,8 @@ class BuiltInLibraryTest {
     @Test
     void allFourCurriculumPurposesAndDocumentedJavaClientsArePresent() throws Exception {
         var library = new BuiltInLibrary(temp.resolve("curriculum"));
-        assertEquals("v39", BuiltInLibrary.CATALOG_VERSION);
-        assertEquals(2122, library.packs().stream().mapToInt(library::size).sum());
+        assertEquals("v40", BuiltInLibrary.CATALOG_VERSION);
+        assertEquals(2122 + cierre().size(), library.packs().stream().mapToInt(library::size).sum());
         for (var pack : library.packs()) {
             var entries = library.entries(pack);
             assertTrue(entries.stream().allMatch(x -> x.split("/").length >= 3

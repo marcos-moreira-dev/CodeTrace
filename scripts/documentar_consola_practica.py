@@ -263,6 +263,10 @@ def main():
              if not (p.relative_to(root).parts[0] == 'java21' and
                      p.relative_to(root).parts[1].split('-')[0] in
                      {'00', *[f'{n:02}' for n in range(6, 21)]})}
+    cierre=Path(__file__).with_name('cierre-recursos.tsv')
+    if cierre.is_file():
+        añadidos=set(cierre.read_text(encoding='utf-8').splitlines())
+        sources={p:s for p,s in sources.items() if p.relative_to(root).as_posix() not in añadidos}
     expected=sum(1 for p,s in sources.items() if MARKERS.search(strip_generated(s,p)))
     cache={}
     if args.outcomes:

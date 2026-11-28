@@ -1,0 +1,3490 @@
+[
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/01-primeros-programas/01-hola",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Hola, mundo",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "636671b992c3521ea6618bc0d477fd34861c0151d97fb8315fae0c54feee6655",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/01-primeros-programas/02-write-y-writeline",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Casa azul",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "b12d60bf71c2ed9d7afc8ee5f210f981c673347d59033c34cd9b23f5979b12b6",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/01-primeros-programas/03-raiz-cuadrada",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "12",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "2fb1c841c323dcb21f0b54b50131ae328f7e650b50912d87a826637072731c68",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/02-tipos-y-variables/01-enteros",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "24\n-7",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "6264f28822f6bd323b1fe94e6d001ffac4315bd8c58ceb6b369eaa850281c66e",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/02-tipos-y-variables/02-tipos-enteros",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "200\n8000000000",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "d4c2ad2d39e01a288f345e7095e1a3f8b2e9e494a10139dea2b48cf59027390e",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/02-tipos-y-variables/03-decimales",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "True",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "3c373a057ed99fec99e4494b3fb54bd85e04dde0c640cfca91372cfd6bd979a8",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/02-tipos-y-variables/04-coma-flotante",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "True\nFalse",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "d435bc583fb9a6239b70010ac721ca0ba8052751136bd6f4b10e247f3dd24bf9",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/02-tipos-y-variables/05-booleanos",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "True\nFalse",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "f357dbf21284e3d7ecaf9890cf9036723b924199f79fe63369dca3ea7becd705",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/02-tipos-y-variables/06-caracter-y-cadena",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "M\nMarta",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "a5da2cdcde3c62fe1d340f535cd3a2a5c2f8b88c29138b7b48f96a75847602b5",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/02-tipos-y-variables/07-reasignacion",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "9",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "3f43f2e9d7df3f0b6c3d153ebc96307d2163fe053bf9daece9af47231e9ff6fb",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/02-tipos-y-variables/08-constantes",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "24",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "1e24944b84d392da5b9f60489a5c6387ace53b155bfcdb992be9b693534c1ce1",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/02-tipos-y-variables/09-precision-real",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "True",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "7c23fb0f4f98111fe2ad30bf92b6b9f9dd73a9ecb496adf60d32e5058a719442",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/02-tipos-y-variables/10-literal-hexadecimal",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "42",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "5a6f6b106fe3b34d997eb5524514248c983aa6236f58852d717fb85d9ad6f1df",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/02-tipos-y-variables/11-escape-unicode",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "B",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "ad8688b9647357a8558fa507ca97bb9cca3f41072bda56204f9486d4dd9a19b6",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/02-tipos-y-variables/12-cadenas-con-comillas",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "True",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "738524b0f5ae40d8b4e3f7240bbcd3a345f8c95715284412b54255297b746c30",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/02-tipos-y-variables/13-intercambiar-variables",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "28\n12",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "a731f3fe7b0cb7e512733148f27144c9f405153160688826fa3b1616ce7bfbbb",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/03-operadores-y-expresiones/01-aritmetica",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "19\n11\n60",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "28e1b5e7b0631a1931a5e7fa5de53630dee79130caee2060766d29a4222b2b4a",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/03-operadores-y-expresiones/02-division-entera",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "4\n-4",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "6d562487be345175dc837983bb23c4798a636acfcfb4cce39a2dc9054be08a0a",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/03-operadores-y-expresiones/03-residuo",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "3\n-3",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "335e742e6484c7ee1025c32466d64b6e9eb1a04443e28912e2edf230a001ea66",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/03-operadores-y-expresiones/04-precedencia",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "18\n50",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "8b840f5e999f0543ed8fda27bf001532aefb254770595b1717fb79bbbb75a1db",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/03-operadores-y-expresiones/05-comparaciones",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "True\nFalse",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "a8d5061881f76ea497c011d0e4b874a56c18cd7d9c42a8930e5895173512ab2c",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/03-operadores-y-expresiones/06-operadores-logicos",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "False\nTrue",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "ce9b8f92f81b79ea4587c9de9442b1898ac9d919940f7987596d051e26675333",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/03-operadores-y-expresiones/07-asignacion-compuesta",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "22",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "50cac28b7d25fc4e0b5a5584c8b20ba27b443b18c0a7e86e9b83014ce5560a8b",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/03-operadores-y-expresiones/08-divisibilidad-compuesta",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "True",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "99097eab55d1f3f5e3085a9ad23f6c7dcb7de4a73c388a84db544f719d99e5d8",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/03-operadores-y-expresiones/09-extraer-digito",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "8",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "3d0dad2712e086879c8289d5e0bdbdbab14e884223bf25a597843865438f1530",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/03-operadores-y-expresiones/10-leer-bit",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "1",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "8994323e46d225abfd568a72dfc88c1db45465bdfe511ce8f989435f16621837",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/03-operadores-y-expresiones/11-modificar-bit",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "14\n10",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "421de3846704b9368592231c638a610d7284117cc73f13a7ac58f7898705f80c",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/04-conversiones-de-tipos/01-conversion-implicita",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "18",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "46ff01bd94e162897d3fc25fc2725a77c38ca3951a211f351ce0d91f23d84cb0",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/04-conversiones-de-tipos/02-conversion-explicita",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "-7",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "a73bbc10004b55bd1adebd850a792f5b872a29d35bdf9a168f97376434cea6b4",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/04-conversiones-de-tipos/03-conversion-desde-texto",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "40",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "b3cd1dd2786d7fef8427c92fa15b50157b2642097069f3007a060f473766b96d",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/04-conversiones-de-tipos/04-conversion-object",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Teclado",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "40b8b206818bbbec876a52bbc7b6234098ab699f0759f7799f7200911ab97f98",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/05-entrada-y-salida/01-leer-texto",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "Ana\n",
+    "salida": "Ana",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "72b77741b7b2a12904d489efc6135301abca424cab68e4c44fd1911cd59eab34",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/05-entrada-y-salida/02-leer-entero",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "4\n",
+    "salida": "12",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "ddb4f20450d8483a222664754c0438c95a6c3f765d58839a1133b218d6bc57be",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/05-entrada-y-salida/03-interpolacion",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Pan: 3",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "3479a1b501a761998878eabc9581eb20694fd7b4ae21cad9e27b01615d64e72b",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/05-entrada-y-salida/04-formato",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "00042",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "0143328cd885a44696c3eed25036349e9e325dd8fcf3497abf722b9e4e13ea2f",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/05-entrada-y-salida/05-sumar-entradas",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "4\n7\n10\n",
+    "salida": "21",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "8d4f9f2e4802b08d17c727f63ee5c06b5f5b11a4e495563ab403593cf6979eea",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/06-condicionales/01-if",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Calor",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "c4a6de90152c59ad59bc1531d55b847707024de3e4925c487d47f3ad3e3f365b",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/06-condicionales/02-if-else",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Saldo insuficiente",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "a26fe92621d8fcd0f16db4375cbf72e970bfbd6711d05be8361581c8397a172a",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/06-condicionales/03-else-if",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Aprobado",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "d2083a266e0ce23f90db830318447de315c3dae6bdc11f8972da03199107f13b",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/06-condicionales/04-switch",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Guardar",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "4c6fa4c5ddb709592db905ed19ca35acff99bdad5f4487cf288199124353e1c4",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/06-condicionales/05-operador-condicional",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Menor",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "6ecde0ff541c4b1cbe084ee46d62ec981b2343a88c71988a756e62afa864452e",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/06-condicionales/06-cortocircuito",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "No válido",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "b41d76c5bd98113f495dc38ccd1edfcbbbbc3928dc20404f7f02bc25c1d9ebcf",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/06-condicionales/07-intercambio-condicional",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "9\n18",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "a50dfb7af012f259a6b4eb0f7ee7461069169ed91e62b2b969cfe9937f108da0",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/06-condicionales/08-signo-producto",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Positivo",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "37dff1e755c2475b2bca2829247f51cb7af1a0829f9ad225b64da2f7f637b1d6",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/07-bucles/01-while",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "3\n2\n1",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "2ee083bbb581546329da0a0307f419b454348507a6c04119f50cb3671ea93cb6",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/07-bucles/02-do-while",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "0",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "42321410cbf851dae5074990081aca475dc73b1aebc5f18369353aad1537d9bd",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/07-bucles/03-for",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "1\n2\n3",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "865403352dab1427eed9338ca064153362751a2fcc2a0f5925e08ae84c2b0350",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/07-bucles/04-foreach",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "s\no\nl",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "0acae73e2cbea5549a3113bd0407c1b0783fb5032c0977e0887d672c6e5813d6",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/07-bucles/05-acumulador",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "15",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "ad53336da9d85e5dae4bbf4dd78c1454eb85cad4fb8923e242706a9d353bf5db",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/07-bucles/06-break",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "1\n2",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "5df1200de497875ec26aab6b32efb890a8723231f1680346986c883da590acc5",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/07-bucles/07-continue",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "1\n3\n4",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "c4c7258a573e502c250cd82f78a771158ae8b37e68e0ac43e150024e9db4e7a6",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/07-bucles/08-bucles-anidados",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "1 1\n1 2\n2 1\n2 2",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "71088f56f10e343857ea59641b7d836f160ad169eb3bd3bf9dae6bd3b1f3cc8c",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/07-bucles/09-suma-fibonacci",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "20",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "2fc8166e7e13d0d0af814567f095764a9b20f107433f663611554539d6ae42da",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/07-bucles/10-cociente-factoriales",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "210",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "955b60f41ffd2e1cc5871356164ab9696cb5e484f8194e1cb79bc0f02e6e5210",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/07-bucles/11-combinaciones-anidadas",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "1-1\n1-2\n1-3\n2-1\n2-2\n2-3",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "a61973d022023002bc02ee0822e6ecd8e9387a7a9852fdd031b3950d496501ea",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/08-arreglos/01-creacion",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "8\n3",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "f9273cbadd37027c6ae1fa54e519747fb7c2ff5bac6798d04b62d6302adbf2fa",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/08-arreglos/02-valores-iniciales",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "0",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "4261424ae842bd67ff06c6076c03eb51b70e2cd983234b4bfdf892d4043b180c",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/08-arreglos/03-modificacion",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "9",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "1156e608e0e5b75c90307276fedb22db30f7743867e6aebed7527c8d67bc1f4e",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/08-arreglos/04-recorrido",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "3\n6\n9",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "afa34b195f12c7d75f8a85694157cea586b1b1e502567ddcf4dddbce82c87312",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/08-arreglos/05-maximo",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "-2",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "c74898fae893a06ceba027845753b37f303158a8fb4648b6d4e75be489aa9575",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/08-arreglos/06-referencia",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "9",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "1b68325ed4af6c3a116152f6936472f1329f9feb2ad1312da6d433a5a3906087",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/08-arreglos/07-copia",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "1",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "d40decc22ad9e3dcebc28b47a49abe4368953d4c7cfa690e2244e77ffc17dcc0",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/08-arreglos/08-inicializacion-por-indice",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practica.csproj"
+    ],
+    "entrada": "",
+    "salida": "0 3 6 9 12 15",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "30e2c2856bd6333e911eba72a86d0e3df29021147ac9e2f826332198233defee",
+      "Practica.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/08-arreglos/09-igualdad-elemento-a-elemento",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practica.csproj"
+    ],
+    "entrada": "",
+    "salida": "True",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "6a307650bf74d633d35eff4ebbf7b22e17eca6f2a0b3b3c6abb7171681f88f1d",
+      "Practica.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/08-arreglos/10-orden-lexicografico",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practica.csproj"
+    ],
+    "entrada": "",
+    "salida": "luna",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "e1234be49281ccff6ce2fe11fcc0c6d5abdf386281453c3f548532639250e1f3",
+      "Practica.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/08-arreglos/11-racha-igual",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practica.csproj"
+    ],
+    "entrada": "",
+    "salida": "7\n7\n7",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "4412563a4b9fd925662c3ef6355d88bf90ec7555a734091f5a0044f8a70f4d1e",
+      "Practica.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/08-arreglos/12-racha-creciente",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practica.csproj"
+    ],
+    "entrada": "",
+    "salida": "3",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "2e517148f97668c86c547e786411ad476fa9cc8cb10d207c58af8e8fb6db5c28",
+      "Practica.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/08-arreglos/13-ventana-suma-maxima",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practica.csproj"
+    ],
+    "entrada": "",
+    "salida": "11",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "ceffc646722dc02fc8793219c8572e6771d448ab38cd1e1e66405833c6692a85",
+      "Practica.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/08-arreglos/14-elemento-mas-frecuente",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practica.csproj"
+    ],
+    "entrada": "",
+    "salida": "6\n3",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "1e77a45c9a66b9c7adcda1a5d43b4c6fbd75e687e566cdf8dbd91fa51798547c",
+      "Practica.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/09-matrices/01-matriz-rectangular",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "3\n2",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "2892c95fa2520b715eae376e158b4c93fc2d4a5f507063e62a02416c39ba28fe",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/09-matrices/02-recorrido",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "1\n2\n3\n4",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "8b251b577bedd37e56a66763797cc4c2f751bae51b7d4006e6065d5410366271",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/09-matrices/03-arreglo-escalonado",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "2\n1",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "b32ba247ae58d69c261584d455d3c9a734c49adf74e07bf9a705c73d4a4f6dfd",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/09-matrices/04-relleno-por-columnas",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practica.csproj"
+    ],
+    "entrada": "",
+    "salida": "1 4 7\n2 5 8\n3 6 9",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "0d1a2ffb178a7ed94c6af9b46847845825d992b0103342b08448683a9aaaafd6",
+      "Practica.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/09-matrices/05-columnas-alternadas",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practica.csproj"
+    ],
+    "entrada": "",
+    "salida": "1 6 7\n2 5 8\n3 4 9",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "65bf8bd620267baa63586b118eeabde66e2b974f54032eca9ccb3b922a4e704b",
+      "Practica.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/09-matrices/06-submatriz-maxima",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practica.csproj"
+    ],
+    "entrada": "",
+    "salida": "28",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "e1076809acd0c0d46820e5cd1182f4332a63ae7239d5adaf8529e6d42bc44309",
+      "Practica.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/09-matrices/07-espiral",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "7 8 1\n6 9 2\n5 4 3",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "9b1a6895cb5e473d511de98d6282b15043af59dd0c542011fc2528bedd0a8d4e",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/10-sistemas-numericos/01-literales-binarios",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "11",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "9b324973ba7f514b6920842ea499f297ca58f670eaeb717db974526154421d0c",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/10-sistemas-numericos/02-literales-hexadecimales",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "42",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "abac7e525f043a4e53c4f8263d297fe0907c2f719c732245fd2630a01c1b1ef7",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/10-sistemas-numericos/03-conversion-de-base",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "1101\nd",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "0ee5978d3f5e00062a45646fbfc1f242498e414564d4960ba070439dc29def06",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/10-sistemas-numericos/04-mascaras",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "True",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "fb656adddca2e5657dc5d2ab43a480962e001ecf54659da03a8cc289e8d241e0",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/10-sistemas-numericos/05-decimal-a-binario-manual",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practica.csproj"
+    ],
+    "entrada": "",
+    "salida": "101101",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "6fc25b61b36d4c906128adc4c62e40047a8535d8f1528c4b6c73fef9d70c087c",
+      "Practica.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/10-sistemas-numericos/06-binario-a-decimal-horner",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practica.csproj"
+    ],
+    "entrada": "",
+    "salida": "26",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "4eb99bc572b2063066cfd5889b5ba8d25adf112d0be8d419e7b30061c8ab0af9",
+      "Practica.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/10-sistemas-numericos/07-decimal-a-hexadecimal-manual",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practica.csproj"
+    ],
+    "entrada": "",
+    "salida": "CA",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "13cdea724ecaf265dd4d826bcfba417ca555feefef01b2d5bd84026ac758228a",
+      "Practica.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/10-sistemas-numericos/08-hexadecimal-a-decimal-manual",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practica.csproj"
+    ],
+    "entrada": "",
+    "salida": "695",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "a3ebf7e74c8090ed599850b8ca1148a2f9d95999dd9df933b8d7aee6dde1a3b1",
+      "Practica.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/10-sistemas-numericos/09-hexadecimal-a-binario",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practica.csproj"
+    ],
+    "entrada": "",
+    "salida": "10100011",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "eb5fa4a692b6b966e01302b25bc329173b96d0cbd9699c03cad5222e8c277a0d",
+      "Practica.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/11-metodos/01-sin-parametros",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Hola",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "1e355008cbb9226d848af6f4b17c51dfb1ca8202cc148513bfc9702bc85959cc",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/11-metodos/02-con-parametros",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Hola Ana",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "9f2058da4039935f9ed0cd8060f6271cc1a1b67b25c85099e78ff5b9e709f068",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/11-metodos/03-retorno",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "12",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "8290cfe652e0b4856a2d1cb3e65c039ed2b8c5db8213515032624c84efca7de2",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/11-metodos/04-ambito",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "10\n2",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "0ee196e1da0e02196b0b0eb52b8ef12c61ea43b00760bdf390f226fb8dc02e9b",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/11-metodos/05-sobrecarga",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "5\n9",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "f23cb931ceb1fb36e138079bdc37aea19cfcb62ff3e4301decfb4508bc557335",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/11-metodos/06-parametros-opcionales",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "INFO: Listo\nALERTA: Sin agua",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "ab6f089bed28029d115d9fbccc228cb0623797f1f1f2b0e7cc7b8187df97cf70",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/11-metodos/07-argumentos-nombrados",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Pera: 3",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "1ca6744c1550846fd1e0bce24625860e285af55a2554065d08a311e55c0a6f81",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/11-metodos/08-ref",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "5",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "331632cb543672512aada82d1a34a96eaa4fa1d148d774a0e8f1db0030c017b1",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/11-metodos/09-out",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "4",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "0ebaa195503386ee0bb400d675096845b7616452498d3367a795cdfb10bb253c",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/11-metodos/10-in",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "14",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "ac2ed230b9fe96b70ec3d491cf78ea38f77f542cd874287ed158074c8111c457",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/11-metodos/11-params",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "6",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "ea01b4cccebfbb809b05212a8ea0516efc8f07811cef80c3ba344709dbd57c4e",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/11-metodos/12-maximo-de-tres",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practica.csproj"
+    ],
+    "entrada": "",
+    "salida": "12\n-2\n4",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "6a2089d73a9fbf0bbb698e92a95f131e5b179094f8e76d973e090add8ab6adc9",
+      "Practica.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/11-metodos/13-contar-apariciones",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practica.csproj"
+    ],
+    "entrada": "",
+    "salida": "3\n0",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "aba21118d38dec9d435aceb328c22fac3659abbe8c4fac244adfddb98988188e",
+      "Practica.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/11-metodos/14-pico-local",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practica.csproj"
+    ],
+    "entrada": "",
+    "salida": "True\nFalse",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "7f88ee11f8b945403b4e7e4b4475020fc50cb5a0826a034cbf36f4a94073e9d5",
+      "Practica.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/11-metodos/15-primer-pico",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practica.csproj"
+    ],
+    "entrada": "",
+    "salida": "1\n-1",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "bb4c16b63b7a78795dc48a78678499583a0074fe9391c464957971cfee125dc3",
+      "Practica.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/11-metodos/16-invertir-digitos",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practica.csproj"
+    ],
+    "entrada": "",
+    "salida": "2174",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "06b172dd2ab0a484dd6afcb90f4befbeecaf3c7bb24c3f3d1c813c39008a3325",
+      "Practica.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/12-recursividad/01-caso-base",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "3\n2\n1",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "af664be93b9be0b4f0edfd2a3a0650143bffe32846cfa34b75a70941c9683ae7",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/12-recursividad/02-retorno-recursivo",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "15",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "630f5738ff352d3eb6cb0e81f7ea60ebc74d5e740548d018a21fb34cc1cb7af9",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/12-recursividad/03-factorial",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "120",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "9e471956985e441e61914d87ad98a66f18011064ac82a11e39eb4833416d7997",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/12-recursividad/04-bucles-recursivos",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "1 1\n1 2\n2 1\n2 2",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "ed94edb976c9e04074c56f6337350f576086688b68daabac47c28c8923cb5cdc",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/12-recursividad/05-combinaciones-con-repeticion",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "1 1\n1 2\n1 3\n2 2\n2 3\n3 3",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "9f0b097d0ab1a465eeb30dacc89949cd9da4fec02154c2f3046362b274ae85a2",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/12-recursividad/06-variaciones-con-repeticion",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "1 1 1\n1 1 2\n1 2 1\n1 2 2\n2 1 1\n2 1 2\n2 2 1\n2 2 2",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "de972d2bac196a7c8e62c3b25fa85ac084f3d649a340275ec51e5e5e5818da78",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/12-recursividad/07-combinaciones-con-repeticion",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "1 1\n1 2\n1 3\n1 4\n2 2\n2 3\n2 4\n3 3\n3 4\n4 4",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "232b011a0958b6c5909aed9efeb8849364c2cd245ca2ce1ad34fd530d4881d2b",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/13-uso-de-objetos/01-instancia",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "2026\n15",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "dbc3de2646407a1d7420c6a4ffb862caaef76cacee573a34953972cb8a4e0fcb",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/13-uso-de-objetos/02-metodos-de-instancia",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "18",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "c8a07e58ddc426f7f9a425635c7e6d4f7d91ed7def020c3b6dd1eb33694f444c",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/13-uso-de-objetos/03-anio-bisiesto",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "True\nFalse",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "ffffab75b1ccc52ff981372e68003182679e49c92034b8cb0f2e8d534f1b32ea",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/13-uso-de-objetos/04-dia-de-la-semana",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Monday",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "55e0c2fe27e371998ed7cb38662883bb96a939b4e598094f144b6d4c911cd5bb",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/14-excepciones/01-try-catch",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Número inválido",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "4b555e6b1a4991c5cbd6b280e69c3128a236c97c104aa58f3039dcb2c19f7000",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/14-excepciones/02-finally",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Trabajo\nFin",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "4b42a19aabc9915650d138a1ea34ac105823f7a455c10ef6eeb52ccd503a85de",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/14-excepciones/03-throw",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Cantidad negativa",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "1ea86d56fec563d343c079aa9f22f76bea65ae934de8abdb1a22c1a5cc088d3f",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/14-excepciones/04-tryparse",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "True\n42",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "f60f92792e4d24bb3e91ba40c4f8fbfc284207f6d76e05fc050108281acfe8ec",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/14-excepciones/05-raiz-validada",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "-4\n",
+    "salida": "Dato inválido\nFin",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "598f7e1f29cf1f1493d1588182092c93db3a9a20d30b9a6a7563562126b0e6ab",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/14-excepciones/06-validar-intervalo",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "7\nFuera de rango",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "1f21a23a6bcf8f8d80c319d2430850257dd49549fcdd27b6d08669d4004dfb84",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/15-cadenas-de-texto/01-indices",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "m\n5",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "7eb5d1d7eea744c697cbd9f6b060abdcdee32653a836f10163fd0918e6b5d1d6",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/15-cadenas-de-texto/02-inmutabilidad",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "pan\nPAN",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "65c10d51fc165da40a78aa517c36d3766b6444d7cbefada292f274cc5a78d6e8",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/15-cadenas-de-texto/03-substring",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "seta",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "e23e1092f85939e9e36220fbfa0a8923b4b9c8376ee9d5afa699aa0ec8f61379",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/15-cadenas-de-texto/04-busqueda",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "1\n-1",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "d5a74d10678b98eaf4d31845437cc25de07133c388ef6189a7b2c380c946b8d7",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/15-cadenas-de-texto/05-split-join",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "pan + leche",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "fb081fae71d343bd4cbb92dcbe55111e4be0f76072ac0583d50751d54afe924e",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/15-cadenas-de-texto/06-stringbuilder",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Pan y queso",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "e4c93d54e747e5d6ca7b58e09e5b0face75d4e29998f39f030e7caa2029bf71b",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/15-cadenas-de-texto/07-invertir-cadena",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "ebun",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "496a3c3f12a84a7e1f5942aed116281a8c0b505a425facac4a174991d6b3998c",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/15-cadenas-de-texto/08-parentesis-equilibrados",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "True\nFalse",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "0ab49f5c2fc3ad1c0db97aebb1ea38b8133d9d806ac71faa1ac61b4bb00d7f87",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/15-cadenas-de-texto/09-separar-ruta",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "casa\ncuarto\nmesa",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "b2c9b7ab3ccf603c6983e3a255b11a4aa445e296d83c7bf0de0ff796e4639cc2",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/15-cadenas-de-texto/10-contar-subcadenas",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "3",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "ce8039cf6b0e2bfdb9549e1ef1a31942e950674236c178be3210956ab1349380",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/15-cadenas-de-texto/11-relleno-derecha",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "A72.....",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "cbeb0d3c4cbdbaa9f2e388e8834fee95d05b6af3d7448863117decf418223233",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/15-cadenas-de-texto/12-escapes-unicode",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "\\u0053\\u006F\\u006C",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "962244f9399f569821a795d493c9336027964d2b891e6f9b2c5adc91974dee3e",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/15-cadenas-de-texto/13-contar-frases-solapadas",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "2\n2",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "4d44c47208fdfb4b812a9036362cbdab6405211bc941e180e4d9acaf55c97471",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/16-clases-y-constructores/01-clase",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Pan",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "8171a7af9632244943698cf8af158427ef78785482c6b39916ddcee55564cd43",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/16-clases-y-constructores/02-constructor",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Pera",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "8edbeedf217b8e9cfb289a8806626ad5c6aba53322e4a9175f11b3b5575a7d7c",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/16-clases-y-constructores/03-this",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Uva",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "2ba5b559e26369ab04def2f278e2f07d60031515cbe878728bd9adca5ab15029",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/16-clases-y-constructores/04-constructores-sobrecargados",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Sin año\n2020",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "f0264befe9ee18e798e9c665a521aea904aae4916a7bf12f01c9a5a2bced35f9",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/17-propiedades/01-propiedad-automatica",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Pan",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "b4b406a37a6a5320710e2ed037b5e3336468b49487967314796ab095c750d62c",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/17-propiedades/02-solo-lectura",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Pera",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "284b0b00208de5d645e10ed747bda263dfd530dcb5bd07128c21aaf30cdabc5c",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/17-propiedades/03-validacion",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "5",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "d44902a19b50909a89a83316afd69c140bdfa7e707ee58ad6dd0bb7ff369ac03",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/18-miembros-estaticos/01-campo-estatico",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "2",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "731742309c94e11cdb1411469ae09437be30ffdbac1b638fad58d52ef2eb1323",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/18-miembros-estaticos/02-metodo-estatico",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "10",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "808fa66318fd509b4b00f581529b87916c3940881b366aaec7bb6882f067f315",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/18-miembros-estaticos/03-contar-instancias",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "2",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "18ecb2c35beedf264333df1547cfce3123bb1ab4e21b2aace17f393afade8bce",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/19-structs-y-enumeraciones/01-struct",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "3",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "2cb86378c9f2192364aa6b83849748964ead866ec7d9fe8a4e1743eeeee03729",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/19-structs-y-enumeraciones/02-enum",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Enviado\n1",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "4a962edafbb5fddc765b64cd16258055dafaa36785846de6da39360d337bacad",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/20-genericos/01-clase-generica",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "7",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "ae2922f9a1508ab38a209d226e35c193762f4b9f3890a97fb8632e725f053e9b",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/20-genericos/02-metodo-generico",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "8\nPan",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "6019cee948c80e257f2ec43d438a1682c802b99e4ed082c749c62c0382da427b",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/21-archivos/01-escritura",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Guardado",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "20719944d6c649c8edde1fd0e89cdca4055abe72e6a00cf5ed0e9a4cf127a293",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/21-archivos/02-lectura",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Inventario",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "a40bd8add7baad88c027601f17ab7c1801cfb7e0d24dcea74dbf516c4f6ce2cb",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/21-archivos/03-lineas",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Pan\nLeche",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "389222252b150ea3735436d2fd1c9ee1bdfd5076e4cfbb29f895a322ab94f5d4",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/21-archivos/04-using",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Hola",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "b39c12379b3100d62d869aa7e9009623ff68295f37bd1460f41a3229f9b38cb5",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/21-archivos/05-lineas-impares",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "A\nC",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "3c4206f89eb469c1c17227eefc5c96ca26f2ad17340c4fe093554a2902ef5c21",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/21-archivos/06-unir-archivos",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "pan\nleche",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "17a3aee385dccae013c882aa6ab28866bf5de3f8fa17822c2254b88a74f71648",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/21-archivos/07-numerar-lineas",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "1: Abrir\n2: Cerrar",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "46af18e805b298a7fcd96fd4ae39d6eea017da613b91f9b4a2b0bf7ecb4fe012",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/21-archivos/08-comparar-lineas",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "2\n1",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "6f51ca9f6811ef746977f1b0f6b97cbca638340f5ec7494bca1975b46c76ef26",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/22-colecciones-estandar/01-list",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "3\nMango",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "528e09fbc56859a1bda61cd0bbdfa723c1c665088aaf82ea16a061f5ae9bf310",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/22-colecciones-estandar/02-dictionary",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "7",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "49124dc65e60526db6a529fd377879fe1a584d32312f6326ea656125a4141cd2",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/22-colecciones-estandar/03-hashset",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "False\n2",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "1eb36cdbd3d302a2d946310758ebf648f58d3e374a85460b28333805f1f4da1b",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/22-colecciones-estandar/04-stack",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "2",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "fcc47dcce55245e838abf4e443125d5c0410142285d50d012673fe2b7d780bc5",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/22-colecciones-estandar/05-queue",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Ana",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "324a4ddaecd979198321cf3512cedd2847d982a6d5d854acfcff7441754f44e0",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/22-colecciones-estandar/06-lista-suma-promedio",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "4\n8\n12\n\n",
+    "salida": "24\n8",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "8f2eee8748fb4eb32d1d4a6025528ba84397a4a9023ca87f23ef1f1de27f182d",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/22-colecciones-estandar/07-invertir-con-pila",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "6\n3\n8",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "cb33241fcab35fcd55bf36aacd0988cde41319c9a48decb1d4e806ff69dc6471",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/22-colecciones-estandar/08-eliminar-negativos",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "7, 0, 9",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "1430794b5836dc5fcf0b0c81424e8d0d445149c2e3f5220db3d2feb6f4aafe19",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/22-colecciones-estandar/09-frecuencias",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "2: 2\n5: 1\n8: 3",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "2c4f77ea10062b2f37f6cb9f109cf6b09ffdd7626904fdc9384ecdb72d30cbbc",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/22-colecciones-estandar/10-frecuencia-par",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "7, 7, 2, 2",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "b291740f5016b4907323b2c5667cc68565f07c473f10911e5d02543357185b0d",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/22-colecciones-estandar/11-diccionario-multivalor",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Quito, Roma",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "912d304a3f2d0a51d131330f1304d2952cad21822c024bc5dd5199f83ee6b8a8",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/22-colecciones-estandar/12-lista-ordenada",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "4, 4, 9, 13",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "3170c89d7a838d0c372b7045cc6cb096994c18ea834835a56c77fd7b2b55d029",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/22-colecciones-estandar/13-racha-en-lista",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "8, 8, 8\n0",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "62442ad1ac2e1e6bee892a9114f7b325f8a6b5c146f3848859734d55f661a1ee",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/23-programacion-orientada-a-objetos/01-encapsulacion",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "5",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "23a0e26d0fa0175f18bb607983247729bb79de0e2d0da668ed68313daebcfead",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/23-programacion-orientada-a-objetos/02-herencia",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Respirando",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "dd68093a59663f0ca750907f499be2ef258c64fc91e84e7ae09ddfb57a51dd0e",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/23-programacion-orientada-a-objetos/03-polimorfismo",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Miau",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "411a8f12dd78592ddc0ed55cd80d5839923c3dbff7b76cbd203aad231bc443a6",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/23-programacion-orientada-a-objetos/04-interfaz",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Listo",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "aaf65dff636f161e4bbaa990339c702e520af1e46154631a3d644e32bfb0f918",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/23-programacion-orientada-a-objetos/05-clase-abstracta",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "16",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "72d4e30a2dfeb1fafa2fc545938d7cf2879acf09353e1d3787f0eaeafb8720c2",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/23-programacion-orientada-a-objetos/06-composicion",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Activo",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "11f2baa7135f5267817fc4e040f4ff55f3d29662591bbe89b2deb716f2fca516",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/23-programacion-orientada-a-objetos/07-comparacion-objetos",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Mar\nRio\nSol",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "bb1ab072c040297c4394e663cbc3c7f7e4439efd3f3edee1410506575d24a691",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/23-programacion-orientada-a-objetos/08-jerarquia-y-calculo",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "24\n12",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "0ee5e7848c0b16ac35fe2fa0acfd695cf4b1004910005a022b7aa7915050ad8a",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/24-calidad-de-codigo/01-constantes-descriptivas",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "True",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "1a12a3992a30cc48b04472445362423266196d204bac3cb6248ea923f07530d3",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/24-calidad-de-codigo/02-metodo-pequeno",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "15",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "c8bf8f760366aabda4c22ef79e06b25e96f613f9484f606c065385d508e85fb8",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/24-calidad-de-codigo/03-pruebas-de-limites",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "True\nTrue\nTrue",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "34f8a6be912aa44cfc81bb2f5a4b7c14d8dd75f8ba03ca68534f63f3bf3ddccb",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/25-delegados-y-eventos/01-delegado",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "10",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "4a2564a11018b26c79af04c3503bd45ab6cc3132cedde726c0a1d791c5113f03",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/25-delegados-y-eventos/02-evento",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Aviso",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "e071d510b5e7ada44f7050c74ad4c1b8d65d71695f065470bf641c0576703f87",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/26-lambdas/01-lambda",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "12",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "02158a9b6d2b6bdcbe19b4deeb8071597ca71be1d3c3228395af7e9f7e7262df",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/26-lambdas/02-captura",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "12",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "30af54b82bd14e217bec89800d4f81c7afec4e70642ac276443b7d6482f03988",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/27-linq/01-where",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "2, 4",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "21ee40b4df25809ced364324f56475e6933ced0f3b6ebd0dd79e5647c9ebca80",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/27-linq/02-select",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "1, 4, 9",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "e784bc87a725f9aa902134bf2f67460e5ec8747abb661cfd8e67b8b56b1506ac",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/27-linq/03-orderby",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Uva, Pera, Mango",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "265e3286c038d00a6ed597fbe4c564df6178cee500bd23c1d04e579013d81847",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/27-linq/04-evaluacion-diferida",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "2, 4",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "e051b057b601987418784ed1ae300a3b65afa3f68fbb9ad4f7278d6bfa612a05",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/27-linq/05-metodo-extension",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Casa",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "deb025bec88428f15e216bffd8c33bf95baac87d6d63ce54fca380dee68496bb",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/27-linq/06-consulta-con-rango",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Mar",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "62b1ff875af13f4bbf9fdf6ee1f8ed54ef17e3a6e8e1d12b83ae51837dc46cf3",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/27-linq/07-orden-secundario",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "Mar\nSol\nLuna",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "1266e89ae9559fc7e08dbb48347e2ce1c1cf5393cc06f5062f1f841a79b59c41",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/27-linq/08-lambda-y-consulta",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "12, 24\n12, 24",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "3d097359245223f52dedb293c3b7e6ba94b1418192b620b5d99f7e6a9bd9a0fb",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/27-linq/09-subcadena-extension",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "yaqu",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "6855274a5cc2e231b027fdbae2baff42f1a77e3a8d384c7abfabdd20a0c044d2",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/27-linq/10-suma-extension",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "16\n0",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "49683266f3990e9d3e2053144d6c8f37edb356ffb1adadaf418fc9777b39029f",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/27-linq/11-extremos-extension",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "-2\n12",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "1cc3500ccb8b5f02696825fef71268f9ff710be540a1a81f80d52f574af5119f",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/28-caracteristicas-modernas/01-nullable",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "0",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "b19b862c971ef842511adc256c3239c76747bb6e844acac6fb0f0054a6e8c8bd",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/28-caracteristicas-modernas/02-record",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "True",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "e7b05ff7f461fbdc1c58eb6cf5830f0b1fb969908302d69ee5decfcc76d89f93",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/28-caracteristicas-modernas/03-yield",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "1\n2",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "f8608186dd34e01c36797dccc53d9468df80c224519f95d7ef12dbb495dd596a",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/29-asincronia/01-await",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "7",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "681b3b6a07ad4ed65de2b4aff7b2a376334a1a0ea37291e92b5f6a2e89b4aca1",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/30-ejercicios-integradores/01-inventario",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "True\nFalse\n3",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "994f9aa2b71831e0d48e1b04e3dc38358abb24db2b0286bbd969770ad3a61c02",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/02-estructuras-datos/arboles/01-contar-hojas",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "2",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "19542e9a4617c6b937f83adec641b7e4b946d6cb0d914b2b2d456a5a8f874a0d",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/02-estructuras-datos/arboles/02-ocurrencias",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "3",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "9063afcd783706993ba23b3e9b722d802958657e1cf5defe785ff960be37dbd4",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/02-estructuras-datos/arboles/03-sumas-por-nivel",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "6\n12\n9",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "38d8d25b505f03fdd8437746a991b567fe19b1d5fb8de67667c36ee286590901",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/02-estructuras-datos/arboles/04-tamano-subarbol",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "2",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "02873405d45a843f8a04d62c09ad8c1af16a3d3afaed78a9e42e5ae51f2af323",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/02-estructuras-datos/colas/01-cola-prioridad",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "2\n2\n5\n9",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "f903dbb00126a666fd6ecb00523776724dad7ca1abce283cabbca3395f8c6a82",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/03-algoritmos/grafos/01-distancia-bfs",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "2",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "4647632d31917cce022cc74e628c48ced417cd3b21a8e4e2ab31278d1d4fc503",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/03-algoritmos/grafos/02-ciclo-no-dirigido",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "True",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "57920a1737b65bf0224b65657e4de000ae0cdd7a1d0ea394e705d89203f9f80b",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/03-algoritmos/grafos/03-dfs-recursivo",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "0\n1\n3\n2",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "d728de65454a8d1cd0c2d0baf8b9ae6cce90880fa848982fb8985739f0fc4b0d",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/03-algoritmos/teoria-numeros/01-criba",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Ejercicio.csproj"
+    ],
+    "entrada": "",
+    "salida": "2\n3\n5\n7\n11\n13\n17\n19\n23",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "423aaf20663885b3a7c3324c815ce2ae7ba741c80118230d993e90a4f7f05081",
+      "Ejercicio.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/28-caracteristicas-modernas/04-colecciones-expresiones",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practice.csproj"
+    ],
+    "entrada": "",
+    "salida": "1, 2, 4, 6",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "191ae20982b9b29f1a1c87bbecbb7ebf7a8371bc5c1bdbe4a200f3e2849611f0",
+      "Practice.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/28-caracteristicas-modernas/05-constructor-primario",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practice.csproj"
+    ],
+    "entrada": "",
+    "salida": "36",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "01b48501fcabbef40739da0bf62226ea56cc4d58bfddfd03df4ed8f7f8e99b1d",
+      "Practice.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/28-caracteristicas-modernas/06-record-with",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practice.csproj"
+    ],
+    "entrada": "",
+    "salida": "3\n5",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "7549f0b0da346332f273e7bf9c9d465f071c0dbc77c99d326e91ce989fecd176",
+      "Practice.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/28-caracteristicas-modernas/07-patron-lista",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practice.csproj"
+    ],
+    "entrada": "",
+    "salida": "True\nFalse",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "905c8bc753aa751e0d45326156b93e5552b9de51558a208e7e814054521edf69",
+      "Practice.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/28-caracteristicas-modernas/08-params-span",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practice.csproj"
+    ],
+    "entrada": "",
+    "salida": "10\n0",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "cd0e6173d8f2083fcc087e60062f5120679ba822e3e8f3a6a8d473c21b692221",
+      "Practice.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/28-caracteristicas-modernas/09-lock",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practice.csproj"
+    ],
+    "entrada": "",
+    "salida": "1000",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "a1fc56e5ea74d08e1717e27a5d9d31abf13178ab3095a3e6a9fa5538c9788771",
+      "Practice.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/28-caracteristicas-modernas/10-field",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practice.csproj"
+    ],
+    "entrada": "",
+    "salida": "25\n25",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "1ea99dd2aaf8a6663a744e2ee6415f4b07f730534f236e05e43f2aca9622ced7",
+      "Practice.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/28-caracteristicas-modernas/11-extension-metodo",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practice.csproj"
+    ],
+    "entrada": "",
+    "salida": "True\nFalse",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "c48eaeb19e49056599885520f8998e12ccf3d0c5e81664e68e181aba44d389c3",
+      "Practice.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/28-caracteristicas-modernas/12-extension-propiedad",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practice.csproj"
+    ],
+    "entrada": "",
+    "salida": "True\nFalse",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "91e0b813cea8bb7e06c0b8a5ce431f94b8812a970c9dd21ab3ad9fc8df09a8b6",
+      "Practice.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/28-caracteristicas-modernas/13-asignacion-condicional-nula",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practice.csproj"
+    ],
+    "entrada": "",
+    "salida": "1\n8",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "77423e97979edc328f8fa051964e7d9a24d35bd92c6cede1a0823f6241310640",
+      "Practice.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/28-caracteristicas-modernas/14-nameof-generico",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practice.csproj"
+    ],
+    "entrada": "",
+    "salida": "List\nDictionary",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "0f168647fe9618931e90f90b7fbee9ad433fd3d057577ca45ab744a7d6f8ca01",
+      "Practice.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  },
+  {
+    "lenguaje": "csharp",
+    "carpeta": "src/main/resources/practice/csharp/01-fundamentos/28-caracteristicas-modernas/15-lambda-parametro-modificado",
+    "principal": "Program.cs",
+    "archivos": [
+      "Program.cs",
+      "Practice.csproj"
+    ],
+    "entrada": "",
+    "salida": "7",
+    "estado": "Windows .NET 10.0.300: compilado, ejecutado y salida exacta (pruebas V7/V8)",
+    "sha256": {
+      "Program.cs": "ade3f5001464501aeb850ed8b5f6079526a9578ec1a52f3c997ed7598461fe5b",
+      "Practice.csproj": "24e1a7bf476fd7baff65909cb9f6f37560cbbe4e068455f3422ceb012d26d2c9"
+    }
+  }
+]
