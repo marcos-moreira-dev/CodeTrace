@@ -1,0 +1,1238 @@
+[
+  {
+    "archivo": "practica/csharp/01-fundamentos/01-primeros-programas/01-hola/Program.cs",
+    "salida": "Hola, mundo",
+    "entrada": "",
+    "codigo": "// Console.WriteLine escribe una línea en la salida estándar.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nConsole.WriteLine(\"Hola, mundo\");\n\n// Salida esperada:\n// Hola, mundo\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/01-primeros-programas/02-write-y-writeline/Program.cs",
+    "salida": "Casa azul",
+    "entrada": "",
+    "codigo": "// Write no termina la línea; WriteLine agrega un salto de línea.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nConsole.Write(\"Casa \");\nConsole.WriteLine(\"azul\");\n\n// Salida esperada:\n// Casa azul\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/01-primeros-programas/03-raiz-cuadrada/Program.cs",
+    "salida": "12",
+    "entrada": "",
+    "codigo": "// Math.Sqrt calcula la raíz cuadrada de un número no negativo.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nConsole.WriteLine(Math.Sqrt(144));\n\n// Salida esperada:\n// 12\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/02-tipos-y-variables/01-enteros/Program.cs",
+    "salida": "24\n-7",
+    "entrada": "",
+    "codigo": "// int representa enteros de 32 bits con signo.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint cantidad = 24;\nint diferencia = -7;\nConsole.WriteLine(cantidad);\nConsole.WriteLine(diferencia);\n\n// Salida esperada:\n// 24\n// -7\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/02-tipos-y-variables/02-tipos-enteros/Program.cs",
+    "salida": "200\n8000000000",
+    "entrada": "",
+    "codigo": "// byte admite de 0 a 255; long representa enteros de 64 bits con signo.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nbyte nivel = 200;\nlong poblacion = 8_000_000_000L;\nConsole.WriteLine(nivel);\nConsole.WriteLine(poblacion);\n\n// Salida esperada:\n// 200\n// 8000000000\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/02-tipos-y-variables/03-decimales/Program.cs",
+    "salida": "True",
+    "entrada": "",
+    "codigo": "// El sufijo m indica un literal decimal, útil para cantidades monetarias.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\ndecimal precio = 2.25m;\nint cantidad = 4;\ndecimal total = precio * cantidad;\nConsole.WriteLine(total == 9m);\n\n// Salida esperada:\n// True\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/02-tipos-y-variables/04-coma-flotante/Program.cs",
+    "salida": "True\nFalse",
+    "entrada": "",
+    "codigo": "// float usa 32 bits y double 64; f identifica un literal float.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nfloat corto = 16777216f;\ndouble amplio = 16777216d;\nConsole.WriteLine(corto + 1 == corto);\nConsole.WriteLine(amplio + 1 == amplio);\n\n// Salida esperada:\n// True\n// False\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/02-tipos-y-variables/05-booleanos/Program.cs",
+    "salida": "True\nFalse",
+    "entrada": "",
+    "codigo": "// bool solo admite los valores true y false.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nbool disponible = true;\nbool agotado = false;\nConsole.WriteLine(disponible);\nConsole.WriteLine(agotado);\n\n// Salida esperada:\n// True\n// False\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/02-tipos-y-variables/06-caracter-y-cadena/Program.cs",
+    "salida": "M\nMarta",
+    "entrada": "",
+    "codigo": "// char usa comillas simples y representa una unidad UTF-16; string usa comillas dobles.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nchar inicial = 'M';\nstring nombre = \"Marta\";\nConsole.WriteLine(inicial);\nConsole.WriteLine(nombre);\n\n// Salida esperada:\n// M\n// Marta\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/02-tipos-y-variables/07-reasignacion/Program.cs",
+    "salida": "9",
+    "entrada": "",
+    "codigo": "// Una variable puede cambiar de valor sin cambiar su tipo declarado.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint cantidad = 5;\ncantidad = 9;\nConsole.WriteLine(cantidad);\n\n// Salida esperada:\n// 9\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/02-tipos-y-variables/08-constantes/Program.cs",
+    "salida": "24",
+    "entrada": "",
+    "codigo": "// const declara un valor que debe conocerse en compilación y no se puede reasignar.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nconst int HorasPorDia = 24;\nConsole.WriteLine(HorasPorDia);\n\n// Salida esperada:\n// 24\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/02-tipos-y-variables/09-precision-real/Program.cs",
+    "salida": "True",
+    "entrada": "",
+    "codigo": "// Una tolerancia absoluta permite comparar resultados aproximados.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\ndouble a = 0.1 + 0.2;\ndouble b = 0.3;\nConsole.WriteLine(Math.Abs(a - b) < 0.000001);\n\n// Salida esperada:\n// True\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/02-tipos-y-variables/10-literal-hexadecimal/Program.cs",
+    "salida": "42",
+    "entrada": "",
+    "codigo": "// El prefijo 0x expresa un entero en base dieciséis.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint direccion = 0x2A;\nConsole.WriteLine(direccion);\n\n// Salida esperada:\n// 42\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/02-tipos-y-variables/11-escape-unicode/Program.cs",
+    "salida": "B",
+    "entrada": "",
+    "codigo": "// Un escape Unicode representa un carácter mediante su código hexadecimal.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nchar letra = '\\u0042';\nConsole.WriteLine(letra);\n\n// Salida esperada:\n// B\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/02-tipos-y-variables/12-cadenas-con-comillas/Program.cs",
+    "salida": "True",
+    "entrada": "",
+    "codigo": "// Las cadenas normales escapan comillas; las verbatim las duplican.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstring normal = \"Dijo \\\"hola\\\".\";\nstring literal = @\"Dijo \"\"hola\"\".\";\nConsole.WriteLine(normal == literal);\n\n// Salida esperada:\n// True\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/02-tipos-y-variables/13-intercambiar-variables/Program.cs",
+    "salida": "28\n12",
+    "entrada": "",
+    "codigo": "// Una variable temporal conserva el valor que se sobrescribirá.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint izquierda = 12;\nint derecha = 28;\nint temporal = izquierda;\nizquierda = derecha;\nderecha = temporal;\nConsole.WriteLine(izquierda);\nConsole.WriteLine(derecha);\n\n// Salida esperada:\n// 28\n// 12\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/03-operadores-y-expresiones/01-aritmetica/Program.cs",
+    "salida": "19\n11\n60",
+    "entrada": "",
+    "codigo": "// + suma, - resta y * multiplica valores numéricos.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint a = 15;\nint b = 4;\nConsole.WriteLine(a + b);\nConsole.WriteLine(a - b);\nConsole.WriteLine(a * b);\n\n// Salida esperada:\n// 19\n// 11\n// 60\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/03-operadores-y-expresiones/02-division-entera/Program.cs",
+    "salida": "4\n-4",
+    "entrada": "",
+    "codigo": "// Al dividir dos int, C# descarta la parte fraccionaria hacia cero.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nConsole.WriteLine(19 / 4);\nConsole.WriteLine(-19 / 4);\n\n// Salida esperada:\n// 4\n// -4\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/03-operadores-y-expresiones/03-residuo/Program.cs",
+    "salida": "3\n-3",
+    "entrada": "",
+    "codigo": "// % devuelve el residuo; en C# su signo sigue al dividendo.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nConsole.WriteLine(19 % 4);\nConsole.WriteLine(-19 % 4);\n\n// Salida esperada:\n// 3\n// -3\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/03-operadores-y-expresiones/04-precedencia/Program.cs",
+    "salida": "18\n50",
+    "entrada": "",
+    "codigo": "// La multiplicación tiene mayor precedencia que la suma.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nConsole.WriteLine(8 + 2 * 5);\nConsole.WriteLine((8 + 2) * 5);\n\n// Salida esperada:\n// 18\n// 50\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/03-operadores-y-expresiones/05-comparaciones/Program.cs",
+    "salida": "True\nFalse",
+    "entrada": "",
+    "codigo": "// == compara igualdad y != compara desigualdad; ambos producen bool.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint stock = 12;\nConsole.WriteLine(stock == 12);\nConsole.WriteLine(stock != 12);\n\n// Salida esperada:\n// True\n// False\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/03-operadores-y-expresiones/06-operadores-logicos/Program.cs",
+    "salida": "False\nTrue",
+    "entrada": "",
+    "codigo": "// && exige que ambas condiciones sean verdaderas; || exige al menos una.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nbool tieneLlave = true;\nbool puertaAbierta = false;\nConsole.WriteLine(tieneLlave && puertaAbierta);\nConsole.WriteLine(tieneLlave || puertaAbierta);\n\n// Salida esperada:\n// False\n// True\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/03-operadores-y-expresiones/07-asignacion-compuesta/Program.cs",
+    "salida": "22",
+    "entrada": "",
+    "codigo": "// += suma al valor actual y -= resta del valor actual.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint saldo = 20;\nsaldo += 5;\nsaldo -= 3;\nConsole.WriteLine(saldo);\n\n// Salida esperada:\n// 22\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/03-operadores-y-expresiones/08-divisibilidad-compuesta/Program.cs",
+    "salida": "True",
+    "entrada": "",
+    "codigo": "// El residuo cero indica divisibilidad; && exige ambas condiciones.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint cajas = 36;\nConsole.WriteLine(cajas % 4 == 0 && cajas % 6 == 0);\n\n// Salida esperada:\n// True\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/03-operadores-y-expresiones/09-extraer-digito/Program.cs",
+    "salida": "8",
+    "entrada": "",
+    "codigo": "// La división entera elimina dígitos a la derecha; % 10 extrae el último.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint codigo = 5836;\nint centenas = codigo / 100 % 10;\nConsole.WriteLine(centenas);\n\n// Salida esperada:\n// 8\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/03-operadores-y-expresiones/10-leer-bit/Program.cs",
+    "salida": "1",
+    "entrada": "",
+    "codigo": "// Desplazar y aplicar una máscara de uno aísla el bit de una posición.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint valor = 22;\nint posicion = 2;\nConsole.WriteLine((valor >> posicion) & 1);\n\n// Salida esperada:\n// 1\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/03-operadores-y-expresiones/11-modificar-bit/Program.cs",
+    "salida": "14\n10",
+    "entrada": "",
+    "codigo": "// OR activa un bit; AND con la máscara invertida lo desactiva.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint estado = 10;\nint mascara = 1 << 2;\nConsole.WriteLine(estado | mascara);\nConsole.WriteLine((estado | mascara) & ~mascara);\n\n// Salida esperada:\n// 14\n// 10\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/04-conversiones-de-tipos/01-conversion-implicita/Program.cs",
+    "salida": "18",
+    "entrada": "",
+    "codigo": "// Un int se convierte implícitamente a long porque long representa todos sus valores.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint cantidad = 18;\nlong total = cantidad;\nConsole.WriteLine(total);\n\n// Salida esperada:\n// 18\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/04-conversiones-de-tipos/02-conversion-explicita/Program.cs",
+    "salida": "-7",
+    "entrada": "",
+    "codigo": "// Convertir double a int con un cast trunca la parte fraccionaria hacia cero.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\ndouble medida = -7.9;\nint entero = (int)medida;\nConsole.WriteLine(entero);\n\n// Salida esperada:\n// -7\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/04-conversiones-de-tipos/03-conversion-desde-texto/Program.cs",
+    "salida": "40",
+    "entrada": "",
+    "codigo": "// int.Parse convierte una cadena con un entero válido a un valor int.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstring texto = \"34\";\nint cantidad = int.Parse(texto);\nConsole.WriteLine(cantidad + 6);\n\n// Salida esperada:\n// 40\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/04-conversiones-de-tipos/04-conversion-object/Program.cs",
+    "salida": "Teclado",
+    "entrada": "",
+    "codigo": "// Una referencia object que contiene una cadena puede convertirse a string.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nobject dato = \"Teclado\";\nstring nombre = (string)dato;\nConsole.WriteLine(nombre);\n\n// Salida esperada:\n// Teclado\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/05-entrada-y-salida/01-leer-texto/Program.cs",
+    "salida": "Ana",
+    "entrada": "Ana\n",
+    "codigo": "// ReadLine lee una línea completa de la entrada estándar.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n// Entrada de ejemplo: Ana\n\nstring nombre = Console.ReadLine() ?? \"\";\nConsole.WriteLine(nombre);\n\n// Salida esperada:\n// Ana\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/05-entrada-y-salida/02-leer-entero/Program.cs",
+    "salida": "12",
+    "entrada": "4\n",
+    "codigo": "// Parse convierte texto numérico válido en un entero.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n// Entrada de ejemplo: 4\n\nint cantidad = int.Parse(Console.ReadLine()!);\nConsole.WriteLine(cantidad * 3);\n\n// Salida esperada:\n// 12\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/05-entrada-y-salida/03-interpolacion/Program.cs",
+    "salida": "Pan: 3",
+    "entrada": "",
+    "codigo": "// Una cadena interpolada evalúa expresiones entre llaves.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstring producto = \"Pan\";\nint cantidad = 3;\nConsole.WriteLine($\"{producto}: {cantidad}\");\n\n// Salida esperada:\n// Pan: 3\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/05-entrada-y-salida/04-formato/Program.cs",
+    "salida": "00042",
+    "entrada": "",
+    "codigo": "// Un especificador de formato controla la representación textual de un valor.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint codigo = 42;\nConsole.WriteLine($\"{codigo:D5}\");\n\n// Salida esperada:\n// 00042\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/05-entrada-y-salida/05-sumar-entradas/Program.cs",
+    "salida": "21",
+    "entrada": "4\n7\n10\n",
+    "codigo": "// Parse convierte texto de consola en enteros antes de operar.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint primero = int.Parse(Console.ReadLine()!);\nint segundo = int.Parse(Console.ReadLine()!);\nint tercero = int.Parse(Console.ReadLine()!);\nConsole.WriteLine(primero + segundo + tercero);\n\n// Entrada de ejemplo:\n// 4\n// 7\n// 10\n// Salida esperada:\n// 21\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/06-condicionales/01-if/Program.cs",
+    "salida": "Calor",
+    "entrada": "",
+    "codigo": "// if ejecuta su bloque cuando la expresión booleana es verdadera.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint temperatura = 32;\nif (temperatura > 30)\n{\n    Console.WriteLine(\"Calor\");\n}\n\n// Salida esperada:\n// Calor\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/06-condicionales/02-if-else/Program.cs",
+    "salida": "Saldo insuficiente",
+    "entrada": "",
+    "codigo": "// else define el camino alternativo cuando la condición es falsa.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint saldo = 5;\nif (saldo >= 10)\n{\n    Console.WriteLine(\"Comprar\");\n}\nelse\n{\n    Console.WriteLine(\"Saldo insuficiente\");\n}\n\n// Salida esperada:\n// Saldo insuficiente\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/06-condicionales/03-else-if/Program.cs",
+    "salida": "Aprobado",
+    "entrada": "",
+    "codigo": "// Una cadena else if ejecuta únicamente la primera rama verdadera.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint nota = 8;\nif (nota >= 9)\n    Console.WriteLine(\"Excelente\");\nelse if (nota >= 7)\n    Console.WriteLine(\"Aprobado\");\nelse\n    Console.WriteLine(\"Revisar\");\n\n// Salida esperada:\n// Aprobado\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/06-condicionales/04-switch/Program.cs",
+    "salida": "Guardar",
+    "entrada": "",
+    "codigo": "// switch selecciona un caso según el valor evaluado; break termina el caso.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint opcion = 2;\nswitch (opcion)\n{\n    case 1: Console.WriteLine(\"Abrir\"); break;\n    case 2: Console.WriteLine(\"Guardar\"); break;\n    default: Console.WriteLine(\"Salir\"); break;\n}\n\n// Salida esperada:\n// Guardar\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/06-condicionales/05-operador-condicional/Program.cs",
+    "salida": "Menor",
+    "entrada": "",
+    "codigo": "// El operador ?: selecciona uno de dos valores mediante una condición.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint edad = 16;\nstring categoria = edad >= 18 ? \"Adulto\" : \"Menor\";\nConsole.WriteLine(categoria);\n\n// Salida esperada:\n// Menor\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/06-condicionales/06-cortocircuito/Program.cs",
+    "salida": "No válido",
+    "entrada": "",
+    "codigo": "// && evita evaluar el operando derecho si el izquierdo es falso.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint divisor = 0;\nif (divisor != 0 && 12 / divisor > 2)\n    Console.WriteLine(\"Válido\");\nelse\n    Console.WriteLine(\"No válido\");\n\n// Salida esperada:\n// No válido\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/06-condicionales/07-intercambio-condicional/Program.cs",
+    "salida": "9\n18",
+    "entrada": "",
+    "codigo": "// Un intercambio condicionado deja los valores en orden ascendente.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint a = 18;\nint b = 9;\nif (a > b)\n{\n    int temporal = a;\n    a = b;\n    b = temporal;\n}\nConsole.WriteLine(a);\nConsole.WriteLine(b);\n\n// Salida esperada:\n// 9\n// 18\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/06-condicionales/08-signo-producto/Program.cs",
+    "salida": "Positivo",
+    "entrada": "",
+    "codigo": "// Una cantidad impar de factores negativos produce un producto negativo.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint a = -4;\nint b = 7;\nint c = -2;\nif (a == 0 || b == 0 || c == 0)\n    Console.WriteLine(\"Cero\");\nelse if ((a < 0) ^ (b < 0) ^ (c < 0))\n    Console.WriteLine(\"Negativo\");\nelse\n    Console.WriteLine(\"Positivo\");\n\n// Salida esperada:\n// Positivo\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/07-bucles/01-while/Program.cs",
+    "salida": "3\n2\n1",
+    "entrada": "",
+    "codigo": "// while comprueba la condición antes de cada iteración.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint n = 3;\nwhile (n > 0)\n{\n    Console.WriteLine(n);\n    n--;\n}\n\n// Salida esperada:\n// 3\n// 2\n// 1\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/07-bucles/02-do-while/Program.cs",
+    "salida": "0",
+    "entrada": "",
+    "codigo": "// do while ejecuta el cuerpo al menos una vez antes de evaluar la condición.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint n = 0;\ndo\n{\n    Console.WriteLine(n);\n    n++;\n} while (n < 0);\n\n// Salida esperada:\n// 0\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/07-bucles/03-for/Program.cs",
+    "salida": "1\n2\n3",
+    "entrada": "",
+    "codigo": "// for reúne inicialización, condición y actualización del contador.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nfor (int i = 1; i <= 3; i++)\n{\n    Console.WriteLine(i);\n}\n\n// Salida esperada:\n// 1\n// 2\n// 3\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/07-bucles/04-foreach/Program.cs",
+    "salida": "s\no\nl",
+    "entrada": "",
+    "codigo": "// foreach recorre los elementos de una secuencia sin manejar índices.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nforeach (char letra in \"sol\")\n{\n    Console.WriteLine(letra);\n}\n\n// Salida esperada:\n// s\n// o\n// l\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/07-bucles/05-acumulador/Program.cs",
+    "salida": "15",
+    "entrada": "",
+    "codigo": "// El acumulador conserva el resultado parcial entre iteraciones.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint total = 0;\nfor (int i = 1; i <= 5; i++)\n    total += i;\nConsole.WriteLine(total);\n\n// Salida esperada:\n// 15\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/07-bucles/06-break/Program.cs",
+    "salida": "1\n2",
+    "entrada": "",
+    "codigo": "// break termina el bucle más cercano de inmediato.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nfor (int i = 1; i <= 5; i++)\n{\n    if (i == 3) break;\n    Console.WriteLine(i);\n}\n\n// Salida esperada:\n// 1\n// 2\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/07-bucles/07-continue/Program.cs",
+    "salida": "1\n3\n4",
+    "entrada": "",
+    "codigo": "// continue salta a la siguiente iteración del bucle.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nfor (int i = 1; i <= 4; i++)\n{\n    if (i == 2) continue;\n    Console.WriteLine(i);\n}\n\n// Salida esperada:\n// 1\n// 3\n// 4\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/07-bucles/08-bucles-anidados/Program.cs",
+    "salida": "1 1\n1 2\n2 1\n2 2",
+    "entrada": "",
+    "codigo": "// El bucle interior se completa por cada vuelta del exterior.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nfor (int fila = 1; fila <= 2; fila++)\n    for (int columna = 1; columna <= 2; columna++)\n        Console.WriteLine($\"{fila} {columna}\");\n\n// Salida esperada:\n// 1 1\n// 1 2\n// 2 1\n// 2 2\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/07-bucles/09-suma-fibonacci/Program.cs",
+    "salida": "20",
+    "entrada": "",
+    "codigo": "// Dos variables conservan términos consecutivos de la sucesión.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint a = 0;\nint b = 1;\nint suma = 0;\nfor (int i = 0; i < 7; i++)\n{\n    suma += a;\n    int siguiente = a + b;\n    a = b;\n    b = siguiente;\n}\nConsole.WriteLine(suma);\n\n// Salida esperada:\n// 20\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/07-bucles/10-cociente-factoriales/Program.cs",
+    "salida": "210",
+    "entrada": "",
+    "codigo": "// En el cociente de factoriales se cancelan los factores comunes.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint n = 7;\nint k = 4;\nint producto = 1;\nfor (int i = k + 1; i <= n; i++)\n    producto *= i;\nConsole.WriteLine(producto);\n\n// Salida esperada:\n// 210\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/07-bucles/11-combinaciones-anidadas/Program.cs",
+    "salida": "1-1\n1-2\n1-3\n2-1\n2-2\n2-3",
+    "entrada": "",
+    "codigo": "// Cada iteración exterior recorre todas las opciones interiores.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nfor (int estante = 1; estante <= 2; estante++)\n    for (int caja = 1; caja <= 3; caja++)\n        Console.WriteLine($\"{estante}-{caja}\");\n\n// Salida esperada:\n// 1-1\n// 1-2\n// 1-3\n// 2-1\n// 2-2\n// 2-3\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/08-arreglos/01-creacion/Program.cs",
+    "salida": "8\n3",
+    "entrada": "",
+    "codigo": "// Un arreglo almacena elementos del mismo tipo con longitud fija e índices desde cero.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] notas = { 8, 9, 7 };\nConsole.WriteLine(notas[0]);\nConsole.WriteLine(notas.Length);\n\n// Salida esperada:\n// 8\n// 3\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/08-arreglos/02-valores-iniciales/Program.cs",
+    "salida": "0",
+    "entrada": "",
+    "codigo": "// Los elementos de un arreglo de int recién creado se inicializan en cero.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] datos = new int[3];\nConsole.WriteLine(datos[1]);\n\n// Salida esperada:\n// 0\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/08-arreglos/03-modificacion/Program.cs",
+    "salida": "9",
+    "entrada": "",
+    "codigo": "// Asignar por índice reemplaza el elemento sin cambiar la longitud.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] datos = { 2, 4, 6 };\ndatos[1] = 9;\nConsole.WriteLine(datos[1]);\n\n// Salida esperada:\n// 9\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/08-arreglos/04-recorrido/Program.cs",
+    "salida": "3\n6\n9",
+    "entrada": "",
+    "codigo": "// El índice permite recorrer todas las posiciones desde cero hasta Length - 1.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] datos = { 3, 6, 9 };\nfor (int i = 0; i < datos.Length; i++)\n    Console.WriteLine(datos[i]);\n\n// Salida esperada:\n// 3\n// 6\n// 9\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/08-arreglos/05-maximo/Program.cs",
+    "salida": "-2",
+    "entrada": "",
+    "codigo": "// El máximo parcial se actualiza cuando se encuentra un elemento mayor.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] datos = { -4, -2, -7 };\nint maximo = datos[0];\nforeach (int n in datos)\n    if (n > maximo) maximo = n;\nConsole.WriteLine(maximo);\n\n// Salida esperada:\n// -2\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/08-arreglos/06-referencia/Program.cs",
+    "salida": "9",
+    "entrada": "",
+    "codigo": "// Asignar un arreglo a otra variable comparte el mismo objeto.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] original = { 1, 2 };\nint[] alias = original;\nalias[0] = 9;\nConsole.WriteLine(original[0]);\n\n// Salida esperada:\n// 9\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/08-arreglos/07-copia/Program.cs",
+    "salida": "1",
+    "entrada": "",
+    "codigo": "// Clone crea una copia superficial del arreglo.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] original = { 1, 2 };\nint[] copia = (int[])original.Clone();\ncopia[0] = 9;\nConsole.WriteLine(original[0]);\n\n// Salida esperada:\n// 1\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/08-arreglos/08-inicializacion-por-indice/Program.cs",
+    "salida": "0 3 6 9 12 15",
+    "entrada": "",
+    "codigo": "// El índice puede intervenir en la fórmula que inicializa cada posición.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] valores = new int[6];\nfor (int i = 0; i < valores.Length; i++)\n    valores[i] = 3 * i;\nConsole.WriteLine(string.Join(\" \", valores));\n\n// Salida esperada:\n// 0 3 6 9 12 15\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/08-arreglos/09-igualdad-elemento-a-elemento/Program.cs",
+    "salida": "True",
+    "entrada": "",
+    "codigo": "// Dos arreglos tienen el mismo contenido si coinciden su longitud y sus\n// elementos en orden.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] a = { 2, 5, 8 };\nint[] b = { 2, 5, 8 };\nbool iguales = a.Length == b.Length;\nfor (int i = 0; iguales && i < a.Length; i++)\n    iguales = a[i] == b[i];\nConsole.WriteLine(iguales);\n\n// Salida esperada:\n// True\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/08-arreglos/10-orden-lexicografico/Program.cs",
+    "salida": "luna",
+    "entrada": "",
+    "codigo": "// La primera posición diferente decide el orden; si hay un prefijo común, decide\n// la longitud.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nchar[] a = { 'l', 'u', 'z' };\nchar[] b = { 'l', 'u', 'n', 'a' };\nint i = 0;\nwhile (i < a.Length && i < b.Length && a[i] == b[i])\n    i++;\nbool primero = i == Math.Min(a.Length, b.Length)\n    ? a.Length < b.Length : a[i] < b[i];\nConsole.WriteLine(primero ? \"luz\" : \"luna\");\n\n// Salida esperada:\n// luna\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/08-arreglos/11-racha-igual/Program.cs",
+    "salida": "7\n7\n7",
+    "entrada": "",
+    "codigo": "// Una racha termina cuando cambia el valor. Se guarda la mejor longitud y su\n// inicio.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] a = { 4, 4, 1, 7, 7, 7, 2 };\nint inicio = 0, longitud = 1, mejorInicio = 0, mejor = 1;\nfor (int i = 1; i < a.Length; i++)\n{\n    if (a[i] == a[i - 1]) longitud++;\n    else { inicio = i; longitud = 1; }\n    if (longitud > mejor) { mejor = longitud; mejorInicio = inicio; }\n}\nfor (int i = mejorInicio; i < mejorInicio + mejor; i++)\n    Console.WriteLine(a[i]);\n\n// Salida esperada:\n// 7\n// 7\n// 7\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/08-arreglos/12-racha-creciente/Program.cs",
+    "salida": "3",
+    "entrada": "",
+    "codigo": "// Una secuencia creciente consecutiva se reinicia si el siguiente valor no\n// supera al anterior.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] a = { 8, 1, 3, 6, 2, 5 };\nint longitud = 1, mejor = 1;\nfor (int i = 1; i < a.Length; i++)\n{\n    longitud = a[i] > a[i - 1] ? longitud + 1 : 1;\n    if (longitud > mejor) mejor = longitud;\n}\nConsole.WriteLine(mejor);\n\n// Salida esperada:\n// 3\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/08-arreglos/13-ventana-suma-maxima/Program.cs",
+    "salida": "11",
+    "entrada": "",
+    "codigo": "// Se comparan las sumas de todas las ventanas consecutivas de tamaño fijo.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] a = { 5, -2, 7, 4, 1 };\nint k = 2;\nint mejor = int.MinValue;\nfor (int i = 0; i <= a.Length - k; i++)\n{\n    int suma = 0;\n    for (int j = i; j < i + k; j++) suma += a[j];\n    if (suma > mejor) mejor = suma;\n}\nConsole.WriteLine(mejor);\n\n// Salida esperada:\n// 11\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/08-arreglos/14-elemento-mas-frecuente/Program.cs",
+    "salida": "6\n3",
+    "entrada": "",
+    "codigo": "// Contar las apariciones de cada candidato permite elegir el más frecuente sin\n// colecciones adicionales.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] a = { 6, 3, 6, 2, 6, 3 };\nint valor = a[0], mejor = 0;\nfor (int i = 0; i < a.Length; i++)\n{\n    int veces = 0;\n    for (int j = 0; j < a.Length; j++)\n        if (a[j] == a[i]) veces++;\n    if (veces > mejor) { mejor = veces; valor = a[i]; }\n}\nConsole.WriteLine(valor);\nConsole.WriteLine(mejor);\n\n// Salida esperada:\n// 6\n// 3\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/09-matrices/01-matriz-rectangular/Program.cs",
+    "salida": "3\n2",
+    "entrada": "",
+    "codigo": "// Un arreglo rectangular usa un índice por dimensión.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[,] matriz = { { 1, 2 }, { 3, 4 } };\nConsole.WriteLine(matriz[1, 0]);\nConsole.WriteLine(matriz.GetLength(1));\n\n// Salida esperada:\n// 3\n// 2\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/09-matrices/02-recorrido/Program.cs",
+    "salida": "1\n2\n3\n4",
+    "entrada": "",
+    "codigo": "// GetLength devuelve el tamaño de la dimensión indicada.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[,] matriz = { { 1, 2 }, { 3, 4 } };\nfor (int f = 0; f < matriz.GetLength(0); f++)\n    for (int c = 0; c < matriz.GetLength(1); c++)\n        Console.WriteLine(matriz[f, c]);\n\n// Salida esperada:\n// 1\n// 2\n// 3\n// 4\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/09-matrices/03-arreglo-escalonado/Program.cs",
+    "salida": "2\n1",
+    "entrada": "",
+    "codigo": "// Un arreglo de arreglos permite filas de distintas longitudes.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[][] filas = { new[] { 1, 2 }, new[] { 3 } };\nConsole.WriteLine(filas[0].Length);\nConsole.WriteLine(filas[1].Length);\n\n// Salida esperada:\n// 2\n// 1\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/09-matrices/04-relleno-por-columnas/Program.cs",
+    "salida": "1 4 7\n2 5 8\n3 6 9",
+    "entrada": "",
+    "codigo": "// Recorrer primero columnas y luego filas cambia el orden de llenado de una\n// matriz.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[,] a = new int[3, 3];\nint valor = 1;\nfor (int c = 0; c < 3; c++)\n    for (int f = 0; f < 3; f++) a[f, c] = valor++;\nfor (int f = 0; f < 3; f++)\n    Console.WriteLine($\"{a[f, 0]} {a[f, 1]} {a[f, 2]}\");\n\n// Salida esperada:\n// 1 4 7\n// 2 5 8\n// 3 6 9\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/09-matrices/05-columnas-alternadas/Program.cs",
+    "salida": "1 6 7\n2 5 8\n3 4 9",
+    "entrada": "",
+    "codigo": "// Alternar el sentido de recorrido según la paridad de la columna produce un\n// zigzag.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[,] a = new int[3, 3];\nint valor = 1;\nfor (int c = 0; c < 3; c++)\n    for (int i = 0; i < 3; i++)\n    {\n        int f = c % 2 == 0 ? i : 2 - i;\n        a[f, c] = valor++;\n    }\nfor (int f = 0; f < 3; f++)\n    Console.WriteLine($\"{a[f, 0]} {a[f, 1]} {a[f, 2]}\");\n\n// Salida esperada:\n// 1 6 7\n// 2 5 8\n// 3 4 9\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/09-matrices/06-submatriz-maxima/Program.cs",
+    "salida": "28",
+    "entrada": "",
+    "codigo": "// Una ventana rectangular se desplaza solo por posiciones donde cabe completa.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[,] a = { { 1, 2, 3 }, { 4, 5, 6 }, { 7, 8, 9 } };\nint mejor = int.MinValue;\nfor (int f = 0; f <= a.GetLength(0) - 2; f++)\n    for (int c = 0; c <= a.GetLength(1) - 2; c++)\n    {\n        int suma = 0;\n        for (int i = f; i < f + 2; i++)\n            for (int j = c; j < c + 2; j++) suma += a[i, j];\n        if (suma > mejor) mejor = suma;\n    }\nConsole.WriteLine(mejor);\n\n// Salida esperada:\n// 28\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/09-matrices/07-espiral/Program.cs",
+    "salida": "7 8 1\n6 9 2\n5 4 3",
+    "entrada": "",
+    "codigo": "// Los límites de la región pendiente se reducen\n// tras completar cada lado de la espiral.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nconst int n = 3;\nint[,] matriz = new int[n, n];\nint arriba = 0, abajo = n - 1, izquierda = 0, derecha = n - 1, valor = 1;\nwhile (arriba <= abajo && izquierda <= derecha)\n{\n    for (int i = arriba; i <= abajo; i++) matriz[i, derecha] = valor++;\n    derecha--;\n    for (int j = derecha; j >= izquierda; j--) matriz[abajo, j] = valor++;\n    abajo--;\n    if (izquierda <= derecha)\n    {\n        for (int i = abajo; i >= arriba; i--) matriz[i, izquierda] = valor++;\n        izquierda++;\n    }\n    if (arriba <= abajo)\n    {\n        for (int j = izquierda; j <= derecha; j++) matriz[arriba, j] = valor++;\n        arriba++;\n    }\n}\nfor (int i = 0; i < n; i++)\n{\n    for (int j = 0; j < n; j++)\n    {\n        if (j > 0) Console.Write(\" \");\n        Console.Write(matriz[i, j]);\n    }\n    Console.WriteLine();\n}\n\n// Salida esperada:\n// 7 8 1\n// 6 9 2\n// 5 4 3\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/10-sistemas-numericos/01-literales-binarios/Program.cs",
+    "salida": "11",
+    "entrada": "",
+    "codigo": "// El prefijo 0b representa un literal en base dos.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint numero = 0b1011;\nConsole.WriteLine(numero);\n\n// Salida esperada:\n// 11\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/10-sistemas-numericos/02-literales-hexadecimales/Program.cs",
+    "salida": "42",
+    "entrada": "",
+    "codigo": "// El prefijo 0x representa un literal en base dieciséis.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint numero = 0x2A;\nConsole.WriteLine(numero);\n\n// Salida esperada:\n// 42\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/10-sistemas-numericos/03-conversion-de-base/Program.cs",
+    "salida": "1101\nd",
+    "entrada": "",
+    "codigo": "// Convert.ToString puede representar un entero en base 2, 8, 10 o 16.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint numero = 13;\nConsole.WriteLine(Convert.ToString(numero, 2));\nConsole.WriteLine(Convert.ToString(numero, 16));\n\n// Salida esperada:\n// 1101\n// d\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/10-sistemas-numericos/04-mascaras/Program.cs",
+    "salida": "True",
+    "entrada": "",
+    "codigo": "// El AND bit a bit conserva los bits activos en ambos operandos.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint estado = 0b1011;\nint mascara = 0b0010;\nConsole.WriteLine((estado & mascara) != 0);\n\n// Salida esperada:\n// True\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/10-sistemas-numericos/05-decimal-a-binario-manual/Program.cs",
+    "salida": "101101",
+    "entrada": "",
+    "codigo": "// Los restos de divisiones sucesivas por dos forman los dígitos binarios en\n// orden inverso.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint n = 45;\nstring binario = \"\";\ndo\n{\n    binario = (n % 2) + binario;\n    n /= 2;\n} while (n > 0);\nConsole.WriteLine(binario);\n\n// Salida esperada:\n// 101101\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/10-sistemas-numericos/06-binario-a-decimal-horner/Program.cs",
+    "salida": "26",
+    "entrada": "",
+    "codigo": "// Multiplicar el acumulador por la base y sumar el nuevo dígito evalúa la\n// representación posicional.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstring bits = \"11010\";\nint valor = 0;\nforeach (char bit in bits)\n    valor = valor * 2 + (bit - '0');\nConsole.WriteLine(valor);\n\n// Salida esperada:\n// 26\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/10-sistemas-numericos/07-decimal-a-hexadecimal-manual/Program.cs",
+    "salida": "CA",
+    "entrada": "",
+    "codigo": "// En base dieciséis, los restos de 10 a 15 se representan con las letras A a F.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint n = 202;\nstring simbolos = \"0123456789ABCDEF\";\nstring resultado = \"\";\ndo\n{\n    resultado = simbolos[n % 16] + resultado;\n    n /= 16;\n} while (n > 0);\nConsole.WriteLine(resultado);\n\n// Salida esperada:\n// CA\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/10-sistemas-numericos/08-hexadecimal-a-decimal-manual/Program.cs",
+    "salida": "695",
+    "entrada": "",
+    "codigo": "// Cada símbolo hexadecimal aporta su índice en el alfabeto de dígitos de base\n// dieciséis.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstring hex = \"2B7\";\nstring simbolos = \"0123456789ABCDEF\";\nint valor = 0;\nforeach (char c in hex)\n    valor = valor * 16 + simbolos.IndexOf(c);\nConsole.WriteLine(valor);\n\n// Salida esperada:\n// 695\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/10-sistemas-numericos/09-hexadecimal-a-binario/Program.cs",
+    "salida": "10100011",
+    "entrada": "",
+    "codigo": "// Cada dígito hexadecimal equivale a cuatro bits, incluso si empieza por cero.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstring hex = \"A3\";\nstring simbolos = \"0123456789ABCDEF\";\nforeach (char c in hex)\n{\n    int valor = simbolos.IndexOf(c);\n    Console.Write(Convert.ToString(valor, 2).PadLeft(4, '0'));\n}\nConsole.WriteLine();\n\n// Salida esperada:\n// 10100011\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/11-metodos/01-sin-parametros/Program.cs",
+    "salida": "Hola",
+    "entrada": "",
+    "codigo": "// Un método void no devuelve un valor al llamador.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic void Saludar()\n{\n    Console.WriteLine(\"Hola\");\n}\n\nSaludar();\n\n// Salida esperada:\n// Hola\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/11-metodos/02-con-parametros/Program.cs",
+    "salida": "Hola Ana",
+    "entrada": "",
+    "codigo": "// Los parámetros reciben los argumentos utilizados al invocar el método.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic void Saludar(string nombre)\n{\n    Console.WriteLine($\"Hola {nombre}\");\n}\n\nSaludar(\"Ana\");\n\n// Salida esperada:\n// Hola Ana\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/11-metodos/03-retorno/Program.cs",
+    "salida": "12",
+    "entrada": "",
+    "codigo": "// return devuelve un valor compatible con el tipo de retorno declarado.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic int Doble(int n)\n{\n    return n * 2;\n}\n\nConsole.WriteLine(Doble(6));\n\n// Salida esperada:\n// 12\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/11-metodos/04-ambito/Program.cs",
+    "salida": "10\n2",
+    "entrada": "",
+    "codigo": "// Una variable local existe dentro de su bloque y no se accede desde fuera.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint cantidad = 2;\n{\n    int precio = 5;\n    Console.WriteLine(cantidad * precio);\n}\nConsole.WriteLine(cantidad);\n\n// Salida esperada:\n// 10\n// 2\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/11-metodos/05-sobrecarga/Program.cs",
+    "salida": "5\n9",
+    "entrada": "",
+    "codigo": "// La sobrecarga distingue métodos por sus parámetros, no por el retorno.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nConsole.WriteLine(Calculo.Sumar(2, 3));\nConsole.WriteLine(Calculo.Sumar(2, 3, 4));\n\nstatic class Calculo\n{\n    public static int Sumar(int a, int b) => a + b;\n    public static int Sumar(int a, int b, int c) => a + b + c;\n}\n\n// Salida esperada:\n// 5\n// 9\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/11-metodos/06-parametros-opcionales/Program.cs",
+    "salida": "INFO: Listo\nALERTA: Sin agua",
+    "entrada": "",
+    "codigo": "// Un parámetro opcional usa su valor predeterminado si no recibe argumento.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic void Avisar(string mensaje, string prefijo = \"INFO\")\n{\n    Console.WriteLine($\"{prefijo}: {mensaje}\");\n}\n\nAvisar(\"Listo\");\nAvisar(\"Sin agua\", \"ALERTA\");\n\n// Salida esperada:\n// INFO: Listo\n// ALERTA: Sin agua\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/11-metodos/07-argumentos-nombrados/Program.cs",
+    "salida": "Pera: 3",
+    "entrada": "",
+    "codigo": "// Los argumentos nombrados se vinculan al parámetro por su nombre.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic void Etiqueta(string nombre, int cantidad)\n{\n    Console.WriteLine($\"{nombre}: {cantidad}\");\n}\n\nEtiqueta(cantidad: 3, nombre: \"Pera\");\n\n// Salida esperada:\n// Pera: 3\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/11-metodos/08-ref/Program.cs",
+    "salida": "5",
+    "entrada": "",
+    "codigo": "// ref permite al método modificar directamente la variable del llamador.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic void Aumentar(ref int n)\n{\n    n++;\n}\n\nint cantidad = 4;\nAumentar(ref cantidad);\nConsole.WriteLine(cantidad);\n\n// Salida esperada:\n// 5\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/11-metodos/09-out/Program.cs",
+    "salida": "4",
+    "entrada": "",
+    "codigo": "// Un parámetro out debe recibir un valor antes de que el método termine.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic void Dividir(int n, out int mitad)\n{\n    mitad = n / 2;\n}\n\nDividir(8, out int resultado);\nConsole.WriteLine(resultado);\n\n// Salida esperada:\n// 4\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/11-metodos/10-in/Program.cs",
+    "salida": "14",
+    "entrada": "",
+    "codigo": "// in permite pasar una variable por referencia sin reasignarla dentro del método.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic int Doble(in int n) => n * 2;\n\nint valor = 7;\nConsole.WriteLine(Doble(in valor));\n\n// Salida esperada:\n// 14\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/11-metodos/11-params/Program.cs",
+    "salida": "6",
+    "entrada": "",
+    "codigo": "// params permite recibir una cantidad variable de argumentos en un arreglo.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic int Sumar(params int[] datos)\n{\n    int total = 0;\n    foreach (int n in datos) total += n;\n    return total;\n}\n\nConsole.WriteLine(Sumar(1, 2, 3));\n\n// Salida esperada:\n// 6\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/11-metodos/12-maximo-de-tres/Program.cs",
+    "salida": "12\n-2\n4",
+    "entrada": "",
+    "codigo": "// Componer llamadas a un método permite reutilizar una operación de dos\n// argumentos.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic int Mayor(int a, int b) => a > b ? a : b;\nConsole.WriteLine(Mayor(Mayor(12, -3), 9));\nConsole.WriteLine(Mayor(Mayor(-7, -2), -5));\nConsole.WriteLine(Mayor(Mayor(4, 4), 4));\n\n// Salida esperada:\n// 12\n// -2\n// 4\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/11-metodos/13-contar-apariciones/Program.cs",
+    "salida": "3\n0",
+    "entrada": "",
+    "codigo": "// Un método de conteo recorre la colección y devuelve el total de coincidencias.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic int Contar(int[] datos, int objetivo)\n{\n    int total = 0;\n    foreach (int dato in datos)\n        if (dato == objetivo) total++;\n    return total;\n}\nint[] valores = { 9, 1, 9, 2, 9 };\nConsole.WriteLine(Contar(valores, 9));\nConsole.WriteLine(Contar(valores, 5));\n\n// Salida esperada:\n// 3\n// 0\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/11-metodos/14-pico-local/Program.cs",
+    "salida": "True\nFalse",
+    "entrada": "",
+    "codigo": "// Un pico interior debe superar a ambos vecinos; los extremos no tienen dos\n// vecinos.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic bool EsPico(int[] a, int i)\n{\n    return i > 0 && i < a.Length - 1 && a[i] > a[i - 1] && a[i] > a[i + 1];\n}\nint[] datos = { 2, 8, 5, 1 };\nConsole.WriteLine(EsPico(datos, 1));\nConsole.WriteLine(EsPico(datos, 0));\n\n// Salida esperada:\n// True\n// False\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/11-metodos/15-primer-pico/Program.cs",
+    "salida": "1\n-1",
+    "entrada": "",
+    "codigo": "// Devolver desde un bucle detiene la búsqueda en la primera coincidencia; -1\n// indica ausencia.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic int PrimerPico(int[] a)\n{\n    for (int i = 1; i < a.Length - 1; i++)\n        if (a[i] > a[i - 1] && a[i] > a[i + 1]) return i;\n    return -1;\n}\nConsole.WriteLine(PrimerPico(new[] { 3, 9, 4, 8, 2 }));\nConsole.WriteLine(PrimerPico(new[] { 1, 2, 3 }));\n\n// Salida esperada:\n// 1\n// -1\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/11-metodos/16-invertir-digitos/Program.cs",
+    "salida": "2174",
+    "entrada": "",
+    "codigo": "// El resto obtiene el último dígito y la división entera lo elimina; se repite\n// hasta agotar el número.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic int Invertir(int n)\n{\n    int resultado = 0;\n    while (n > 0)\n    {\n        resultado = resultado * 10 + n % 10;\n        n /= 10;\n    }\n    return resultado;\n}\nConsole.WriteLine(Invertir(4712));\n\n// Salida esperada:\n// 2174\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/12-recursividad/01-caso-base/Program.cs",
+    "salida": "3\n2\n1",
+    "entrada": "",
+    "codigo": "// El caso base detiene la recursión antes de realizar otra llamada.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic void Cuenta(int n)\n{\n    if (n == 0) return;\n    Console.WriteLine(n);\n    Cuenta(n - 1);\n}\n\nCuenta(3);\n\n// Salida esperada:\n// 3\n// 2\n// 1\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/12-recursividad/02-retorno-recursivo/Program.cs",
+    "salida": "15",
+    "entrada": "",
+    "codigo": "// Cada llamada contribuye al resultado devuelto por la llamada anterior.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic int Suma(int n)\n{\n    if (n == 0) return 0;\n    return n + Suma(n - 1);\n}\n\nConsole.WriteLine(Suma(5));\n\n// Salida esperada:\n// 15\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/12-recursividad/03-factorial/Program.cs",
+    "salida": "120",
+    "entrada": "",
+    "codigo": "// El factorial de cero es uno; los demás se obtienen multiplicando por el factorial anterior.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic int Factorial(int n)\n{\n    if (n == 0) return 1;\n    return n * Factorial(n - 1);\n}\n\nConsole.WriteLine(Factorial(5));\n\n// Salida esperada:\n// 120\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/12-recursividad/04-bucles-recursivos/Program.cs",
+    "salida": "1 1\n1 2\n2 1\n2 2",
+    "entrada": "",
+    "codigo": "// Cada nivel recursivo representa un bucle; al llegar al último\n// nivel se imprime la combinación completa.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] posiciones = new int[2];\nvoid Generar(int nivel)\n{\n    if (nivel == posiciones.Length)\n    {\n        Console.WriteLine(string.Join(\" \", posiciones));\n        return;\n    }\n    for (int i = 1; i <= 2; i++)\n    {\n        posiciones[nivel] = i;\n        Generar(nivel + 1);\n    }\n}\nGenerar(0);\n\n// Salida esperada:\n// 1 1\n// 1 2\n// 2 1\n// 2 2\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/12-recursividad/05-combinaciones-con-repeticion/Program.cs",
+    "salida": "1 1\n1 2\n1 3\n2 2\n2 3\n3 3",
+    "entrada": "",
+    "codigo": "// Mantener un mínimo no decreciente evita generar\n// permutaciones de una misma combinación.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] seleccion = new int[2];\nvoid Combinar(int nivel, int minimo)\n{\n    if (nivel == seleccion.Length)\n    {\n        Console.WriteLine(string.Join(\" \", seleccion));\n        return;\n    }\n    for (int i = minimo; i <= 3; i++)\n    {\n        seleccion[nivel] = i;\n        Combinar(nivel + 1, i);\n    }\n}\nCombinar(0, 1);\n\n// Salida esperada:\n// 1 1\n// 1 2\n// 1 3\n// 2 2\n// 2 3\n// 3 3\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/12-recursividad/06-variaciones-con-repeticion/Program.cs",
+    "salida": "1 1 1\n1 1 2\n1 2 1\n1 2 2\n2 1 1\n2 1 2\n2 2 1\n2 2 2",
+    "entrada": "",
+    "codigo": "// Cada nivel fija una posición; el caso base\n// imprime una secuencia completa.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] secuencia = new int[3];\nvoid Generar(int posicion)\n{\n    if (posicion == secuencia.Length)\n    {\n        Console.WriteLine(string.Join(\" \", secuencia));\n        return;\n    }\n    for (int valor = 1; valor <= 2; valor++)\n    {\n        secuencia[posicion] = valor;\n        Generar(posicion + 1);\n    }\n}\nGenerar(0);\n\n// Salida esperada:\n// 1 1 1\n// 1 1 2\n// 1 2 1\n// 1 2 2\n// 2 1 1\n// 2 1 2\n// 2 2 1\n// 2 2 2\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/12-recursividad/07-combinaciones-con-repeticion/Program.cs",
+    "salida": "1 1\n1 2\n1 3\n1 4\n2 2\n2 3\n2 4\n3 3\n3 4\n4 4",
+    "entrada": "",
+    "codigo": "// Restringir cada elección al último valor o uno mayor\n// evita generar permutaciones de la misma combinación.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] datos = new int[2];\nvoid Generar(int posicion, int minimo)\n{\n    if (posicion == datos.Length)\n    {\n        Console.WriteLine(string.Join(\" \", datos));\n        return;\n    }\n    for (int valor = minimo; valor <= 4; valor++)\n    {\n        datos[posicion] = valor;\n        Generar(posicion + 1, valor);\n    }\n}\nGenerar(0, 1);\n\n// Salida esperada:\n// 1 1\n// 1 2\n// 1 3\n// 1 4\n// 2 2\n// 2 3\n// 2 4\n// 3 3\n// 3 4\n// 4 4\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/13-uso-de-objetos/01-instancia/Program.cs",
+    "salida": "2026\n15",
+    "entrada": "",
+    "codigo": "// new crea una instancia; sus miembros se consultan mediante el operador punto.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar fecha = new DateTime(2026, 1, 15);\nConsole.WriteLine(fecha.Year);\nConsole.WriteLine(fecha.Day);\n\n// Salida esperada:\n// 2026\n// 15\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/13-uso-de-objetos/02-metodos-de-instancia/Program.cs",
+    "salida": "18",
+    "entrada": "",
+    "codigo": "// Un método de instancia opera sobre el valor del objeto que lo recibe.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar fecha = new DateTime(2026, 1, 15);\nvar siguiente = fecha.AddDays(3);\nConsole.WriteLine(siguiente.Day);\n\n// Salida esperada:\n// 18\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/13-uso-de-objetos/03-anio-bisiesto/Program.cs",
+    "salida": "True\nFalse",
+    "entrada": "",
+    "codigo": "// DateTime.IsLeapYear aplica las reglas del calendario gregoriano.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nConsole.WriteLine(DateTime.IsLeapYear(2000));\nConsole.WriteLine(DateTime.IsLeapYear(2100));\n\n// Salida esperada:\n// True\n// False\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/13-uso-de-objetos/04-dia-de-la-semana/Program.cs",
+    "salida": "Monday",
+    "entrada": "",
+    "codigo": "// DayOfWeek obtiene el día de la semana de una fecha.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nDateTime fecha = new DateTime(2024, 1, 1);\nConsole.WriteLine(fecha.DayOfWeek);\n\n// Salida esperada:\n// Monday\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/14-excepciones/01-try-catch/Program.cs",
+    "salida": "Número inválido",
+    "entrada": "",
+    "codigo": "// catch maneja una excepción del tipo declarado y permite continuar.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\ntry\n{\n    int.Parse(\"abc\");\n}\ncatch (FormatException)\n{\n    Console.WriteLine(\"Número inválido\");\n}\n\n// Salida esperada:\n// Número inválido\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/14-excepciones/02-finally/Program.cs",
+    "salida": "Trabajo\nFin",
+    "entrada": "",
+    "codigo": "// finally se ejecuta al salir del bloque try, haya o no excepción.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\ntry\n{\n    Console.WriteLine(\"Trabajo\");\n}\nfinally\n{\n    Console.WriteLine(\"Fin\");\n}\n\n// Salida esperada:\n// Trabajo\n// Fin\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/14-excepciones/03-throw/Program.cs",
+    "salida": "Cantidad negativa",
+    "entrada": "",
+    "codigo": "// throw señala una condición excepcional de forma explícita.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic void Retirar(int n)\n{\n    if (n < 0) throw new ArgumentException(\"Cantidad negativa\");\n}\n\ntry\n{\n    Retirar(-2);\n}\ncatch (ArgumentException error)\n{\n    Console.WriteLine(error.Message);\n}\n\n// Salida esperada:\n// Cantidad negativa\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/14-excepciones/04-tryparse/Program.cs",
+    "salida": "True\n42",
+    "entrada": "",
+    "codigo": "// TryParse indica si la conversión fue válida sin lanzar una excepción por formato.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nbool valido = int.TryParse(\"42\", out int numero);\nConsole.WriteLine(valido);\nConsole.WriteLine(numero);\n\n// Salida esperada:\n// True\n// 42\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/14-excepciones/05-raiz-validada/Program.cs",
+    "salida": "Dato inválido\nFin",
+    "entrada": "-4\n",
+    "codigo": "// catch maneja entradas inválidas; finally se ejecuta\n// tanto si hay excepción como si no.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\n// Entrada de ejemplo:\n// -4\n\ntry\n{\n    int numero = int.Parse(Console.ReadLine()!);\n    if (numero <= 0)\n        throw new ArgumentOutOfRangeException(nameof(numero));\n    Console.WriteLine(Math.Sqrt(numero));\n}\ncatch (FormatException)\n{\n    Console.WriteLine(\"Dato inválido\");\n}\ncatch (OverflowException)\n{\n    Console.WriteLine(\"Dato inválido\");\n}\ncatch (ArgumentOutOfRangeException)\n{\n    Console.WriteLine(\"Dato inválido\");\n}\nfinally\n{\n    Console.WriteLine(\"Fin\");\n}\n\n// Salida esperada:\n// Dato inválido\n// Fin\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/14-excepciones/06-validar-intervalo/Program.cs",
+    "salida": "7\nFuera de rango",
+    "entrada": "",
+    "codigo": "// Un método puede lanzar una excepción cuando\n// su argumento incumple una precondición.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic int Validar(int valor, int minimo, int maximo)\n{\n    if (valor < minimo || valor > maximo)\n        throw new ArgumentOutOfRangeException(nameof(valor));\n    return valor;\n}\ntry\n{\n    Console.WriteLine(Validar(7, 1, 10));\n    Console.WriteLine(Validar(15, 1, 10));\n}\ncatch (ArgumentOutOfRangeException)\n{\n    Console.WriteLine(\"Fuera de rango\");\n}\n\n// Salida esperada:\n// 7\n// Fuera de rango\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/15-cadenas-de-texto/01-indices/Program.cs",
+    "salida": "m\n5",
+    "entrada": "",
+    "codigo": "// Una cadena se accede por índices de unidades char, comenzando desde cero.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstring texto = \"mango\";\nConsole.WriteLine(texto[0]);\nConsole.WriteLine(texto.Length);\n\n// Salida esperada:\n// m\n// 5\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/15-cadenas-de-texto/02-inmutabilidad/Program.cs",
+    "salida": "pan\nPAN",
+    "entrada": "",
+    "codigo": "// Los métodos de string devuelven nuevas cadenas en lugar de modificar la original.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstring texto = \"pan\";\nstring mayusculas = texto.ToUpperInvariant();\nConsole.WriteLine(texto);\nConsole.WriteLine(mayusculas);\n\n// Salida esperada:\n// pan\n// PAN\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/15-cadenas-de-texto/03-substring/Program.cs",
+    "salida": "seta",
+    "entrada": "",
+    "codigo": "// Substring extrae una parte mediante el índice inicial y la longitud.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstring texto = \"camiseta\";\nConsole.WriteLine(texto.Substring(4, 4));\n\n// Salida esperada:\n// seta\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/15-cadenas-de-texto/04-busqueda/Program.cs",
+    "salida": "1\n-1",
+    "entrada": "",
+    "codigo": "// IndexOf devuelve el índice de la primera coincidencia o -1.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstring texto = \"coco\";\nConsole.WriteLine(texto.IndexOf('o'));\nConsole.WriteLine(texto.IndexOf('x'));\n\n// Salida esperada:\n// 1\n// -1\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/15-cadenas-de-texto/05-split-join/Program.cs",
+    "salida": "pan + leche",
+    "entrada": "",
+    "codigo": "// Split separa una cadena y Join reúne elementos con un separador.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstring[] partes = \"pan,leche\".Split(',');\nConsole.WriteLine(string.Join(\" + \", partes));\n\n// Salida esperada:\n// pan + leche\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/15-cadenas-de-texto/06-stringbuilder/Program.cs",
+    "salida": "Pan y queso",
+    "entrada": "",
+    "codigo": "// StringBuilder permite modificar un búfer de texto sin crear una cadena por cada cambio.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar texto = new System.Text.StringBuilder();\ntexto.Append(\"Pan\");\ntexto.Append(\" y queso\");\nConsole.WriteLine(texto.ToString());\n\n// Salida esperada:\n// Pan y queso\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/15-cadenas-de-texto/07-invertir-cadena/Program.cs",
+    "salida": "ebun",
+    "entrada": "",
+    "codigo": "// Recorrer los índices de derecha a izquierda\n// invierte una cadena de caracteres simples.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstring palabra = \"nube\";\nfor (int i = palabra.Length - 1; i >= 0; i--)\n    Console.Write(palabra[i]);\nConsole.WriteLine();\n\n// Salida esperada:\n// ebun\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/15-cadenas-de-texto/08-parentesis-equilibrados/Program.cs",
+    "salida": "True\nFalse",
+    "entrada": "",
+    "codigo": "// El contador nunca debe ser negativo y debe terminar en cero.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic bool Equilibrada(string expresion)\n{\n    int abiertos = 0;\n    foreach (char c in expresion)\n    {\n        if (c == '(') abiertos++;\n        if (c == ')') abiertos--;\n        if (abiertos < 0) return false;\n    }\n    return abiertos == 0;\n}\nConsole.WriteLine(Equilibrada(\"(x+(y))\"));\nConsole.WriteLine(Equilibrada(\")(x(\"));\n\n// Salida esperada:\n// True\n// False\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/15-cadenas-de-texto/09-separar-ruta/Program.cs",
+    "salida": "casa\ncuarto\nmesa",
+    "entrada": "",
+    "codigo": "// La barra invertida se escribe como \\\\ en un literal\n// de carácter ordinario.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstring ruta = @\"casa\\cuarto\\mesa\";\nforeach (string parte in ruta.Split('\\\\'))\n    Console.WriteLine(parte);\n\n// Salida esperada:\n// casa\n// cuarto\n// mesa\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/15-cadenas-de-texto/10-contar-subcadenas/Program.cs",
+    "salida": "3",
+    "entrada": "",
+    "codigo": "// IndexOf permite buscar desde una posición; avanzar\n// un carácter cuenta coincidencias solapadas.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstring texto = \"bananana\";\nstring patron = \"ana\";\nint cantidad = 0;\nint inicio = 0;\nint indice;\nwhile ((indice = texto.IndexOf(patron, inicio, StringComparison.Ordinal)) != -1)\n{\n    cantidad++;\n    inicio = indice + 1;\n}\nConsole.WriteLine(cantidad);\n\n// Salida esperada:\n// 3\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/15-cadenas-de-texto/11-relleno-derecha/Program.cs",
+    "salida": "A72.....",
+    "entrada": "",
+    "codigo": "// PadRight añade caracteres hasta alcanzar la longitud mínima.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstring codigo = \"A72\";\nConsole.WriteLine(codigo.PadRight(8, '.'));\n\n// Salida esperada:\n// A72.....\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/15-cadenas-de-texto/12-escapes-unicode/Program.cs",
+    "salida": "\\u0053\\u006F\\u006C",
+    "entrada": "",
+    "codigo": "// Cada char de C# es una unidad UTF-16; X4\n// la representa con cuatro dígitos hexadecimales.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstring texto = \"Sol\";\nforeach (char c in texto)\n    Console.Write($\"\\\\u{(int)c:X4}\");\nConsole.WriteLine();\n\n// Salida esperada:\n// \\u0053\\u006F\\u006C\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/15-cadenas-de-texto/13-contar-frases-solapadas/Program.cs",
+    "salida": "2\n2",
+    "entrada": "",
+    "codigo": "// Tras una coincidencia, avanzar un carácter\n// permite contar coincidencias superpuestas.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic int Contar(string texto, string frase)\n{\n    if (frase.Length == 0) return 0;\n    int total = 0, inicio = 0;\n    while (inicio <= texto.Length - frase.Length)\n    {\n        int indice = texto.IndexOf(frase, inicio, StringComparison.Ordinal);\n        if (indice < 0) break;\n        total++;\n        inicio = indice + 1;\n    }\n    return total;\n}\nConsole.WriteLine(Contar(\"anana\", \"ana\"));\nConsole.WriteLine(Contar(\"casa azul casa azul\", \"casa azul\"));\n\n// Salida esperada:\n// 2\n// 2\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/16-clases-y-constructores/01-clase/Program.cs",
+    "salida": "Pan",
+    "entrada": "",
+    "codigo": "// Una clase define los miembros que tendrán sus instancias.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nProducto producto = new Producto();\nproducto.Nombre = \"Pan\";\nConsole.WriteLine(producto.Nombre);\n\nclass Producto\n{\n    public string Nombre = \"\";\n}\n\n// Salida esperada:\n// Pan\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/16-clases-y-constructores/02-constructor/Program.cs",
+    "salida": "Pera",
+    "entrada": "",
+    "codigo": "// El constructor inicializa un objeto cuando se crea con new.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nProducto producto = new Producto(\"Pera\");\nConsole.WriteLine(producto.Nombre);\n\nclass Producto\n{\n    public string Nombre;\n\n    public Producto(string nombre)\n    {\n        Nombre = nombre;\n    }\n}\n\n// Salida esperada:\n// Pera\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/16-clases-y-constructores/03-this/Program.cs",
+    "salida": "Uva",
+    "entrada": "",
+    "codigo": "// this distingue un miembro de instancia de un parámetro con el mismo nombre.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nProducto producto = new Producto(\"Uva\");\nConsole.WriteLine(producto.nombre);\n\nclass Producto\n{\n    public string nombre;\n\n    public Producto(string nombre)\n    {\n        this.nombre = nombre;\n    }\n}\n\n// Salida esperada:\n// Uva\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/16-clases-y-constructores/04-constructores-sobrecargados/Program.cs",
+    "salida": "Sin año\n2020",
+    "entrada": "",
+    "codigo": "// Los constructores pueden aceptar distintos argumentos;\n// this delega la inicialización a otro constructor.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nLibro primero = new Libro(\"Atlas\");\nLibro segundo = new Libro(\"Mapa\", 2020);\nConsole.WriteLine(primero.Anio?.ToString() ?? \"Sin año\");\nConsole.WriteLine(segundo.Anio);\n\nclass Libro\n{\n    public string Titulo;\n    public int? Anio;\n\n    public Libro(string titulo) : this(titulo, null) { }\n    public Libro(string titulo, int? anio)\n    {\n        Titulo = titulo;\n        Anio = anio;\n    }\n}\n\n// Salida esperada:\n// Sin año\n// 2020\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/17-propiedades/01-propiedad-automatica/Program.cs",
+    "salida": "Pan",
+    "entrada": "",
+    "codigo": "// Una propiedad automática proporciona acceso get y set sin declarar el campo de respaldo.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nProducto producto = new Producto();\nproducto.Nombre = \"Pan\";\nConsole.WriteLine(producto.Nombre);\n\nclass Producto\n{\n    public string Nombre { get; set; } = \"\";\n}\n\n// Salida esperada:\n// Pan\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/17-propiedades/02-solo-lectura/Program.cs",
+    "salida": "Pera",
+    "entrada": "",
+    "codigo": "// Una propiedad con solo get puede inicializarse en el constructor de su clase.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nProducto producto = new Producto(\"Pera\");\nConsole.WriteLine(producto.Nombre);\n\nclass Producto\n{\n    public string Nombre { get; }\n\n    public Producto(string nombre)\n    {\n        Nombre = nombre;\n    }\n}\n\n// Salida esperada:\n// Pera\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/17-propiedades/03-validacion/Program.cs",
+    "salida": "5",
+    "entrada": "",
+    "codigo": "// Un accesor set puede validar el valor antes de guardarlo.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nProducto producto = new Producto();\nproducto.Stock = 5;\nproducto.Stock = -2;\nConsole.WriteLine(producto.Stock);\n\nclass Producto\n{\n    private int stock;\n    public int Stock\n    {\n        get => stock;\n        set\n        {\n            if (value >= 0) stock = value;\n        }\n    }\n}\n\n// Salida esperada:\n// 5\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/18-miembros-estaticos/01-campo-estatico/Program.cs",
+    "salida": "2",
+    "entrada": "",
+    "codigo": "// Un campo static pertenece al tipo y se comparte entre instancias.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nnew Contador();\nnew Contador();\nConsole.WriteLine(Contador.Total);\n\nclass Contador\n{\n    public static int Total;\n    public Contador() => Total++;\n}\n\n// Salida esperada:\n// 2\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/18-miembros-estaticos/02-metodo-estatico/Program.cs",
+    "salida": "10",
+    "entrada": "",
+    "codigo": "// Un método estático se invoca mediante el nombre de la clase.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nConsole.WriteLine(Calculo.Doble(5));\n\nstatic class Calculo\n{\n    public static int Doble(int n) => n * 2;\n}\n\n// Salida esperada:\n// 10\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/18-miembros-estaticos/03-contar-instancias/Program.cs",
+    "salida": "2",
+    "entrada": "",
+    "codigo": "// Un campo static pertenece a la clase y se comparte\n// entre sus instancias.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\n_ = new Pedido();\n_ = new Pedido();\nConsole.WriteLine(Pedido.Total);\n\nclass Pedido\n{\n    public static int Total;\n    public Pedido()\n    {\n        Total++;\n    }\n}\n\n// Salida esperada:\n// 2\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/19-structs-y-enumeraciones/01-struct/Program.cs",
+    "salida": "3",
+    "entrada": "",
+    "codigo": "// Un struct es un tipo por valor; asignarlo copia sus campos.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nPunto a = new Punto { X = 3 };\nPunto b = a;\nb.X = 8;\nConsole.WriteLine(a.X);\n\nstruct Punto\n{\n    public int X;\n}\n\n// Salida esperada:\n// 3\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/19-structs-y-enumeraciones/02-enum/Program.cs",
+    "salida": "Enviado\n1",
+    "entrada": "",
+    "codigo": "// Un enum define un conjunto de constantes con nombre sobre un tipo entero.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nEstado estado = Estado.Enviado;\nConsole.WriteLine(estado);\nConsole.WriteLine((int)estado);\n\nenum Estado\n{\n    Pendiente,\n    Enviado,\n    Entregado\n}\n\n// Salida esperada:\n// Enviado\n// 1\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/20-genericos/01-clase-generica/Program.cs",
+    "salida": "7",
+    "entrada": "",
+    "codigo": "// Un parámetro de tipo permite reutilizar una clase con distintos tipos de datos.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nCaja<int> caja = new Caja<int>(7);\nConsole.WriteLine(caja.Valor);\n\nclass Caja<T>\n{\n    public T Valor { get; }\n    public Caja(T valor) => Valor = valor;\n}\n\n// Salida esperada:\n// 7\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/20-genericos/02-metodo-generico/Program.cs",
+    "salida": "8\nPan",
+    "entrada": "",
+    "codigo": "// Un método genérico puede inferir su parámetro de tipo a partir del argumento.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic T Identidad<T>(T valor) => valor;\n\nConsole.WriteLine(Identidad(8));\nConsole.WriteLine(Identidad(\"Pan\"));\n\n// Salida esperada:\n// 8\n// Pan\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/21-archivos/01-escritura/Program.cs",
+    "salida": "Guardado",
+    "entrada": "",
+    "codigo": "// WriteAllText crea o reemplaza un archivo y lo cierra al terminar.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nFile.WriteAllText(\"nota.txt\", \"Hola\");\nConsole.WriteLine(\"Guardado\");\n\n// Salida esperada:\n// Guardado\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/21-archivos/02-lectura/Program.cs",
+    "salida": "Inventario",
+    "entrada": "",
+    "codigo": "// ReadAllText obtiene todo el contenido textual de un archivo.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nFile.WriteAllText(\"nota.txt\", \"Inventario\");\nConsole.WriteLine(File.ReadAllText(\"nota.txt\"));\n\n// Salida esperada:\n// Inventario\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/21-archivos/03-lineas/Program.cs",
+    "salida": "Pan\nLeche",
+    "entrada": "",
+    "codigo": "// ReadLines permite recorrer un archivo línea por línea.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nFile.WriteAllLines(\"datos.txt\", new[] { \"Pan\", \"Leche\" });\nforeach (string linea in File.ReadLines(\"datos.txt\"))\n    Console.WriteLine(linea);\n\n// Salida esperada:\n// Pan\n// Leche\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/21-archivos/04-using/Program.cs",
+    "salida": "Hola",
+    "entrada": "",
+    "codigo": "// using dispone el recurso al salir de su bloque, incluso si ocurre una excepción.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nusing (var archivo = new StreamWriter(\"nota.txt\"))\n{\n    archivo.Write(\"Hola\");\n}\nConsole.WriteLine(File.ReadAllText(\"nota.txt\"));\n\n// Salida esperada:\n// Hola\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/21-archivos/05-lineas-impares/Program.cs",
+    "salida": "A\nC",
+    "entrada": "",
+    "codigo": "// El número de línea empieza en uno; el índice del arreglo en cero.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nFile.WriteAllLines(\"lista.txt\", new[] { \"A\", \"B\", \"C\", \"D\" });\nstring[] lineas = File.ReadAllLines(\"lista.txt\");\nfor (int i = 0; i < lineas.Length; i += 2)\n    Console.WriteLine(lineas[i]);\n\n// Salida esperada:\n// A\n// C\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/21-archivos/06-unir-archivos/Program.cs",
+    "salida": "pan\nleche",
+    "entrada": "",
+    "codigo": "// Leer dos archivos y escribir sus contenidos concatenados\n// conserva el orden de las fuentes.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nFile.WriteAllText(\"uno.txt\", \"pan\\n\");\nFile.WriteAllText(\"dos.txt\", \"leche\\n\");\nFile.WriteAllText(\"union.txt\", File.ReadAllText(\"uno.txt\") + File.ReadAllText(\"dos.txt\"));\nConsole.Write(File.ReadAllText(\"union.txt\"));\n\n// Salida esperada:\n// pan\n// leche\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/21-archivos/07-numerar-lineas/Program.cs",
+    "salida": "1: Abrir\n2: Cerrar",
+    "entrada": "",
+    "codigo": "// El índice más uno permite numerar líneas desde uno.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nFile.WriteAllLines(\"notas.txt\", new[] { \"Abrir\", \"Cerrar\" });\nstring[] lineas = File.ReadAllLines(\"notas.txt\");\nfor (int i = 0; i < lineas.Length; i++)\n    lineas[i] = $\"{i + 1}: {lineas[i]}\";\nFile.WriteAllLines(\"notas.txt\", lineas);\nConsole.Write(File.ReadAllText(\"notas.txt\"));\n\n// Salida esperada:\n// 1: Abrir\n// 2: Cerrar\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/21-archivos/08-comparar-lineas/Program.cs",
+    "salida": "2\n1",
+    "entrada": "",
+    "codigo": "// La comparación por posición cuenta coincidencias\n// en archivos de igual número de líneas.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nFile.WriteAllLines(\"a.txt\", new[] { \"uno\", \"dos\", \"tres\" });\nFile.WriteAllLines(\"b.txt\", new[] { \"uno\", \"DOS\", \"tres\" });\nstring[] a = File.ReadAllLines(\"a.txt\");\nstring[] b = File.ReadAllLines(\"b.txt\");\nint iguales = 0;\nfor (int i = 0; i < a.Length; i++)\n    if (a[i] == b[i]) iguales++;\nConsole.WriteLine(iguales);\nConsole.WriteLine(a.Length - iguales);\n\n// Salida esperada:\n// 2\n// 1\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/22-colecciones-estandar/01-list/Program.cs",
+    "salida": "3\nMango",
+    "entrada": "",
+    "codigo": "// List<T> mantiene una secuencia indexada cuya longitud puede cambiar.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar frutas = new List<string> { \"Pera\", \"Uva\" };\nfrutas.Add(\"Mango\");\nConsole.WriteLine(frutas.Count);\nConsole.WriteLine(frutas[2]);\n\n// Salida esperada:\n// 3\n// Mango\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/22-colecciones-estandar/02-dictionary/Program.cs",
+    "salida": "7",
+    "entrada": "",
+    "codigo": "// Dictionary<TKey, TValue> asocia claves únicas con valores.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar stock = new Dictionary<string, int>();\nstock[\"Pan\"] = 5;\nstock[\"Pan\"] += 2;\nConsole.WriteLine(stock[\"Pan\"]);\n\n// Salida esperada:\n// 7\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/22-colecciones-estandar/03-hashset/Program.cs",
+    "salida": "False\n2",
+    "entrada": "",
+    "codigo": "// HashSet<T> almacena valores únicos; Add devuelve false si ya existe el elemento.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar numeros = new HashSet<int> { 1, 2 };\nConsole.WriteLine(numeros.Add(2));\nConsole.WriteLine(numeros.Count);\n\n// Salida esperada:\n// False\n// 2\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/22-colecciones-estandar/04-stack/Program.cs",
+    "salida": "2",
+    "entrada": "",
+    "codigo": "// Una pila utiliza el orden LIFO: el último elemento añadido sale primero.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar pila = new Stack<int>();\npila.Push(1);\npila.Push(2);\nConsole.WriteLine(pila.Pop());\n\n// Salida esperada:\n// 2\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/22-colecciones-estandar/05-queue/Program.cs",
+    "salida": "Ana",
+    "entrada": "",
+    "codigo": "// Una cola utiliza el orden FIFO: el primer elemento añadido sale primero.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar cola = new Queue<string>();\ncola.Enqueue(\"Ana\");\ncola.Enqueue(\"Luis\");\nConsole.WriteLine(cola.Dequeue());\n\n// Salida esperada:\n// Ana\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/22-colecciones-estandar/06-lista-suma-promedio/Program.cs",
+    "salida": "24\n8",
+    "entrada": "4\n8\n12\n\n",
+    "codigo": "// List permite acumular una cantidad de elementos desconocida.\n// El promedio divide la suma por el número de elementos.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n// Entrada de ejemplo:\n// 4\n// 8\n// 12\n\nvar datos = new List<int>();\nwhile (true)\n{\n    string? linea = Console.ReadLine();\n    if (string.IsNullOrEmpty(linea)) break;\n    datos.Add(int.Parse(linea));\n}\nint suma = 0;\nforeach (int dato in datos) suma += dato;\nConsole.WriteLine(suma);\nif (datos.Count > 0) Console.WriteLine((double)suma / datos.Count);\n\n// Salida esperada:\n// 24\n// 8\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/22-colecciones-estandar/07-invertir-con-pila/Program.cs",
+    "salida": "6\n3\n8",
+    "entrada": "",
+    "codigo": "// Una pila recupera los elementos en orden inverso al de inserción (LIFO).\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar pila = new Stack<int>();\nforeach (int n in new[] { 8, 3, 6 }) pila.Push(n);\nwhile (pila.Count > 0) Console.WriteLine(pila.Pop());\n\n// Salida esperada:\n// 6\n// 3\n// 8\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/22-colecciones-estandar/08-eliminar-negativos/Program.cs",
+    "salida": "7, 0, 9",
+    "entrada": "",
+    "codigo": "// RemoveAll modifica la lista eliminando los elementos que cumplen el predicado.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar temperaturas = new List<int> { -4, 7, -2, 0, 9 };\ntemperaturas.RemoveAll(n => n < 0);\nConsole.WriteLine(string.Join(\", \", temperaturas));\n\n// Salida esperada:\n// 7, 0, 9\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/22-colecciones-estandar/09-frecuencias/Program.cs",
+    "salida": "2: 2\n5: 1\n8: 3",
+    "entrada": "",
+    "codigo": "// El diccionario almacena un contador por clave; TryGetValue devuelve cero para un int ausente.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar conteos = new Dictionary<int, int>();\nforeach (int n in new[] { 8, 2, 8, 5, 2, 8 })\n{\n    conteos.TryGetValue(n, out int anterior);\n    conteos[n] = anterior + 1;\n}\nforeach (int n in new[] { 2, 5, 8 })\n    Console.WriteLine($\"{n}: {conteos[n]}\");\n\n// Salida esperada:\n// 2: 2\n// 5: 1\n// 8: 3\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/22-colecciones-estandar/10-frecuencia-par/Program.cs",
+    "salida": "7, 7, 2, 2",
+    "entrada": "",
+    "codigo": "// Dos recorridos permiten contar primero y filtrar después sin perder el orden original.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] datos = { 7, 4, 7, 9, 4, 4, 2, 2 };\nvar conteos = new Dictionary<int, int>();\nforeach (int n in datos)\n{\n    conteos.TryGetValue(n, out int cantidad);\n    conteos[n] = cantidad + 1;\n}\nvar resultado = new List<int>();\nforeach (int n in datos)\n    if (conteos[n] % 2 == 0) resultado.Add(n);\nConsole.WriteLine(string.Join(\", \", resultado));\n\n// Salida esperada:\n// 7, 7, 2, 2\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/22-colecciones-estandar/11-diccionario-multivalor/Program.cs",
+    "salida": "Quito, Roma",
+    "entrada": "",
+    "codigo": "// Una lista como valor permite asociar varios elementos a una misma clave.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar estantes = new Dictionary<string, List<string>>();\nvoid Guardar(string seccion, string libro)\n{\n    if (!estantes.ContainsKey(seccion))\n        estantes[seccion] = new List<string>();\n    estantes[seccion].Add(libro);\n}\nGuardar(\"Historia\", \"Quito\");\nGuardar(\"Historia\", \"Roma\");\nConsole.WriteLine(string.Join(\", \", estantes[\"Historia\"]));\n\n// Salida esperada:\n// Quito, Roma\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/22-colecciones-estandar/12-lista-ordenada/Program.cs",
+    "salida": "4, 4, 9, 13",
+    "entrada": "",
+    "codigo": "// Sort modifica la lista y ordena sus elementos.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar medidas = new List<int> { 13, 4, 9, 4 };\nmedidas.Sort();\nConsole.WriteLine(string.Join(\", \", medidas));\n\n// Salida esperada:\n// 4, 4, 9, 13\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/22-colecciones-estandar/13-racha-en-lista/Program.cs",
+    "salida": "8, 8, 8\n0",
+    "entrada": "",
+    "codigo": "// Una racha se reinicia cuando cambia el valor.\n// Se conserva el inicio y la longitud de la mejor.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic List<int> Racha(List<int> datos)\n{\n    int inicio = 0, longitud = 0, actual = 0;\n    for (int i = 0; i < datos.Count; i++)\n    {\n        actual = i > 0 && datos[i] == datos[i - 1] ? actual + 1 : 1;\n        if (actual > longitud)\n        {\n            longitud = actual;\n            inicio = i - actual + 1;\n        }\n    }\n    return datos.GetRange(inicio, longitud);\n}\nConsole.WriteLine(string.Join(\", \", Racha(new() { 5, 5, 8, 8, 8, 1 })));\nConsole.WriteLine(Racha(new()).Count);\n\n// Salida esperada:\n// 8, 8, 8\n// 0\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/23-programacion-orientada-a-objetos/01-encapsulacion/Program.cs",
+    "salida": "5",
+    "entrada": "",
+    "codigo": "// Un campo privado protege el estado; los métodos controlan sus modificaciones.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nCuenta cuenta = new Cuenta();\ncuenta.Depositar(5);\nConsole.WriteLine(cuenta.Saldo);\n\nclass Cuenta\n{\n    private int saldo;\n    public int Saldo => saldo;\n    public void Depositar(int cantidad)\n    {\n        if (cantidad > 0) saldo += cantidad;\n    }\n}\n\n// Salida esperada:\n// 5\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/23-programacion-orientada-a-objetos/02-herencia/Program.cs",
+    "salida": "Respirando",
+    "entrada": "",
+    "codigo": "// Una clase derivada hereda los miembros accesibles de su clase base.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nCaballo caballo = new Caballo();\nConsole.WriteLine(caballo.Respirar());\n\nclass Animal\n{\n    public string Respirar() => \"Respirando\";\n}\nclass Caballo : Animal { }\n\n// Salida esperada:\n// Respirando\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/23-programacion-orientada-a-objetos/03-polimorfismo/Program.cs",
+    "salida": "Miau",
+    "entrada": "",
+    "codigo": "// virtual y override permiten elegir el comportamiento según el tipo real del objeto.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nAnimal animal = new Gato();\nConsole.WriteLine(animal.Sonido());\n\nclass Animal\n{\n    public virtual string Sonido() => \"Sonido\";\n}\nclass Gato : Animal\n{\n    public override string Sonido() => \"Miau\";\n}\n\n// Salida esperada:\n// Miau\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/23-programacion-orientada-a-objetos/04-interfaz/Program.cs",
+    "salida": "Listo",
+    "entrada": "",
+    "codigo": "// Una interfaz define un contrato que las clases pueden implementar.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nINotificador aviso = new Consola();\naviso.Enviar(\"Listo\");\n\ninterface INotificador\n{\n    void Enviar(string mensaje);\n}\nclass Consola : INotificador\n{\n    public void Enviar(string mensaje) => Console.WriteLine(mensaje);\n}\n\n// Salida esperada:\n// Listo\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/23-programacion-orientada-a-objetos/05-clase-abstracta/Program.cs",
+    "salida": "16",
+    "entrada": "",
+    "codigo": "// Una clase abstracta no se instancia y puede exigir métodos a sus subclases.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nFigura figura = new Cuadrado();\nConsole.WriteLine(figura.Area());\n\nabstract class Figura\n{\n    public abstract int Area();\n}\nclass Cuadrado : Figura\n{\n    public override int Area() => 4 * 4;\n}\n\n// Salida esperada:\n// 16\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/23-programacion-orientada-a-objetos/06-composicion/Program.cs",
+    "salida": "Activo",
+    "entrada": "",
+    "codigo": "// La composición delega trabajo a un objeto contenido en otro.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nAuto auto = new Auto();\nConsole.WriteLine(auto.Encender());\n\nclass Motor\n{\n    public string Encender() => \"Activo\";\n}\nclass Auto\n{\n    private Motor motor = new Motor();\n    public string Encender() => motor.Encender();\n}\n\n// Salida esperada:\n// Activo\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/23-programacion-orientada-a-objetos/07-comparacion-objetos/Program.cs",
+    "salida": "Mar\nRio\nSol",
+    "entrada": "",
+    "codigo": "// IComparable<T> establece el orden natural de un tipo; Sort utiliza CompareTo.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar libros = new List<Libro> { new(\"Sol\", 210), new(\"Mar\", 90), new(\"Rio\", 150) };\nlibros.Sort();\nforeach (Libro libro in libros) Console.WriteLine(libro.Titulo);\n\nrecord Libro(string Titulo, int Paginas) : IComparable<Libro>\n{\n    public int CompareTo(Libro? otro) => otro is null ? 1 : Paginas.CompareTo(otro.Paginas);\n}\n\n// Salida esperada:\n// Mar\n// Rio\n// Sol\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/23-programacion-orientada-a-objetos/08-jerarquia-y-calculo/Program.cs",
+    "salida": "24\n12",
+    "entrada": "",
+    "codigo": "// Una clase abstracta define un contrato común y cada subtipo concreta su cálculo.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nFigura[] figuras = { new Rectangulo(6, 4), new Triangulo(6, 4) };\nforeach (Figura figura in figuras) Console.WriteLine(figura.Area());\n\nabstract class Figura\n{\n    public abstract double Area();\n}\nclass Rectangulo(double ancho, double alto) : Figura\n{\n    public override double Area() => ancho * alto;\n}\nclass Triangulo(double ancho, double alto) : Figura\n{\n    public override double Area() => ancho * alto / 2;\n}\n\n// Salida esperada:\n// 24\n// 12\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/24-calidad-de-codigo/01-constantes-descriptivas/Program.cs",
+    "salida": "True",
+    "entrada": "",
+    "codigo": "// Una constante con nombre expresa el significado de un valor fijo.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nconst int MinimoAprobacion = 7;\nint nota = 8;\nConsole.WriteLine(nota >= MinimoAprobacion);\n\n// Salida esperada:\n// True\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/24-calidad-de-codigo/02-metodo-pequeno/Program.cs",
+    "salida": "15",
+    "entrada": "",
+    "codigo": "// Un método con una sola responsabilidad permite probar y reutilizar su lógica.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic int Total(int cantidad, int precio) => cantidad * precio;\n\nConsole.WriteLine(Total(3, 5));\n\n// Salida esperada:\n// 15\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/24-calidad-de-codigo/03-pruebas-de-limites/Program.cs",
+    "salida": "True\nTrue\nTrue",
+    "entrada": "",
+    "codigo": "// Probar los valores justo antes y después del umbral verifica las ramas de una condición.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic bool EntradaPermitida(int edad) => edad >= 12;\nConsole.WriteLine(!EntradaPermitida(11));\nConsole.WriteLine(EntradaPermitida(12));\nConsole.WriteLine(EntradaPermitida(13));\n\n// Salida esperada:\n// True\n// True\n// True\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/25-delegados-y-eventos/01-delegado/Program.cs",
+    "salida": "10",
+    "entrada": "",
+    "codigo": "// Un delegado referencia métodos compatibles con su firma.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nOperacion operacion = Doble;\nConsole.WriteLine(operacion(5));\n\nstatic int Doble(int n) => n * 2;\n\ndelegate int Operacion(int n);\n\n// Salida esperada:\n// 10\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/25-delegados-y-eventos/02-evento/Program.cs",
+    "salida": "Aviso",
+    "entrada": "",
+    "codigo": "// Un evento permite que otros objetos se suscriban a una notificación.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar timbre = new Timbre();\ntimbre.Sonar += () => Console.WriteLine(\"Aviso\");\ntimbre.Pulsar();\n\nclass Timbre\n{\n    public event Action? Sonar;\n    public void Pulsar() => Sonar?.Invoke();\n}\n\n// Salida esperada:\n// Aviso\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/26-lambdas/01-lambda/Program.cs",
+    "salida": "12",
+    "entrada": "",
+    "codigo": "// Una expresión lambda define una función anónima compatible con un delegado.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nFunc<int, int> doble = n => n * 2;\nConsole.WriteLine(doble(6));\n\n// Salida esperada:\n// 12\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/26-lambdas/02-captura/Program.cs",
+    "salida": "12",
+    "entrada": "",
+    "codigo": "// Una lambda puede capturar una variable del ámbito en el que se crea.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint factor = 3;\nFunc<int, int> multiplicar = n => n * factor;\nConsole.WriteLine(multiplicar(4));\n\n// Salida esperada:\n// 12\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/27-linq/01-where/Program.cs",
+    "salida": "2, 4",
+    "entrada": "",
+    "codigo": "// Where conserva los elementos que cumplen el predicado.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] datos = { 1, 2, 3, 4 };\nvar pares = datos.Where(n => n % 2 == 0);\nConsole.WriteLine(string.Join(\", \", pares));\n\n// Salida esperada:\n// 2, 4\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/27-linq/02-select/Program.cs",
+    "salida": "1, 4, 9",
+    "entrada": "",
+    "codigo": "// Select transforma cada elemento mediante una función.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] datos = { 1, 2, 3 };\nvar cuadrados = datos.Select(n => n * n);\nConsole.WriteLine(string.Join(\", \", cuadrados));\n\n// Salida esperada:\n// 1, 4, 9\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/27-linq/03-orderby/Program.cs",
+    "salida": "Uva, Pera, Mango",
+    "entrada": "",
+    "codigo": "// OrderBy ordena los elementos según la clave seleccionada.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstring[] frutas = { \"Uva\", \"Pera\", \"Mango\" };\nvar ordenadas = frutas.OrderBy(s => s.Length);\nConsole.WriteLine(string.Join(\", \", ordenadas));\n\n// Salida esperada:\n// Uva, Pera, Mango\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/27-linq/04-evaluacion-diferida/Program.cs",
+    "salida": "2, 4",
+    "entrada": "",
+    "codigo": "// La consulta diferida se evalúa al enumerarse, no al declararse.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar datos = new List<int> { 1, 2 };\nvar pares = datos.Where(n => n % 2 == 0);\ndatos.Add(4);\nConsole.WriteLine(string.Join(\", \", pares));\n\n// Salida esperada:\n// 2, 4\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/27-linq/05-metodo-extension/Program.cs",
+    "salida": "Casa",
+    "entrada": "",
+    "codigo": "// Un método de extensión es estático; this identifica el tipo receptor.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nConsole.WriteLine(\"casa\".PrimeraMayuscula());\n\nstatic class TextoExtensiones\n{\n    public static string PrimeraMayuscula(this string texto)\n    {\n        if (texto.Length == 0) return texto;\n        return char.ToUpperInvariant(texto[0]) + texto[1..];\n    }\n}\n\n// Salida esperada:\n// Casa\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/27-linq/06-consulta-con-rango/Program.cs",
+    "salida": "Mar",
+    "entrada": "",
+    "codigo": "// where filtra las filas y select proyecta los datos que devuelve la consulta.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar libros = new[] { new { Titulo = \"Sol\", Paginas = 90 },\n                    new { Titulo = \"Mar\", Paginas = 160 },\n                    new { Titulo = \"Rio\", Paginas = 200 } };\nvar consulta = from libro in libros\n               where libro.Paginas >= 100 && libro.Paginas <= 180\n               select libro.Titulo;\nConsole.WriteLine(string.Join(\", \", consulta));\n\n// Salida esperada:\n// Mar\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/27-linq/07-orden-secundario/Program.cs",
+    "salida": "Mar\nSol\nLuna",
+    "entrada": "",
+    "codigo": "// ThenBy desempata entre elementos con la misma clave primaria.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar libros = new[] { new { Seccion = 2, Titulo = \"Luna\" },\n                    new { Seccion = 1, Titulo = \"Sol\" },\n                    new { Seccion = 1, Titulo = \"Mar\" } };\nvar orden = libros.OrderBy(l => l.Seccion).ThenBy(l => l.Titulo, StringComparer.Ordinal);\nforeach (var libro in orden) Console.WriteLine(libro.Titulo);\n\n// Salida esperada:\n// Mar\n// Sol\n// Luna\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/27-linq/08-lambda-y-consulta/Program.cs",
+    "salida": "12, 24\n12, 24",
+    "entrada": "",
+    "codigo": "// Where con lambda y where en una consulta expresan el mismo filtro.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] datos = { 10, 12, 18, 24, 25 };\nvar metodo = datos.Where(n => n % 4 == 0 && n % 6 == 0);\nvar consulta = from n in datos where n % 4 == 0 && n % 6 == 0 select n;\nConsole.WriteLine(string.Join(\", \", metodo));\nConsole.WriteLine(string.Join(\", \", consulta));\n\n// Salida esperada:\n// 12, 24\n// 12, 24\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/27-linq/09-subcadena-extension/Program.cs",
+    "salida": "yaqu",
+    "entrada": "",
+    "codigo": "// El método de extensión añade sintaxis de instancia\n// sin modificar la clase receptora.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nusing System.Text;\nvar texto = new StringBuilder(\"Guayaquil\");\nConsole.WriteLine(texto.Extraer(3, 4));\nstatic class Extensiones\n{\n    public static StringBuilder Extraer(this StringBuilder texto, int inicio, int longitud)\n    {\n        return new StringBuilder(texto.ToString(inicio, longitud));\n    }\n}\n\n// Salida esperada:\n// yaqu\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/27-linq/10-suma-extension/Program.cs",
+    "salida": "16\n0",
+    "entrada": "",
+    "codigo": "// IEnumerable permite sumar una secuencia mediante\n// una única enumeración, sin exigir una lista.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nConsole.WriteLine(new[] { 3, 8, 5 }.Sumar());\nConsole.WriteLine(Array.Empty<int>().Sumar());\nstatic class Extensiones\n{\n    public static int Sumar(this IEnumerable<int> valores)\n    {\n        int total = 0;\n        foreach (int valor in valores) total += valor;\n        return total;\n    }\n}\n\n// Salida esperada:\n// 16\n// 0\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/27-linq/11-extremos-extension/Program.cs",
+    "salida": "-2\n12",
+    "entrada": "",
+    "codigo": "// Una enumeración puede obtener mínimo y máximo\n// en una sola pasada; una secuencia vacía no tiene extremos.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar (minimo, maximo) = new[] { 7, -2, 5, 12 }.Extremos();\nConsole.WriteLine(minimo);\nConsole.WriteLine(maximo);\nstatic class Extensiones\n{\n    public static (int, int) Extremos(this IEnumerable<int> valores)\n    {\n        using var cursor = valores.GetEnumerator();\n        if (!cursor.MoveNext()) throw new InvalidOperationException();\n        int min = cursor.Current, max = cursor.Current;\n        while (cursor.MoveNext())\n        {\n            min = Math.Min(min, cursor.Current);\n            max = Math.Max(max, cursor.Current);\n        }\n        return (min, max);\n    }\n}\n\n// Salida esperada:\n// -2\n// 12\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/28-caracteristicas-modernas/01-nullable/Program.cs",
+    "salida": "0",
+    "entrada": "",
+    "codigo": "// int? representa un entero que también puede contener null.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint? cantidad = null;\nConsole.WriteLine(cantidad ?? 0);\n\n// Salida esperada:\n// 0\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/28-caracteristicas-modernas/02-record/Program.cs",
+    "salida": "True",
+    "entrada": "",
+    "codigo": "// Un record proporciona igualdad por valor para sus miembros de datos.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar a = new Punto(2, 3);\nvar b = new Punto(2, 3);\nConsole.WriteLine(a == b);\n\nrecord Punto(int X, int Y);\n\n// Salida esperada:\n// True\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/28-caracteristicas-modernas/03-yield/Program.cs",
+    "salida": "1\n2",
+    "entrada": "",
+    "codigo": "// yield return entrega valores de un iterador conforme se solicitan.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic IEnumerable<int> Contar()\n{\n    yield return 1;\n    yield return 2;\n}\n\nforeach (int n in Contar())\n    Console.WriteLine(n);\n\n// Salida esperada:\n// 1\n// 2\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/29-asincronia/01-await/Program.cs",
+    "salida": "7",
+    "entrada": "",
+    "codigo": "// await suspende el método hasta que se completa la tarea sin bloquear necesariamente el hilo.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic async Task<int> Obtener()\n{\n    await Task.Delay(10);\n    return 7;\n}\n\nConsole.WriteLine(await Obtener());\n\n// Salida esperada:\n// 7\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/30-ejercicios-integradores/01-inventario/Program.cs",
+    "salida": "True\nFalse\n3",
+    "entrada": "",
+    "codigo": "// Una clase reúne el estado del inventario y las reglas que protegen sus existencias.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar stock = new Inventario(5);\nConsole.WriteLine(stock.Vender(2));\nConsole.WriteLine(stock.Vender(4));\nConsole.WriteLine(stock.Cantidad);\n\nclass Inventario\n{\n    public int Cantidad { get; private set; }\n    public Inventario(int cantidad) => Cantidad = cantidad;\n    public bool Vender(int cantidad)\n    {\n        if (cantidad <= 0 || cantidad > Cantidad) return false;\n        Cantidad -= cantidad;\n        return true;\n    }\n}\n\n// Salida esperada:\n// True\n// False\n// 3\n"
+  },
+  {
+    "archivo": "practica/csharp/02-estructuras-datos/arboles/01-contar-hojas/Program.cs",
+    "salida": "2",
+    "entrada": "",
+    "codigo": "// Una hoja no tiene hijos. El caso nulo aporta cero al recuento recursivo.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar raiz = new Nodo(new Nodo(), new Nodo(new Nodo(), null));\nConsole.WriteLine(Hojas(raiz));\n\nstatic int Hojas(Nodo? nodo)\n{\n    if (nodo is null) return 0;\n    if (nodo.Izquierdo is null && nodo.Derecho is null) return 1;\n    return Hojas(nodo.Izquierdo) + Hojas(nodo.Derecho);\n}\n\nrecord Nodo(Nodo? Izquierdo = null, Nodo? Derecho = null);\n\n// Salida esperada:\n// 2\n"
+  },
+  {
+    "archivo": "practica/csharp/02-estructuras-datos/arboles/02-ocurrencias/Program.cs",
+    "salida": "3",
+    "entrada": "",
+    "codigo": "// El recorrido recursivo visita cada nodo una vez y suma las coincidencias.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar raiz = new Nodo(4, new Nodo(8), new Nodo(4, new Nodo(4)));\nConsole.WriteLine(Contar(raiz, 4));\n\nstatic int Contar(Nodo? nodo, int buscado)\n{\n    if (nodo is null) return 0;\n    int actual = nodo.Valor == buscado ? 1 : 0;\n    return actual + Contar(nodo.Izquierdo, buscado)\n                  + Contar(nodo.Derecho, buscado);\n}\n\nrecord Nodo(int Valor, Nodo? Izquierdo = null, Nodo? Derecho = null);\n\n// Salida esperada:\n// 3\n"
+  },
+  {
+    "archivo": "practica/csharp/02-estructuras-datos/arboles/03-sumas-por-nivel/Program.cs",
+    "salida": "6\n12\n9",
+    "entrada": "",
+    "codigo": "// La cola conserva el orden por niveles.\n// Su tamaño inicial delimita cada nivel.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar raiz = new Nodo(6, new Nodo(3, new Nodo(2)), new Nodo(9, null, new Nodo(7)));\nvar cola = new Queue<Nodo>();\ncola.Enqueue(raiz);\nwhile (cola.Count > 0)\n{\n    int cantidad = cola.Count;\n    int suma = 0;\n    for (int i = 0; i < cantidad; i++)\n    {\n        Nodo nodo = cola.Dequeue();\n        suma += nodo.Valor;\n        if (nodo.Izq is not null) cola.Enqueue(nodo.Izq);\n        if (nodo.Der is not null) cola.Enqueue(nodo.Der);\n    }\n    Console.WriteLine(suma);\n}\nrecord Nodo(int Valor, Nodo? Izq = null, Nodo? Der = null);\n\n// Salida esperada:\n// 6\n// 12\n// 9\n"
+  },
+  {
+    "archivo": "practica/csharp/02-estructuras-datos/arboles/04-tamano-subarbol/Program.cs",
+    "salida": "2",
+    "entrada": "",
+    "codigo": "// El tamaño de un subárbol incluye su raíz\n// y todos los nodos de sus ramas.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar raiz = new Nodo(1, new Nodo(2, new Nodo(4)), new Nodo(3));\nContar(raiz, 2);\nstatic int Contar(Nodo? nodo, int objetivo)\n{\n    if (nodo is null) return 0;\n    int cantidad = 1 + Contar(nodo.Izq, objetivo) + Contar(nodo.Der, objetivo);\n    if (cantidad == objetivo) Console.WriteLine(nodo.Valor);\n    return cantidad;\n}\nrecord Nodo(int Valor, Nodo? Izq = null, Nodo? Der = null);\n\n// Salida esperada:\n// 2\n"
+  },
+  {
+    "archivo": "practica/csharp/02-estructuras-datos/colas/01-cola-prioridad/Program.cs",
+    "salida": "2\n2\n5\n9",
+    "entrada": "",
+    "codigo": "// PriorityQueue extrae primero la prioridad numérica menor; admite valores repetidos.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar cola = new PriorityQueue<int, int>();\nforeach (int n in new[] { 9, 2, 5, 2 }) cola.Enqueue(n, n);\nwhile (cola.Count > 0) Console.WriteLine(cola.Dequeue());\n\n// Salida esperada:\n// 2\n// 2\n// 5\n// 9\n"
+  },
+  {
+    "archivo": "practica/csharp/03-algoritmos/grafos/01-distancia-bfs/Program.cs",
+    "salida": "2",
+    "entrada": "",
+    "codigo": "// BFS explora por niveles; en un grafo sin pesos la primera visita da la distancia mínima en aristas.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[][] grafo = { new[] { 1, 2 }, new[] { 0, 3 }, new[] { 0 }, new[] { 1 } };\nint[] distancia = { 0, -1, -1, -1 };\nvar cola = new Queue<int>();\ncola.Enqueue(0);\nwhile (cola.Count > 0)\n{\n    int nodo = cola.Dequeue();\n    foreach (int vecino in grafo[nodo])\n    {\n        if (distancia[vecino] != -1) continue;\n        distancia[vecino] = distancia[nodo] + 1;\n        cola.Enqueue(vecino);\n    }\n}\nConsole.WriteLine(distancia[3]);\n\n// Salida esperada:\n// 2\n"
+  },
+  {
+    "archivo": "practica/csharp/03-algoritmos/grafos/02-ciclo-no-dirigido/Program.cs",
+    "salida": "True",
+    "entrada": "",
+    "codigo": "// En DFS no dirigido, un vecino visitado que no es\n// el padre indica un ciclo.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[][] grafo = { new[] {1, 2}, new[] {0, 2}, new[] {0, 1}, Array.Empty<int>() };\nbool[] visitado = new bool[grafo.Length];\nbool Ciclo(int v, int padre)\n{\n    visitado[v] = true;\n    foreach (int vecino in grafo[v])\n    {\n        if (vecino == padre) continue;\n        if (visitado[vecino] || Ciclo(vecino, v)) return true;\n    }\n    return false;\n}\nbool hayCiclo = false;\nfor (int i = 0; i < grafo.Length && !hayCiclo; i++)\n    if (!visitado[i]) hayCiclo = Ciclo(i, -1);\nConsole.WriteLine(hayCiclo);\n\n// Salida esperada:\n// True\n"
+  },
+  {
+    "archivo": "practica/csharp/03-algoritmos/grafos/03-dfs-recursivo/Program.cs",
+    "salida": "0\n1\n3\n2",
+    "entrada": "",
+    "codigo": "// DFS visita cada vecino no visitado antes de regresar.\n// El conjunto evita repetir vértices.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[][] grafo = { new[] {1, 2}, new[] {0, 3}, new[] {0}, new[] {1} };\nvar visitados = new HashSet<int>();\nvoid Recorrer(int v)\n{\n    if (!visitados.Add(v)) return;\n    Console.WriteLine(v);\n    foreach (int vecino in grafo[v]) Recorrer(vecino);\n}\nRecorrer(0);\n\n// Salida esperada:\n// 0\n// 1\n// 3\n// 2\n"
+  },
+  {
+    "archivo": "practica/csharp/03-algoritmos/teoria-numeros/01-criba/Program.cs",
+    "salida": "2\n3\n5\n7\n11\n13\n17\n19\n23",
+    "entrada": "",
+    "codigo": "// La criba marca múltiplos de cada primo desde su cuadrado.\n// Los números no marcados mayores que uno son primos.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nconst int limite = 25;\nvar compuesto = new bool[limite + 1];\nfor (int p = 2; p * p <= limite; p++)\n    if (!compuesto[p])\n        for (int m = p * p; m <= limite; m += p)\n            compuesto[m] = true;\nfor (int n = 2; n <= limite; n++)\n    if (!compuesto[n]) Console.WriteLine(n);\n\n// Salida esperada:\n// 2\n// 3\n// 5\n// 7\n// 11\n// 13\n// 17\n// 19\n// 23\n"
+  }
+]
