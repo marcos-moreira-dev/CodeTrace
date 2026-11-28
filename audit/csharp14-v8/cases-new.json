@@ -1,0 +1,74 @@
+[
+  {
+    "archivo": "practica/csharp/01-fundamentos/28-caracteristicas-modernas/04-colecciones-expresiones/Program.cs",
+    "salida": "1, 2, 4, 6",
+    "entrada": "",
+    "codigo": "// Una expresión de colección usa el tipo de destino; .. incorpora los elementos de otra colección.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] inicial = [2, 4];\nint[] completa = [1, ..inicial, 6];\nConsole.WriteLine(string.Join(\", \", completa));\n\n// Salida esperada:\n// 1, 2, 4, 6\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/28-caracteristicas-modernas/05-constructor-primario/Program.cs",
+    "salida": "36",
+    "entrada": "",
+    "codigo": "// Los parámetros del constructor primario están disponibles en el cuerpo de la clase; no son propiedades automáticamente.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar tramo = new Tramo(12, 3);\nConsole.WriteLine(tramo.Total);\n\nclass Tramo(int longitud, int cantidad)\n{\n    public int Total => longitud * cantidad;\n}\n\n// Salida esperada:\n// 36\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/28-caracteristicas-modernas/06-record-with/Program.cs",
+    "salida": "3\n5",
+    "entrada": "",
+    "codigo": "// with crea una copia de un record y cambia solo los miembros indicados.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar original = new Producto(\"Pan\", 3);\nvar copia = original with { Cantidad = 5 };\n\nConsole.WriteLine(original.Cantidad);\nConsole.WriteLine(copia.Cantidad);\n\nrecord Producto(string Nombre, int Cantidad);\n\n// Salida esperada:\n// 3\n// 5\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/28-caracteristicas-modernas/07-patron-lista/Program.cs",
+    "salida": "True\nFalse",
+    "entrada": "",
+    "codigo": "// Un patrón de lista compara posiciones; .. permite cualquier cantidad de elementos intermedios.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nint[] valores = [1, 4, 7, 9];\n\nConsole.WriteLine(valores is [1, .., 9]);\nConsole.WriteLine(valores is [2, .., 9]);\n\n// Salida esperada:\n// True\n// False\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/28-caracteristicas-modernas/08-params-span/Program.cs",
+    "salida": "10\n0",
+    "entrada": "",
+    "codigo": "// params ReadOnlySpan<T> admite varios argumentos sin exigir un arreglo explícito al llamador.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nstatic int Sumar(params ReadOnlySpan<int> valores)\n{\n    int total = 0;\n    foreach (int valor in valores)\n        total += valor;\n    return total;\n}\n\nConsole.WriteLine(Sumar(2, 3, 5));\nConsole.WriteLine(Sumar());\n\n// Salida esperada:\n// 10\n// 0\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/28-caracteristicas-modernas/09-lock/Program.cs",
+    "salida": "1000",
+    "entrada": "",
+    "codigo": "// System.Threading.Lock protege la sección crítica; el incremento compartido no debe ejecutarse simultáneamente.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar acceso = new System.Threading.Lock();\nint total = 0;\n\nParallel.For(0, 1000, _ =>\n{\n    lock (acceso)\n    {\n        total++;\n    }\n});\n\nConsole.WriteLine(total);\n\n// Salida esperada:\n// 1000\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/28-caracteristicas-modernas/10-field/Program.cs",
+    "salida": "25\n25",
+    "entrada": "",
+    "codigo": "// field accede al campo de respaldo generado por el compilador y permite validar el valor en set.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nvar cuenta = new Cuenta();\ncuenta.Saldo = 25;\nConsole.WriteLine(cuenta.Saldo);\n\ntry\n{\n    cuenta.Saldo = -1;\n}\ncatch (ArgumentOutOfRangeException)\n{\n    Console.WriteLine(cuenta.Saldo);\n}\n\nclass Cuenta\n{\n    public int Saldo\n    {\n        get;\n        set => field = value >= 0\n            ? value\n            : throw new ArgumentOutOfRangeException(nameof(value));\n    }\n}\n\n// Salida esperada:\n// 25\n// 25\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/28-caracteristicas-modernas/11-extension-metodo/Program.cs",
+    "salida": "True\nFalse",
+    "entrada": "",
+    "codigo": "// Un bloque extension declara miembros para un tipo receptor sin modificar su definición.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nConsole.WriteLine(12.EsMultiploDe(3));\nConsole.WriteLine(12.EsMultiploDe(5));\n\nstatic class Enteros\n{\n    extension(int numero)\n    {\n        public bool EsMultiploDe(int divisor) =>\n            divisor != 0 && numero % divisor == 0;\n    }\n}\n\n// Salida esperada:\n// True\n// False\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/28-caracteristicas-modernas/12-extension-propiedad/Program.cs",
+    "salida": "True\nFalse",
+    "entrada": "",
+    "codigo": "// Una propiedad de extensión permite consultar un valor calculado como miembro del receptor.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nConsole.WriteLine(\"sol\".EsCorta);\nConsole.WriteLine(\"ventana\".EsCorta);\n\nstatic class Textos\n{\n    extension(string texto)\n    {\n        public bool EsCorta => texto.Length <= 3;\n    }\n}\n\n// Salida esperada:\n// True\n// False\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/28-caracteristicas-modernas/13-asignacion-condicional-nula/Program.cs",
+    "salida": "1\n8",
+    "entrada": "",
+    "codigo": "// ?. permite asignar solo cuando el receptor existe; si es null no evalúa el lado derecho.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nCaja? vacia = null;\nCaja? llena = new Caja();\nint llamadas = 0;\n\nint ObtenerValor()\n{\n    llamadas++;\n    return 8;\n}\n\nvacia?.Valor = ObtenerValor();\nllena?.Valor = ObtenerValor();\n\nConsole.WriteLine(llamadas);\nConsole.WriteLine(llena.Valor);\n\nclass Caja\n{\n    public int Valor { get; set; }\n}\n\n// Salida esperada:\n// 1\n// 8\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/28-caracteristicas-modernas/14-nameof-generico/Program.cs",
+    "salida": "List\nDictionary",
+    "entrada": "",
+    "codigo": "// nameof puede recibir un tipo genérico abierto; devuelve el nombre sin los argumentos de tipo.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nConsole.WriteLine(nameof(List<>));\nConsole.WriteLine(nameof(Dictionary<,>));\n\n// Salida esperada:\n// List\n// Dictionary\n"
+  },
+  {
+    "archivo": "practica/csharp/01-fundamentos/28-caracteristicas-modernas/15-lambda-parametro-modificado/Program.cs",
+    "salida": "7",
+    "entrada": "",
+    "codigo": "// Una lambda con parámetro ref puede omitir el tipo explícito cuando el delegado proporciona ese tipo.\n// Compilar: dotnet build\n// Ejecutar: dotnet run\n\nAjuste subir = (ref valor) => valor += 3;\nint cantidad = 4;\nsubir(ref cantidad);\nConsole.WriteLine(cantidad);\n\ndelegate void Ajuste(ref int valor);\n\n// Salida esperada:\n// 7\n"
+  }
+]
