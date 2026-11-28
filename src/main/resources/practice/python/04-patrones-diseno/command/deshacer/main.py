@@ -3,8 +3,8 @@
 # Dominio: Editor del plan de equipo para una ronda del videojuego.
 # Patrón command: Encapsular una edición y permitir deshacerla.
 # Glosario: Ronda: segmento breve de la partida; deshacer: restaurar el estado anterior.
-# Comprobar desde COPIA: python -c "import ast,pathlib; ast.parse(pathlib.Path('main.py').read_text(encoding='utf-8'))"
 # Ejecutar: python -B main.py
+# Desde la carpeta del ejercicio, en una copia.
 
 """Cliente Command con historial LIFO y deshacer.
 
@@ -14,12 +14,15 @@ para deshacerlo sin conocer los detalles internos del editor.
 """
 from comandos import Editor, AgregarTexto, Comando
 
+# Demuestra que el historial puede deshacer la última edición sin manipular el texto directamente.
 def main() -> None:
     e=Editor()
+    # La lista actúa como pila de comandos ya ejecutados.
     historial: list[Comando]=[]
     for texto in ("Hola"," mundo"):
         c=AgregarTexto(e,texto);c.ejecutar();historial.append(c)
     assert e.texto=="Hola mundo"
+    # Aplica la operación inversa de la última acción, en orden LIFO.
     historial.pop().deshacer()
     assert e.texto=="Hola"
     print(e.texto)
@@ -30,11 +33,3 @@ if __name__ == "__main__":
 # Salida esperada de consola:
 #   Hola
 # Deshacer el último comando recupera el estado previo del editor.
-
-# CodeTrace | EJEMPLO DE CONSOLA (practica)
-# 
-# Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
-#   python -B .\04-patrones-diseno\command\deshacer\main.py
-# Salida esperada:
-#   Hola
-# CodeTrace | FIN EJEMPLO DE CONSOLA

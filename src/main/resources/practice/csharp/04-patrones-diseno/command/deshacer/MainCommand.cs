@@ -1,6 +1,7 @@
 // CodeTrace | Referencia: C# 12 / .NET 8
-// Compilar desde COPIA: dotnet new console -f net8.0 -o "$env:TEMP\ct-cs-patron" --force; Remove-Item "$env:TEMP\ct-cs-patron\Program.cs"; Copy-Item *.cs "$env:TEMP\ct-cs-patron"; dotnet build "$env:TEMP\ct-cs-patron"
-// Ejecutar: dotnet run --project "$env:TEMP\ct-cs-patron"
+// Compilar: dotnet build (desde un proyecto de consola con ambos archivos .cs)
+// Ejecutar: dotnet run
+// Desde la carpeta del ejercicio, en una copia.
 
 using System;
 using System.Collections.Generic;
@@ -14,9 +15,11 @@ namespace CodeTrace.Practica.Patrones.Command;
 /// </summary>
 public static class MainCommand
 {
+    // Demuestra la separación entre el invocador, el comando reversible y el receptor.
     public static void Main()
     {
         var e=new Editor();
+        // La pila conserva comandos ejecutados, no copias del editor.
         var historia=new Stack<IComando>();
         foreach(string parte in new[]{"Hola"," mundo"})
         {
@@ -24,6 +27,7 @@ public static class MainCommand
             c.Ejecutar();historia.Push(c);
         }
         if(e.Texto!="Hola mundo")throw new Exception("Ejecución");
+        // Deshace la última edición en orden inverso al de ejecución.
         historia.Pop().Deshacer();
         if(e.Texto!="Hola")throw new Exception("Deshacer");
         Console.WriteLine(e.Texto);
@@ -34,19 +38,4 @@ public static class MainCommand
  * Salida esperada de consola:
  *   Hola
  * El historial Stack<IComando> deshace la última inserción.
- */
-
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $d=Join-Path $env:TEMP "ct-ejemplo-csharp"
- *   if (Test-Path $d) { Remove-Item $d -Recurse -Force }
- *   dotnet new console -f net8.0 -o $d --force
- *   Remove-Item "$d\Program.cs" -ErrorAction SilentlyContinue
- *   Copy-Item .\04-patrones-diseno\command\deshacer\*.cs $d -Force
- *   dotnet run --project $d
- * Salida esperada:
- *   Hola
- * CodeTrace | FIN EJEMPLO DE CONSOLA
  */

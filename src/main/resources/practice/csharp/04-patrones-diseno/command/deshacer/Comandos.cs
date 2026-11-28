@@ -1,6 +1,7 @@
 // CodeTrace | Referencia: C# 12 / .NET 8
-// Compilar desde COPIA: dotnet new console -f net8.0 -o "$env:TEMP\ct-cs-patron" --force; Remove-Item "$env:TEMP\ct-cs-patron\Program.cs"; Copy-Item *.cs "$env:TEMP\ct-cs-patron"; dotnet build "$env:TEMP\ct-cs-patron"
-// Ejecutar: dotnet run --project "$env:TEMP\ct-cs-patron"
+// Compilar: dotnet build (desde un proyecto de consola con ambos archivos .cs)
+// Ejecutar: dotnet run
+// Desde la carpeta del ejercicio, en una copia.
 
 using System;
 namespace CodeTrace.Practica.Patrones.Command;
@@ -12,7 +13,9 @@ public interface IComando{void Ejecutar();void Deshacer();}
 public sealed class Editor
 {
     public string Texto{get;private set;}="";
+    // El receptor realiza la edición sin gestionar el historial.
     public void Agregar(string parte)=>Texto+=parte;
+    // Recupera el estado que el comando guardó antes de ejecutar la petición.
     public void Restaurar(string estado)=>Texto=estado;
 }
 
@@ -22,12 +25,15 @@ public sealed class AgregarTexto:IComando
     private readonly Editor _editor;
     private readonly string _parte;
     private string? _anterior;
+    // Vincula el comando concreto con el receptor y el fragmento de texto.
     public AgregarTexto(Editor editor,string parte){_editor=editor;_parte=parte;}
+    // Captura la nota anterior antes de delegar la modificación en el editor.
     public void Ejecutar()
     {
         if(_anterior is not null)throw new InvalidOperationException("Ya ejecutado");
         _anterior=_editor.Texto;_editor.Agregar(_parte);
     }
+    // Restaura la instantánea y permite una ejecución posterior del mismo comando.
     public void Deshacer()
     {
         if(_anterior is null)throw new InvalidOperationException("No ejecutado");
@@ -35,18 +41,5 @@ public sealed class AgregarTexto:IComando
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $d=Join-Path $env:TEMP "ct-ejemplo-csharp"
- *   if (Test-Path $d) { Remove-Item $d -Recurse -Force }
- *   dotnet new console -f net8.0 -o $d --force
- *   Remove-Item "$d\Program.cs" -ErrorAction SilentlyContinue
- *   Copy-Item .\04-patrones-diseno\command\deshacer\*.cs $d -Force
- *   dotnet run --project $d
- * Nota: Comandos.cs es un componente; la salida corresponde al cliente MainCommand.cs.
- * Salida esperada:
- *   Hola
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Hola

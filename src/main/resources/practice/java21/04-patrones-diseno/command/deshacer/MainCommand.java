@@ -3,8 +3,9 @@
 // Dominio: Editor de las notas de una ronda en un juego ficticio.
 // Patrón command: Deshacer o rehacer acciones encapsuladas.
 // Glosario: Ronda: segmento breve de una partida; deshacer: restaurar la nota anterior.
-// Compilar en COPIA desde java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-practice" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp "$env:TEMP\ct-practice" codetrace.practica.patrones.command.MainCommand
+// Compilar: javac --release 21 -encoding UTF-8 -d . AgregarTexto.java Editor.java Comando.java MainCommand.java
+// Ejecutar: java codetrace.practica.patrones.command.MainCommand
+// Desde la carpeta del ejercicio, en una copia.
 
 package codetrace.practica.patrones.command;
 
@@ -22,14 +23,17 @@ import java.util.ArrayDeque;
  * comando simultáneamente no está permitido. Sin hilos ni archivos.
  */
 public final class MainCommand {
+    // Demuestra cómo el cliente despacha comandos sin conocer los detalles de la edición.
     public static void main(String[] args) {
         var editor=new Editor();
+        // La pila conserva las acciones ejecutadas para deshacer primero la más reciente.
         var historial=new ArrayDeque<Comando>();
         for(String texto:new String[]{"Hola"," mundo"}) {
             Comando c=new AgregarTexto(editor,texto);
             c.ejecutar();historial.push(c);
         }
         if(!editor.texto().equals("Hola mundo"))throw new AssertionError();
+        // Deshacer en orden LIFO evita invalidar los puntos de restauración anteriores.
         historial.pop().deshacer();
         if(!editor.texto().equals("Hola"))throw new AssertionError("Undo");
         System.out.println(editor.texto());
@@ -41,17 +45,4 @@ public final class MainCommand {
  *   Hola
  * Después de ejecutar «Hola» y « mundo», deshacer el último comando
  * restaura el texto «Hola». Ninguna excepción debe propagarse.
- */
-
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.patrones.command.MainCommand
- * Salida esperada:
- *   Hola
- * CodeTrace | FIN EJEMPLO DE CONSOLA
  */
