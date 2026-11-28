@@ -207,6 +207,24 @@ def render(path:Path,src:str,pack:Path,sources:dict[Path,str],cache:dict) -> tup
     return original.rstrip()+'\n\n'+footer, ('salida_documentada' if client is not None and client.relative_to(pack).as_posix() in cache or source_out and not source_out[0].startswith('(salida del programa por verificar') else ('sin_entrada' if not exe else 'pendiente'))
 
 
+def valid_short_guide(src: str, path: Path) -> bool:
+    """Accept the concise format during the incremental documentation review."""
+    if BEGIN in src or END in src:
+        return False
+    # Only inspect comments: PowerShell can be the subject of an actual lesson.
+    comments = [line.strip() for line in src.splitlines()
+                if re.match(r'^\s*(?://|#|;|\*|@?REM\b)', line, re.I)]
+    head = '\n'.join(src.splitlines()[:12])
+    if not re.search(r'(?im)^\s*(?://|#|;|@?REM)\s*(?:Compilar|Comprobar|Ejecutar)(?:\s+[^:\n]+)?:\s*\S', head):
+        return False
+    if path.suffix != '.ps1' and any(
+            re.search(r'(?i)PowerShell|Join-Path|Get-ChildItem|\$env:TEMP|New-Item|Copy-Item|Remove-Item', line)
+            for line in comments):
+        return False
+    output = expected_output(src)
+    return bool(output and not any(GENERIC.search(line) for line in output))
+
+
 def valid_complete_guide(src: str, path: Path) -> bool:
     """Accept independently authored, complete guides in --check.
 
@@ -255,6 +273,8 @@ def main():
     ap.add_argument('--root',type=Path,default=Path('src/main/resources/practice'))
     ap.add_argument('--outcomes',type=Path,default=None)
     args=ap.parse_args();root=args.root.resolve()
+    if args.write:
+        ap.error('La generación antigua de guías está desactivada durante la revisión de comandos breves. Edita los ejemplos por unidad.')
     if not root.is_dir(): raise SystemExit(f'No existe carpeta de biblioteca: {root}')
     sources={p:p.read_text(encoding='utf-8') for p in root.rglob('*') if p.is_file() and p.suffix in EXT}
     # La JLS tiene un contrato propio de comandos, salidas y errores.
@@ -280,7 +300,7 @@ def main():
         if new!=src:
             # Exact generated wording is not required when the author supplied
             # a complete non-generic, executable and correctly delimited guide.
-            if not (args.check and valid_complete_guide(src, p)):
+            if not (args.check and (valid_short_guide(src, p) or valid_complete_guide(src, p))):
                 changes.append(p)
                 if args.write: p.write_text(new,encoding='utf-8',newline='\n')
         if state=='pendiente': incomplete.append(str(p.relative_to(root)))
