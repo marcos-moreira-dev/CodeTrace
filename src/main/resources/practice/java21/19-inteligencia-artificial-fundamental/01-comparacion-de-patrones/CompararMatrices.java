@@ -5,6 +5,7 @@
 // Ejecutar: java CompararMatrices
 
 public class CompararMatrices {
+    // Mide cuántas posiciones de dos patrones binarios alineados difieren; cero significa igualdad.
     static int distancia(int[][] a, int[][] b) {
         int total = 0;
         for (int y = 0; y < 5; y++)
@@ -13,6 +14,7 @@ public class CompararMatrices {
         return total;
     }
 
+    // Compara un patrón consigo mismo y con una copia que contiene dos píxeles alterados.
     public static void main(String[] args) {
         int[][] a = {
             {0,1,1,1,0}, {0,1,0,1,0}, {0,1,0,1,0}, {0,1,0,1,0}, {0,1,1,1,0}
