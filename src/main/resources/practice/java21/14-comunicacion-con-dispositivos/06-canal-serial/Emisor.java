@@ -7,6 +7,7 @@
 import java.nio.charset.StandardCharsets;
 
 public class Emisor {
+    // Valida el alfabeto del protocolo y agrega un delimitador para separar mensajes consecutivos.
     public static byte[] codificar(String mensaje) {
         if (!mensaje.matches("[A-Z0-9]{1,16}")) throw new IllegalArgumentException("Mensaje");
         return (mensaje + "\n").getBytes(StandardCharsets.US_ASCII);

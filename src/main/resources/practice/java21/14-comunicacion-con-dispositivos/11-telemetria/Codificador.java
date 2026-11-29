@@ -7,12 +7,15 @@
 import java.nio.ByteBuffer;
 
 public class Codificador {
+    // Serializa la medición en una trama de siete bytes con cabecera, carga y comprobación de integridad.
     public static byte[] codificar(TramaMedicion trama) {
         ByteBuffer b = ByteBuffer.allocate(7);
+        // El marcador identifica el comienzo, la longitud describe cuatro bytes de carga y los short se escriben en big-endian.
         b.put((byte) 0x7e).put((byte) 4).putShort(trama.id()).putShort(trama.valor());
         b.put((byte) checksum(b.array()));
         return b.array();
     }
+    // Suma longitud y carga como octetos sin signo, excluyendo marcador y checksum.
     public static int checksum(byte[] b) {
         int suma = 0;
         for (int i = 1; i < 6; i++) suma += b[i] & 255;
