@@ -5,6 +5,7 @@
 // Ejecutar: java MainLexer
 
 public class MainLexer {
+    // Muestra el flujo de tokens de una expresión y el diagnóstico de un carácter no reconocido.
     public static void main(String[] args) throws Exception {
         for (Token t : Lexer.analizar("pan + 12"))
             System.out.println(t.tipo() + ":" + t.texto() + "@" + t.posicion());

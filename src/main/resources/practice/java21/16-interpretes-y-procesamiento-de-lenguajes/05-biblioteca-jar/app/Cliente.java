@@ -10,6 +10,7 @@ package app;
 import lib.Operaciones;
 
 public class Cliente {
+    // Consume la API pública de una biblioteca que se compila y empaqueta de manera independiente.
     public static void main(String[] args) {
         System.out.println(Operaciones.sumar(7, 5));
     }

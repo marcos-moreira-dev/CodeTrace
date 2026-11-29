@@ -5,6 +5,7 @@
 // Ejecutar: java MainCargaClase
 
 public class ClaseEjemplo {
+    // La inicialización produce un efecto observable que permite distinguirla de la mera carga de la clase.
     static { System.out.println("Inicializada"); }
 }
 

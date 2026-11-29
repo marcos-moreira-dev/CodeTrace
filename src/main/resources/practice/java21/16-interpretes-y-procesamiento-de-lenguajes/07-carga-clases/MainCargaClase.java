@@ -5,12 +5,16 @@
 // Ejecutar: java MainCargaClase
 
 public class MainCargaClase {
+    // Distingue carga e inicialización de una clase usando el mismo cargador.
     public static void main(String[] args) throws Exception {
         ClassLoader cargador = MainCargaClase.class.getClassLoader();
+        // Solicita la clase sin ejecutar todavía su inicializador estático.
         Class<?> clase = Class.forName("ClaseEjemplo", false, cargador);
+        // La clase ya puede identificarse antes de que su inicializador produzca efectos.
         System.out.println("Cargada: " + clase.getSimpleName());
         Class.forName("ClaseEjemplo", true, cargador);
         Class.forName("ClaseEjemplo", true, cargador);
+        // Las dos solicitudes de inicialización anteriores producen una sola ejecución del bloque estático.
         System.out.println("Fin");
     }
 }
