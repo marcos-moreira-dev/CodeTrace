@@ -4,7 +4,9 @@
 // Compilar: javac --release 21 -encoding UTF-8 Peticion.java ServidorIdempotente.java MainDuplicados.java
 // Ejecutar: java MainDuplicados
 
+// Identifica una operación lógica mediante una clave estable que debe mantenerse en sus reintentos.
 public record Peticion(String id, int cantidad) {
+    // Exige identificador y cantidad válidos antes de entregar la petición al servidor.
     public Peticion {
         if (id == null || id.isBlank() || cantidad <= 0) throw new IllegalArgumentException("Peticion");
     }

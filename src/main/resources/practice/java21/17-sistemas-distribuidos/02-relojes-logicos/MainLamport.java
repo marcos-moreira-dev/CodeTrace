@@ -5,9 +5,11 @@
 // Ejecutar: java MainLamport
 
 public class MainLamport {
+    // Simula eventos locales y el intercambio de una marca lógica entre dos participantes.
     public static void main(String[] args) {
         RelojLamport a = new RelojLamport(), b = new RelojLamport();
         System.out.println("A local: " + a.evento());
+        // El envío transmite la marca de A para que B pueda ordenar causalmente la recepción.
         long marca = a.enviar();
         System.out.println("A envia: " + marca);
         System.out.println("B recibe: " + b.recibir(marca));

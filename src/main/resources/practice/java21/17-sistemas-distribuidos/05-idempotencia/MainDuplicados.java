@@ -5,12 +5,14 @@
 // Ejecutar: java MainDuplicados
 
 public class MainDuplicados {
+    // Comprueba que repetir la misma petición no duplica su efecto y que reutilizar el ID con otros datos se rechaza.
     public static void main(String[] args) {
         ServidorIdempotente servidor = new ServidorIdempotente();
         Peticion p = new Peticion("p1", 3);
         System.out.println(servidor.recibir(p));
         System.out.println(servidor.recibir(p));
         System.out.println(servidor.recibir(new Peticion("p2", 2)));
+        // El estado acumulado permite comprobar la deduplicación, no solo la igualdad de respuestas.
         System.out.println("Total: " + servidor.total());
         try { servidor.recibir(new Peticion("p1", 99)); }
         catch (IllegalArgumentException e) { System.out.println("ID conflictivo"); }

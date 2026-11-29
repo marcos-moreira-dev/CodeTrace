@@ -5,11 +5,15 @@
 // Ejecutar: java MainEleccion
 
 public class EleccionAnillo {
+    // Selecciona el identificador máximo de un anillo fijo con un único iniciador.
     public static int elegir(int[] nodos, int inicio) {
         if (nodos.length == 0 || inicio < 0 || inicio >= nodos.length) throw new IllegalArgumentException("Anillo");
+        // El mensaje de elección comienza con el identificador del iniciador.
         int candidato = nodos[inicio];
         for (int salto = 1; salto < nodos.length; salto++) {
+            // El módulo permite recorrer el anillo completo desde cualquier posición inicial.
             int actual = nodos[(inicio + salto) % nodos.length];
+            // Cada participante conserva el mejor candidato conocido hasta ese punto.
             candidato = Math.max(candidato, actual);
             System.out.println("Visita " + actual + ": candidato " + candidato);
         }

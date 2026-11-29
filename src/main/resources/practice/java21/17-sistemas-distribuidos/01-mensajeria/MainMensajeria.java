@@ -5,6 +5,7 @@
 // Ejecutar: java MainMensajeria
 
 public class MainMensajeria {
+    // Envía dos mensajes antes de recibirlos para observar el desacoplamiento y el orden FIFO.
     public static void main(String[] args) {
         Buzon buzon = new Buzon();
         buzon.enviar(new Mensaje("A", "B", "pedido"));

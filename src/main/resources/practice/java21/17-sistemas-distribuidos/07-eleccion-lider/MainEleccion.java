@@ -5,6 +5,7 @@
 // Ejecutar: java MainEleccion
 
 public class MainEleccion {
+    // Inicia la elección desde el segundo participante y muestra el líder obtenido tras una vuelta.
     public static void main(String[] args) {
         int lider = EleccionAnillo.elegir(new int[]{4, 7, 2, 9}, 1);
         System.out.println("Lider: " + lider);

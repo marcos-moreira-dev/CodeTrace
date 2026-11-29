@@ -6,11 +6,15 @@
 
 public class Replica {
     private int version, valor;
+    // Aplica una escritura local y avanza su número de versión.
     public void escribir(int nuevo) { valor = nuevo; version++; }
+    // Acepta solamente actualizaciones más recientes que el estado conocido.
     public void replicar(int v, int dato) {
         if (v > version) { version = v; valor = dato; }
     }
+    // Expone la versión necesaria para ordenar actualizaciones replicadas.
     public int version() { return version; }
+    // Devuelve el valor local, que puede estar desactualizado durante la propagación.
     public int leer() { return valor; }
 }
 
