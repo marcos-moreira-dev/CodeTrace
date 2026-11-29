@@ -6,7 +6,9 @@
 
 public class Agente implements Runnable {
     private final MesaIngredientes mesa;
+    // Vincula el coordinador con los semáforos que regulan los turnos.
     public Agente(MesaIngredientes mesa) { this.mesa = mesa; }
+    // Habilita sucesivamente a los tres participantes, esperando que cada turno concluya.
     public void run() {
         try {
             for (int i = 0; i < 3; i++) mesa.ofrecer(i);

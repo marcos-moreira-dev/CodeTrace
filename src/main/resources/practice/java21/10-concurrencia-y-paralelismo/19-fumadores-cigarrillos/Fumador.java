@@ -7,7 +7,9 @@
 public class Fumador implements Runnable {
     private final MesaIngredientes mesa;
     private final int id;
+    // Identifica al participante que solo puede actuar cuando se habilita su turno.
     public Fumador(MesaIngredientes mesa, int id) { this.mesa = mesa; this.id = id; }
+    // Espera la condición de disponibilidad correspondiente y completa un turno.
     public void run() {
         try { mesa.consumir(id); }
         catch (InterruptedException e) {

@@ -5,6 +5,7 @@
 // Ejecutar: java MainPanaderia
 
 public class MainPanaderia {
+    // Simula dos elecciones de ticket empatadas y una posterior, observando el orden de entrada.
     public static void main(String[] args) throws Exception {
         PanaderiaSimulada modelo = new PanaderiaSimulada(3);
         int maximo = modelo.observarMaximo();
