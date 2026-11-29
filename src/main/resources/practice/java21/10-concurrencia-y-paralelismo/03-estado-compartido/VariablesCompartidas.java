@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.*;
 import java.util.concurrent.locks.*;
 
 public class VariablesCompartidas {
+    // Espera la terminación con plazo y señala un fallo si el hilo continúa activo.
     static void esperar(Thread hilo) throws InterruptedException {
         hilo.join(3000);
         if (hilo.isAlive()) {
@@ -17,6 +18,7 @@ public class VariablesCompartidas {
         }
     }
 
+    // Dos hilos actualizan el mismo contador mediante operaciones atómicas y reúnen el resultado final.
     public static void main(String[] args) throws Exception {
         AtomicInteger cantidad = new AtomicInteger(10);
         Thread a = new Thread(() -> cantidad.addAndGet(3));

@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.*;
 import java.util.concurrent.locks.*;
 
 public class RunnableBasico {
+    // Espera la terminación con plazo y señala un fallo si el hilo continúa activo.
     static void esperar(Thread hilo) throws InterruptedException {
         hilo.join(3000);
         if (hilo.isAlive()) {
@@ -17,6 +18,7 @@ public class RunnableBasico {
         }
     }
 
+    // Separa la descripción de una tarea sin retorno de la entidad que la ejecuta.
     public static void main(String[] args) throws Exception {
         Runnable tarea = () -> System.out.println("Tarea ejecutada");
         Thread hilo = new Thread(tarea);
