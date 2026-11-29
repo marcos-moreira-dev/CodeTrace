@@ -287,11 +287,11 @@ public final class PreferencesWindow {
         NotificationSounds.Cue[] cues = NotificationSounds.Cue.values();
         for (int i = 0; i < cues.length; i++) {
             NotificationSounds.Cue cue = cues[i];
-            Button preview = new Button(names[i]);
-            preview.setOnAction(event -> sampleStatus.setText(
+            Button cuePreview = new Button(names[i]);
+            cuePreview.setOnAction(event -> sampleStatus.setText(
                     NotificationSounds.preview(cue, (int) Math.round(volume.getValue()))
                             ? "Muestra solicitada." : "No se pudo reproducir el sonido."));
-            notificationPreviews.getChildren().add(preview);
+            notificationPreviews.getChildren().add(cuePreview);
         }
         Label volumeHelp = new Label("El volumen afecta los efectos de la aplicación, no los archivos multimedia. "
                 + "Las muestras de teclado usan el volumen aplicado.");
