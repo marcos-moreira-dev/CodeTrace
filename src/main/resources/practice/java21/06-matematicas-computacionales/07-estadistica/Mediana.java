@@ -6,10 +6,12 @@
 // Ejecutar: java Mediana
 
 public class Mediana {
+    // Encuentra el punto central de datos previamente ordenados, sin depender de sus valores extremos.
     public static void main(String[] args) {
         int[] datos = {2, 4, 8, 10};
         int centro = datos.length / 2;
         double mediana;
+        // Con una cantidad par se toma el promedio de los dos elementos centrales.
         if (datos.length % 2 == 0) {
             mediana = ((double) datos[centro - 1] + datos[centro]) / 2;
         } else {

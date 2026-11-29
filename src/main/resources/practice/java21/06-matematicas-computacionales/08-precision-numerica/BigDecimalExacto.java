@@ -8,7 +8,9 @@
 import java.math.BigDecimal;
 
 public class BigDecimalExacto {
+    // Ilustra una suma decimal exacta adecuada para cantidades monetarias.
     public static void main(String[] args) {
+        // Construir desde texto evita introducir una aproximación binaria previa.
         BigDecimal a = new BigDecimal("0.10");
         BigDecimal b = new BigDecimal("0.20");
         System.out.println(a.add(b).toPlainString());
