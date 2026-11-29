@@ -6,6 +6,7 @@
 // Ejecutar: java Implicacion
 
 public class Implicacion {
+    // Enumera las cuatro combinaciones para comprobar la equivalencia p implica q = no p o q.
     public static void main(String[] args) {
         boolean[] valores = {false, true};
         for (boolean p : valores) {

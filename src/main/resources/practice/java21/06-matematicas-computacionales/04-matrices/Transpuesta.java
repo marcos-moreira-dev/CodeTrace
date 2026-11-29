@@ -5,6 +5,7 @@
 // Ejecutar: java Transpuesta
 
 public class Transpuesta {
+    // Construye una matriz 3x2 a partir de una 2x3 intercambiando los índices de cada elemento.
     public static void main(String[] args) {
         int[][] a = {{1, 2, 3}, {4, 5, 6}};
         int[][] b = new int[a[0].length][a.length];

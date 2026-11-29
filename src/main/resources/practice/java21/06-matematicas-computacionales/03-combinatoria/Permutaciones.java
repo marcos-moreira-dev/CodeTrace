@@ -6,9 +6,11 @@
 // Ejecutar: java Permutaciones
 
 public class Permutaciones {
+    // Cuenta ordenamientos de cinco objetos distintos sin materializar ninguna permutación.
     public static void main(String[] args) {
         int n = 5;
         long total = 1;
+        // Al incorporar el objeto i, cada ordenamiento previo admite i posiciones nuevas.
         for (int i = 2; i <= n; i++) {
             total *= i;
         }

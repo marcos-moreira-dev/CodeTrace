@@ -5,6 +5,7 @@
 // Ejecutar: java NormaVector
 
 public class NormaVector {
+    // Mide la magnitud de un vector bidimensional: su distancia al origen.
     public static void main(String[] args) {
         double[] vector = {3, 4};
         double cuadrados = 0;
