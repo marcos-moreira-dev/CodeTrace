@@ -1,6 +1,8 @@
 ; CodeTrace | Referencia: NASM x86-64 / Linux ELF64 (WSL)
-; Comprobar: nasm -f elf64 ".\03-algoritmos/busqueda-binaria/busqueda_binaria.asm" -o app.o; ld app.o -o app
+; Compilar: nasm -f elf64 busqueda_binaria.asm -o app.o
+; Enlazar: ld app.o -o app
 ; Ejecutar: ./app
+; En Linux/WSL, desde la carpeta del ejercicio.
 
 ; Cliente de búsqueda binaria sobre una región contigua de memoria.
 ;
@@ -16,19 +18,23 @@ section .text
 _start:
     xor rdi, rdi           ; lo = 0
     mov rsi, cantidad      ; hi = 7
+; El intervalo [RDI, RSI) contiene todos los candidatos todavía posibles.
 ciclo:
+    ; Si los límites coinciden o se cruzan, la búsqueda ha agotado sus candidatos.
     cmp rdi, rsi
     jae no_encontrado
     mov r8, rsi
     sub r8, rdi
     shr r8, 1
     add r8, rdi           ; mid = lo + (hi-lo)/2
+    ; Accede al elemento central: cada entero de la tabla ocupa ocho bytes.
     mov rax, [datos + r8*8]
     cmp rax, 12
     je encontrado
     jb mayor
     mov rsi, r8           ; el objetivo es menor
     jmp ciclo
+; Descarta el centro y la mitad inferior; el objetivo solo puede estar más arriba.
 mayor:
     lea rdi, [r8 + 1]     ; el objetivo es mayor
     jmp ciclo
@@ -37,16 +43,9 @@ encontrado:
     jmp salir
 no_encontrado:
     mov edi, 1
+; Comunica el resultado al sistema operativo mediante el código de salida, sin imprimir texto.
 salir:
     mov eax, 60           ; sys_exit
     syscall
 
-; CodeTrace | EJEMPLO DE CONSOLA (practica)
-; 
-; Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
-;   wsl nasm -f elf64 03-algoritmos/busqueda-binaria/busqueda_binaria.asm -o /tmp/ct-ejemplo.o
-;   wsl ld /tmp/ct-ejemplo.o -o /tmp/ct-ejemplo
-;   wsl sh -c '/tmp/ct-ejemplo; printf "codigo-de-salida:%s\n" "$?"'
-; Salida esperada:
-;   codigo-de-salida:0
-; CodeTrace | FIN EJEMPLO DE CONSOLA
+; Salida esperada: sin texto; código de salida 0 (objetivo encontrado).

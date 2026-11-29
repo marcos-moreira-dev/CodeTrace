@@ -1,13 +1,15 @@
 #!/bin/sh
 # CodeTrace | Referencia: POSIX sh (WSL/Linux/Git Bash).
-# En una COPIA del paquete, desde PowerShell o shell indicado:
-# Comprobar sintaxis: sh -n '.\03-algoritmos\primos\primos.sh'
-# Ejecutar en WSL/Git Bash: sh '.\03-algoritmos\primos\primos.sh'
+# Ejecutar: sh primos.sh
+# Desde la carpeta del ejercicio, en Linux/WSL o Git Bash.
 
+# Demuestra la prueba de primalidad por división de un entero mayor que uno.
 numero=17
 divisor=2
 primo=1
+# Busca un divisor propio entre 2 y n-1; el peor caso requiere O(n) pruebas.
 while [ "$divisor" -lt "$numero" ]; do
+    # Un resto nulo demuestra que el número es compuesto y permite terminar antes.
     if [ $((numero % divisor)) -eq 0 ]; then
         primo=0
         break
@@ -16,10 +18,5 @@ while [ "$divisor" -lt "$numero" ]; do
 done
 printf 'Primo: %s\n' "$primo"
 
-# CodeTrace | EJEMPLO DE CONSOLA (practica)
-# 
-# Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
-#   wsl sh 03-algoritmos/primos/primos.sh
 # Salida esperada:
 #   Primo: 1
-# CodeTrace | FIN EJEMPLO DE CONSOLA
