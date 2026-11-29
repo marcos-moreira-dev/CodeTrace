@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.*;
 import java.util.concurrent.locks.*;
 
 public class MainProductorConsumidor {
+    // Ejecuta los participantes simultáneamente y recoge los fallos o resultados de todas las tareas.
     static void ejecutar(Runnable... tareas) throws Exception {
         try (ExecutorService pool = Executors.newFixedThreadPool(tareas.length)) {
             java.util.ArrayList<Future<?>> resultados = new java.util.ArrayList<>();
@@ -19,6 +20,7 @@ public class MainProductorConsumidor {
         }
     }
 
+    // Demuestra el intercambio de cuatro elementos por un buffer con capacidad de solo dos.
     public static void main(String[] args) throws Exception {
         BufferCircular buffer = new BufferCircular(2);
         ejecutar(new Productor(buffer), new Consumidor(buffer));

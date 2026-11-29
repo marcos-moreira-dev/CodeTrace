@@ -10,8 +10,10 @@ import java.util.concurrent.locks.*;
 
 public class FuncionNoSegura {
     static final int[] buffer = new int[1];
+    // Reutiliza un único buffer mutable y devuelve su referencia, por lo que una llamada posterior altera el resultado anterior.
     static int[] calcular(int n) { buffer[0] = n * n; return buffer; }
 
+    // Reproduce el problema de aliasing incluso con llamadas secuenciales.
     public static void main(String[] args) throws Exception {
         int[] primero = calcular(2);
         int[] segundo = calcular(5);
