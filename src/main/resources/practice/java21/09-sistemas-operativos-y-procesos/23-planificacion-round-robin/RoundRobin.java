@@ -7,9 +7,11 @@
 import java.util.ArrayDeque;
 
 public class RoundRobin {
+    // Reparte CPU por turnos acotados mediante una cola FIFO de procesos listos.
     public static void ejecutar(ProcesoSimulado[] p, int quantum) {
         if (quantum <= 0) throw new IllegalArgumentException("Quantum");
         int[] restante = new int[p.length];
+        // Conserva el orden en que los procesos recibirán su próximo turno.
         ArrayDeque<Integer> listos = new ArrayDeque<>();
         // Todos los procesos del ejemplo llegan en el instante cero.
         for (int i = 0; i < p.length; i++) {
@@ -20,9 +22,11 @@ public class RoundRobin {
         }
         while (!listos.isEmpty()) {
             int i = listos.removeFirst();
+            // Limita la ejecución al menor valor entre el quantum y el trabajo pendiente.
             int turno = Math.min(quantum, restante[i]);
             for (int t = 0; t < turno; t++) System.out.print(p[i].id());
             restante[i] -= turno;
+            // Un proceso incompleto vuelve al final de la cola; uno terminado sale de la planificación.
             if (restante[i] > 0) listos.addLast(i);
         }
         System.out.println();

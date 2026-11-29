@@ -7,6 +7,7 @@
 import java.io.*;
 
 public class Consumidor {
+    // Agrega todos los valores recibidos del filtro hasta que se cierra la tubería.
     public static void main(String[] args) throws Exception {
         BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in));
         int total = 0;

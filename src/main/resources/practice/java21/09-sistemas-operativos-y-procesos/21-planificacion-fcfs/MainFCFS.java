@@ -5,6 +5,7 @@
 // Ejecutar: java MainFCFS
 
 public class MainFCFS {
+    // Compara tiempos de espera y retorno para procesos que llegan en distintos instantes, incluido un intervalo ocioso.
     public static void main(String[] args) throws Exception {
         FCFS.ejecutar(new ProcesoSimulado[]{
             new ProcesoSimulado("A", 0, 4),

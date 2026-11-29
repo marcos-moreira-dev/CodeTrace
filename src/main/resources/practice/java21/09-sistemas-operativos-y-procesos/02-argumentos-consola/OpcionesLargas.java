@@ -5,6 +5,7 @@
 // Ejecutar: java OpcionesLargas --archivo=ventas.txt --resumen
 
 public class OpcionesLargas {
+    // Distingue opciones con valor y banderas booleanas dentro de la gramática de la aplicación.
     public static void main(String[] args) throws Exception {
         String archivo = "";
         boolean resumen = false;

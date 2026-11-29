@@ -5,6 +5,7 @@
 // Ejecutar: java ProcesoPadre
 
 public class ProcesoPadre {
+    // Consulta la relación padre-hijo que el sistema operativo expone, si está disponible.
     public static void main(String[] args) throws Exception {
         ProcessHandle actual = ProcessHandle.current();
         var padre = actual.parent();

@@ -5,6 +5,7 @@
 // Ejecutar: java MainRoundRobin
 
 public class MainRoundRobin {
+    // Muestra cómo un quantum de dos unidades reparte CPU entre tres procesos listos desde el inicio.
     public static void main(String[] args) throws Exception {
         RoundRobin.ejecutar(new ProcesoSimulado[]{
             new ProcesoSimulado("A", 0, 5),

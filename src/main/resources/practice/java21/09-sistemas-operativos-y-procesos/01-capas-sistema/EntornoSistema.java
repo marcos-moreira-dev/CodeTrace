@@ -5,6 +5,7 @@
 // Ejecutar: java EntornoSistema
 
 public class EntornoSistema {
+    // Consulta propiedades de la JVM que describen las capas de software y la arquitectura disponibles.
     public static void main(String[] args) throws Exception {
         System.out.println("SO identificado: " + !System.getProperty("os.name", "").isBlank());
         System.out.println("Arquitectura identificada: " + !System.getProperty("os.arch", "").isBlank());

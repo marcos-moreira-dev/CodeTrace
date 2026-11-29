@@ -5,6 +5,7 @@
 // Ejecutar: java Padre
 
 public class Hijo {
+    // Punto de entrada de la JVM independiente; su salida será consumida por el padre.
     public static void main(String[] args) throws Exception {
         System.out.println("Hola desde el hijo");
     }

@@ -7,6 +7,7 @@
 import java.util.concurrent.*;
 
 public class Temporizador {
+    // Programa una notificación diferida y recupera su resultado mediante un futuro con plazo.
     public static void main(String[] args) throws Exception {
         ScheduledExecutorService servicio = Executors.newSingleThreadScheduledExecutor();
         try {

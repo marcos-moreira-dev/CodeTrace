@@ -5,6 +5,7 @@
 // Ejecutar: java ProcesoActual
 
 public class ProcesoActual {
+    // Obtiene la identidad del proceso anfitrión de la JVM y comprueba que continúa activo.
     public static void main(String[] args) throws Exception {
         ProcessHandle proceso = ProcessHandle.current();
         System.out.println("PID valido: " + (proceso.pid() > 0));

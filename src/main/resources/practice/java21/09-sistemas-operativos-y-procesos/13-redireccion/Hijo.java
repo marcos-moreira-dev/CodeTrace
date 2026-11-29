@@ -7,6 +7,7 @@
 import java.io.*;
 
 public class Hijo {
+    // Consume datos por stdin y separa el resultado normal del diagnóstico emitido por stderr.
     public static void main(String[] args) throws Exception {
         BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in));
         int n = Integer.parseInt(entrada.readLine());

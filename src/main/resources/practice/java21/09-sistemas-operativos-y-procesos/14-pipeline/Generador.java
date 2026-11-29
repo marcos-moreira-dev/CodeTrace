@@ -5,6 +5,7 @@
 // Ejecutar: java MainPipeline
 
 public class Generador {
+    // Produce la secuencia inicial de registros textuales para alimentar la primera tubería.
     public static void main(String[] args) throws Exception {
         for (int n = 1; n <= 5; n++) System.out.println(n);
     }

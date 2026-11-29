@@ -5,6 +5,7 @@
 // Ejecutar: java Padre
 
 public class Hijo {
+    // Termina con un código explícito que el proceso padre puede consultar.
     public static void main(String[] args) throws Exception {
         System.exit(7);
     }

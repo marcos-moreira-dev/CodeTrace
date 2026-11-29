@@ -11,6 +11,7 @@ import java.util.concurrent.TimeUnit;
 
 public class Padre {
     // Usar el ejecutable de la JVM actual evita depender de PATH o de un shell.
+    // Configura cada instancia del programa hijo con sus argumentos propios.
     static ProcessBuilder comando(String clase, String... args) {
         String ejecutable = Path.of(System.getProperty("java.home"), "bin",
                 System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java").toString();
@@ -24,6 +25,7 @@ public class Padre {
         return new ProcessBuilder(comando);
     }
 
+    // Limita la espera de cada trabajador y termina el proceso si excede el plazo.
     static void esperar(Process proceso) throws Exception {
         if (!proceso.waitFor(8, TimeUnit.SECONDS)) {
             proceso.destroyForcibly();
@@ -32,17 +34,20 @@ public class Padre {
         }
     }
 
+    // Recoge el resultado de un hijo después de su finalización exitosa.
     static String salida(Process proceso) throws Exception {
         esperar(proceso); // Salidas de estos hijos son pequeñas y acotadas.
         if (proceso.exitValue() != 0) throw new IllegalStateException("Fallo del hijo");
         return new String(proceso.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
     }
 
+    // Inicia varios procesos antes de esperar sus resultados para permitir ejecución concurrente.
     public static void main(String[] args) throws Exception {
         Process[] hijos = new Process[3];
         try {
             for (int i = 0; i < hijos.length; i++)
                 hijos[i] = comando("Hijo", Integer.toString(i + 1)).start();
+            // La recolección en orden de lanzamiento no demuestra el orden en que terminaron los hijos.
             for (Process hijo : hijos) System.out.print(salida(hijo));
         } finally {
             for (Process hijo : hijos)

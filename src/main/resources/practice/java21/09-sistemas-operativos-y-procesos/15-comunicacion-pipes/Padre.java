@@ -11,6 +11,7 @@ import java.util.concurrent.TimeUnit;
 
 public class Padre {
     // Usar el ejecutable de la JVM actual evita depender de PATH o de un shell.
+    // Configura el proceso que actuará como receptor de solicitudes.
     static ProcessBuilder comando(String clase, String... args) {
         String ejecutable = Path.of(System.getProperty("java.home"), "bin",
                 System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java").toString();
@@ -24,6 +25,7 @@ public class Padre {
         return new ProcessBuilder(comando);
     }
 
+    // Acota la espera de terminación para que el intercambio no bloquee indefinidamente al padre.
     static void esperar(Process proceso) throws Exception {
         if (!proceso.waitFor(8, TimeUnit.SECONDS)) {
             proceso.destroyForcibly();
@@ -32,15 +34,18 @@ public class Padre {
         }
     }
 
+    // Recupera la respuesta acotada tras comprobar la terminación del hijo.
     static String salida(Process proceso) throws Exception {
         esperar(proceso); // Salidas de estos hijos son pequeñas y acotadas.
         if (proceso.exitValue() != 0) throw new IllegalStateException("Fallo del hijo");
         return new String(proceso.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
     }
 
+    // Realiza una comunicación bidireccional mediante los flujos estándar del proceso hijo.
     public static void main(String[] args) throws Exception {
         Process hijo = comando("Hijo").start();
         try {
+            // El flujo de salida visto desde el padre alimenta stdin del hijo; cerrarlo comunica fin de entrada.
             try (var entradaHijo = hijo.getOutputStream()) {
                 entradaHijo.write("5\n".getBytes(StandardCharsets.UTF_8));
             }
