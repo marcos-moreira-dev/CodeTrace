@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar (PowerShell): New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: java -cp "$env:TEMP\ct-java21" codetrace.practica.grafoscaminos.MainCasosLimite
+// Compilar: javac --release 21 -encoding UTF-8 -d . GrafoPesado.java CaminosMinimos.java MainCaminosMinimos.java MainCasosLimite.java
+// Ejecutar: java -cp . codetrace.practica.grafoscaminos.MainCasosLimite
 
 package codetrace.practica.grafoscaminos;
 
@@ -20,6 +20,7 @@ import java.util.List;
  * permanecen positivas infinitas y la ruta es una lista vacía.
  */
 public final class MainCasosLimite {
+    // Verifica la representación de un destino inaccesible y el rechazo de ciclos de costo negativo.
     public static void main(String[] args) {
         GrafoPesado aislado = new GrafoPesado(3);
         aislado.conectar(0, 1, 2);
@@ -56,17 +57,3 @@ public final class MainCasosLimite {
  * Verificación: el cliente termina sin excepciones inesperadas.
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.grafoscaminos.MainCasosLimite
- * Salida esperada:
- *   Destino inaccesible: infinito y sin ruta
- *   Bellman-Ford detectó ciclo negativo
- *   Floyd-Warshall detectó ciclo negativo
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */

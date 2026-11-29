@@ -1,14 +1,16 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: ejecutar desde el cliente que utiliza este componente
+// Compilar: javac --release 21 -encoding UTF-8 -d . Euclides.java
+// Sin punto de entrada: solo compilar y reutilizar desde un cliente.
 // Sin main: es una clase o interfaz para compilar y reutilizar.
 
 public final class Euclides {
     private Euclides() {}
 
+    // Calcula el máximo común divisor de dos enteros no negativos mediante la identidad de Euclides.
     public static int mcd(int a, int b) {
         if (a < 0 || b < 0) throw new IllegalArgumentException("Usa enteros no negativos");
         while (b != 0) {
+            // Sustituir (a,b) por (b,a mod b) conserva sus divisores comunes y reduce el segundo operando.
             int resto = a % b;
             a = b;
             b = resto;
@@ -17,15 +19,5 @@ public final class Euclides {
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- * Nota: archivo reutilizable sin entrada; el comando solo verifica la compilación o sintaxis.
- * Salida esperada:
- *   (sin salida de consola; la comprobación termina correctamente)
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   (sin salida de consola; la comprobación termina correctamente)

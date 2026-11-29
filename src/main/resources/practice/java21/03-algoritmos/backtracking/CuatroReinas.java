@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar desde copia del paquete (PowerShell): New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: java -cp "$env:TEMP\ct-java21" codetrace.practica.reinas.CuatroReinas
+// Compilar: javac --release 21 -encoding UTF-8 -d . CuatroReinas.java
+// Ejecutar: java -cp . codetrace.practica.reinas.CuatroReinas
 
 package codetrace.practica.reinas;
 
@@ -21,7 +21,9 @@ import java.util.List;
 public final class CuatroReinas {
     private CuatroReinas() {}
 
+    // Explora las columnas posibles de la siguiente fila manteniendo libres de ataques las reinas anteriores.
     private static void resolver(int fila, int[] columnas, List<List<Integer>> soluciones) {
+        // Completar todas las filas produce una solución; se copia el estado antes de reutilizar el arreglo.
         if (fila == columnas.length) {
             List<Integer> solucion = new ArrayList<>();
             for (int columna : columnas) solucion.add(columna);
@@ -31,6 +33,7 @@ public final class CuatroReinas {
         for (int candidata = 0; candidata < columnas.length; candidata++) {
             boolean valida = true;
             for (int f = 0; f < fila; f++) {
+                // Poda candidatos que comparten columna o diagonal con alguna reina ya colocada.
                 if (columnas[f] == candidata
                     || Math.abs(columnas[f] - candidata) == fila - f) {
                     valida = false;
@@ -39,11 +42,13 @@ public final class CuatroReinas {
             }
             if (valida) {
                 columnas[fila] = candidata;
+                // Avanza una fila; al retornar, la siguiente candidata sobrescribe la elección de esta fila.
                 resolver(fila + 1, columnas, soluciones);
             }
         }
     }
 
+    // Inicializa una búsqueda acotada y devuelve todas las configuraciones válidas.
     public static List<List<Integer>> soluciones(int n) {
         if (n < 1 || n > 12) throw new IllegalArgumentException("n entre 1 y 12");
         List<List<Integer>> resultado = new ArrayList<>();
@@ -51,20 +56,11 @@ public final class CuatroReinas {
         return resultado;
     }
 
+    // Muestra las dos soluciones del tablero de cuatro reinas.
     public static void main(String[] args) {
         System.out.println("4 reinas: " + soluciones(4));
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.reinas.CuatroReinas
- * Salida esperada:
- *   4 reinas: [[1, 3, 0, 2], [2, 0, 3, 1]]
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   4 reinas: [[1, 3, 0, 2], [2, 0, 3, 1]]
