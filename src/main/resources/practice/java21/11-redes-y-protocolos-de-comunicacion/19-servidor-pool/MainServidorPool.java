@@ -7,6 +7,7 @@
 import java.util.concurrent.*;
 
 public class MainServidorPool {
+    // Genera tres solicitudes concurrentes para un servidor con dos trabajadores preiniciados.
     public static void main(String[] args) throws Exception {
         ExecutorService tareas = Executors.newFixedThreadPool(4);
         try (Servidor servidor = new Servidor()) {

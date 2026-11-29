@@ -5,6 +5,7 @@
 // Ejecutar: java MainDatagrama
 
 public class MainDatagrama {
+    // Prueba el envío y recepción de un datagrama UDP sin establecer una conexión TCP.
     public static void main(String[] args) throws Exception {
         try (Receptor receptor = new Receptor()) {
             Emisor.enviar(receptor.puerto(), "Hola UDP");

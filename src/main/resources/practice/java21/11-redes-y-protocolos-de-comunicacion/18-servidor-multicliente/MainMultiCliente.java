@@ -7,6 +7,7 @@
 import java.util.concurrent.*;
 
 public class MainMultiCliente {
+    // Lanza el servidor y tres clientes concurrentes; espera resultados en orden de envío, no de llegada.
     public static void main(String[] args) throws Exception {
         ExecutorService tareas = Executors.newFixedThreadPool(4);
         try (Servidor servidor = new Servidor()) {

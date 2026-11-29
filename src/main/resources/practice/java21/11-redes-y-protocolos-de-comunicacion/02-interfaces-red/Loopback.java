@@ -7,6 +7,7 @@
 import java.net.*;
 
 public class Loopback {
+    // Comprueba el direccionamiento del propio equipo sin contactar otros hosts.
     public static void main(String[] args) throws Exception {
         InetAddress local = InetAddress.getLoopbackAddress();
         System.out.println("Es local: " + local.isLoopbackAddress());

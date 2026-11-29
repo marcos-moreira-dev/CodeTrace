@@ -15,12 +15,15 @@ public class Servidor implements AutoCloseable {
     private static final int MAX_CLIENTES = 3;
     private final ServerSocket escucha = new ServerSocket(0, MAX_CLIENTES, InetAddress.getLoopbackAddress());
     
+    // Limita la espera de nuevas conexiones al socket de escucha.
     public Servidor() throws IOException {
         escucha.setSoTimeout(4000);
         
     }
+    // Expone el puerto asignado al servidor local.
     public int puerto() { return escucha.getLocalPort(); }
 
+    // Atiende una petición usando los flujos privados de su conexión y libera el socket al terminar.
     private static void responder(Socket socket) throws IOException {
         try (socket) {
             socket.setSoTimeout(3000);
@@ -31,6 +34,7 @@ public class Servidor implements AutoCloseable {
         }
     }
 
+    // Asigna un hilo de plataforma a cada conexión aceptada, con un límite de clientes en esta práctica.
     public void atender() throws Exception {
         List<Future<?>> tareas = new ArrayList<>();
         List<Thread> hilos = new ArrayList<>();
@@ -39,6 +43,7 @@ public class Servidor implements AutoCloseable {
             for (int i = 0; i < MAX_CLIENTES; i++) {
                 Socket socket = escucha.accept();
                 try {
+                    // Conserva el resultado de la atención para detectar fallos del trabajador desde el hilo coordinador.
                     FutureTask<Void> tarea = new FutureTask<>(() -> { responder(socket); return null; });
                     Thread hilo = new Thread(tarea, "cliente-" + i);
                     hilos.add(hilo);
@@ -57,6 +62,7 @@ public class Servidor implements AutoCloseable {
             }
         }
     }
+    // Cierra el socket de escucha para liberar el extremo servidor.
     public void close() throws IOException {
         
         escucha.close();

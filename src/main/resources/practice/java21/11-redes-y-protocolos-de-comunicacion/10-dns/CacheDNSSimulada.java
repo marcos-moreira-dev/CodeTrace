@@ -5,6 +5,7 @@
 // Ejecutar: java CacheDNSSimulada
 
 public class CacheDNSSimulada {
+    // Simula la reutilización de una respuesta DNS antes de su vencimiento y su invalidación al alcanzar el TTL.
     public static void main(String[] args) throws Exception {
         int recibido = 10, ttl = 5;
         for (int reloj : new int[]{10, 14, 15}) {

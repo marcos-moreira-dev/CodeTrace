@@ -7,6 +7,7 @@
 import java.net.*;
 
 public class IPv6Bytes {
+    // Inspecciona la representación binaria de 128 bits de una IPv6 de documentación, aunque el texto use compresión.
     public static void main(String[] args) throws Exception {
         byte[] datos = InetAddress.getByName("2001:db8::1").getAddress();
         System.out.println("Bits: " + datos.length * 8);

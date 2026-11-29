@@ -5,6 +5,7 @@
 // Ejecutar: java MainClienteServidor
 
 public class Servidor {
+    // Implementa el servicio ofrecido al cliente y determina la respuesta según el producto solicitado.
     public String consultar(String producto) {
         if (producto.equals("pan")) return "Disponible";
         return "No encontrado";

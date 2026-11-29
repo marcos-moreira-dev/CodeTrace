@@ -7,6 +7,7 @@
 import java.net.*;
 
 public class InterfacesLocales {
+    // Relaciona la dirección loopback con una interfaz local que el sistema puede exponer.
     public static void main(String[] args) throws Exception {
         InetAddress local = InetAddress.getLoopbackAddress();
         NetworkInterface interfaz = NetworkInterface.getByInetAddress(local);

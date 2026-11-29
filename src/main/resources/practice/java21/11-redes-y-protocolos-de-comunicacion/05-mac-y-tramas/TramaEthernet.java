@@ -7,10 +7,12 @@
 import java.nio.ByteBuffer;
 
 public class TramaEthernet {
+    // Construye el modelo de una cabecera Ethernet II y tres bytes de carga.
     public static void main(String[] args) throws Exception {
         ByteBuffer trama = ByteBuffer.allocate(17);
         trama.put(new byte[]{2,0,0,0,0,2});
         trama.put(new byte[]{2,0,0,0,0,1});
+        // El EtherType 0x0800 identifica IPv4 como protocolo de capa superior; no valida que la carga sea un paquete IPv4.
         trama.putShort((short) 0x0800);
         trama.put(new byte[]{1,2,3});
         System.out.println("Cabecera: 14");

@@ -5,6 +5,7 @@
 // Ejecutar: java MainStopAndWait
 
 public class MainStopAndWait {
+    // Comprueba que retransmitir tras perder un ACK no duplica la entrega lógica.
     public static void main(String[] args) throws Exception {
         CanalSimulado canal = new CanalSimulado();
         System.out.println("Intentos: " + StopAndWait.enviar(canal, 0));

@@ -7,6 +7,7 @@
 import java.net.*;
 
 public class PuertoLocal {
+    // Solicita al sistema operativo un puerto local disponible para escuchar conexiones exclusivamente en loopback.
     public static void main(String[] args) throws Exception {
         try (ServerSocket servidor = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             System.out.println("Asignado: " + (servidor.getLocalPort() > 0));

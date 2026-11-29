@@ -10,6 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.concurrent.*;
 
 public class Cliente {
+    // Realiza un intercambio bloqueante cuyo extremo servidor será atendido por un hilo virtual.
     public static String solicitar(int puerto, String mensaje) throws IOException {
         try (Socket socket = new Socket()) {
             socket.connect(new InetSocketAddress(InetAddress.getLoopbackAddress(), puerto), 3000);

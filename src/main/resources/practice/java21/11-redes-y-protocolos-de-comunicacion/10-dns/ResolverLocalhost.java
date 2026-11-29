@@ -7,6 +7,7 @@
 import java.net.*;
 
 public class ResolverLocalhost {
+    // Usa el mecanismo de resolución configurado para obtener una dirección IP asociada a localhost.
     public static void main(String[] args) throws Exception {
         InetAddress direccion = InetAddress.getByName("localhost");
         System.out.println("Resuelto: " + (direccion.getAddress().length == 4 || direccion.getAddress().length == 16));

@@ -7,6 +7,7 @@
 import java.util.concurrent.*;
 
 public class MainEcho {
+    // Coordina cliente y servidor concurrentes y espera que ambos completen el intercambio local.
     public static void main(String[] args) throws Exception {
         ExecutorService pool = Executors.newSingleThreadExecutor();
         try (Servidor servidor = new Servidor()) {

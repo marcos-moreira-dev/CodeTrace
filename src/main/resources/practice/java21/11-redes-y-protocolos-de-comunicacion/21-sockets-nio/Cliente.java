@@ -10,6 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.concurrent.*;
 
 public class Cliente {
+    // Envía cuatro bytes en dos escrituras y comprueba que el servidor devuelve el registro completo.
     public static String solicitar(int puerto) throws IOException {
         try (Socket socket = new Socket()) {
             socket.connect(new InetSocketAddress(InetAddress.getLoopbackAddress(), puerto), 3000);

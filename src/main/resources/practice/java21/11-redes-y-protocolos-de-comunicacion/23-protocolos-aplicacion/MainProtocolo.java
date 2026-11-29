@@ -5,6 +5,7 @@
 // Ejecutar: java MainProtocolo
 
 public class MainProtocolo {
+    // Contrasta peticiones válidas, un producto inexistente y una orden ajena a la gramática.
     public static void main(String[] args) throws Exception {
         ProtocoloTexto protocolo = new ProtocoloTexto();
         for (String mensaje : new String[]{"CONSULTAR pan", "CONSULTAR leche", "OTRO pan"})

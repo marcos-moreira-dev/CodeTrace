@@ -11,8 +11,11 @@ import java.util.concurrent.*;
 
 public class Servidor implements AutoCloseable {
     private final ServerSocket escucha = new ServerSocket(0, 4, InetAddress.getLoopbackAddress());
+    // Acota la espera de una conexión entrante en el socket de escucha.
     public Servidor() throws IOException { escucha.setSoTimeout(3000); }
+    // Comunica el puerto efímero asignado para que el cliente pueda conectarse.
     public int puerto() { return escucha.getLocalPort(); }
+    // Acepta una conexión y devuelve los bytes de la petición acotada por EOF o el límite del ejemplo.
     public void atender() throws IOException {
         try (Socket cliente = escucha.accept()) {
             cliente.setSoTimeout(3000);
@@ -20,6 +23,7 @@ public class Servidor implements AutoCloseable {
             cliente.getOutputStream().write(datos);
         }
     }
+    // Libera el socket de escucha al finalizar el servicio.
     public void close() throws IOException { escucha.close(); }
 }
 

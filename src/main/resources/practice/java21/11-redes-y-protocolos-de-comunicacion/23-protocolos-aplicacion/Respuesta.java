@@ -4,7 +4,9 @@
 // Compilar: javac --release 21 -encoding UTF-8 Solicitud.java Respuesta.java ProtocoloTexto.java MainProtocolo.java
 // Ejecutar: java MainProtocolo
 
+// Representa el resultado lógico del protocolo mediante un código y un mensaje.
 public record Respuesta(int codigo, String mensaje) {
+    // Serializa el resultado al formato textual acordado por ambos participantes.
     public String codificar() { return codigo + " " + mensaje; }
 }
 

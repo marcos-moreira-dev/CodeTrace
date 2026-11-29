@@ -7,6 +7,7 @@
 import java.util.concurrent.*;
 
 public class MainTimeout {
+    // Coordina la prueba del timeout y cierra explícitamente el servidor para liberar su espera.
     public static void main(String[] args) throws Exception {
         ExecutorService pool = Executors.newSingleThreadExecutor();
         try (ServidorLento servidor = new ServidorLento()) {
