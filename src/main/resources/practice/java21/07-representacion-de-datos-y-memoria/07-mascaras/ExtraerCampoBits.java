@@ -6,6 +6,7 @@
 // Ejecutar: java ExtraerCampoBits
 
 public class ExtraerCampoBits {
+    // Recupera un campo de tres bits situado a partir de la posición dos de una palabra.
     public static void main(String[] args) {
         int dato = 0b11010110;
         int campo = (dato >>> 2) & 0b111;

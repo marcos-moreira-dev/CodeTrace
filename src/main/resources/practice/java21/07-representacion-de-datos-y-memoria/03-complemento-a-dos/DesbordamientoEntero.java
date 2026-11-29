@@ -6,8 +6,10 @@
 // Ejecutar: java DesbordamientoEntero
 
 public class DesbordamientoEntero {
+    // Contrasta el desbordamiento modular de int con una suma que verifica el rango representable.
     public static void main(String[] args) {
         int maximo = Integer.MAX_VALUE;
+        // El resultado conserva los 32 bits inferiores y se interpreta como el mínimo entero con signo.
         System.out.println(maximo + 1);
         try {
             Math.addExact(maximo, 1);

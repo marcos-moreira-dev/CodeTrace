@@ -6,11 +6,13 @@
 // Ejecutar: java VidaReferencias
 
 public class VidaReferencias {
+// Devuelve una referencia al arreglo, permitiendo que el objeto siga accesible después del retorno.
 static int[] crear() {
         int[] local = {12};
         return local;
     }
 
+    // Conserva la referencia recibida y después la elimina, sin exigir que el recolector actúe inmediatamente.
     public static void main(String[] args) {
         int[] datos = crear();
         System.out.println(datos[0]);

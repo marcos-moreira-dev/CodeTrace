@@ -6,6 +6,7 @@
 // Ejecutar: java MainAsignacion
 
 public class MainAsignacion {
+    // Compara tres políticas de asignación sobre los mismos bloques sin modificar su estado.
     public static void main(String[] args) {
         Bloque[] libres = {new Bloque(0, 3), new Bloque(3, 2), new Bloque(6, 5)};
         System.out.println("First Fit: " + FirstFit.elegir(libres, 2));

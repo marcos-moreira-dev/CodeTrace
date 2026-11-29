@@ -6,10 +6,13 @@
 // Ejecutar: java ReservaLiberacionSimulada
 
 public class ReservaLiberacionSimulada {
+    // Modela la reserva y liberación de una región mediante un mapa de ocupación.
     public static void main(String[] args) {
         int[] memoria = new int[6];
+        // Marca tres unidades contiguas como ocupadas por el mismo identificador.
         for (int i = 1; i < 4; i++) memoria[i] = 1;
         System.out.println(java.util.Arrays.toString(memoria));
+        // Libera todas las unidades asociadas a ese identificador, restaurando su estado libre.
         for (int i = 0; i < memoria.length; i++) {
             if (memoria[i] == 1) memoria[i] = 0;
         }

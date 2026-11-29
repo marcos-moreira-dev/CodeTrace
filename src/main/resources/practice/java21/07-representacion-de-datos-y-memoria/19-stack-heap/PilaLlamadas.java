@@ -6,13 +6,16 @@
 // Ejecutar: java PilaLlamadas
 
 public class PilaLlamadas {
+// Ilustra el apilamiento de marcos de llamada y su retirada al retornar.
 static void bajar(int n) {
         if (n == 0) return;
         System.out.println("entra " + n);
+        // La llamada recursiva suspende este marco hasta que termina el siguiente.
         bajar(n - 1);
         System.out.println("sale " + n);
     }
 
+    // Permite observar el orden LIFO de los retornos a partir de tres llamadas anidadas.
     public static void main(String[] args) {
         bajar(3);
     }

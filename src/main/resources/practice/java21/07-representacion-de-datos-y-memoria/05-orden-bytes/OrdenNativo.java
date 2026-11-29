@@ -8,6 +8,7 @@
 import java.nio.ByteOrder;
 
 public class OrdenNativo {
+    // Consulta el orden de bytes de la plataforma, una propiedad útil para interoperar con memoria nativa.
     public static void main(String[] args) {
         System.out.println(ByteOrder.nativeOrder());
     }

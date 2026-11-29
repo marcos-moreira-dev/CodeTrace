@@ -6,6 +6,7 @@
 // Ejecutar: java Desplazamientos
 
 public class Desplazamientos {
+    // Compara el desplazamiento aritmético de un entero negativo con el desplazamiento lógico y el avance a izquierda.
     public static void main(String[] args) {
         int n = -8;
         System.out.println(n >> 1);

@@ -6,6 +6,7 @@
 // Ejecutar: java ConversionBases
 
 public class ConversionBases {
+    // Contrasta tres representaciones de un mismo valor numérico y recupera el entero desde su escritura binaria.
     public static void main(String[] args) {
         int n = 42;
         System.out.println(Integer.toBinaryString(n));

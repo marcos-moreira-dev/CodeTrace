@@ -6,9 +6,11 @@
 // Ejecutar: java AliasReferencias
 
 public class AliasReferencias {
+    // Demuestra aliasing: dos variables contienen referencias al mismo objeto mutable.
     public static void main(String[] args) {
         int[] a = {4};
         int[] b = a;
+        // El cambio es visible desde a porque no se creó un segundo arreglo.
         b[0] = 8;
         System.out.println(a[0]);
         System.out.println(a == b);

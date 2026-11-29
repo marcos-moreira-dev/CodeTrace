@@ -8,6 +8,7 @@
 import java.util.HexFormat;
 
 public class MainRegistroBinario {
+    // Comprueba que serializar y deserializar recupera los campos definidos por el formato binario.
     public static void main(String[] args) {
         RegistroBinario registro = new RegistroBinario(42, (short) 7);
         byte[] bytes = registro.codificar();

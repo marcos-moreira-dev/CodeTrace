@@ -6,6 +6,7 @@
 // Ejecutar: java AsciiUnicode
 
 public class AsciiUnicode {
+    // Compara un carácter del repertorio ASCII con otro que requiere un punto de código fuera de ASCII.
     public static void main(String[] args) {
         char a = 'A';
         char enye = 'ñ';

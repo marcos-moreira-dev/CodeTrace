@@ -6,9 +6,11 @@
 // Ejecutar: java Coalescencia
 
 public class Coalescencia {
+    // Modela la unión de dos intervalos libres consecutivos para obtener una región contigua mayor.
     public static void main(String[] args) {
         int inicioA = 2, tamanoA = 3;
         int inicioB = 5, tamanoB = 4;
+        // La igualdad comprueba adyacencia exacta: los bloques no se solapan ni dejan hueco.
         if (inicioA + tamanoA == inicioB) {
             System.out.println(inicioA + " " + (tamanoA + tamanoB));
         }
