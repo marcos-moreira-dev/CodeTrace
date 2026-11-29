@@ -8,7 +8,9 @@ import java.util.concurrent.ArrayBlockingQueue;
 
 public class Consumidor implements Runnable {
     private final ArrayBlockingQueue<Integer> buffer;
+    // Conecta el consumidor con la cola compartida.
     public Consumidor(ArrayBlockingQueue<Integer> buffer) { this.buffer = buffer; }
+    // Consume elementos en orden de llegada, esperando cuando la cola está vacía y terminando al recibir el centinela.
     public void run() {
         try {
             int dato, suma = 0;

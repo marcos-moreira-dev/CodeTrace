@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.*;
 import java.util.concurrent.locks.*;
 
 public class MainPrioridadLectores {
+    // Inicia los participantes concurrentemente y comprueba que todos finalicen.
     static void ejecutar(Runnable... tareas) throws Exception {
         try (ExecutorService pool = Executors.newFixedThreadPool(tareas.length)) {
             java.util.ArrayList<Future<?>> resultados = new java.util.ArrayList<>();
@@ -19,6 +20,7 @@ public class MainPrioridadLectores {
         }
     }
 
+    // Mezcla lectores y escritores y verifica el valor final, sin exigir un orden particular de lectura.
     public static void main(String[] args) throws Exception {
         RecursoCompartido recurso = new RecursoCompartido();
         ejecutar(new Lector(recurso), new Escritor(recurso), new Lector(recurso), new Escritor(recurso));

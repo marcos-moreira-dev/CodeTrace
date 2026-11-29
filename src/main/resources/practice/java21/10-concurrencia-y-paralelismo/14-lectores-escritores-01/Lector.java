@@ -6,7 +6,9 @@
 
 public class Lector implements Runnable {
     private final RecursoCompartido recurso;
+    // Asocia la tarea de lectura con el mismo recurso de los escritores.
     public Lector(RecursoCompartido recurso) { this.recurso = recurso; }
+    // Realiza una lectura bajo la política de acceso compartido.
     public void run() {
         recurso.leer();
     }

@@ -6,7 +6,9 @@
 
 public class Lector implements Runnable {
     private final RecursoCompartido recurso;
+    // Asocia la tarea de lectura al recurso coordinado.
     public Lector(RecursoCompartido recurso) { this.recurso = recurso; }
+    // Solicita acceso de lectura que puede esperar mientras exista un grupo de escritores pendiente.
     public void run() {
         recurso.leer();
     }

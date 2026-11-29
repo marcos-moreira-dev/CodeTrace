@@ -8,7 +8,9 @@ import java.util.concurrent.ArrayBlockingQueue;
 
 public class Productor implements Runnable {
     private final ArrayBlockingQueue<Integer> buffer;
+    // Vincula el productor a la cola que transportará los datos.
     public Productor(ArrayBlockingQueue<Integer> buffer) { this.buffer = buffer; }
+    // Publica valores con put, que espera si se agota la capacidad, y termina con un centinela.
     public void run() {
         try {
             for (int n = 1; n <= 4; n++) buffer.put(n);

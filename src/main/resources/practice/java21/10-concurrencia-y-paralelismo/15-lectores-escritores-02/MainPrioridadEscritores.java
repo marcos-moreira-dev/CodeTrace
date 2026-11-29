@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.*;
 import java.util.concurrent.locks.*;
 
 public class MainPrioridadEscritores {
+    // Coordina el grupo de tareas y recoge su terminación o sus errores.
     static void ejecutar(Runnable... tareas) throws Exception {
         try (ExecutorService pool = Executors.newFixedThreadPool(tareas.length)) {
             java.util.ArrayList<Future<?>> resultados = new java.util.ArrayList<>();
@@ -19,6 +20,7 @@ public class MainPrioridadEscritores {
         }
     }
 
+    // Comprueba la actualización final bajo la política de prioridad de escritores sin asumir el orden de ejecución.
     public static void main(String[] args) throws Exception {
         RecursoCompartido recurso = new RecursoCompartido();
         ejecutar(new Lector(recurso), new Escritor(recurso), new Lector(recurso), new Escritor(recurso));

@@ -7,7 +7,9 @@
 public class Filosofo implements Runnable {
     private final Mesa mesa;
     private final int id;
+    // Identifica un participante y la mesa donde comparte sus dos recursos vecinos.
     public Filosofo(Mesa mesa, int id) { this.mesa = mesa; this.id = id; }
+    // Solicita ambos tenedores para comer una vez y propaga la cancelación si se interrumpe la espera.
     public void run() {
         try { mesa.comer(id); }
         catch (InterruptedException e) {
