@@ -7,14 +7,18 @@
 public class TokenBucket {
     private final int capacidad, tasa;
     private int tokens, ultimo;
+    // Configura la capacidad de ráfaga y la tasa de reposición de permisos de envío.
     public TokenBucket(int capacidad, int tasa) {
         if (capacidad <= 0 || tasa <= 0) throw new IllegalArgumentException();
         this.capacidad = capacidad; this.tasa = tasa; tokens = capacidad;
     }
+    // Decide si puede enviarse una unidad de tráfico en el instante simulado.
     public boolean permitir(int instante) {
         if (instante < ultimo) throw new IllegalArgumentException("Reloj");
+        // Repone permisos según el tiempo transcurrido, sin superar la capacidad del depósito.
         tokens = (int) Math.min(capacidad, tokens + (long) (instante - ultimo) * tasa);
         ultimo = instante;
+        // Sin permisos disponibles se rechaza el envío; cada admisión consume un token.
         if (tokens == 0) return false;
         tokens--;
         return true;

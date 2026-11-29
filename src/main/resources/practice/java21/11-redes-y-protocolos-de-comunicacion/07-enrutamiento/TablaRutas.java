@@ -6,10 +6,13 @@
 
 public class TablaRutas {
     private final Ruta[] rutas;
+    // Copia las rutas del escenario para evitar depender del arreglo mutable del cliente.
     public TablaRutas(Ruta... rutas) { this.rutas = rutas.clone(); }
+    // Selecciona la ruta que coincide con el destino y posee el prefijo más específico.
     public Ruta elegir(int destino) {
         Ruta mejor = null;
         for (Ruta r : rutas)
+            // Un prefijo más largo describe una red más específica; la ruta por defecto solo prevalece si no hay otra mejor.
             if (r.coincide(destino) && (mejor == null || r.prefijo() > mejor.prefijo()))
                 mejor = r;
         return mejor;
