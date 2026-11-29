@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.*;
 import java.util.concurrent.locks.*;
 
 public class OrdenGlobalLocks {
+    // Coordina las operaciones concurrentes y verifica su finalización dentro de un plazo.
     static void ejecutar(Runnable... tareas) throws Exception {
         ExecutorService pool = Executors.newFixedThreadPool(tareas.length);
         try {
@@ -21,7 +22,9 @@ public class OrdenGlobalLocks {
                 throw new IllegalStateException("Tareas no terminadas");
         }
     }
+    // Adquiere dos recursos respetando el mismo orden global, con independencia del orden solicitado por el cliente.
     static void usar(ReentrantLock[] locks, int a, int b, AtomicInteger hechos) {
+        // Ordena los identificadores para romper la condición de espera circular.
         int primero = Math.min(a, b), segundo = Math.max(a, b);
         locks[primero].lock();
         try {
@@ -31,6 +34,7 @@ public class OrdenGlobalLocks {
         } finally { locks[primero].unlock(); }
     }
 
+    // Lanza dos operaciones con órdenes lógicos opuestos y comprueba que ambas completan el trabajo.
     public static void main(String[] args) throws Exception {
         ReentrantLock[] locks = {new ReentrantLock(), new ReentrantLock()};
         AtomicInteger hechos = new AtomicInteger();

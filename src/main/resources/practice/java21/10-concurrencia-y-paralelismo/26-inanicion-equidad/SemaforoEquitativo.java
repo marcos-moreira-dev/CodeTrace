@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.*;
 import java.util.concurrent.locks.*;
 
 public class SemaforoEquitativo {
+    // Lanza las tareas que compiten por el permiso y espera su finalización.
     static void ejecutar(Runnable... tareas) throws Exception {
         ExecutorService pool = Executors.newFixedThreadPool(tareas.length);
         try {
@@ -22,7 +23,9 @@ public class SemaforoEquitativo {
         }
     }
 
+    // Configura equidad en las adquisiciones bloqueantes y verifica que los tres participantes completen su trabajo.
     public static void main(String[] args) throws Exception {
+        // Un solo permiso limita el acceso concurrente y fair solicita una política de espera ordenada.
         Semaphore permiso = new Semaphore(1, true);
         AtomicInteger hechos = new AtomicInteger();
         Runnable tarea = () -> {
