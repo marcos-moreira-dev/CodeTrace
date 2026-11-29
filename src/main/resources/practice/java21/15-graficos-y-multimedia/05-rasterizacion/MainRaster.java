@@ -5,6 +5,7 @@
 // Ejecutar: java MainRaster
 
 public class MainRaster {
+    // Comprueba los puntos generados para un segmento oblicuo y uno vertical descendente.
     public static void main(String[] args) throws Exception {
         System.out.println(LineaBresenham.puntos(0, 0, 4, 2));
         System.out.println(LineaBresenham.puntos(2, 2, 2, 0));

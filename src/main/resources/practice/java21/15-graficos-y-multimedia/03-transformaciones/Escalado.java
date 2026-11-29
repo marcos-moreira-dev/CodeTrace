@@ -5,7 +5,9 @@
 // Ejecutar: java Escalado
 
 public class Escalado {
+    // Aplica una transformación lineal que duplica x y triplica y respecto al origen.
     public static void main(String[] args) throws Exception {
+        // La diagonal contiene los factores de escala independientes de cada eje.
         int[][] matriz = {{2,0}, {0,3}};
         int[] punto = {4, 2};
         int[] resultado = new int[2];

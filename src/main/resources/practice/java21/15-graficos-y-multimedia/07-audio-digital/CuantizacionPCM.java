@@ -5,11 +5,14 @@
 // Ejecutar: java CuantizacionPCM
 
 public class CuantizacionPCM {
+    // Convierte una amplitud real normalizada en un nivel entero representable por PCM de 16 bits.
     static short cuantizar(double amplitud) {
+        // Satura amplitudes fuera del rango para evitar desbordamiento al cuantizar.
         double limitada = Math.max(-1, Math.min(1, amplitud));
         return (short) Math.round(limitada * 32767);
     }
 
+    // Muestra niveles positivos, negativos, cero y saturación de la señal.
     public static void main(String[] args) throws Exception {
         for (double amplitud : new double[]{-1, -0.5, 0, 0.5, 1, 1.2})
             System.out.println(cuantizar(amplitud));
