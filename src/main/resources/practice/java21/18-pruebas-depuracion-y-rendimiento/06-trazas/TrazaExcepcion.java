@@ -5,9 +5,12 @@
 // Ejecutar: java TrazaExcepcion
 
 public class TrazaExcepcion {
+    // Genera el fallo en el punto de origen de la cadena de llamadas.
     static void validar() { throw new IllegalStateException("Stock"); }
+    // Añade un marco llamador para observar cómo se propaga la excepción.
     static void procesar() { validar(); }
 
+    // Inspecciona la traza capturada y muestra la secuencia de métodos propios que condujo al error.
     public static void main(String[] args) throws Exception {
         try { procesar(); }
         catch (IllegalStateException e) {

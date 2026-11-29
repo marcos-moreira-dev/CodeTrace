@@ -7,6 +7,7 @@
 import java.util.OptionalInt;
 
 public class PruebaCasosLimite {
+    // Busca el máximo sin confundir la ausencia de elementos con un entero válido.
     static OptionalInt maximo(int[] datos) {
         if (datos == null) throw new IllegalArgumentException("Datos");
         if (datos.length == 0) return OptionalInt.empty();
@@ -14,10 +15,12 @@ public class PruebaCasosLimite {
         for (int dato : datos) max = Math.max(max, dato);
         return OptionalInt.of(max);
     }
+    // Compara valores opcionales para distinguir ausencia y resultados en los límites numéricos.
     static void igual(OptionalInt a, OptionalInt b) {
         if (!a.equals(b)) throw new AssertionError(a + " != " + b);
     }
 
+    // Prueba entrada vacía, extremos representables y rechazo de una referencia nula.
     public static void main(String[] args) throws Exception {
         igual(OptionalInt.empty(), maximo(new int[]{}));
         igual(OptionalInt.of(Integer.MIN_VALUE), maximo(new int[]{Integer.MIN_VALUE}));

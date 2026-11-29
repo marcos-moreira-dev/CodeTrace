@@ -5,17 +5,21 @@
 // Ejecutar: java MedirNanoTime
 
 public class MedirNanoTime {
+    // Proporciona una carga de trabajo simple y verificable para ilustrar una medición de intervalo.
     static long sumar(int n) {
         long total = 0;
         for (int i = 1; i <= n; i++) total += i;
         return total;
     }
 
+    // Realiza un calentamiento breve, mide una llamada y comprueba su resultado; no es un benchmark riguroso.
     public static void main(String[] args) throws Exception {
         long resultado = 0;
         for (int i = 0; i < 10; i++) resultado += sumar(1000);
+        // Captura una marca monotónica antes de la operación que se desea medir.
         long inicio = System.nanoTime();
         resultado += sumar(1000);
+        // La diferencia entre marcas expresa tiempo transcurrido, no una fecha absoluta.
         long duracion = System.nanoTime() - inicio;
         System.out.println("Resultado: " + resultado);
         System.out.println("Intervalo no negativo: " + (duracion >= 0));

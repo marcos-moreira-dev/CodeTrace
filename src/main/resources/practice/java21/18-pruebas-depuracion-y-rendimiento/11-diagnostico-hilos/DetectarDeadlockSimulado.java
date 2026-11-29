@@ -5,8 +5,10 @@
 // Ejecutar: java DetectarDeadlockSimulado
 
 public class DetectarDeadlockSimulado {
+    // Busca una espera circular siguiendo las dependencias de cada nodo del grafo de espera.
     static boolean ciclo(int[] espera) {
         for (int i = 0; i < espera.length; i++) {
+            // Registra los nodos de la cadena actual; repetir uno demuestra que existe un ciclo.
             boolean[] visto = new boolean[espera.length];
             int actual = i;
             while (actual != -1) {
@@ -18,6 +20,7 @@ public class DetectarDeadlockSimulado {
         return false;
     }
 
+    // Contrasta un grafo con espera circular y otro con una cadena que termina.
     public static void main(String[] args) throws Exception {
         System.out.println("Caso A: " + ciclo(new int[]{1, 2, 0}));
         System.out.println("Caso B: " + ciclo(new int[]{1, 2, -1}));

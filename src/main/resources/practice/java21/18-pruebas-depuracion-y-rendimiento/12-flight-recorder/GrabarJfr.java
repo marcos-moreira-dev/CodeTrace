@@ -10,7 +10,9 @@ import java.nio.file.*;
 import java.util.List;
 
 public class GrabarJfr {
+    // Define un evento de diagnóstico personalizado y lo registra en una grabación JFR temporal.
     static void grabar(Path ruta) throws Exception {
+        // Describe el esquema del evento, incluido un campo entero de cantidad.
         EventFactory fabrica = EventFactory.create(
                 List.of(new AnnotationElement(Name.class, "codetrace.Pedido")),
                 List.of(new ValueDescriptor(int.class, "cantidad")));
@@ -20,12 +22,14 @@ public class GrabarJfr {
             grabacion.start();
             Event evento = fabrica.newEvent();
             evento.set(0, 12);
+            // Emite el evento en la grabación activa; detener y volcar conserva el registro en disco.
             evento.commit();
             grabacion.stop();
             grabacion.dump(ruta);
         } finally { fabrica.unregister(); }
     }
 
+    // Verifica que el archivo de grabación fue creado y contiene datos.
     public static void main(String[] args) throws Exception {
         Path ruta = Files.createTempFile("practica-", ".jfr");
         try {

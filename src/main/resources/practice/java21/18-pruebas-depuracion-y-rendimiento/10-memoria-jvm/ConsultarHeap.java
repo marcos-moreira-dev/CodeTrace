@@ -7,6 +7,7 @@
 import java.lang.management.*;
 
 public class ConsultarHeap {
+    // Consulta métricas de uso y memoria comprometida del heap mediante la interfaz de administración de la JVM.
     public static void main(String[] args) throws Exception {
         MemoryUsage heap = ManagementFactory.getMemoryMXBean().getHeapMemoryUsage();
         System.out.println("Usado no negativo: " + (heap.getUsed() >= 0));

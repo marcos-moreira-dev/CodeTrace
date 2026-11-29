@@ -7,13 +7,16 @@
 import java.util.concurrent.*;
 
 public class PruebaTimeout {
+    // Prueba la detección de una tarea bloqueada y la finalización controlada del ejecutor.
     public static void main(String[] args) throws Exception {
         ExecutorService pool = Executors.newSingleThreadExecutor();
+        // Provoca una espera real sin depender de un cálculo de duración impredecible.
         CountDownLatch bloqueo = new CountDownLatch(1);
         Future<?> tarea = pool.submit(() -> { bloqueo.await(); return null; });
         try {
             try { tarea.get(100, TimeUnit.MILLISECONDS); throw new AssertionError("Se esperaba timeout"); }
             catch (TimeoutException e) { System.out.println("Timeout detectado"); }
+            // Solicita la interrupción de la tarea tras detectar que no terminó dentro del plazo.
             if (!tarea.cancel(true)) throw new AssertionError("Cancelacion");
         } finally {
             bloqueo.countDown();

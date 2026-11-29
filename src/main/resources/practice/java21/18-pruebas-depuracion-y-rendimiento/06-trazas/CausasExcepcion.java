@@ -5,11 +5,13 @@
 // Ejecutar: java CausasExcepcion
 
 public class CausasExcepcion {
+    // Traduce un fallo técnico a una excepción con contexto de la operación, conservando la causa.
     static void cargar() {
         try { Integer.parseInt("no-es-numero"); }
         catch (NumberFormatException e) { throw new IllegalStateException("No se pudo cargar", e); }
     }
 
+    // Muestra el mensaje de alto nivel y el tipo de excepción original para facilitar el diagnóstico.
     public static void main(String[] args) throws Exception {
         try { cargar(); }
         catch (IllegalStateException e) {
