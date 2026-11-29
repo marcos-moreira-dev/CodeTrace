@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.*;
 import java.util.concurrent.locks.*;
 
 public class PoolFijo {
+    // Delega dos cálculos a un ejecutor de tamaño fijo y combina sus resultados mediante futuros.
     public static void main(String[] args) throws Exception {
         ExecutorService pool = Executors.newFixedThreadPool(2);
         try {

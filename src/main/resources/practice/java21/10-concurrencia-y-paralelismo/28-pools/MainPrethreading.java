@@ -9,10 +9,12 @@ import java.util.concurrent.atomic.*;
 import java.util.concurrent.locks.*;
 
 public class MainPrethreading {
+    // Demuestra la creación anticipada de trabajadores reutilizables antes de recibir solicitudes.
     public static void main(String[] args) throws Exception {
         ThreadPoolExecutor pool = new ThreadPoolExecutor(2, 2, 0, TimeUnit.SECONDS,
                 new ArrayBlockingQueue<>(4));
         try {
+            // Inicia los hilos núcleo antes de enviar tareas, evitando que la primera solicitud tenga que crearlos.
             System.out.println("Precreados: " + pool.prestartAllCoreThreads());
             Future<String> a = pool.submit(() -> "Solicitud A");
             Future<String> b = pool.submit(() -> "Solicitud B");

@@ -9,7 +9,9 @@ import java.util.concurrent.atomic.*;
 import java.util.concurrent.locks.*;
 
 public class CancelarTarea {
+    // Distingue la cancelación solicitada del futuro y la finalización efectiva del trabajador.
     public static void main(String[] args) throws Exception {
+        // Separa las señales de inicio y terminación para coordinar la prueba.
         CountDownLatch iniciada = new CountDownLatch(1), finalizada = new CountDownLatch(1);
         ExecutorService pool = Executors.newSingleThreadExecutor();
         try {
@@ -17,6 +19,7 @@ public class CancelarTarea {
                 iniciada.countDown();
                 try { Thread.sleep(10000); }
                 catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+                // Notifica la salida del trabajador aun si su espera fue interrumpida.
                 finally { finalizada.countDown(); }
             });
             if (!iniciada.await(3, TimeUnit.SECONDS)) throw new IllegalStateException("No inicio");
