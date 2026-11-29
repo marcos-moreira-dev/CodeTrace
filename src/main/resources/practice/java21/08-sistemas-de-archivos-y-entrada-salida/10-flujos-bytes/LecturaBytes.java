@@ -8,6 +8,7 @@
 import java.nio.file.*;
 
 public class LecturaBytes {
+    // Lee el archivo como octetos y distingue el valor 255 de la señal de fin de flujo -1.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {

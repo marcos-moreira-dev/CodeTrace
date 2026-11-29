@@ -9,6 +9,7 @@ import java.nio.file.*;
 import java.nio.charset.StandardCharsets;
 
 public class EscrituraTexto {
+    // Persiste texto con una codificación acordada y comprueba su recuperación sin pérdida.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {

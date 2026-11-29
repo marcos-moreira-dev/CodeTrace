@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.nio.channels.*;
 
 public class BloqueoArchivo {
+    // Solicita un bloqueo exclusivo sin esperar; el resultado depende de la disponibilidad de la región.
     public static FileLock intentar(FileChannel canal) throws IOException {
         return canal.tryLock();
     }

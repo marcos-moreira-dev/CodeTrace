@@ -9,21 +9,25 @@ import java.nio.file.*;
 import java.util.concurrent.TimeUnit;
 
 public class VigilarDirectorio {
+    // Registra un directorio y observa una creación de archivo mediante notificaciones del sistema.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {
             try (WatchService vigilancia = dir.getFileSystem().newWatchService()) {
+                // Solicita notificaciones de creación antes de producir el evento de prueba.
                 dir.register(vigilancia, StandardWatchEventKinds.ENTRY_CREATE);
                 Files.writeString(dir.resolve("nuevo.txt"), "dato");
                 long fin = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
                 boolean detectado = false;
                 while (!detectado && System.nanoTime() < fin) {
+                    // Consulta eventos con plazo para no bloquear indefinidamente la aplicación.
                     WatchKey clave = vigilancia.poll(100, TimeUnit.MILLISECONDS);
                     if (clave == null) continue;
                     for (WatchEvent<?> evento : clave.pollEvents()) {
                         if (evento.kind() == StandardWatchEventKinds.ENTRY_CREATE
                                 && Path.of("nuevo.txt").equals(evento.context())) detectado = true;
                     }
+                    // Reactiva la clave después de consumir sus eventos; termina si ya no es válida.
                     if (!clave.reset()) break;
                 }
                 System.out.println("Creacion observada: " + detectado);

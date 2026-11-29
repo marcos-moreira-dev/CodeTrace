@@ -9,6 +9,7 @@ import java.nio.file.*;
 import java.io.*;
 
 public class FlujoConBuffer {
+    // Comprueba que la capa de buffering conserva los bytes mientras agrupa las operaciones de entrada y salida.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {
@@ -16,6 +17,7 @@ public class FlujoConBuffer {
             try (var salida = new BufferedOutputStream(Files.newOutputStream(archivo), 8)) {
                 salida.write(new byte[]{1, 2, 3});
             }
+            // La lectura con buffer puede abastecer varias solicitudes desde una lectura subyacente.
             try (var entrada = new BufferedInputStream(Files.newInputStream(archivo), 8)) {
                 System.out.println(entrada.read());
                 System.out.println(entrada.read());

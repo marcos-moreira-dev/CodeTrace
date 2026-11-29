@@ -8,6 +8,7 @@
 import java.nio.file.*;
 
 public class ModosApertura {
+    // Contrasta creación exclusiva con apertura que reemplaza el contenido existente.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {
@@ -15,6 +16,7 @@ public class ModosApertura {
             Files.writeString(archivo, "anterior", StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
             try {
                 Files.writeString(archivo, "otro", StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
+            // La creación exclusiva rechaza la operación antes de modificar el archivo existente.
             } catch (FileAlreadyExistsException e) {
                 System.out.println("Ya existe");
             }

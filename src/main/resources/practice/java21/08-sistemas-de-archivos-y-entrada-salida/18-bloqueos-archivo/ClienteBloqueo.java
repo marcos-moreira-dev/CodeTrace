@@ -9,6 +9,7 @@ import java.nio.file.*;
 import java.nio.channels.*;
 
 public class ClienteBloqueo {
+    // Comprueba la adquisición y liberación de un bloqueo de archivo y el rechazo de una solicitud superpuesta.
     public static void main(String[] args) throws Exception {
         Path archivo = Files.createTempFile(Path.of("."), "bloqueo-", ".bin");
         try (FileChannel canal = FileChannel.open(archivo, StandardOpenOption.WRITE)) {
@@ -23,6 +24,7 @@ public class ClienteBloqueo {
                 System.out.println("Bloqueo no disponible");
                 return;
             }
+            // Mantiene el bloqueo durante la sección protegida y lo libera al salir del bloque.
             try (lock) {
                 System.out.println("Bloqueo: " + lock.isValid());
                 try {

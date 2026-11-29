@@ -8,12 +8,14 @@
 import java.nio.file.*;
 
 public class CrearListarDirectorio {
+    // Crea y enumera un directorio propio, ordenando sus entradas para una salida determinista.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {
             Path datos = Files.createDirectories(dir.resolve("datos"));
             Files.writeString(datos.resolve("b.txt"), "B");
             Files.writeString(datos.resolve("a.txt"), "A");
+            // El flujo de enumeración posee recursos del sistema y se cierra al terminar.
             try (var archivos = Files.list(datos)) {
                 for (Path p : archivos.sorted().toList()) {
                     System.out.println(p.getFileName());

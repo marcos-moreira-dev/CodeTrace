@@ -7,6 +7,7 @@
 import java.nio.file.*;
 
 public class EscrituraBytes {
+    // Persiste una secuencia de tres octetos sin transformación de codificación de caracteres.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {

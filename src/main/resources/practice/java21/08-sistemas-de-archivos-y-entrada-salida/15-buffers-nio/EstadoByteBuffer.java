@@ -8,11 +8,13 @@
 import java.nio.ByteBuffer;
 
 public class EstadoByteBuffer {
+    // Observa la transición entre las fases de escritura y lectura de un buffer NIO.
     public static void main(String[] args) throws Exception {
         ByteBuffer b = ByteBuffer.allocate(4);
         b.put((byte) 10);
         b.put((byte) 20);
         System.out.println(b.position() + "/" + b.limit() + "/" + b.capacity());
+        // Fija el límite en la cantidad escrita y vuelve al comienzo para consumir esos datos.
         b.flip();
         System.out.println(b.position() + "/" + b.limit() + "/" + b.capacity());
         System.out.println(b.get());

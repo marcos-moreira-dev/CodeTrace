@@ -7,6 +7,7 @@
 import java.nio.file.*;
 
 public class CopiarArchivo {
+    // Comprueba que una copia de archivo tiene contenido independiente del original.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {

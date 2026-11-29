@@ -8,6 +8,7 @@
 import java.nio.file.*;
 
 public class AnexarArchivo {
+    // Comprueba que el modo append conserva registros anteriores y añade un registro al final.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {

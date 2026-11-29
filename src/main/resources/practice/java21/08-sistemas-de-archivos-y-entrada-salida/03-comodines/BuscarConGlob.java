@@ -8,6 +8,7 @@
 import java.nio.file.*;
 
 public class BuscarConGlob {
+    // Selecciona entradas por un patrón de nombres, independientemente de la expansión de comodines de la consola.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {
@@ -17,6 +18,7 @@ public class BuscarConGlob {
             PathMatcher patron = dir.getFileSystem().getPathMatcher("glob:*.txt");
             try (var archivos = Files.list(dir)) {
                 for (Path p : archivos.sorted().toList()) {
+                    // Aplica el patrón solo al nombre final, no a toda la ruta.
                     if (patron.matches(p.getFileName())) System.out.println(p.getFileName());
                 }
             }

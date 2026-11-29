@@ -10,9 +10,11 @@ import java.nio.charset.StandardCharsets;
 import java.util.zip.*;
 
 public class GzipTexto {
+    // Comprime bytes de texto y comprueba que la descompresión recupera el contenido original.
     public static void main(String[] args) throws Exception {
         byte[] original = "pan pan pan pan".getBytes(StandardCharsets.UTF_8);
         ByteArrayOutputStream comprimido = new ByteArrayOutputStream();
+        // El cierre finaliza la estructura GZIP antes de que el flujo comprimido pueda leerse completo.
         try (GZIPOutputStream gzip = new GZIPOutputStream(comprimido)) {
             gzip.write(original);
         }

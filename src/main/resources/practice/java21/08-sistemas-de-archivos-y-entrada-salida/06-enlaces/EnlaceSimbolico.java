@@ -8,6 +8,7 @@
 import java.nio.file.*;
 
 public class EnlaceSimbolico {
+    // Crea un enlace simbólico relativo y observa su estado cuando desaparece el destino.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {
@@ -22,6 +23,7 @@ public class EnlaceSimbolico {
             System.out.println(Files.isSymbolicLink(enlace));
             Files.delete(original);
             System.out.println("Destino existe: " + Files.exists(enlace));
+            // NOFOLLOW_LINKS consulta la existencia de la entrada del enlace sin exigir un destino válido.
             System.out.println("Enlace existe: " + Files.exists(enlace, LinkOption.NOFOLLOW_LINKS));
         } finally {
             // Se elimina únicamente el árbol temporal creado por este programa.

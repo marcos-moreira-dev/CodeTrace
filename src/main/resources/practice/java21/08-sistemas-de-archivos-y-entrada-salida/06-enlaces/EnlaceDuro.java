@@ -8,6 +8,7 @@
 import java.nio.file.*;
 
 public class EnlaceDuro {
+    // Comprueba que dos entradas de directorio pueden identificar el mismo archivo.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {
@@ -19,6 +20,7 @@ public class EnlaceDuro {
                 System.out.println("Enlace no disponible");
                 return;
             }
+            // Escribir por el enlace modifica el contenido compartido, no una copia independiente.
             Files.writeString(enlace, "dos");
             System.out.println(Files.isSameFile(original, enlace));
             System.out.println(Files.readString(original));

@@ -10,10 +10,12 @@ import java.nio.file.attribute.FileTime;
 import java.time.Instant;
 
 public class TiemposArchivo {
+    // Modifica y consulta la marca temporal de última modificación de un archivo propio.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {
             Path archivo = Files.writeString(dir.resolve("dato.txt"), "dato");
+            // Usa un instante fijo independiente del reloj y de la zona horaria del equipo.
             FileTime instante = FileTime.from(Instant.parse("2020-01-01T00:00:00Z"));
             Files.setLastModifiedTime(archivo, instante);
             System.out.println(Files.getLastModifiedTime(archivo).toInstant());

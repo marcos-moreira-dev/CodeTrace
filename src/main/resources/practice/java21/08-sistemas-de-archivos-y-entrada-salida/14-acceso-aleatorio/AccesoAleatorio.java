@@ -9,11 +9,13 @@ import java.nio.file.*;
 import java.io.RandomAccessFile;
 
 public class AccesoAleatorio {
+    // Modifica un dato por su posición dentro del archivo y verifica que los demás se conservan.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {
             Path archivo = Files.write(dir.resolve("datos.bin"), new byte[]{10, 20, 30});
             try (RandomAccessFile acceso = new RandomAccessFile(archivo.toFile(), "rw")) {
+                // Selecciona el segundo octeto mediante un desplazamiento contado desde cero.
                 acceso.seek(1);
                 acceso.writeByte(99);
                 acceso.seek(0);

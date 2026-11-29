@@ -7,6 +7,7 @@
 import java.nio.file.Path;
 
 public class ResolverRuta {
+    // Contrasta la resolución de un nombre relativo contra una base y la operación inversa de relativización.
     public static void main(String[] args) throws Exception {
         Path base = Path.of("tienda");
         Path destino = base.resolve("ventas.txt");

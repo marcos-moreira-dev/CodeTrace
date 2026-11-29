@@ -8,11 +8,13 @@
 import java.io.*;
 
 public class VaciadoBuffer {
+    // Observa la diferencia entre datos pendientes en el buffer y datos entregados al destino.
     public static void main(String[] args) throws Exception {
         ByteArrayOutputStream destino = new ByteArrayOutputStream();
         try (BufferedOutputStream salida = new BufferedOutputStream(destino, 8)) {
             salida.write(new byte[]{1, 2, 3});
             System.out.println("Antes: " + destino.size());
+            // Vacía el buffer hacia el destino inmediato; no implica una sincronización física con almacenamiento.
             salida.flush();
             System.out.println("Despues: " + destino.size());
         }

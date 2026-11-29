@@ -7,6 +7,7 @@
 import java.nio.file.*;
 
 public class MoverArchivo {
+    // Traslada una entrada y verifica que el nombre anterior desaparece sin perder su contenido.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {

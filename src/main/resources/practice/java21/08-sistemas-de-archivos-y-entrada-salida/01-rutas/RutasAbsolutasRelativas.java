@@ -8,8 +8,10 @@
 import java.nio.file.Path;
 
 public class RutasAbsolutasRelativas {
+    // Distingue una ruta dependiente del directorio de trabajo de otra que incluye su raíz.
     public static void main(String[] args) throws Exception {
         Path relativa = Path.of("datos", "ventas.txt");
+        // Obtiene la ubicación absoluta sin exigir que el archivo exista.
         Path absoluta = relativa.toAbsolutePath();
         System.out.println("Relativa: " + !relativa.isAbsolute());
         System.out.println("Absoluta: " + absoluta.isAbsolute());

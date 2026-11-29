@@ -8,7 +8,9 @@
 import java.io.*;
 
 public class EntradaSalidaError {
+    // Lee una línea de stdin, emite el resultado en stdout y un diagnóstico separado en stderr.
     public static void main(String[] args) throws Exception {
+        // Interpreta el flujo de bytes de entrada como texto UTF-8 antes de leer una línea.
         BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in, java.nio.charset.StandardCharsets.UTF_8));
         String linea = entrada.readLine();
         System.out.println("Entrada: " + linea);
