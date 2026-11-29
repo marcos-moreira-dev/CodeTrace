@@ -5,6 +5,7 @@
 // Ejecutar: java MainJoin
 
 public class MainJoin {
+    // Contrasta dos implementaciones de equijoin sobre relaciones con claves repetidas y filas sin coincidencia.
     public static void main(String[] args) throws Exception {
         String[][] productos = {{"1","pan"}, {"2","leche"}, {"3","arroz"}};
         String[][] ventas = {{"1","venta A"}, {"1","venta B"}, {"2","venta C"}, {"9","sin producto"}};

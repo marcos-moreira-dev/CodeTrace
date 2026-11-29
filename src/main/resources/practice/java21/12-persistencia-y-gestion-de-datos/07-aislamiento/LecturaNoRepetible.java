@@ -5,6 +5,7 @@
 // Ejecutar: java LecturaNoRepetible
 
 public class LecturaNoRepetible {
+    // Intercala una actualización confirmada de T2 entre dos lecturas de T1 para reproducir la anomalía.
     public static void main(String[] args) throws Exception {
         int confirmado = 100;
         int primeraT1 = confirmado;

@@ -7,12 +7,14 @@
 import java.util.LinkedHashMap;
 
 public class AgruparRegistros {
+    // Modela una agrupación por producto con la función de agregación suma.
     public static void main(String[] args) throws Exception {
         String[] productos = {"pan", "leche", "pan"};
         int[] ventas = {3, 2, 4};
         LinkedHashMap<String, Integer> totales = new LinkedHashMap<>();
         for (int i = 0; i < productos.length; i++) {
             String producto = productos[i];
+            // Acumula cada cantidad en el grupo identificado por la clave del producto.
             totales.put(producto, totales.getOrDefault(producto, 0) + ventas[i]);
         }
         for (var grupo : totales.entrySet())

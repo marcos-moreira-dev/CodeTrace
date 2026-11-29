@@ -5,10 +5,12 @@
 // Ejecutar: java PerdidaActualizacion
 
 public class PerdidaActualizacion {
+    // Simula dos ciclos de lectura-modificación-escritura que parten de la misma versión del dato.
     public static void main(String[] args) throws Exception {
         int cantidad = 10;
         int lecturaA = cantidad, lecturaB = cantidad;
         cantidad = lecturaA + 2;
+        // La segunda escritura se calcula sobre una lectura antigua y sobrescribe el incremento anterior.
         cantidad = lecturaB + 3;
         System.out.println("Esperado: 15");
         System.out.println("Observado: " + cantidad);

@@ -4,7 +4,9 @@
 // Compilar: javac --release 21 -encoding UTF-8 Cuenta.java TransaccionSimulada.java MainTransaccion.java
 // Ejecutar: java MainTransaccion
 
+// Representa un saldo inmutable en centavos, evitando aritmética monetaria de coma flotante.
 public record Cuenta(String nombre, int saldoCentavos) {
+    // Protege la invariante de saldo no negativo al construir estados de cuenta.
     public Cuenta {
         if (saldoCentavos < 0) throw new IllegalArgumentException("Saldo");
     }

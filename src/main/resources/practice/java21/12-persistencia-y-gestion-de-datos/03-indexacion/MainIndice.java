@@ -8,6 +8,7 @@ import java.io.*;
 import java.nio.file.*;
 
 public class MainIndice {
+    // Crea un archivo de prueba y comprueba búsquedas por clave existente e inexistente mediante su índice.
     public static void main(String[] args) throws Exception {
         Path ruta = Files.createTempFile("indice-", ".bin");
         try {

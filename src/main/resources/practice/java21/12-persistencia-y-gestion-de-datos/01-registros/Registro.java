@@ -4,7 +4,9 @@
 // Compilar: javac --release 21 -encoding UTF-8 Registro.java ArchivoRegistros.java MainRegistros.java
 // Ejecutar: java MainRegistros
 
+// Define la estructura lógica del registro: identificador y cantidad.
 public record Registro(int id, int cantidad) {
+    // El formato persistido ocupa ocho bytes, independientemente del tamaño de un objeto Java en memoria.
     public static final int BYTES = 8;
 }
 

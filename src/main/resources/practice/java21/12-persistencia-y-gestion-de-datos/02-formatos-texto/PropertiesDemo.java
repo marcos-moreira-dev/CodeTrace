@@ -9,6 +9,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Properties;
 
 public class PropertiesDemo {
+    // Demuestra la persistencia de configuración mediante asociaciones clave-valor.
     public static void main(String[] args) throws Exception {
         Path ruta = Files.createTempFile("config-", ".properties");
         try {
@@ -18,6 +19,7 @@ public class PropertiesDemo {
             try (var salida = Files.newBufferedWriter(ruta, StandardCharsets.UTF_8)) {
                 config.store(salida, "Configuracion de prueba");
             }
+            // Recupera la configuración desde disco en una instancia nueva; no reutiliza el estado en memoria.
             Properties leida = new Properties();
             try (var entrada = Files.newBufferedReader(ruta, StandardCharsets.UTF_8)) {
                 leida.load(entrada);

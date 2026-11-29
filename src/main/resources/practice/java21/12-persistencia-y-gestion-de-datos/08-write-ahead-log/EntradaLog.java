@@ -4,10 +4,13 @@
 // Compilar: javac --release 21 -encoding UTF-8 EntradaLog.java AlmacenSimulado.java MainRecuperacion.java
 // Ejecutar: java MainRecuperacion
 
+// Distingue las operaciones de escritura de los marcadores que confirman una transacción.
 public record EntradaLog(int transaccion, String clave, int valor, boolean commit) {
+    // Registra una modificación pendiente asociada a su identificador de transacción.
     public static EntradaLog cambio(int tx, String clave, int valor) {
         return new EntradaLog(tx, clave, valor, false);
     }
+    // Crea el marcador de commit que permite recuperar los cambios de esa transacción.
     public static EntradaLog confirmar(int tx) {
         return new EntradaLog(tx, "", 0, true);
     }

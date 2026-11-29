@@ -7,6 +7,7 @@
 import java.util.Map;
 
 public class MainRecuperacion {
+    // Simula una caída después de una escritura confirmada y otra pendiente para comprobar cuáles se recuperan.
     public static void main(String[] args) throws Exception {
         AlmacenSimulado almacen = new AlmacenSimulado(Map.of("pan", 10, "leche", 8));
         almacen.registrar(1, "pan", 15);

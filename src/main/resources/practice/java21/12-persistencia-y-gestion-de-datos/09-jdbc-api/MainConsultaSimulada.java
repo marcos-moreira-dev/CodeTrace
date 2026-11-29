@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.OptionalInt;
 
 public class MainConsultaSimulada {
+    // Prueba el consumidor del contrato con una implementación en memoria sin instalar un motor de bases de datos.
     public static void main(String[] args) throws Exception {
         Map<String,Integer> datos = Map.of("pan", 12, "leche", 7);
         // Doble de prueba: no implementa Connection ni ejecuta SQL.
