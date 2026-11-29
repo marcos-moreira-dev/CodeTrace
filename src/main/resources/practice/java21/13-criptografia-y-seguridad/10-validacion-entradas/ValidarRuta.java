@@ -7,12 +7,15 @@
 import java.nio.file.*;
 
 public class ValidarRuta {
+    // Demuestra una comprobación léxica de rutas confinadas a un directorio temporal.
     public static void main(String[] args) throws Exception {
         Path raiz = Files.createTempDirectory("rutas-").toAbsolutePath().normalize();
         try {
             for (String entrada : new String[]{"ventas.txt", "../afuera.txt"}) {
                 Path relativa = Path.of(entrada);
+                // Resuelve y normaliza la ruta para identificar segmentos que intenten salir del directorio.
                 Path destino = raiz.resolve(relativa).normalize();
+                // Exige una ruta relativa cuyo destino sea un descendiente de la raíz; no resuelve enlaces simbólicos.
                 boolean permitida = !relativa.isAbsolute() && destino.startsWith(raiz) && !destino.equals(raiz);
                 System.out.println(entrada + ": " + permitida);
             }

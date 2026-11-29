@@ -5,12 +5,14 @@
 // Ejecutar: java ChecksumSuma
 
 public class ChecksumSuma {
+    // Acumula octetos sin signo y conserva únicamente los ocho bits inferiores de la suma.
     static int checksum(byte[] datos) {
         int suma = 0;
         for (byte dato : datos) suma = (suma + (dato & 255)) & 255;
         return suma;
     }
 
+    // Demuestra una colisión: reordenar los mismos octetos conserva la suma, aunque cambie el mensaje.
     public static void main(String[] args) throws Exception {
         byte[] a = {1, 2, 3};
         byte[] b = {3, 2, 1};

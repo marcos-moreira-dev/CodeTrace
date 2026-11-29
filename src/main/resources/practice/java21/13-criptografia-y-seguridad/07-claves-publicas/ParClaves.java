@@ -9,6 +9,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.HexFormat;
 
 public class ParClaves {
+    // Genera un par de firma y muestra los formatos de representación, sin revelar el contenido de las claves.
     public static void main(String[] args) throws Exception {
         KeyPair par = KeyPairGenerator.getInstance("Ed25519").generateKeyPair();
         System.out.println("Publica: " + par.getPublic().getFormat());

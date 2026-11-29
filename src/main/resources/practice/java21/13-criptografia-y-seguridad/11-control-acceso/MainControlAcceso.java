@@ -5,6 +5,7 @@
 // Ejecutar: java MainControlAcceso
 
 public class MainControlAcceso {
+    // Compara los permisos concedidos a roles conocidos y el rechazo de un rol desconocido.
     public static void main(String[] args) throws Exception {
         PermisosRoles politica = new PermisosRoles();
         System.out.println("Cajero vende: " + politica.permite("CAJERO", "VENDER"));

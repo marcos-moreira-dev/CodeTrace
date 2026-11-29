@@ -9,8 +9,10 @@ import java.nio.charset.StandardCharsets;
 import java.util.HexFormat;
 
 public class HashSHA256 {
+    // Contrasta la longitud y el valor de una huella SHA-256 con un vector de prueba conocido.
     public static void main(String[] args) throws Exception {
         byte[] mensaje = "abc".getBytes(StandardCharsets.UTF_8);
+        // Resume los bytes del mensaje en una huella de tamaño fijo; no permite recuperar el mensaje.
         byte[] huella = MessageDigest.getInstance("SHA-256").digest(mensaje);
         System.out.println("Bytes: " + huella.length);
         System.out.println(HexFormat.of().formatHex(huella));

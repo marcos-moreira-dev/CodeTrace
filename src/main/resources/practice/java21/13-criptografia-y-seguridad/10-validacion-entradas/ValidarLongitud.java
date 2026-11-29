@@ -5,10 +5,12 @@
 // Ejecutar: java ValidarLongitud
 
 public class ValidarLongitud {
+    // Acepta únicamente las longitudes no negativas que caben dentro del límite del protocolo.
     static boolean valida(int longitud) {
         return longitud >= 0 && longitud <= 1024;
     }
 
+    // Comprueba tamaños admitidos, negativos y superiores al límite.
     public static void main(String[] args) throws Exception {
         for (int n : new int[]{0, 32, -1, 1025})
             System.out.println(n + ": " + valida(n));

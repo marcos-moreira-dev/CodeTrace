@@ -8,10 +8,12 @@ import java.util.Map;
 import java.util.Set;
 
 public class PermisosRoles {
+    // Define la política que asocia cada rol con sus operaciones autorizadas.
     private final Map<String, Set<String>> permisos = Map.of(
         "CAJERO", Set.of("LEER", "VENDER"),
         "ADMIN", Set.of("LEER", "VENDER", "ELIMINAR")
     );
+    // Autoriza solo las acciones expresamente concedidas al rol; un rol desconocido recibe un conjunto vacío.
     public boolean permite(String rol, String accion) {
         return permisos.getOrDefault(rol, Set.of()).contains(accion);
     }
