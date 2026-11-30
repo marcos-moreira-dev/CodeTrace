@@ -3,8 +3,8 @@
 // Dominio: Árbol de archivos de mapas y recursos del videojuego.
 // Patrón composite: Tratar hojas y contenedores con una misma interfaz.
 // Glosario: Mapa: escenario virtual; recurso: archivo usado por el juego.
-// Compilar en COPIA desde java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-practice" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp "$env:TEMP\ct-practice" codetrace.practica.patrones.composite.MainComposite
+// Compilar: javac --release 21 -encoding UTF-8 -d . Archivo.java Carpeta.java Elemento.java MainComposite.java
+// Ejecutar: java -cp . codetrace.practica.patrones.composite.MainComposite
 
 package codetrace.practica.patrones.composite;
 
@@ -18,6 +18,7 @@ package codetrace.practica.patrones.composite;
  * omitida aquí salvo el caso directo para mantener el ejemplo breve.
  */
 public final class MainComposite {
+    // Construye un árbol de recursos ficticios y comprueba la suma recursiva desde la raíz.
     public static void main(String[] args) {
         var raiz=new Carpeta("proyecto");
         var fuentes=new Carpeta("src");
@@ -35,15 +36,3 @@ public final class MainComposite {
  * La suma recursiva incluye Main.java (120), App.java (80) y README.md (20).
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.patrones.composite.MainComposite
- * Salida esperada:
- *   Bytes: 220
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */

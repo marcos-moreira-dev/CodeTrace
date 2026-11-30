@@ -3,8 +3,8 @@
 // Dominio: Avisos que recibe un equipo durante una ronda ficticia.
 // Patrón decorator: Añadir formato o información sin cambiar el notificador original.
 // Glosario: Ronda: segmento breve de la partida; equipo: conjunto de jugadores.
-// Compilar desde copia del paquete (PowerShell): New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: java -cp "$env:TEMP\ct-java21" codetrace.practica.decorator.MainDecorator
+// Compilar: javac --release 21 -encoding UTF-8 -d . MainDecorator.java Notificador.java Notificadores.java
+// Ejecutar: java -cp . codetrace.practica.decorator.MainDecorator
 
 package codetrace.practica.decorator;
 
@@ -20,6 +20,7 @@ package codetrace.practica.decorator;
  * y expresiones lambda sin crear una clase por cada regla.
  */
 public final class MainDecorator {
+    // Compone dos decoradores alrededor del emisor original y utiliza el mismo contrato para enviar mensajes.
     public static void main(String[] args) {
         Notificador emisor = Notificadores.contar(
                 Notificadores.prefijar(Notificadores.consola(), "[INFO] "));
@@ -37,18 +38,3 @@ public final class MainDecorator {
  * El decorador de contador imprime después de delegar al notificador.
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.decorator.MainDecorator
- * Salida esperada:
- *   Enviado: [INFO] Servicio disponible
- *   Envíos acumulados: 1
- *   Enviado: [INFO] Proceso finalizado
- *   Envíos acumulados: 2
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
