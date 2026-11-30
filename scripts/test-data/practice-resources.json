@@ -4562,18 +4562,18 @@
   },
   {
     "path": "cpp/04-patrones-diseno/proxy-inventario/main.cpp",
-    "sha256": "1fa2074385b21fd0f3bfad25f4e821b1517ee6ee23351307be9f2680d5371dbf",
-    "git_blob": "5b10680eda4929b33c4bcd24b6a055748a2bfb53"
+    "sha256": "06a03f7586efe138eb52390d5efefd9c13e375dfba14472de3a1538eeaafeed2",
+    "git_blob": "f953040ce6448899b130851b5dcf68faa212e416"
   },
   {
     "path": "cpp/04-patrones-diseno/memento-notas/nota.hpp",
-    "sha256": "8eff5f0da8b092e942e864e84c08ec6aa0528e70f2b0f9fbd9fadb434647650d",
-    "git_blob": "a1a2dd6aa3a5ee530a38b88dbfbadeeb7e537325"
+    "sha256": "c6a44b5549d03cbcd149035759137aeb836a04ffac0439cb2a26d02b870ed541",
+    "git_blob": "ca57425f2e3c7d02940ccde08f1bc0cd993dc4ad"
   },
   {
     "path": "cpp/04-patrones-diseno/memento-notas/main.cpp",
-    "sha256": "414f519b7d9fac62cad195bff14fedff39427e3d2381969f70e1c4e0fa03a932",
-    "git_blob": "ef806a470604946324b5ba923aef213cd235ae50"
+    "sha256": "941e0ab35cca9c4f8367887059466ffe18d83ff332817905a751e8a51190b2ff",
+    "git_blob": "4ed87b4212ba7d4f5b974d88c6d2e822972013b8"
   },
   {
     "path": "python/04-patrones-diseno/prototype-receta/receta.py",

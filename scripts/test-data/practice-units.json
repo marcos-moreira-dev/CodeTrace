@@ -6931,7 +6931,7 @@
     "sha256": {
       "inventario.hpp": "9e17378da27e31f2bd6d4d65827f00dd645e22fa00d322fe07ca1e8572399d32",
       "proxy.hpp": "774d5f3b9b8b7c987e69665a1e316e24f263c814484c1ac02361a07f74a9da04",
-      "main.cpp": "1fa2074385b21fd0f3bfad25f4e821b1517ee6ee23351307be9f2680d5371dbf"
+      "main.cpp": "06a03f7586efe138eb52390d5efefd9c13e375dfba14472de3a1538eeaafeed2"
     }
   },
   {
@@ -6945,8 +6945,8 @@
     "entrada": "",
     "salida": "Comprar pan",
     "sha256": {
-      "nota.hpp": "8eff5f0da8b092e942e864e84c08ec6aa0528e70f2b0f9fbd9fadb434647650d",
-      "main.cpp": "414f519b7d9fac62cad195bff14fedff39427e3d2381969f70e1c4e0fa03a932"
+      "nota.hpp": "c6a44b5549d03cbcd149035759137aeb836a04ffac0439cb2a26d02b870ed541",
+      "main.cpp": "941e0ab35cca9c4f8367887059466ffe18d83ff332817905a751e8a51190b2ff"
     }
   },
   {
