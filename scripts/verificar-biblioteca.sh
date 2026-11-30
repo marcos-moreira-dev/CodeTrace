@@ -131,6 +131,12 @@ assert len(clientes)>=50, len(clientes)
 print("OK: ejecutados",len(clientes),"clientes Java 21")
 PY
 
+# The two clients must agree on the same deterministic comparisons and results.
+gcc -std=c17 -Wall -Wextra -Wpedantic -Werror "$base/c/03-algoritmos/busqueda-indexada-padron/main.c" "$base/c/03-algoritmos/busqueda-indexada-padron/padron.c" -o "$tmp/padron"
+"$tmp/padron" > "$tmp/padron-c.txt"
+java -cp "$tmp/java" codetrace.practica.padron.MainPadronIndexado > "$tmp/padron-java.txt"
+diff -u "$tmp/padron-c.txt" "$tmp/padron-java.txt"
+
 python3 scripts/verificar-jls21.py
 python3 scripts/verificar-java-integral.py
 

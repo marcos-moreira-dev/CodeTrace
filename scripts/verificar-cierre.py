@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verifica las 498 unidades de cierre, sin modificar las fuentes del repositorio."""
+"""Verifica las 499 unidades de cierre, sin modificar las fuentes del repositorio."""
 import argparse
 import hashlib
 import json
@@ -166,7 +166,7 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "resultados-cierre.json")
     args = parser.parse_args()
     units = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    assert len(units) == 498
+    assert len(units) == 499
     units = [u for u in units if not args.lenguaje or u["lenguaje"] in args.lenguaje]
     if not units:
         parser.error("La selección no contiene unidades.")

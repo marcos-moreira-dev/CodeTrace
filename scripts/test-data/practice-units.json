@@ -7054,5 +7054,22 @@
       "mostrador.ts": "5ec8bfba2c62d754e178ef6c740e29986567dd3bafb6c4489628623921dfb05f",
       "main.ts": "9a1a9c6f75be34449fa6e7f3f971d659af85decf56d8d9ba470f856a06371db0"
     }
+  },
+  {
+    "lenguaje": "c",
+    "carpeta": "src/main/resources/practice/c/03-algoritmos/busqueda-indexada-padron",
+    "principal": "main.c",
+    "archivos": [
+      "main.c",
+      "padron.c",
+      "padron.h"
+    ],
+    "entrada": "",
+    "salida": "Nombre GARCIA ANA: posiciones [4,6)\nLineal: 12 comparaciones\nBinaria: 7 comparaciones\nPrefijo GA + binaria: 4 comparaciones\nIdentificador uniforme: 1070 -> posicion 5\nBinaria numerica: 3 comparaciones\nInterpolacion uniforme: 1 comparaciones\nHash: 1 sondeos\nInterpolacion sesgada: 2 comparaciones\nNombre e identificador: GARCIA ANA\nAcceso directo: posicion 5\nConsultas ausentes y homonimos: OK",
+    "sha256": {
+      "main.c": "86b9f9a667a16ccca28c802cb03af2d5c756a5d7a6bce8840bdfe918737e8e3b",
+      "padron.c": "38597224f7adb794eb2059024d113ed44bf0ac107cb72c9dfd264a70c164805a",
+      "padron.h": "d1f6b1f0d1d103813118d38458ccfb875e1711c9b9d71b023b97251fb627a209"
+    }
   }
 ]

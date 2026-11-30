@@ -56,6 +56,9 @@ c	02-estructuras-datos/tabla-hash/tabla_hash.c
 c	03-algoritmos/bfs-matriz/bfs_matriz.c
 c	03-algoritmos/busqueda-binaria-basica/BusquedaBinaria.c
 c	03-algoritmos/busqueda-binaria/busqueda_binaria.c
+c	03-algoritmos/busqueda-indexada-padron/main.c
+c	03-algoritmos/busqueda-indexada-padron/padron.c
+c	03-algoritmos/busqueda-indexada-padron/padron.h
 c	03-algoritmos/cuatro-reinas/cuatro_reinas.c
 c	03-algoritmos/curso-progresivo/01-insercion/main.c
 c	03-algoritmos/curso-progresivo/02-criba/main.c
@@ -1464,6 +1467,9 @@ java21	02-estructuras-datos/union-find/UnionFind.java
 java21	03-algoritmos/backtracking/CuatroReinas.java
 java21	03-algoritmos/busqueda-binaria/BusquedaBinaria.java
 java21	03-algoritmos/busqueda-binaria/MainBusquedaBinaria.java
+java21	03-algoritmos/busqueda-indexada-padron/MainPadronIndexado.java
+java21	03-algoritmos/busqueda-indexada-padron/Padron.java
+java21	03-algoritmos/busqueda-indexada-padron/Persona.java
 java21	03-algoritmos/busqueda-rangos/LimitesOrdenados.java
 java21	03-algoritmos/busqueda-rangos/MainLimitesOrdenados.java
 java21	03-algoritmos/dijkstra/Dijkstra.java

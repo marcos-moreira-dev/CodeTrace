@@ -4674,5 +4674,29 @@
     "path": "typescript/06-arquitectura-de-software/04-eventos-taller/main.ts",
     "sha256": "9a1a9c6f75be34449fa6e7f3f971d659af85decf56d8d9ba470f856a06371db0",
     "git_blob": "be50e09137c74055e0eef12db7513197885cdf64"
+  },
+  {
+    "path": "java21/03-algoritmos/busqueda-indexada-padron/Persona.java",
+    "sha256": "ebaca9acfcae89fe0986f0585a49741e9b5f1e9ee6a6f4e1fe5d7bfe8343d72f"
+  },
+  {
+    "path": "java21/03-algoritmos/busqueda-indexada-padron/Padron.java",
+    "sha256": "46f1307c3b98cc6750b76c43f43f4d25da84ac705bbe2322b36674bceabea364"
+  },
+  {
+    "path": "java21/03-algoritmos/busqueda-indexada-padron/MainPadronIndexado.java",
+    "sha256": "b7335e96618b7903b79bbb470d4597243c65fefc497ebf998d49bc2bdb295e69"
+  },
+  {
+    "path": "c/03-algoritmos/busqueda-indexada-padron/padron.h",
+    "sha256": "d1f6b1f0d1d103813118d38458ccfb875e1711c9b9d71b023b97251fb627a209"
+  },
+  {
+    "path": "c/03-algoritmos/busqueda-indexada-padron/padron.c",
+    "sha256": "38597224f7adb794eb2059024d113ed44bf0ac107cb72c9dfd264a70c164805a"
+  },
+  {
+    "path": "c/03-algoritmos/busqueda-indexada-padron/main.c",
+    "sha256": "86b9f9a667a16ccca28c802cb03af2d5c756a5d7a6bce8840bdfe918737e8e3b"
   }
 ]
