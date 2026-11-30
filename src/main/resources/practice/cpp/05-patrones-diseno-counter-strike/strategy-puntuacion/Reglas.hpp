@@ -1,5 +1,7 @@
 // CodeTrace | Referencia: C++20
-// Compilar: g++ -std=c++20 -Wall -Wextra (véase guía al final).
+// Compilar: g++ -std=c++20 -Wall -Wextra abstract-factory/FamiliasHud.cpp adapter/Ping.cpp builder/Sala.cpp chain-of-responsibility/Cadena.cpp command/Comandos.cpp composite/Recursos.cpp decorator/Avisos.cpp facade/Fachada.cpp factory-method/Exportadores.cpp factory/Chat.cpp infraestructura/Controlador.cpp infraestructura/Modelo.cpp infraestructura/Vista.cpp main.cpp observer/MarcadorObservable.cpp strategy-puntuacion/Reglas.cpp strategy/Economia.cpp template-method/Reportes.cpp -o main.exe
+// Ejecutar: main.exe strategy-puntuacion
+// Desde una copia de la raíz de 05-patrones-diseno-counter-strike.
 // Dominio: Counter-Strike — puntuaciones ficticias de torneos.
 // Patrón: Strategy.
 // Glosario: CT/T = bandos; NPC = personaje no jugable; HUD = indicadores de pantalla.
@@ -14,19 +16,12 @@
 #include <stdexcept>
 namespace cs {
 
+// Contrato del contexto funcional que consume un algoritmo intercambiable de puntuación.
 int puntos(int victorias, const std::function<int(int)>& regla);
 void demo_puntuacion();
 
 } // namespace cs
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $fuentes=(Get-ChildItem .\05-patrones-diseno-counter-strike -Recurse -Filter *.cpp).FullName
- *   g++ -std=c++20 -Wall -Wextra $fuentes -o "$env:TEMP\ct-counter-strike.exe"
- *   & "$env:TEMP\ct-counter-strike.exe" strategy-puntuacion
- * Salida esperada:
- *   Casual: 4 puntos
- *   Competitivo: 6 puntos
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Casual: 4 puntos
+//   Competitivo: 6 puntos
