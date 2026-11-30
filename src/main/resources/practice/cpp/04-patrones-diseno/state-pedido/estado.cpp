@@ -1,3 +1,8 @@
+// CodeTrace | Referencia: C++23
+// Compilar: g++ -std=c++23 estado.cpp main.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
+
 #include "estado.hpp"
 namespace {
 // Estado terminal del pedido.
@@ -15,3 +20,7 @@ struct Preparando final : Estado {
 }
 // Crea el estado inicial de un nuevo pedido.
 std::unique_ptr<Estado> inicial() { return std::make_unique<Preparando>(); }
+
+// Salida esperada:
+//   Preparando
+//   Entregado

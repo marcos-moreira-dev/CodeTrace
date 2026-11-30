@@ -1,3 +1,8 @@
+// CodeTrace | Referencia: C++23
+// Compilar: g++ -std=c++23 main.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
+
 #pragma once
 #include <string>
 // Solo Nota puede crear o inspeccionar una instantánea.
@@ -20,3 +25,6 @@ public:
     // Expone el estado actual para su consulta.
     const std::string& leer() const { return texto; }
 };
+
+// Salida esperada:
+//   Comprar pan

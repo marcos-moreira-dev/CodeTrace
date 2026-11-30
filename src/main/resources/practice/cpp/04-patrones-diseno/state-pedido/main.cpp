@@ -1,5 +1,7 @@
-// g++ -std=c++23 estado.cpp main.cpp -o main.exe
-// main.exe
+// CodeTrace | Referencia: C++23
+// Compilar: g++ -std=c++23 estado.cpp main.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include "pedido.hpp"
 #include <iostream>
