@@ -8,10 +8,12 @@
 package dominio;
 
 public record Verdura(String nombre, int stock) {
+    // Valida las invariantes de la entidad en el núcleo independiente.
     public Verdura {
         if (nombre == null || nombre.isBlank() || stock < 0)
             throw new IllegalArgumentException("Verdura invalida");
     }
+    // Aplica la misma regla del ejemplo en capas sin conocer puertos ni adaptadores.
     public Verdura vender(int cantidad) {
         if (cantidad <= 0 || cantidad > stock)
             throw new IllegalArgumentException("Stock insuficiente");

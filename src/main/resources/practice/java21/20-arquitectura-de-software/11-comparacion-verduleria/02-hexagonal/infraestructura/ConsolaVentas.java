@@ -12,7 +12,9 @@ import dominio.Verdura;
 
 public class ConsolaVentas {
     private final Venta venta;
+    // Conecta el adaptador de entrada con el contrato de aplicación.
     public ConsolaVentas(Venta venta) { this.venta = venta; }
+    // Invoca el puerto y presenta su respuesta o rechazo, sin aplicar la regla de existencias.
     public void vender(int cantidad) {
         try {
             Verdura resultado = venta.vender(cantidad);

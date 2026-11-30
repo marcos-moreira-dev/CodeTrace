@@ -8,7 +8,9 @@
 package casosdeuso;
 
 public interface SalidaVenta {
+    // Frontera de salida que comunica datos de una venta completada.
     void aceptada(String nombre, int cantidad, int stock);
+    // Frontera de salida que comunica el stock inalterado tras un rechazo.
     void rechazada(int stock);
 }
 

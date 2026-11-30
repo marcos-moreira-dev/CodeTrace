@@ -12,7 +12,9 @@ import entidades.Verdura;
 
 public class InventarioEnMemoria implements Inventario {
     private Verdura verdura = new Verdura("tomate", 5);
+    // Satisface el contrato interno con el estado de demostración almacenado.
     public Verdura leer() { return verdura; }
+    // Actualiza la entidad almacenada sin asumir responsabilidades de presentación o aplicación.
     public void guardar(Verdura nueva) { verdura = nueva; }
 }
 

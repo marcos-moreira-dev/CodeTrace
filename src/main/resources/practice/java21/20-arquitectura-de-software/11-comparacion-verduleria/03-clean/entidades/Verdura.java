@@ -8,10 +8,12 @@
 package entidades;
 
 public record Verdura(String nombre, int stock) {
+    // Protege las invariantes del núcleo de negocio independientemente del caso de uso.
     public Verdura {
         if (nombre == null || nombre.isBlank() || stock < 0)
             throw new IllegalArgumentException("Verdura invalida");
     }
+    // Ejecuta la regla de existencias y retorna el nuevo estado sin conocer infraestructura.
     public Verdura vender(int cantidad) {
         if (cantidad <= 0 || cantidad > stock)
             throw new IllegalArgumentException("Stock insuficiente");

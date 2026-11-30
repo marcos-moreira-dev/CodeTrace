@@ -11,6 +11,7 @@ import casosdeuso.VenderVerdura;
 import infraestructura.InventarioEnMemoria;
 
 public class Main {
+    // Ensamble externo: conecta controlador, caso de uso, repositorio y presentador mediante sus fronteras.
     public static void main(String[] args) {
         var presentador = new PresentadorVentas();
         var controlador = new ControladorVentas(new VenderVerdura(new InventarioEnMemoria(), presentador));

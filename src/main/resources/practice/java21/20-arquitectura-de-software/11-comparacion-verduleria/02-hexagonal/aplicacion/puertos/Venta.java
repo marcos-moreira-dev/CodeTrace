@@ -10,7 +10,9 @@ package aplicacion.puertos;
 import dominio.Verdura;
 
 public interface Venta {
+    // Puerto de entrada que ofrece la operación de negocio a cualquier adaptador.
     Verdura vender(int cantidad);
+    // Consulta de aplicación que permite recuperar existencias sin acceder al almacenamiento.
     int stock();
 }
 

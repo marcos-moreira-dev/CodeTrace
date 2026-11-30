@@ -10,7 +10,9 @@ package casosdeuso;
 import entidades.Verdura;
 
 public interface Inventario {
+    // Abstracción interna que permite al caso de uso recuperar la entidad.
     Verdura leer();
+    // Abstracción interna que permite conservar un estado válido de dominio.
     void guardar(Verdura verdura);
 }
 
