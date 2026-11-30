@@ -1,8 +1,12 @@
-// CodeTrace | Referencia: C11, Observer con cabecera y archivo fuente
-// Compilar: gcc -std=c11 main.c Observer.c -o observer
+// CodeTrace | Referencia: C17 / GCC 13+
+// Compilar: gcc -std=c17 -Wall -Wextra main.c Observer.c -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 #include <stdio.h>
 #include "Observer.h"
+// Reacción concreta que representa el evento en consola.
 static void mostrar(const char *evento) { printf("Evento: %s\n", evento); }
+// Registra el observador y publica un mensaje sin acoplar el sujeto a la presentación.
 int main(void) {
     CentroEventos centro = {0};
     registrar(&centro, mostrar);
@@ -14,15 +18,4 @@ int main(void) {
  * Salida esperada de consola (exacta para los datos del cliente):
  * Evento: Factura 001
  * Verificacion: exit code 0 y ninguna excepcion inesperada.
- */
-
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   gcc -std=c17 -Wall -Wextra .\04-patrones-diseno\observer\*.c -o "$env:TEMP\ct-ejemplo-c.exe"
- *   & "$env:TEMP\ct-ejemplo-c.exe"
- * Salida esperada:
- *   Evento: Factura 001
- * CodeTrace | FIN EJEMPLO DE CONSOLA
  */

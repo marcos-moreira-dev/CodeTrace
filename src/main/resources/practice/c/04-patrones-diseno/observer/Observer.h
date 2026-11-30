@@ -1,24 +1,21 @@
-// CodeTrace | Referencia: C11, Observer con cabecera y archivo fuente
-// Compilar: gcc -std=c11 main.c Observer.c -o observer
+// CodeTrace | Referencia: C17 / GCC 13+
+// Compilar: gcc -std=c17 -Wall -Wextra main.c Observer.c -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 #ifndef CODETRACE_OBSERVER_H
 #define CODETRACE_OBSERVER_H
+// Contrato de reacción: un puntero a función recibe el mensaje publicado.
 typedef void (*notificar_fn)(const char *mensaje);
+// Sujeto observable que almacena hasta ocho callbacks y su cantidad activa.
 typedef struct {
     notificar_fn suscriptores[8];
     int cantidad;
 } CentroEventos;
+// Registra un callback si existe capacidad.
 void registrar(CentroEventos *centro, notificar_fn funcion);
+// Distribuye un mensaje a los callbacks registrados.
 void publicar(const CentroEventos *centro, const char *mensaje);
 #endif
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   gcc -std=c17 -Wall -Wextra .\04-patrones-diseno\observer\*.c -o "$env:TEMP\ct-ejemplo-c.exe"
- *   & "$env:TEMP\ct-ejemplo-c.exe"
- * Nota: Observer.h es un componente; la salida corresponde al cliente main.c.
- * Salida esperada:
- *   Evento: Factura 001
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Evento: Factura 001
