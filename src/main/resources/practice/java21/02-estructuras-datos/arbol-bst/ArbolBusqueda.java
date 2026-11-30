@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar desde copia del paquete, PowerShell: New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: Compilar como parte del ejercicio; sin main propio
+// Compilar: javac --release 21 -encoding UTF-8 -d . ArbolBusqueda.java MainArbol.java
+// Ejecutar: java -cp . codetrace.practica.bst.MainArbol
 
 package codetrace.practica.bst;
 
@@ -16,16 +16,20 @@ import java.util.List;
  * Este árbol no realiza rotaciones; no presentarlo como un AVL.
  */
 public final class ArbolBusqueda {
+    // Almacena una clave y las referencias a sus dos subárboles.
     private static final class Nodo {
         final int dato;
         Nodo izquierda, derecha;
+        // Inicializa una hoja con la clave recibida.
         Nodo(int dato) { this.dato = dato; }
     }
 
     private Nodo raiz;
 
+    // Inserta una clave y conserva la referencia a la raíz resultante.
     public void insertar(int dato) { raiz = insertar(raiz, dato); }
 
+    // Desciende por el subárbol compatible con el orden y crea una hoja si no existe la clave.
     private Nodo insertar(Nodo actual, int dato) {
         if (actual == null) return new Nodo(dato);
         if (dato < actual.dato) actual.izquierda = insertar(actual.izquierda, dato);
@@ -33,6 +37,7 @@ public final class ArbolBusqueda {
         return actual; // ignorar duplicados
     }
 
+    // Descarta un subárbol completo en cada comparación gracias al invariante de búsqueda.
     public boolean contiene(int dato) {
         Nodo actual = raiz;
         while (actual != null) {
@@ -42,12 +47,14 @@ public final class ArbolBusqueda {
         return false;
     }
 
+    // Devuelve las claves ascendentes en una lista independiente.
     public List<Integer> recorridoInorden() {
         List<Integer> resultado = new ArrayList<>();
         inorden(raiz, resultado);
         return List.copyOf(resultado);
     }
 
+    // Visita cada nodo entre sus subárboles izquierdo y derecho.
     private void inorden(Nodo nodo, List<Integer> salida) {
         if (nodo == null) return;
         inorden(nodo.izquierda, salida);
@@ -56,18 +63,7 @@ public final class ArbolBusqueda {
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.bst.MainArbol
- * Nota: ArbolBusqueda.java es un componente; la salida corresponde al cliente MainArbol.java.
- * Salida esperada:
- *   [1, 3, 4, 6, 7, 8, 10, 14]
- *   Existe 6: true
- *   Existe 2: false
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   [1, 3, 4, 6, 7, 8, 10, 14]
+//   Existe 6: true
+//   Existe 2: false

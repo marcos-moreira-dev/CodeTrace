@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar en COPIA desde java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-practice" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp "$env:TEMP\ct-practice" codetrace.practica.estructuras.colaenlazada.MainColaEnlazada
+// Compilar: javac --release 21 -encoding UTF-8 -d . ColaEnlazada.java MainColaEnlazada.java
+// Ejecutar: java -cp . codetrace.practica.estructuras.colaenlazada.MainColaEnlazada
 
 package codetrace.practica.estructuras.colaenlazada;
 
@@ -14,6 +14,7 @@ package codetrace.practica.estructuras.colaenlazada;
  * por completo y volver a insertar, donde tail debe reiniciarse.
  */
 public final class MainColaEnlazada {
+    // Comprueba FIFO y la reinserción después de retirar todos los nodos.
     public static void main(String[] args) {
         var q = new ColaEnlazada<String>();
         q.encolar("A"); q.encolar("B");
@@ -32,15 +33,3 @@ public final class MainColaEnlazada {
  * La cola devuelve A, B y luego C, incluso después de vaciarse.
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.estructuras.colaenlazada.MainColaEnlazada
- * Salida esperada:
- *   FIFO enlazada OK
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */

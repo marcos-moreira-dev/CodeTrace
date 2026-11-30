@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar en COPIA desde java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-practice" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp "$env:TEMP\ct-practice" codetrace.practica.estructuras.avl.MainArbolAVL
+// Compilar: javac --release 21 -encoding UTF-8 -d . ArbolAVL.java MainArbolAVL.java
+// Ejecutar: java -cp . codetrace.practica.estructuras.avl.MainArbolAVL
 
 package codetrace.practica.estructuras.avl;
 
@@ -17,6 +17,7 @@ import java.util.stream.IntStream;
  * sino una prueba didáctica que recorre O(n) nodos.
  */
 public final class MainArbolAVL {
+    // Verifica que una entrada ascendente no degenera el AVL y que se conserva el orden de las claves.
     public static void main(String[] args) {
         var arbol=new ArbolAVL();
         IntStream.rangeClosed(1,15).forEach(arbol::insertar);
@@ -35,15 +36,3 @@ public final class MainArbolAVL {
  * sin balanceo alcanzaría altura 15 con esa inserción ascendente.
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.estructuras.avl.MainArbolAVL
- * Salida esperada:
- *   Altura del AVL: 4
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
