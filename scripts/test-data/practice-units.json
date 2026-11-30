@@ -6204,7 +6204,7 @@
     "entrada": "",
     "salida": "12",
     "sha256": {
-      "main.cpp": "ed7f3622de48d58875ad06a52816c3d7e819727039b3f9e5fd88eddacab19b01"
+      "main.cpp": "05373651e8422d7037649c7bc1e06ffb919434fc22f343de089d822aede9f01e"
     }
   },
   {
@@ -6911,10 +6911,10 @@
     "entrada": "",
     "salida": "Preparando\nEntregado",
     "sha256": {
-      "estado.hpp": "579352653985cdb4c3f1286917b484df3ada343fe76b849c36757edea3d28417",
-      "estado.cpp": "d8a24fcb5933d5bc0db66ac81c112dda3c1de668ed457a37f909cf67cdf6b42a",
-      "pedido.hpp": "d2387afd128f68262512e06756917c6383dc8a8c8669ce2194e6f25bb40de408",
-      "main.cpp": "74ad499555f747e39b756a36f8875ea9e75e19aacc362d62de72343e5756d7b9"
+      "estado.hpp": "c3947da9ff49a4295e8ab2ca7c2879ae6eb55bd23ecbd362802aaabc2092868a",
+      "estado.cpp": "4b0f748ba19203e296ab6a429ef40c2a8a12ac520e03be242508670ec9178d9c",
+      "pedido.hpp": "3715dca3a476bb5c45d2c4f44f31092f34bfce55755f179bd853bdd6033ef5bc",
+      "main.cpp": "603d3468bbba283b2ecb3179497dfe602632b7c2daf899cb19dbef555db3a777"
     }
   },
   {
@@ -6929,8 +6929,8 @@
     "entrada": "",
     "salida": "-1\n12",
     "sha256": {
-      "inventario.hpp": "cf4f14f8e0aedecad7912b9b6545f681b1c54aa24ef7cfd3d246abc976645f33",
-      "proxy.hpp": "aaaa9d400cf5153a02457c6a8cd7a8e8a63e3a9ce425b28a273593089aeb3f5c",
+      "inventario.hpp": "9e17378da27e31f2bd6d4d65827f00dd645e22fa00d322fe07ca1e8572399d32",
+      "proxy.hpp": "774d5f3b9b8b7c987e69665a1e316e24f263c814484c1ac02361a07f74a9da04",
       "main.cpp": "1fa2074385b21fd0f3bfad25f4e821b1517ee6ee23351307be9f2680d5371dbf"
     }
   },

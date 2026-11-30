@@ -4037,8 +4037,8 @@
   },
   {
     "path": "cpp/03-algoritmos/curso-progresivo/04-prefijos/main.cpp",
-    "sha256": "ed7f3622de48d58875ad06a52816c3d7e819727039b3f9e5fd88eddacab19b01",
-    "git_blob": "eef4098ae5899265ab1f8640b1ad08d4fd87a97e"
+    "sha256": "05373651e8422d7037649c7bc1e06ffb919434fc22f343de089d822aede9f01e",
+    "git_blob": "47ce9745d0831cac49ba953f5ab6320a2921f475"
   },
   {
     "path": "python/04-patrones-diseno/state-turno/state_turno.py",
@@ -4532,33 +4532,33 @@
   },
   {
     "path": "cpp/04-patrones-diseno/state-pedido/estado.hpp",
-    "sha256": "579352653985cdb4c3f1286917b484df3ada343fe76b849c36757edea3d28417",
-    "git_blob": "093592c23922ce388169ebb54cd9cebff542c728"
+    "sha256": "c3947da9ff49a4295e8ab2ca7c2879ae6eb55bd23ecbd362802aaabc2092868a",
+    "git_blob": "9e5c3ca2d7c1840b8ce133883b39e41f6103c10b"
   },
   {
     "path": "cpp/04-patrones-diseno/state-pedido/estado.cpp",
-    "sha256": "d8a24fcb5933d5bc0db66ac81c112dda3c1de668ed457a37f909cf67cdf6b42a",
-    "git_blob": "367d11ae23a9c14b6d64fb35bb15917661492278"
+    "sha256": "4b0f748ba19203e296ab6a429ef40c2a8a12ac520e03be242508670ec9178d9c",
+    "git_blob": "65ec86d39fcdca20f10b936470f5ee4a45ea91b0"
   },
   {
     "path": "cpp/04-patrones-diseno/state-pedido/pedido.hpp",
-    "sha256": "d2387afd128f68262512e06756917c6383dc8a8c8669ce2194e6f25bb40de408",
-    "git_blob": "2b6d0fa535c6ad3298e71ca013e06e4bffc1f619"
+    "sha256": "3715dca3a476bb5c45d2c4f44f31092f34bfce55755f179bd853bdd6033ef5bc",
+    "git_blob": "c42aa25ed04f7c7a2da7fce1df5b573f9e2eb148"
   },
   {
     "path": "cpp/04-patrones-diseno/state-pedido/main.cpp",
-    "sha256": "74ad499555f747e39b756a36f8875ea9e75e19aacc362d62de72343e5756d7b9",
-    "git_blob": "8ff3ff52e54e8cf1371abac178ac793190f56e3f"
+    "sha256": "603d3468bbba283b2ecb3179497dfe602632b7c2daf899cb19dbef555db3a777",
+    "git_blob": "db10e9a8d7e671adafe8447e341243cdf5465336"
   },
   {
     "path": "cpp/04-patrones-diseno/proxy-inventario/inventario.hpp",
-    "sha256": "cf4f14f8e0aedecad7912b9b6545f681b1c54aa24ef7cfd3d246abc976645f33",
-    "git_blob": "7935d4d51a349fe283aa4fe5a88c33e482690286"
+    "sha256": "9e17378da27e31f2bd6d4d65827f00dd645e22fa00d322fe07ca1e8572399d32",
+    "git_blob": "980f721c445e5a5339994c8a7a466b0ed731b471"
   },
   {
     "path": "cpp/04-patrones-diseno/proxy-inventario/proxy.hpp",
-    "sha256": "aaaa9d400cf5153a02457c6a8cd7a8e8a63e3a9ce425b28a273593089aeb3f5c",
-    "git_blob": "1396b43d89705f42ded2018bdaa6e6955cf6bd4e"
+    "sha256": "774d5f3b9b8b7c987e69665a1e316e24f263c814484c1ac02361a07f74a9da04",
+    "git_blob": "34f30b1d4fa1ea2aee348043b329160e3d4b35a7"
   },
   {
     "path": "cpp/04-patrones-diseno/proxy-inventario/main.cpp",
