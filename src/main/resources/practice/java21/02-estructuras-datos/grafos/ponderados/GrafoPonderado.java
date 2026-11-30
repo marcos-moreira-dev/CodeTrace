@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar en COPIA desde java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-practice" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: desde el cliente Main... de la misma carpeta
+// Compilar: javac --release 21 -encoding UTF-8 -d . GrafoPonderado.java MainGrafoPonderado.java
+// Ejecutar: java -cp . codetrace.practica.estructuras.grafoponderado.MainGrafoPonderado
 
 package codetrace.practica.estructuras.grafoponderado;
 
@@ -14,31 +14,24 @@ import java.util.*;
  * Memoria O(V+E), inserción amortizada O(1).
  */
 public final class GrafoPonderado {
+    // Representa un destino y el peso del arco saliente.
     public record Arista(int destino,double peso) {}
     private final List<List<Arista>> ady;
+    // Reserva una lista de adyacencia por vértice.
     public GrafoPonderado(int n) {
         if(n<=0)throw new IllegalArgumentException("Vértices");
         ady=new ArrayList<>();
         for(int i=0;i<n;i++)ady.add(new ArrayList<>());
     }
+    // Registra un arco dirigido con peso finito; el modelo no crea automáticamente su inverso.
     public void conectar(int desde,int hacia,double peso) {
         if(!Double.isFinite(peso))throw new IllegalArgumentException("Peso finito");
         ady.get(desde).add(new Arista(hacia,peso));
         ady.get(hacia); // Validación de índice destino.
     }
+    // Devuelve una copia de las aristas salientes de un vértice.
     public List<Arista> vecinos(int v) { return List.copyOf(ady.get(v)); }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.estructuras.grafoponderado.MainGrafoPonderado
- * Nota: GrafoPonderado.java es un componente; la salida corresponde al cliente MainGrafoPonderado.java.
- * Salida esperada:
- *   Aristas de origen: [Arista[destino=1, peso=4.5], Arista[destino=2, peso=7.0]]
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Aristas de origen: [Arista[destino=1, peso=4.5], Arista[destino=2, peso=7.0]]

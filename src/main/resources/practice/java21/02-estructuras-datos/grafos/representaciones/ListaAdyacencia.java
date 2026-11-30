@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar en PowerShell (copia del paquete): New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: usar desde el cliente del mismo ejercicio
+// Compilar: javac --release 21 -encoding UTF-8 -d . ListaAdyacencia.java MatrizAdyacencia.java MainRepresentaciones.java
+// Ejecutar: java -cp . codetrace.practica.grafosrepresentaciones.MainRepresentaciones
 
 package codetrace.practica.grafosrepresentaciones;
 
@@ -18,6 +18,7 @@ public final class ListaAdyacencia {
     private final List<List<Integer>> vecinos;
     private final boolean dirigido;
 
+    // Inicializa una lista por vértice y fija la orientación del grafo.
     public ListaAdyacencia(int vertices, boolean dirigido) {
         if (vertices <= 0) throw new IllegalArgumentException("Cantidad de vértices");
         this.dirigido = dirigido;
@@ -25,6 +26,7 @@ public final class ListaAdyacencia {
         for (int i = 0; i < vertices; i++) vecinos.add(new ArrayList<>());
     }
 
+    // Añade adyacencias sin duplicados; si no hay orientación registra también la relación inversa.
     public void conectar(int a, int b) {
         comprobar(a);
         comprobar(b);
@@ -33,34 +35,26 @@ public final class ListaAdyacencia {
         if (!dirigido && !vecinos.get(b).contains(a)) vecinos.get(b).add(a);
     }
 
+    // Enumera los destinos registrados en la lista del vértice.
     public List<Integer> vecinos(int a) {
         comprobar(a);
         return List.copyOf(vecinos.get(a));
     }
 
+    // Busca el destino recorriendo la lista de adyacencia del origen.
     public boolean tieneArista(int a, int b) {
         comprobar(a);
         comprobar(b);
         return vecinos.get(a).contains(b);
     }
 
+    // Exige un índice válido dentro del conjunto de vértices.
     private void comprobar(int a) {
         if (a < 0 || a >= vecinos.size()) throw new IndexOutOfBoundsException(a);
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.grafosrepresentaciones.MainRepresentaciones
- * Nota: ListaAdyacencia.java es un componente; la salida corresponde al cliente MainRepresentaciones.java.
- * Salida esperada:
- *   Matriz 0-2: true
- *   Lista 0-2: true
- *   Vecinos de 2: [0, 3]
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Matriz 0-2: true
+//   Lista 0-2: true
+//   Vecinos de 2: [0, 3]

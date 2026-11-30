@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar desde copia (PowerShell): New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: usar desde el cliente de esta misma carpeta
+// Compilar: javac --release 21 -encoding UTF-8 -d . GrafoGenerico.java Vertice.java MainGrafoGenerico.java
+// Ejecutar: java -cp . codetrace.practica.grafosgenericos.MainGrafoGenerico
 
 package codetrace.practica.grafosgenericos;
 
@@ -27,10 +27,12 @@ public final class GrafoGenerico<T> {
     private final Map<Vertice<T>, Map<Vertice<T>, Double>> adj =
             new LinkedHashMap<>();
 
+    // Registra la identidad del vértice sin modificar su mapa de conexiones si ya existe.
     public void agregarVertice(Vertice<T> vertice) {
         adj.putIfAbsent(Objects.requireNonNull(vertice), new LinkedHashMap<>());
     }
 
+    // Crea o actualiza el peso de un arco dirigido entre vértices distintos.
     public void conectar(Vertice<T> desde, Vertice<T> hasta, double peso) {
         if (desde.equals(hasta) || !Double.isFinite(peso))
             throw new IllegalArgumentException("Grafo simple y pesos finitos");
@@ -39,32 +41,24 @@ public final class GrafoGenerico<T> {
         adj.get(desde).put(hasta, peso);
     }
 
+    // Expone una instantánea de destinos y pesos sin permitir modificar la estructura interna.
     public Map<Vertice<T>, Double> vecinos(Vertice<T> vertice) {
         Map<Vertice<T>, Double> vecinos = adj.get(vertice);
         if (vecinos == null) throw new IllegalArgumentException("Vértice ausente");
         return Collections.unmodifiableMap(new LinkedHashMap<>(vecinos));
     }
 
+    // Obtiene una copia del conjunto de identidades registradas.
     public Set<Vertice<T>> vertices() {
         return Collections.unmodifiableSet(new LinkedHashSet<>(adj.keySet()));
     }
 
+    // Suma las conexiones salientes para contar los arcos dirigidos.
     public int aristas() {
         return adj.values().stream().mapToInt(Map::size).sum();
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.grafosgenericos.MainGrafoGenerico
- * Nota: GrafoGenerico.java es un componente; la salida corresponde al cliente MainGrafoGenerico.java.
- * Salida esperada:
- *   Vértices: 3
- *   Latencias desde GYE: {UIO [Servidor[region=Quito, ip=10.0.0.2]]=12.0, CUE [Servidor[region=Cuenca, ip=10.0.0.3]]=18.0}
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Vértices: 3
+//   Latencias desde GYE: {UIO [Servidor[region=Quito, ip=10.0.0.2]]=12.0, CUE [Servidor[region=Cuenca, ip=10.0.0.3]]=18.0}

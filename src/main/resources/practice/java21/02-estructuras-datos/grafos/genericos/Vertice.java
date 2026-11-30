@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar desde copia (PowerShell): New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: usar desde el cliente de esta misma carpeta
+// Compilar: javac --release 21 -encoding UTF-8 -d . GrafoGenerico.java Vertice.java MainGrafoGenerico.java
+// Ejecutar: java -cp . codetrace.practica.grafosgenericos.MainGrafoGenerico
 
 package codetrace.practica.grafosgenericos;
 
@@ -22,34 +22,29 @@ public final class Vertice<T> {
     private final String id;
     private final T dato;
 
+    // Establece una identidad no vacía y un dato asociado no nulo.
     public Vertice(String id, T dato) {
         if (id == null || id.isBlank()) throw new IllegalArgumentException("ID");
         this.id = id;
         this.dato = Objects.requireNonNull(dato);
     }
 
+    // Expone la identidad estable utilizada por el grafo.
     public String id() { return id; }
+    // Consulta la información del dominio transportada por el vértice.
     public T dato() { return dato; }
 
+    // Compara identidades lógicas, independientemente del dato transportado.
     @Override public boolean equals(Object otro) {
         return otro instanceof Vertice<?> vertice && id.equals(vertice.id);
     }
 
+    // Deriva el hash de la misma identidad que utiliza equals.
     @Override public int hashCode() { return id.hashCode(); }
+    // Presenta la identidad y el dato asociado para inspección.
     @Override public String toString() { return id + " [" + dato + "]"; }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.grafosgenericos.MainGrafoGenerico
- * Nota: Vertice.java es un componente; la salida corresponde al cliente MainGrafoGenerico.java.
- * Salida esperada:
- *   Vértices: 3
- *   Latencias desde GYE: {UIO [Servidor[region=Quito, ip=10.0.0.2]]=12.0, CUE [Servidor[region=Cuenca, ip=10.0.0.3]]=18.0}
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Vértices: 3
+//   Latencias desde GYE: {UIO [Servidor[region=Quito, ip=10.0.0.2]]=12.0, CUE [Servidor[region=Cuenca, ip=10.0.0.3]]=18.0}

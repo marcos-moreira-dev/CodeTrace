@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar desde copia del paquete, PowerShell: New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: java -cp "$env:TEMP\ct-java21" codetrace.practica.grafo.MainGrafo
+// Compilar: javac --release 21 -encoding UTF-8 -d . GrafoNoPonderado.java MainGrafo.java
+// Ejecutar: java -cp . codetrace.practica.grafo.MainGrafo
 
 package codetrace.practica.grafo;
 
@@ -13,6 +13,7 @@ package codetrace.practica.grafo;
  * algoritmos, porque son operaciones distintas de la representación.
  */
 public final class MainGrafo {
+    // Construye un grafo dirigido y consulta las conexiones salientes de dos vértices.
     public static void main(String[] args) {
         GrafoNoPonderado grafo = new GrafoNoPonderado();
         grafo.conectar("A", "B");
@@ -30,16 +31,3 @@ public final class MainGrafo {
  * Las aristas son dirigidas: conectar A→B no crea B→A.
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.grafo.MainGrafo
- * Salida esperada:
- *   Vecinos de A: [B, C]
- *   Vecinos de B: [D]
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */

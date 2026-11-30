@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar desde copia del paquete, PowerShell: New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: Compilar como parte del ejercicio; sin main propio
+// Compilar: javac --release 21 -encoding UTF-8 -d . GrafoNoPonderado.java MainGrafo.java
+// Ejecutar: java -cp . codetrace.practica.grafo.MainGrafo
 
 package codetrace.practica.grafo;
 
@@ -21,11 +21,13 @@ import java.util.Objects;
 public final class GrafoNoPonderado {
     private final Map<String, List<String>> adyacentes = new LinkedHashMap<>();
 
+    // Registra un vértice aislado sin reemplazar sus conexiones existentes.
     public void agregarVertice(String id) {
         Objects.requireNonNull(id);
         adyacentes.putIfAbsent(id, new ArrayList<>());
     }
 
+    // Registra un arco dirigido entre dos vértices, evitando duplicar el destino.
     public void conectar(String desde, String hacia) {
         agregarVertice(desde);
         agregarVertice(hacia);
@@ -33,26 +35,17 @@ public final class GrafoNoPonderado {
         if (!vecinos.contains(hacia)) vecinos.add(hacia);
     }
 
+    // Devuelve una copia de las adyacencias salientes.
     public List<String> vecinos(String id) {
         List<String> vecinos = adyacentes.get(id);
         if (vecinos == null) throw new IllegalArgumentException("Vértice inexistente: " + id);
         return List.copyOf(vecinos);
     }
 
+    // Consulta la existencia de un vértice por su identificador.
     public boolean contiene(String id) { return adyacentes.containsKey(id); }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.grafo.MainGrafo
- * Nota: GrafoNoPonderado.java es un componente; la salida corresponde al cliente MainGrafo.java.
- * Salida esperada:
- *   Vecinos de A: [B, C]
- *   Vecinos de B: [D]
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Vecinos de A: [B, C]
+//   Vecinos de B: [D]

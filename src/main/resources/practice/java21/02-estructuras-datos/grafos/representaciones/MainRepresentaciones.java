@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar en PowerShell (copia del paquete): New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: java -cp "$env:TEMP\ct-java21" codetrace.practica.grafosrepresentaciones.MainRepresentaciones
+// Compilar: javac --release 21 -encoding UTF-8 -d . ListaAdyacencia.java MatrizAdyacencia.java MainRepresentaciones.java
+// Ejecutar: java -cp . codetrace.practica.grafosrepresentaciones.MainRepresentaciones
 
 package codetrace.practica.grafosrepresentaciones;
 
@@ -16,6 +16,7 @@ package codetrace.practica.grafosrepresentaciones;
  * separar el modelo matemático de la representación en memoria.
  */
 public final class MainRepresentaciones {
+    // Construye el mismo grafo en dos representaciones y contrasta sus consultas de adyacencia.
     public static void main(String[] args) {
         MatrizAdyacencia matriz = new MatrizAdyacencia(5, false);
         ListaAdyacencia lista = new ListaAdyacencia(5, false);
@@ -40,17 +41,3 @@ public final class MainRepresentaciones {
  * Ambas representaciones modelan el mismo grafo no dirigido.
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.grafosrepresentaciones.MainRepresentaciones
- * Salida esperada:
- *   Matriz 0-2: true
- *   Lista 0-2: true
- *   Vecinos de 2: [0, 3]
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
