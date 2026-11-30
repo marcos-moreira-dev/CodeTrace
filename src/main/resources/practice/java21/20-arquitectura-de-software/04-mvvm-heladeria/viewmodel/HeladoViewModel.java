@@ -14,8 +14,11 @@ import java.beans.PropertyChangeSupport;
 public class HeladoViewModel {
     private final PropertyChangeSupport cambios = new PropertyChangeSupport(this);
     private String estado = "";
+    // Registra un consumidor del estado de presentación sin acoplarse a una vista concreta.
     public void observar(PropertyChangeListener escucha) { cambios.addPropertyChangeListener("estado", escucha); }
+    // Expone el último estado preparado para la interfaz.
     public String estado() { return estado; }
+    // Interpreta la selección, consulta el modelo y transforma el resultado en estado observable.
     public void elegir(String sabor, int cantidad) {
         String nuevo;
         try {
@@ -24,6 +27,7 @@ public class HeladoViewModel {
         } catch (IllegalArgumentException e) { nuevo = "Seleccion rechazada"; }
         String anterior = estado;
         estado = nuevo;
+        // Notifica el cambio de propiedad; la vista decide cómo representarlo.
         cambios.firePropertyChange("estado", anterior, nuevo);
     }
 }

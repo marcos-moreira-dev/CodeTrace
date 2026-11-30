@@ -11,7 +11,9 @@ import aplicacion.puertos.ServicioReservas;
 
 public class ConsolaReservas {
     private final ServicioReservas servicio;
+    // Depende del puerto de entrada en lugar de la clase concreta del caso de uso.
     public ConsolaReservas(ServicioReservas servicio) { this.servicio = servicio; }
+    // Adapta la petición de consola al puerto y representa su resultado sin decidir la disponibilidad.
     public void reservar(String caballo, String cliente) {
         try {
             var r = servicio.reservar(caballo, cliente);

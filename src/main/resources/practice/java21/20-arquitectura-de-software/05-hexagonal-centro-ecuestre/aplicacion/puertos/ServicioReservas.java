@@ -10,6 +10,7 @@ package aplicacion.puertos;
 import dominio.Reserva;
 
 public interface ServicioReservas {
+    // Puerto de entrada que expone la capacidad de reservar sin revelar la implementación del caso de uso.
     Reserva reservar(String id, String cliente);
 }
 

@@ -8,6 +8,7 @@
 package dominio;
 
 public record Caballo(String id, boolean disponible) {
+    // Aplica la regla de disponibilidad y produce un nuevo estado de la entidad sin realizar persistencia.
     public Caballo reservar() {
         if (!disponible) throw new IllegalStateException("Caballo ocupado");
         return new Caballo(id, false);

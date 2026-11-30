@@ -8,6 +8,7 @@
 package dominio;
 
 public record Reserva(String caballo, String cliente) {
+    // Valida el dato de cliente dentro del dominio, independientemente del medio de entrada.
     public Reserva {
         if (cliente == null || cliente.isBlank()) throw new IllegalArgumentException("Cliente");
     }

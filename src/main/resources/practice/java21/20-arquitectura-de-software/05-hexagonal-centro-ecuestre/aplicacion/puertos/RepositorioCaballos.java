@@ -11,7 +11,9 @@ import dominio.Caballo;
 import java.util.Optional;
 
 public interface RepositorioCaballos {
+    // Puerto de salida para recuperar un caballo por identidad, contemplando su ausencia.
     Optional<Caballo> buscar(String id);
+    // Puerto de salida para conservar el nuevo estado sin imponer una tecnología de almacenamiento.
     void guardar(Caballo caballo);
 }
 

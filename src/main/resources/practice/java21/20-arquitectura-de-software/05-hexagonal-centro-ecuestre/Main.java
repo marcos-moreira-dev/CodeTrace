@@ -10,6 +10,7 @@ import infraestructura.entrada.ConsolaReservas;
 import infraestructura.salida.RepositorioEnMemoria;
 
 public class Main {
+    // Raíz de composición: conecta los adaptadores concretos con el caso de uso a través de sus puertos.
     public static void main(String[] args) {
         var consola = new ConsolaReservas(new ReservarCaballo(new RepositorioEnMemoria()));
         consola.reservar("Luna", "Ana");

@@ -14,7 +14,9 @@ import dominio.Reserva;
 
 public class ReservarCaballo implements ServicioReservas {
     private final RepositorioCaballos repositorio;
+    // Recibe el puerto de salida; la aplicación no conoce cómo se almacenan los caballos.
     public ReservarCaballo(RepositorioCaballos repositorio) { this.repositorio = repositorio; }
+    // Coordina la consulta, la validación de dominio y el guardado de la reserva mediante el puerto.
     public Reserva reservar(String id, String cliente) {
         Caballo caballo = repositorio.buscar(id).orElseThrow(() -> new IllegalArgumentException("Caballo"));
         Reserva reserva = new Reserva(id, cliente);

@@ -9,6 +9,7 @@ import vista.VistaHeladeria;
 import viewmodel.HeladoViewModel;
 
 public class Main {
+    // Conecta la vista al estado observable del ViewModel y simula selecciones válidas e inválidas.
     public static void main(String[] args) {
         var vista = new VistaHeladeria(new HeladoViewModel());
         vista.seleccionar("vainilla", 2);
