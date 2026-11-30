@@ -3,8 +3,8 @@
 // Dominio: Marcador de ronda que notifica resultados a los espectadores.
 // Patrón observer: Varios observadores reciben cambios sin ser consultados continuamente.
 // Glosario: Ronda: segmento breve de una partida; marcador: registro de resultados.
-// Compilar: New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: java -cp "$env:TEMP\ct-java21" MainObservadorBasico
+// Compilar: javac --release 21 -encoding UTF-8 -d . Escucha.java MainObservadorBasico.java Observador.java
+// Ejecutar: java -cp . MainObservadorBasico
 
 /**
  * Cliente Observer básico con callbacks y lambdas de Java 21.
@@ -20,6 +20,7 @@
  * definirse para evitar referencias retenidas.
  */
 public final class MainObservadorBasico {
+    // Registra dos reacciones independientes al cambio de estado y verifica que ambas reciben la notificación.
     public static void main(String[] args) {
         Observador sensor = new Observador();
         StringBuilder eventos = new StringBuilder();
@@ -38,15 +39,3 @@ public final class MainObservadorBasico {
  * Dos suscriptores reciben el mismo valor mediante callbacks.
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out MainObservadorBasico
- * Salida esperada:
- *   consola=42 log=42
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
