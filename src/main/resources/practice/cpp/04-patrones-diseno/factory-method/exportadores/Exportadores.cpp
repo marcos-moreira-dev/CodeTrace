@@ -1,36 +1,31 @@
-// CodeTrace | Referencia: C++20 / GCC g++ 13+ / Linux o MinGW compatible
-// Compilar en COPIA desde esta carpeta: g++ -std=c++20 -Wall -Wextra -Werror *.cpp -o ejemplo
-// Ejecutar: ./ejemplo (Linux/WSL), o .\ejemplo.exe (Windows)
-// Interfaz en .hpp, implementación en .cpp, cliente en main.cpp.
+// CodeTrace | Referencia: C++20 / g++ 13+
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp Exportadores.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include "Exportadores.hpp"
 #include <memory>
 
 namespace {
+// Producto concreto que implementa el formato textual.
 class ExportadorTexto final : public Exportador {
 public:
+    // Materializa la representación de texto del documento.
     std::string exportar(const std::string& d) const override {
         return "TXT: " + d;
     }
 };
 }
 
+// Ejecuta el flujo común utilizando el contrato del producto creado por la subclase.
 std::string Creador::preparar(const std::string& d) const {
     auto producto = crear();
     return producto->exportar(d);
 }
+// Selecciona y entrega el producto concreto mediante propiedad exclusiva.
 std::unique_ptr<Exportador> CreadorTexto::crear() const {
     return std::make_unique<ExportadorTexto>();
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\04-patrones-diseno\factory-method\exportadores\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Nota: Exportadores.cpp es un componente; la salida corresponde al cliente main.cpp.
- * Salida esperada:
- *   TXT: Factura 001
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   TXT: Factura 001

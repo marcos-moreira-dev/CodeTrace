@@ -3,6 +3,7 @@
 
 #include "nota.hpp"
 #include <iostream>
+// Actúa como cuidador: conserva una instantánea y la devuelve al originador para recuperar el estado anterior.
 int main() {
     Nota nota;
     nota.escribir("Comprar pan");
