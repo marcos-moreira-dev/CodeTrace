@@ -1,6 +1,7 @@
 // CodeTrace | Referencia: C17 / GCC 13+
-// Compilar en copia del paquete, PowerShell: gcc -std=c17 -Wall -Wextra ".\02-estructuras-datos\lista-enlazada\lista_enlazada.c" -o "$env:TEMP\ct-c-ejemplo.exe"
-// Ejecutar: & "$env:TEMP\ct-c-ejemplo.exe"
+// Compilar: gcc -std=c17 -Wall -Wextra lista_enlazada.c -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -17,6 +18,7 @@ typedef struct Nodo {
     struct Nodo *siguiente;
 } Nodo;
 
+// Reserva un nodo y modifica la cabeza mediante su puntero doble; si falla la reserva, conserva la lista.
 static int insertar(Nodo **cabeza, int valor) {
     Nodo *nuevo = malloc(sizeof *nuevo);
     if (!nuevo) return 0;
@@ -25,6 +27,7 @@ static int insertar(Nodo **cabeza, int valor) {
     *cabeza = nuevo;
     return 1;
 }
+// Libera los nodos en secuencia, guardando el sucesor antes de liberar el nodo actual.
 static void liberar(Nodo *cabeza) {
     while (cabeza) {
         Nodo *siguiente = cabeza->siguiente;
@@ -32,6 +35,7 @@ static void liberar(Nodo *cabeza) {
         cabeza = siguiente;
     }
 }
+// Comprueba el recorrido inverso al orden de inserción en cabeza y libera la memoria.
 int main(void) {
     Nodo *lista = NULL;
     for (int n = 1; n <= 4; n++) {
@@ -43,13 +47,5 @@ int main(void) {
     return 0;
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   gcc -std=c17 -Wall -Wextra .\02-estructuras-datos\lista-enlazada\*.c -o "$env:TEMP\ct-ejemplo-c.exe"
- *   & "$env:TEMP\ct-ejemplo-c.exe"
- * Salida esperada:
- *   4 3 2 1 
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   4 3 2 1
