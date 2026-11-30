@@ -1,7 +1,7 @@
-// CodeTrace | Referencia: C++20 / g++ 13+ / STL
-// Compilar en COPIA desde la carpeta: g++ -std=c++20 -Wall -Wextra -Werror *.cpp -o ejemplo
-// Ejecutar: ./ejemplo (Linux/WSL); .\ejemplo.exe (Windows)
-// Contrato .hpp, implementacion .cpp y cliente main.cpp.
+// CodeTrace | Referencia: C++20 / g++ 13+
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp Ordenamientos.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #pragma once
 #include <vector>
@@ -16,25 +16,21 @@
  * Todos actuan in-place sobre el vector recibido; no usan std::sort.
  */
 namespace Ordenamientos {
+// Ordena por inserción estable en el prefijo.
 void insercion(std::vector<int>& a);
+// Ordena por intercambios adyacentes.
 void burbuja(std::vector<int>& a);
+// Ordena por división y mezcla de secuencias.
 void mezcla(std::vector<int>& a);
+// Ordena mediante un montículo máximo.
 void heap(std::vector<int>& a);
+// Ordena mediante particiones recursivas.
 void rapido(std::vector<int>& a);
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\03-algoritmos\ordenamientos\comparativa-cinco\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Nota: Ordenamientos.hpp es un componente; la salida corresponde al cliente main.cpp.
- * Salida esperada:
- *   Insercion: [1, 2, 3, 5, 7, 8, 9]
- *   Burbuja: [1, 2, 3, 5, 7, 8, 9]
- *   Mezcla: [1, 2, 3, 5, 7, 8, 9]
- *   HeapSort: [1, 2, 3, 5, 7, 8, 9]
- *   QuickSort: [1, 2, 3, 5, 7, 8, 9]
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Insercion: [1, 2, 3, 5, 7, 8, 9]
+//   Burbuja: [1, 2, 3, 5, 7, 8, 9]
+//   Mezcla: [1, 2, 3, 5, 7, 8, 9]
+//   HeapSort: [1, 2, 3, 5, 7, 8, 9]
+//   QuickSort: [1, 2, 3, 5, 7, 8, 9]

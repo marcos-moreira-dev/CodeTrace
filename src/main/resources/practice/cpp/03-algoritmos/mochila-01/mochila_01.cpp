@@ -1,6 +1,7 @@
 // CodeTrace | Referencia: C++20 / g++ 13+
-// Compilar desde copia (PowerShell): g++ -std=c++20 -Wall -Wextra ".\03-algoritmos\mochila-01\mochila_01.cpp" -o "$env:TEMP\ct-cpp-ejemplo.exe"
-// Ejecutar: & "$env:TEMP\ct-cpp-ejemplo.exe"
+// Compilar: g++ -std=c++20 -Wall -Wextra mochila_01.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include <algorithm>
 #include <iostream>
@@ -14,28 +15,24 @@
  * atrás en cada artículo. Con n artículos y capacidad C,
  * O(n*C) tiempo y O(C) memoria, seudopolinómico respecto a C.
  */
+// Maximiza el valor de un subconjunto de artículos sin superar la capacidad.
 int maximo(const std::vector<int>& peso, const std::vector<int>& valor, int C) {
     if (peso.size() != valor.size() || C < 0)
         throw std::invalid_argument("Entradas");
+    // Cada celda representa el mejor valor alcanzable con esa capacidad.
     std::vector<int> dp(static_cast<size_t>(C) + 1);
     for (size_t i = 0; i < peso.size(); i++) {
         if (peso[i] <= 0 || valor[i] < 0) throw std::invalid_argument("Artículo");
+        // Recorre capacidades de mayor a menor para que el artículo actual no pueda reutilizarse.
         for (int c = C; c >= peso[i]; --c)
             dp[c] = std::max(dp[c], dp[c - peso[i]] + valor[i]);
     }
     return dp[C];
 }
+// Comprueba el valor óptimo de un conjunto pequeño de artículos.
 int main() {
     std::cout << maximo({2, 3, 4, 5}, {3, 4, 5, 8}, 8) << '\n';
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\03-algoritmos\mochila-01\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Salida esperada:
- *   12
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   12

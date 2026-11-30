@@ -1,12 +1,13 @@
-// CodeTrace | Referencia: C++20 / g++ 13+ / STL
-// Compilar en COPIA desde la carpeta: g++ -std=c++20 -Wall -Wextra -Werror *.cpp -o ejemplo
-// Ejecutar: ./ejemplo (Linux/WSL); .\ejemplo.exe (Windows)
-// Contrato .hpp, implementacion .cpp y cliente main.cpp.
+// CodeTrace | Referencia: C++20 / g++ 13+
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp Ordenamientos.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include "Ordenamientos.hpp"
 #include <algorithm>
 #include <utility>
 
+// Amplía un prefijo ordenado insertando la clave actual antes de las claves estrictamente mayores.
 void Ordenamientos::insercion(std::vector<int>& a){
     for(std::size_t i=1;i<a.size();i++){
         int x=a[i];std::size_t j=i;
@@ -14,6 +15,7 @@ void Ordenamientos::insercion(std::vector<int>& a){
         a[j]=x;
     }
 }
+// Intercambia pares adyacentes fuera de orden y reduce el rango activo al último intercambio.
 void Ordenamientos::burbuja(std::vector<int>& a){
     std::size_t limite=a.size();
     while(limite>1){
@@ -21,9 +23,11 @@ void Ordenamientos::burbuja(std::vector<int>& a){
         for(std::size_t j=1;j<limite;j++)if(a[j-1]>a[j]){
             std::swap(a[j-1],a[j]);ultimo=j;
         }
+        // El sufijo posterior al último intercambio ya no requiere comparaciones.
         limite=ultimo;
     }
 }
+// Ordena por división recursiva y mezcla estable usando un vector auxiliar.
 void Ordenamientos::mezcla(std::vector<int>& a){
     std::vector<int> tmp(a.size());
     auto ordenar=[&](auto&& self,std::size_t lo,std::size_t hi)->void{
@@ -32,6 +36,7 @@ void Ordenamientos::mezcla(std::vector<int>& a){
         self(self,lo,m);self(self,m,hi);
         std::size_t i=lo,j=m;
         for(std::size_t k=lo;k<hi;k++){
+            // En empate toma primero la mitad izquierda, preservando la estabilidad.
             if(j==hi||(i<m&&a[i]<=a[j]))tmp[k]=a[i++];
             else tmp[k]=a[j++];
         }
@@ -41,7 +46,9 @@ void Ordenamientos::mezcla(std::vector<int>& a){
     };
     ordenar(ordenar,0,a.size());
 }
+// Construye un montículo máximo y coloca sucesivamente sus raíces al final del rango.
 void Ordenamientos::heap(std::vector<int>& a){
+    // Restaura la propiedad de montículo descendiendo por el hijo mayor.
     auto hundir=[&](std::size_t n,std::size_t inicio){
         std::size_t i=inicio;
         while(true){
@@ -57,6 +64,7 @@ void Ordenamientos::heap(std::vector<int>& a){
         --fin;std::swap(a[0],a[fin]);hundir(fin,0);
     }
 }
+// Particiona alrededor del pivote final y ordena recursivamente las dos regiones restantes.
 void Ordenamientos::rapido(std::vector<int>& a){
     auto ordenar=[&](auto&& self,int lo,int hi)->void{
         if(lo>=hi)return;
@@ -64,24 +72,16 @@ void Ordenamientos::rapido(std::vector<int>& a){
         for(int j=lo;j<hi;j++)if(a[j]<=pivote){
             std::swap(a[i],a[j]);i++;
         }
+        // Fija el pivote en la posición que separa ambas particiones.
         std::swap(a[i],a[hi]);
         self(self,lo,i-1);self(self,i+1,hi);
     };
     ordenar(ordenar,0,static_cast<int>(a.size())-1);
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\03-algoritmos\ordenamientos\comparativa-cinco\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Nota: Ordenamientos.cpp es un componente; la salida corresponde al cliente main.cpp.
- * Salida esperada:
- *   Insercion: [1, 2, 3, 5, 7, 8, 9]
- *   Burbuja: [1, 2, 3, 5, 7, 8, 9]
- *   Mezcla: [1, 2, 3, 5, 7, 8, 9]
- *   HeapSort: [1, 2, 3, 5, 7, 8, 9]
- *   QuickSort: [1, 2, 3, 5, 7, 8, 9]
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Insercion: [1, 2, 3, 5, 7, 8, 9]
+//   Burbuja: [1, 2, 3, 5, 7, 8, 9]
+//   Mezcla: [1, 2, 3, 5, 7, 8, 9]
+//   HeapSort: [1, 2, 3, 5, 7, 8, 9]
+//   QuickSort: [1, 2, 3, 5, 7, 8, 9]
