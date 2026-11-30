@@ -1,7 +1,7 @@
-// CodeTrace | Referencia: C++20 / g++ 13+ / STL
-// Compilar en COPIA desde la carpeta: g++ -std=c++20 -Wall -Wextra -Werror main.cpp -o ejemplo
-// Ejecutar: ./ejemplo en Linux/WSL (ejemplo.exe en Windows)
-// Para unidades con .cpp de implementación: compilar main.cpp + *.cpp.
+// CodeTrace | Referencia: C++20 / g++ 13+
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include "HashAbierto.hpp"
 #include <iostream>
@@ -14,6 +14,7 @@
  *
  * Borrar requeriría tombstones para no romper el sondeo.
  */
+// Comprueba actualización, ausencia y rechazo de una tercera clave cuando las dos celdas están ocupadas.
 int main(){
     HashAbierto t(2);
     t.poner("A",1);t.poner("B",2);t.poner("A",3);
@@ -24,13 +25,5 @@ int main(){
     catch(const std::overflow_error&){std::cout<<"Tabla llena controlada\n";}
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\02-estructuras-datos\tabla-hash\direccionamiento-abierto\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Salida esperada:
- *   Tabla llena controlada
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Tabla llena controlada

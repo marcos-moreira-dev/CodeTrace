@@ -1,7 +1,7 @@
-// CodeTrace | Referencia: C++20 / g++ 13+ / STL
-// Compilar en COPIA desde la carpeta: g++ -std=c++20 -Wall -Wextra -Werror main.cpp -o ejemplo
-// Ejecutar: ./ejemplo en Linux/WSL (ejemplo.exe en Windows)
-// Para unidades con .cpp de implementación: compilar main.cpp + *.cpp.
+// CodeTrace | Referencia: C++20 / g++ 13+
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #pragma once
 #include <memory>
@@ -16,15 +16,18 @@
  */
 template<class T>
 class ListaDoble {
+    // Distingue el enlace propietario al sucesor del enlace observador al predecesor.
     struct Nodo {
         T dato;
         std::unique_ptr<Nodo> siguiente;
         Nodo* anterior=nullptr;
+        // Construye un nodo aislado transfiriendo el valor.
         explicit Nodo(T v):dato(std::move(v)){}
     };
     std::unique_ptr<Nodo> primero;
     Nodo* ultimo=nullptr;
 public:
+    // Anexa un nodo conservando los enlaces en ambos sentidos y la propiedad de la cadena.
     void agregarFinal(T valor){
         auto n=std::make_unique<Nodo>(std::move(valor));
         Nodo* raw=n.get();
@@ -33,6 +36,7 @@ public:
         else primero=std::move(n);
         ultimo=raw;
     }
+    // Desconecta el último nodo de su propietario y actualiza la cola en tiempo constante.
     T quitarFinal(){
         if(!ultimo)throw std::out_of_range("Lista vacía");
         T v=std::move(ultimo->dato);
@@ -42,11 +46,13 @@ public:
         ultimo=anterior;
         return v;
     }
+    // Recorre los sucesores desde la cabeza.
     std::vector<T> adelante()const{
         std::vector<T> r;
         for(auto n=primero.get();n;n=n->siguiente.get())r.push_back(n->dato);
         return r;
     }
+    // Recorre los predecesores no propietarios desde la cola.
     std::vector<T> atras()const{
         std::vector<T> r;
         for(auto n=ultimo;n;n=n->anterior)r.push_back(n->dato);
@@ -54,14 +60,5 @@ public:
     }
 };
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\02-estructuras-datos\linked-list\doble\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Nota: ListaDoble.hpp es un componente; la salida corresponde al cliente main.cpp.
- * Salida esperada:
- *   Lista doble OK
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Lista doble OK

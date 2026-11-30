@@ -1,7 +1,7 @@
-// CodeTrace | Referencia: C++20 / GCC g++ 13+ / Linux o MinGW compatible
-// Compilar en COPIA desde esta carpeta: g++ -std=c++20 -Wall -Wextra -Werror *.cpp -o ejemplo
-// Ejecutar: ./ejemplo (Linux/WSL), o .\ejemplo.exe (Windows)
-// Interfaz en .hpp, implementación en .cpp, cliente en main.cpp.
+// CodeTrace | Referencia: C++20 / g++ 13+
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include "Pila.hpp"
 #include <iostream>
@@ -16,6 +16,7 @@
  * La capacidad de vector crece amortizadamente, no como una
  * lista enlazada. std::stack es la alternativa estándar.
  */
+// Verifica LIFO con elementos de texto y comprueba el tamaño restante.
 int main() {
     Pila<std::string> pila;
     pila.apilar("A"); pila.apilar("B"); pila.apilar("C");
@@ -24,13 +25,5 @@ int main() {
     std::cout << "Pila LIFO correcta\n";
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\02-estructuras-datos\pila\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Salida esperada:
- *   Pila LIFO correcta
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Pila LIFO correcta
