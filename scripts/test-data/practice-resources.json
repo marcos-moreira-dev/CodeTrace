@@ -4397,38 +4397,38 @@
   },
   {
     "path": "c/02-estructuras-datos/implementaciones/02-lista-circular/main.c",
-    "sha256": "3b505443f84bbb9a7813aaa823272a8a7ba9fa3810716641bd146ed67173bd84",
-    "git_blob": "9193245b4c34fa38aedd9c3866234f6bbd893284"
+    "sha256": "d7a632fbb4be3eb507398e9388b6f885dc89bc03d9c40572caf923404cfbce07",
+    "git_blob": "68f9ae5d4fc33e76f3e9a2388d1756f125c6db78"
   },
   {
     "path": "c/02-estructuras-datos/implementaciones/03-heap-maximo/estructura.h",
-    "sha256": "09b2ea34a809d89a4b021a6aaa52d4cae586be88acd61205004e6d2a2d797ac1",
-    "git_blob": "3d7caff0544883aeeb818f934818457d43bd69b3"
+    "sha256": "bb08d7621b8df584eb98ad1412827b2e79b8cf5c37da2d2e22976a3fbc44923a",
+    "git_blob": "32b475aa525db9fb0f20a6c93e857d3ce13ab856"
   },
   {
     "path": "c/02-estructuras-datos/implementaciones/03-heap-maximo/estructura.c",
-    "sha256": "4fda7249a3f624cbbee1e610759b44ab0f3e4e000dc632eeef62259918bd37c4",
-    "git_blob": "0d7df1859b70f2a7810875e94349b05d8cb71738"
+    "sha256": "f5fa71dc459ede2cdb3b18d4c352113ca18865eaa70596407126689525cf93ab",
+    "git_blob": "3f465d29191d35a39789f3d0412e15ae66082d5b"
   },
   {
     "path": "c/02-estructuras-datos/implementaciones/03-heap-maximo/main.c",
-    "sha256": "e1124eaea0f29da5ce2ef881104be0eb4d490c6b4481d925548ac06ab2066630",
-    "git_blob": "866379ff74fc2db81d660741cc331f474a725c55"
+    "sha256": "86f265149a0e9c4fa47d43bf0b60979bb754f22498448808ef9a89c323832b45",
+    "git_blob": "2ca26d122ccd222d4ef61414ee40056ae80ede1f"
   },
   {
     "path": "c/02-estructuras-datos/implementaciones/04-arbol-binario/estructura.h",
-    "sha256": "be2dfdef350e02a62a7d498075179661ea0b58ad44c50d9bc427f6d918c7c7a7",
-    "git_blob": "42aa9866fadf026237e3ccddec7f43af5a5c313b"
+    "sha256": "ba1b9d422d09f575aa44c2fa1e888bc5293fb2bd4b2a12e82e33599b269fa0a3",
+    "git_blob": "18af262beb5256ef40832fba6d325399e2f60032"
   },
   {
     "path": "c/02-estructuras-datos/implementaciones/04-arbol-binario/estructura.c",
-    "sha256": "43be9060aa035b07e405443c24148ad4361a2c5bcf9856ac05188e6d602e8917",
-    "git_blob": "cd8cf18958951f14e0a07aab893b39e404022d34"
+    "sha256": "c97a681fb638347a3eaba181290c8ef430c358722aa8f4e06a9bed9bea500e19",
+    "git_blob": "b3ce5cabbe86693b79991cc40572ddfb845a2266"
   },
   {
     "path": "c/02-estructuras-datos/implementaciones/04-arbol-binario/main.c",
-    "sha256": "ef8733574f719c9bd3380a8e74e73f5581de7e3ca262595c7d08daf6634f09d8",
-    "git_blob": "c14e613c540f835e64300e264e457139a8c9e73d"
+    "sha256": "a2f51f158df04a219c1ec09e058b076f2043bf85f877a723c636ca9f442e5a24",
+    "git_blob": "f955ba3e151df3bc4ffcbb556eb2bc49877de6f0"
   },
   {
     "path": "typescript/04-patrones-diseno/state-turnos/estado.ts",
