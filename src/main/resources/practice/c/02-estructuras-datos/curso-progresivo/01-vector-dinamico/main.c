@@ -4,10 +4,12 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+// Demuestra la ampliación de una reserva dinámica y la conservación de sus elementos anteriores.
 int main(void) {
     int *v = malloc(2 * sizeof *v);
     if (!v) return EXIT_FAILURE;
     v[0] = 3; v[1] = 5;
+    // Mantiene la dirección original hasta confirmar que realloc pudo ampliar la reserva.
     int *nuevo = realloc(v, 4 * sizeof *v);
     if (!nuevo) { free(v); return EXIT_FAILURE; }
     v = nuevo;

@@ -5,6 +5,7 @@
 #include "estructura.h"
 #include <assert.h>
 #include <stdio.h>
+// Verifica la rotación, el autoenlace de un nodo y la extracción hasta quedar vacía.
 int main(void) {
     Circular l = {0}; int x;
     rotar(&l); if (extraer(&l, &x)) return 1;

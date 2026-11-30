@@ -5,6 +5,7 @@
 #include "estructura.h"
 #include <assert.h>
 #include <stdio.h>
+// Verifica el borrado de un nodo interior, los enlaces de sus vecinos y la transición al estado vacío.
 int main(void) {
     Lista l = {0}; int x;
     if (extraer(&l, &x)) return 1;

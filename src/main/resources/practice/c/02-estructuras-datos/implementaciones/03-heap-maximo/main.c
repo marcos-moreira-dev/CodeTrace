@@ -5,6 +5,7 @@
 #include "estructura.h"
 #include <assert.h>
 #include <stdio.h>
+// Comprueba la capacidad fija y la extracción descendente, incluidos valores negativos y repetidos.
 int main(void) {
     Heap h = {0}; int x;
     if (extraer(&h, &x)) return 1;

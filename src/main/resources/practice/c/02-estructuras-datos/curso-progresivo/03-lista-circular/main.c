@@ -3,7 +3,9 @@
 // Ejecutar: main.exe
 
 #include <stdio.h>
+// El sucesor pertenece al mismo ciclo; el último nodo no necesita un enlace terminal nulo.
 typedef struct Nodo { int valor; struct Nodo *sig; } Nodo;
+// Construye un ciclo y recorre exactamente una vuelta hasta regresar al nodo inicial.
 int main(void) {
     Nodo a = {1, NULL}, b = {2, &a}, c = {3, &b};
     a.sig = &c;

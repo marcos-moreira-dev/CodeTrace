@@ -5,10 +5,12 @@
 #include "estructura.h"
 #include <assert.h>
 #include <stdio.h>
+// Visita izquierda, raíz y derecha para enumerar las claves en orden ascendente.
 static void inorden(const Nodo *r) {
     if (!r) return;
     inorden(r->izq); printf("%d\n", r->clave); inorden(r->der);
 }
+// Verifica rechazo de duplicados, eliminación de una raíz con dos hijos y recorrido ordenado.
 int main(void) {
     Nodo *r = NULL;
     int datos[] = {5, 2, 8, 6, 9};
