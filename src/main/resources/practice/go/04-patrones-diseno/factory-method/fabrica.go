@@ -1,17 +1,14 @@
 // CodeTrace | Referencia: Go 1.23+, Factory Method por interfaces
-// Compilar: go run exportador.go fabrica.go main.go
+// Ejecutar: go run exportador.go fabrica.go main.go
+// Desde la carpeta del ejercicio, en una copia.
+
 package main
+// Abstracción de creación: los clientes no necesitan conocer el producto concreto.
 type Fabrica interface { Crear() Exportador }
+// Creador concreto que selecciona el exportador de texto.
 type FabricaTexto struct{}
+// Construye el producto y lo entrega mediante su interfaz.
 func (f FabricaTexto) Crear() Exportador { return ExportadorTexto{} }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   go run (Get-ChildItem .\04-patrones-diseno\factory-method\*.go).FullName
- * Nota: fabrica.go es un componente; la salida corresponde al cliente main.go.
- * Salida esperada:
- *   TEXTO: Factura 001
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   TEXTO: Factura 001
