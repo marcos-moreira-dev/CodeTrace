@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar: javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp $out codetrace.practica.counterstrike.abstractfactory.MainAbstractFactoryCS
+// Compilar: javac --release 21 -encoding UTF-8 -d . EtiquetaInventario.java EtiquetaMarcador.java FabricaHud.java FabricaHudClara.java FabricaHudOscura.java InventarioClaro.java InventarioOscuro.java MainAbstractFactoryCS.java MarcadorClaro.java MarcadorOscuro.java
+// Ejecutar: java -cp . codetrace.practica.counterstrike.abstractfactory.MainAbstractFactoryCS
 // Dominio: Counter-Strike — un HUD permite presentar el marcador y el inventario con temas claro u oscuro.
 // Patrón: Abstract Factory; ejercicio independiente, no oficial.
 // Glosario: HUD = indicadores superpuestos a la pantalla; inventario = lista de objetos virtuales; MP9 = subfusil representado como elemento del juego.
@@ -10,6 +10,7 @@ import java.util.List;
 
 /** Cliente: trabaja solo con contratos, nunca con productos concretos. */
 public final class MainAbstractFactoryCS {
+    // Compara dos familias de productos consumidas mediante la misma abstracción.
     public static void main(String[] args) {
         // List.of reúne las dos fábricas para repetir una única demostración.
         List<FabricaHud> temas = List.of(new FabricaHudClara(), new FabricaHudOscura());
@@ -26,16 +27,6 @@ public final class MainAbstractFactoryCS {
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * Ejemplo en consola (PowerShell; desde la carpeta java21):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.counterstrike.abstractfactory.MainAbstractFactoryCS
- * Nota: MainAbstractFactoryCS.java se estudia junto al cliente MainAbstractFactoryCS.java.
- * Salida esperada:
- *   Claro: [CLARO] CT=5 | [CLARO] equipo=MP9
- *   Oscuro: [OSCURO] CT=5 | [OSCURO] equipo=MP9
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Claro: [CLARO] CT=5 | [CLARO] equipo=MP9
+//   Oscuro: [OSCURO] CT=5 | [OSCURO] equipo=MP9
