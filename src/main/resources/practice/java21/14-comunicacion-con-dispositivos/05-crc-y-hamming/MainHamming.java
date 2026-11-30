@@ -5,9 +5,11 @@
 // Ejecutar: java MainHamming
 
 public class MainHamming {
+    // Demuestra codificación, localización y corrección de un error de un bit.
     public static void main(String[] args) {
         int[] palabra = Hamming74.codificar(11);
         System.out.println("Sindrome original: " + Hamming74.sindrome(palabra));
+        // Introduce deliberadamente un error en la quinta posición de la palabra codificada.
         palabra[5] ^= 1;
         System.out.println("Posicion alterada: " + Hamming74.sindrome(palabra));
         System.out.println("Dato recuperado: " + Hamming74.recuperar(palabra));

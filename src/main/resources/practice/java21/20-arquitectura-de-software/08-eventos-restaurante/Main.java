@@ -11,6 +11,7 @@ import eventos.BusEventos;
 import mostrador.AvisadorPedidos;
 
 public class Main {
+    // Conecta publicador y suscriptor mediante el bus y verifica que un pedido solo pueda completarse una vez.
     public static void main(String[] args) {
         BusEventos bus = new BusEventos();
         bus.suscribir(new AvisadorPedidos()::recibir);

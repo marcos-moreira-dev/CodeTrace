@@ -9,11 +9,14 @@ import java.util.HashMap;
 public class DetectorFallos {
     private final int plazo;
     private final HashMap<String,Integer> ultimo = new HashMap<>();
+    // Configura el intervalo máximo sin latidos antes de sospechar de un participante.
     public DetectorFallos(int plazo) {
         if (plazo <= 0) throw new IllegalArgumentException("Plazo");
         this.plazo = plazo;
     }
+    // Actualiza el último instante conocido sin retroceder ante un aviso atrasado.
     public void recibir(String id, int instante) { ultimo.merge(id, instante, Math::max); }
+    // Sospecha si no hay noticias del nodo o se cumple el plazo; no certifica su caída.
     public boolean sospechoso(String id, int ahora) {
         Integer anterior = ultimo.get(id);
         return anterior == null || ahora - anterior >= plazo;

@@ -8,7 +8,9 @@
 package vista;
 
 public interface VistaPedidos {
+    // Define la salida de éxito que controla el presentador.
     void mostrarTotal(int centavos);
+    // Define la salida de error que controla el presentador.
     void mostrarError(String mensaje);
 }
 

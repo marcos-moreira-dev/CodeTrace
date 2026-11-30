@@ -8,6 +8,7 @@
 package lib;
 
 public class Operaciones {
+    // Expone el contrato público de una operación que el cliente puede utilizar desde el JAR.
     public static int sumar(int a, int b) { return a + b; }
 }
 

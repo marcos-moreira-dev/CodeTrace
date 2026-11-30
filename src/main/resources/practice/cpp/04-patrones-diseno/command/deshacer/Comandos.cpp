@@ -1,36 +1,33 @@
 // CodeTrace | Referencia: C++20 / g++ 13+
-// Compilar en COPIA desde esta unidad: g++ -std=c++20 -Wall -Wextra -Werror *.cpp -o ejemplo
-// Ejecutar: ./ejemplo (Linux/WSL) o .\ejemplo.exe (Windows)
-// Contratos en .hpp, implementaciones en .cpp, un main.cpp cliente.
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp Comandos.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include "Comandos.hpp"
 #include <stdexcept>
 #include <utility>
 
+// Aplica al receptor el cambio solicitado por el comando.
 void Editor::agregar(const std::string& parte){texto_+=parte;}
+// Reemplaza el estado del receptor por una versión anterior.
 void Editor::restaurar(std::string anterior){texto_=std::move(anterior);}
+// Expone el estado actual sin transferir propiedad.
 const std::string& Editor::texto()const{return texto_;}
+// Vincula la petición con el receptor y conserva el texto que añadirá.
 AgregarTexto::AgregarTexto(Editor& e,std::string parte)
     :receptor(e),parte(std::move(parte)){}
+// Captura el estado anterior antes de modificarlo y evita ejecutar dos veces el mismo comando.
 void AgregarTexto::ejecutar(){
     if(anterior)throw std::logic_error("Ya ejecutado");
     anterior=receptor.texto();
     receptor.agregar(parte);
 }
+// Restaura la captura y vuelve a habilitar la ejecución del comando.
 void AgregarTexto::deshacer(){
     if(!anterior)throw std::logic_error("No ejecutado");
     receptor.restaurar(*anterior);
     anterior.reset();
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\04-patrones-diseno\command\deshacer\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Nota: Comandos.cpp es un componente; la salida corresponde al cliente main.cpp.
- * Salida esperada:
- *   Hola
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Hola

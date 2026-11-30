@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.*;
 import java.util.concurrent.locks.*;
 
 public class MainBarberia {
+    // Llena deliberadamente las dos sillas antes de iniciar al barbero para reproducir el rechazo del tercer cliente.
     public static void main(String[] args) throws Exception {
         Barberia barberia = new Barberia();
         for (int i = 1; i <= 3; i++)

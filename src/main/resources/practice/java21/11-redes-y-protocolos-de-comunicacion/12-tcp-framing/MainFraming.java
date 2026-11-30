@@ -7,6 +7,7 @@
 import java.util.concurrent.*;
 
 public class MainFraming {
+    // Comprueba que dos mensajes pueden viajar por una misma conexión y conservar sus límites lógicos.
     public static void main(String[] args) throws Exception {
         ExecutorService pool = Executors.newSingleThreadExecutor();
         try (Servidor servidor = new Servidor()) {

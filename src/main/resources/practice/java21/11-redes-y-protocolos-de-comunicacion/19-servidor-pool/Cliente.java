@@ -10,6 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.concurrent.*;
 
 public class Cliente {
+    // Envía una petición independiente al servidor que distribuye conexiones entre trabajadores reutilizables.
     public static String solicitar(int puerto, String mensaje) throws IOException {
         try (Socket socket = new Socket()) {
             socket.connect(new InetSocketAddress(InetAddress.getLoopbackAddress(), puerto), 3000);

@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar: javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp $out codetrace.practica.counterstrike.composite.MainCompositeCS
+// Compilar: javac --release 21 -encoding UTF-8 -d . ArchivoMapa.java CarpetaMapa.java MainCompositeCS.java RecursoMapa.java
+// Ejecutar: java -cp . codetrace.practica.counterstrike.composite.MainCompositeCS
 // Dominio: Counter-Strike — árbol de mapas y archivos del juego, sin cargar contenidos protegidos.
 // Patrón: Composite; ejercicio educativo no oficial.
 // Glosario: Mapa = escenario virtual; recurso = archivo del videojuego; carpeta = contenedor de recursos.
@@ -8,18 +8,9 @@ package codetrace.practica.counterstrike.composite;
 
 /** Elemento común: tanto archivos como carpetas responden a contar(). */
 public sealed interface RecursoMapa permits ArchivoMapa, CarpetaMapa {
+    // Operación polimórfica que permite contar cualquier subárbol.
     int contar();
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * Ejemplo en consola (PowerShell; desde la carpeta java21):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.counterstrike.composite.MainCompositeCS
- * Nota: RecursoMapa.java pertenece al ejercicio; el cliente es MainCompositeCS.java.
- * Salida esperada:
- *   Mapas registrados: 3
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Mapas registrados: 3

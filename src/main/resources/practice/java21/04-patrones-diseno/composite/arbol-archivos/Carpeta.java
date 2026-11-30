@@ -4,7 +4,8 @@
 // Patrón composite: Tratar hojas y contenedores con una misma interfaz.
 // Glosario: Mapa: escenario virtual; recurso: archivo usado por el juego.
 // Este archivo define exactamente un tipo reutilizable, sin main.
-// Compilar: desde la carpeta java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\\ct-java21" (Get-ChildItem -Recurse -Filter *.java).FullName
+// Compilar: javac --release 21 -encoding UTF-8 -d . Archivo.java Carpeta.java Elemento.java MainComposite.java
+// Ejecutar: java -cp . codetrace.practica.patrones.composite.MainComposite
 
 package codetrace.practica.patrones.composite;
 
@@ -18,30 +19,23 @@ public final class Carpeta implements Elemento {
     private final String nombre;
     private final List<Elemento> hijos = new ArrayList<>();
 
+    // Inicializa un contenedor vacío identificado por su nombre.
     public Carpeta(String nombre) { this.nombre = nombre; }
 
+    // Incorpora una hoja u otro compuesto; solo impide ciclos directos, no todos los ciclos posibles.
     public void agregar(Elemento elemento) {
         if (elemento == this) throw new IllegalArgumentException("Ciclo directo");
         hijos.add(elemento);
     }
 
+    // Delega el cálculo a cada hijo mediante el contrato común y combina sus tamaños.
     @Override public int bytes() {
         return hijos.stream().mapToInt(Elemento::bytes).sum();
     }
 
+    // Identifica el contenedor sin intervenir en el cálculo de su peso.
     public String nombre() { return nombre; }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- *
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.patrones.composite.MainComposite
- * Nota: Carpeta.java es un componente; la salida corresponde al cliente MainComposite.java.
- * Salida esperada:
- *   Bytes: 220
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Bytes: 220

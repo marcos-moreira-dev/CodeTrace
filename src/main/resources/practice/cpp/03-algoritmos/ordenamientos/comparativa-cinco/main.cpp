@@ -1,7 +1,7 @@
-// CodeTrace | Referencia: C++20 / g++ 13+ / STL
-// Compilar en COPIA desde la carpeta: g++ -std=c++20 -Wall -Wextra -Werror *.cpp -o ejemplo
-// Ejecutar: ./ejemplo (Linux/WSL); .\ejemplo.exe (Windows)
-// Contrato .hpp, implementacion .cpp y cliente main.cpp.
+// CodeTrace | Referencia: C++20 / g++ 13+
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp Ordenamientos.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include "Ordenamientos.hpp"
 #include <array>
@@ -19,6 +19,7 @@
  * riesgo O(n^2). Una prueba funcional no mide complejidad.
  * C++ expresa funcion por puntero, sin crear clases de estrategia.
  */
+// Comprueba cinco estrategias de ordenamiento sobre las mismas entradas y casos límite.
 int main(){
     using Ordenador=void (*)(std::vector<int>&);
     const std::array<std::pair<std::string_view,Ordenador>,5> metodos{{
@@ -30,6 +31,7 @@ int main(){
     }};
     const std::vector<int> esperado{1,2,3,5,7,8,9};
     for(const auto& [nombre,fn]:metodos){
+        // Crea una copia independiente para que cada algoritmo reciba la misma entrada.
         std::vector<int> datos{9,3,8,1,7,2,5};
         fn(datos);
         if(datos!=esperado)throw std::logic_error("Sort");
@@ -52,19 +54,4 @@ int main(){
  * Mezcla: [1, 2, 3, 5, 7, 8, 9]
  * HeapSort: [1, 2, 3, 5, 7, 8, 9]
  * QuickSort: [1, 2, 3, 5, 7, 8, 9]
- */
-
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\03-algoritmos\ordenamientos\comparativa-cinco\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Salida esperada:
- *   Insercion: [1, 2, 3, 5, 7, 8, 9]
- *   Burbuja: [1, 2, 3, 5, 7, 8, 9]
- *   Mezcla: [1, 2, 3, 5, 7, 8, 9]
- *   HeapSort: [1, 2, 3, 5, 7, 8, 9]
- *   QuickSort: [1, 2, 3, 5, 7, 8, 9]
- * CodeTrace | FIN EJEMPLO DE CONSOLA
  */

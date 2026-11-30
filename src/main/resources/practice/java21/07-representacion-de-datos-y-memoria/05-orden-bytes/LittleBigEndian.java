@@ -10,8 +10,10 @@ import java.nio.ByteOrder;
 import java.util.HexFormat;
 
 public class LittleBigEndian {
+    // Serializa el mismo entero en dos órdenes de bytes y compara las secuencias resultantes.
     public static void main(String[] args) {
         int dato = 0x12345678;
+        // Big-endian guarda primero el byte de mayor peso; little-endian guarda primero el de menor peso.
         ByteBuffer grande = ByteBuffer.allocate(4).order(ByteOrder.BIG_ENDIAN);
         ByteBuffer pequeno = ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN);
         grande.putInt(dato);

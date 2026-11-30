@@ -1,5 +1,7 @@
 // CodeTrace | Referencia: C++20
-// Compilar: g++ -std=c++20 -Wall -Wextra (véase guía al final).
+// Compilar: g++ -std=c++20 -Wall -Wextra abstract-factory/FamiliasHud.cpp adapter/Ping.cpp builder/Sala.cpp chain-of-responsibility/Cadena.cpp command/Comandos.cpp composite/Recursos.cpp decorator/Avisos.cpp facade/Fachada.cpp factory-method/Exportadores.cpp factory/Chat.cpp infraestructura/Controlador.cpp infraestructura/Modelo.cpp infraestructura/Vista.cpp main.cpp observer/MarcadorObservable.cpp strategy-puntuacion/Reglas.cpp strategy/Economia.cpp template-method/Reportes.cpp -o main.exe
+// Ejecutar: main.exe composite
+// Desde una copia de la raíz de 05-patrones-diseno-counter-strike.
 // Dominio: Counter-Strike — árbol de mapas de Counter-Strike.
 // Patrón: Composite.
 // Glosario: CT/T = bandos; NPC = personaje no jugable; HUD = indicadores de pantalla.
@@ -8,10 +10,13 @@
 
 namespace cs {
 
+// Transfiere al compuesto la propiedad exclusiva de un recurso válido.
 void CarpetaMapa::agregar(std::unique_ptr<Recurso> hijo) { hijos_.push_back(std::move(hijo)); }
 
+// Una hoja contribuye una unidad al recuento de mapas.
 int ArchivoMapa::contar() const { return 1; }
 
+// Recorre los hijos a través del contrato común y agrega sus contribuciones.
 int CarpetaMapa::contar() const {
         int total = 0;
         // Cada recurso, hoja o carpeta, implementa la misma operación virtual.
@@ -19,6 +24,7 @@ int CarpetaMapa::contar() const {
         return total;
     }
 
+// Construye una jerarquía de carpetas y hojas y consulta el total desde la raíz.
 void demo_composite() {
     CarpetaMapa raiz;
     auto oficiales = std::make_unique<CarpetaMapa>();
@@ -32,13 +38,5 @@ void demo_composite() {
 
 } // namespace cs
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $fuentes=(Get-ChildItem .\05-patrones-diseno-counter-strike -Recurse -Filter *.cpp).FullName
- *   g++ -std=c++20 -Wall -Wextra $fuentes -o "$env:TEMP\ct-counter-strike.exe"
- *   & "$env:TEMP\ct-counter-strike.exe" composite
- * Salida esperada:
- *   Mapas registrados: 3
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Mapas registrados: 3

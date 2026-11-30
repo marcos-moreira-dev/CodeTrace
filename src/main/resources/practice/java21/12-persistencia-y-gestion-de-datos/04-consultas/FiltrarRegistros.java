@@ -5,6 +5,7 @@
 // Ejecutar: java FiltrarRegistros
 
 public class FiltrarRegistros {
+    // Modela la selección relacional de productos con existencias positivas, conservando sus campos.
     public static void main(String[] args) throws Exception {
         String[] nombres = {"pan", "leche", "arroz"};
         int[] cantidades = {12, 0, 7};

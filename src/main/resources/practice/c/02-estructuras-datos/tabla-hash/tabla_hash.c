@@ -1,6 +1,7 @@
 // CodeTrace | Referencia: C17 / GCC 13+
-// Compilar en copia del paquete, PowerShell: gcc -std=c17 -Wall -Wextra ".\02-estructuras-datos\tabla-hash\tabla_hash.c" -o "$env:TEMP\ct-c-ejemplo.exe"
-// Ejecutar: & "$env:TEMP\ct-c-ejemplo.exe"
+// Compilar: gcc -std=c17 -Wall -Wextra tabla_hash.c -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include <stdio.h>
 #include <string.h>
@@ -17,11 +18,13 @@ enum { CAP = 11, MAX_CLAVE = 20 };
 typedef struct { char clave[MAX_CLAVE]; int valor; int ocupado; } Celda;
 typedef struct { Celda celdas[CAP]; } Tabla;
 
+// Transforma una cadena en un índice inicial mediante una mezcla incremental de sus bytes.
 static unsigned hash(const char *s) {
     unsigned h = 2166136261u;
     while (*s) { h ^= (unsigned char)*s++; h *= 16777619u; }
     return h % CAP;
 }
+// Inserta o actualiza una clave mediante sondeo lineal; rechaza claves demasiado largas o una tabla llena.
 static int poner(Tabla *t, const char *s, int valor) {
     if (strlen(s) >= MAX_CLAVE) return 0;
     unsigned indice = hash(s);
@@ -35,6 +38,7 @@ static int poner(Tabla *t, const char *s, int valor) {
     }
     return 0;
 }
+// Repite el sondeo y termina al hallar la clave o una celda nunca ocupada.
 static int obtener(const Tabla *t, const char *s, int *salida) {
     unsigned indice = hash(s);
     for (unsigned n = 0; n < CAP; n++) {
@@ -44,6 +48,7 @@ static int obtener(const Tabla *t, const char *s, int *salida) {
     }
     return 0;
 }
+// Inserta dos asociaciones y recupera el valor de una clave conocida.
 int main(void) {
     Tabla tabla = {0};
     int resultado;
@@ -54,13 +59,5 @@ int main(void) {
     return 0;
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   gcc -std=c17 -Wall -Wextra .\02-estructuras-datos\tabla-hash\*.c -o "$env:TEMP\ct-ejemplo-c.exe"
- *   & "$env:TEMP\ct-ejemplo-c.exe"
- * Salida esperada:
- *   sensor=42
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   sensor=42

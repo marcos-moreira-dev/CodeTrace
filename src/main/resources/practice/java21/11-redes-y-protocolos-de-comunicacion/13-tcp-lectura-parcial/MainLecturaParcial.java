@@ -7,6 +7,7 @@
 import java.util.concurrent.*;
 
 public class MainLecturaParcial {
+    // Coordina la prueba local de un registro incompleto y espera el resultado de ambos extremos.
     public static void main(String[] args) throws Exception {
         ExecutorService pool = Executors.newSingleThreadExecutor();
         try (Servidor servidor = new Servidor()) {

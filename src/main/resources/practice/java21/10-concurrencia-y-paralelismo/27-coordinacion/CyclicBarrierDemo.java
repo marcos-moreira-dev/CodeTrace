@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.*;
 import java.util.concurrent.locks.*;
 
 public class CyclicBarrierDemo {
+    // Coordina los participantes que deben llegar juntos a cada fase.
     static void ejecutar(Runnable... tareas) throws Exception {
         ExecutorService pool = Executors.newFixedThreadPool(tareas.length);
         try {
@@ -22,8 +23,10 @@ public class CyclicBarrierDemo {
         }
     }
 
+    // Comprueba que una barrera reutilizable ejecuta su acción exactamente una vez al completar cada fase.
     public static void main(String[] args) throws Exception {
         AtomicInteger fases = new AtomicInteger();
+        // Requiere dos llegadas antes de avanzar e incrementar el contador de fases.
         CyclicBarrier barrera = new CyclicBarrier(2, fases::incrementAndGet);
         Runnable tarea = () -> {
             try {

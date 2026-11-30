@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar: New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: desde el cliente en esta misma carpeta
+// Compilar: javac --release 21 -encoding UTF-8 -d . CaminosSinPeso.java MainCaminosSinPeso.java
+// Ejecutar: java -cp . codetrace.practica.recorridos.MainCaminosSinPeso
 
 package codetrace.practica.recorridos;
 
@@ -28,6 +28,7 @@ public final class CaminosSinPeso {
     public record Resultado(Map<String, Integer> distancias,
                             Map<String, String> anteriores,
                             String origen) {
+        // Reconstruye el camino de menor cantidad de aristas siguiendo los predecesores registrados por BFS.
         public List<String> ruta(String destino) {
             if (!distancias.containsKey(destino)) return List.of();
             List<String> invertida = new ArrayList<>();
@@ -40,17 +41,20 @@ public final class CaminosSinPeso {
         }
     }
 
+    // Explora por niveles y registra distancia y predecesor en el primer descubrimiento de cada vértice.
     public static Resultado bfs(Map<String, List<String>> grafo, String origen) {
         if (grafo == null || !grafo.containsKey(origen))
             throw new IllegalArgumentException("Origen inexistente");
         Map<String, Integer> distancias = new HashMap<>();
         Map<String, String> anteriores = new HashMap<>();
+        // La cola FIFO garantiza que se exploren primero los vértices de menor distancia al origen.
         ArrayDeque<String> cola = new ArrayDeque<>();
         cola.add(origen);
         distancias.put(origen, 0);
         while (!cola.isEmpty()) {
             String actual = cola.removeFirst();
             for (String vecino : grafo.getOrDefault(actual, List.of())) {
+                // Marca al descubrir para evitar duplicados y conservar el primer camino de distancia mínima.
                 if (!distancias.containsKey(vecino)) {
                     distancias.put(vecino, distancias.get(actual) + 1);
                     anteriores.put(vecino, actual);
@@ -62,10 +66,12 @@ public final class CaminosSinPeso {
     }
 
     /** Cuenta componentes de un grafo no dirigido, O(V+E). */
+    // Cuenta los recorridos necesarios para visitar todos los vértices de un grafo no dirigido.
     public static int componentes(Map<String, List<String>> grafo) {
         Set<String> vistos = new HashSet<>();
         int total = 0;
         for (String v : grafo.keySet()) {
+            // Solo un vértice aún no descubierto inicia la exploración de otra componente.
             if (!vistos.add(v)) continue;
             total++;
             ArrayDeque<String> cola = new ArrayDeque<>();
@@ -79,18 +85,7 @@ public final class CaminosSinPeso {
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.recorridos.MainCaminosSinPeso
- * Nota: CaminosSinPeso.java es un componente; la salida corresponde al cliente MainCaminosSinPeso.java.
- * Salida esperada:
- *   Saltos a E: 2
- *   Ruta a E: [A, C, E]
- *   Componentes: 2
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Saltos a E: 2
+//   Ruta a E: [A, C, E]
+//   Componentes: 2

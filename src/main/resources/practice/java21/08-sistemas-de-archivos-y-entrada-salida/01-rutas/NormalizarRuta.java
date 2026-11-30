@@ -8,8 +8,10 @@
 import java.nio.file.Path;
 
 public class NormalizarRuta {
+    // Demuestra una transformación léxica de rutas que no requiere que los archivos existan.
     public static void main(String[] args) throws Exception {
         Path ruta = Path.of("datos", ".", "enero", "..", "ventas.txt");
+        // Elimina el directorio actual y los pares de segmentos que se cancelan; no consulta enlaces simbólicos.
         Path limpia = ruta.normalize();
         System.out.println(limpia.equals(Path.of("datos", "ventas.txt")));
     }

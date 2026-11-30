@@ -1,6 +1,7 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar: javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp $out codetrace.practica.counterstrike.MainCounterStrike
+// Desde una copia de la raíz de 05-patrones-diseno-counter-strike.
+// Compilar: javac --release 21 -encoding UTF-8 -d . MainCounterStrike.java abstract-factory/EtiquetaInventario.java abstract-factory/EtiquetaMarcador.java abstract-factory/FabricaHud.java abstract-factory/FabricaHudClara.java abstract-factory/FabricaHudOscura.java abstract-factory/InventarioClaro.java abstract-factory/InventarioOscuro.java abstract-factory/MarcadorClaro.java abstract-factory/MarcadorOscuro.java adapter/AdaptadorPing.java adapter/TelemetriaLegada.java adapter/VistaPing.java builder/ConfiguracionSala.java builder/ConfiguradorSala.java chain-of-responsibility/AvisoRonda.java chain-of-responsibility/ManejadorAviso.java chain-of-responsibility/ManejadorInventario.java chain-of-responsibility/ManejadorReconocimiento.java chain-of-responsibility/ManejadorRescate.java chain-of-responsibility/TipoAviso.java command/ComandoMarcador.java command/MarcadorPartida.java command/SumarRondaCt.java composite/ArchivoMapa.java composite/CarpetaMapa.java composite/RecursoMapa.java decorator/AvisoBase.java decorator/AvisoDeRonda.java decorator/AvisoEquipo.java decorator/AvisoUrgente.java decorator/DecoradorAviso.java facade/FachadaCounterStrike.java factory-method/CreadorCsv.java factory-method/CreadorReporte.java factory-method/CreadorTexto.java factory-method/ExportadorCsv.java factory-method/ExportadorResultado.java factory-method/ExportadorTexto.java infraestructura/Bando.java infraestructura/ControladorPartida.java infraestructura/Equipo.java infraestructura/EstadoPartida.java infraestructura/EstadoRehen.java infraestructura/Jugador.java infraestructura/MapaPartida.java infraestructura/ObjetoVirtual.java infraestructura/Rehen.java infraestructura/VistaConsola.java observer/MarcadorRonda.java observer/ObservadorPuntuacion.java observer/PantallaEspectador.java strategy/GestorEconomia.java strategy/PoliticaCompra.java strategy/PoliticaEco.java strategy/PoliticaEquipo.java
+// Ejecutar: java -cp . codetrace.practica.counterstrike.MainCounterStrike
 // Dominio: Counter-Strike, simulador narrativo de 3 rondas automáticas.
 // Glosario: CT = antiterroristas; T = terroristas; PV = vida del jugador.
 // Patrón de organización: infraestructura MVC, no un nuevo patrón GoF.
@@ -33,6 +34,7 @@ public final class Rehen {
     private String escolta = "ninguna";
     private EstadoRehen estado = EstadoRehen.RETENIDO;
 
+    // Construye la entidad con atributos iniciales válidos que se restaurarán al reiniciar la ronda.
     public Rehen(String nombre, String ubicacion, int integridad, int calma) {
         if (nombre == null || nombre.isBlank()
                 || ubicacion == null || ubicacion.isBlank()
@@ -56,6 +58,7 @@ public final class Rehen {
     public String escolta() { return escolta; }
     public EstadoRehen estado() { return estado; }
 
+    // Restaura el estado inicial del objeto existente; no altera el historial de partida.
     public void reiniciar() {
         // Al comenzar una nueva ronda, el objetivo de rescate vuelve a
         // estar pendiente: recupera su calma e integridad iniciales, pierde
@@ -68,6 +71,7 @@ public final class Rehen {
         estado = EstadoRehen.RETENIDO;
     }
 
+    // Actualiza el atributo narrativo dentro de su rango permitido.
     public void tranquilizar(int puntos) {
         if (puntos < 0) throw new IllegalArgumentException("Puntos negativos");
         // En nuestro dominio, la calma representa el estado narrativo del
@@ -75,6 +79,7 @@ public final class Rehen {
         calma = Math.min(100, calma + puntos);
     }
 
+    // Aplica la transición de estado del personaje virtual únicamente si se cumplen sus precondiciones.
     public void iniciarEscolta(Jugador jugador) {
         Objects.requireNonNull(jugador, "jugador");
         // Solo un CT puede comenzar la escolta y solo si el rehén estaba
@@ -87,6 +92,7 @@ public final class Rehen {
         estado = EstadoRehen.ESCOLTADO;
     }
 
+    // Actualiza el progreso abstracto y completa la transición al estado terminal cuando llega al máximo.
     public void avanzarHaciaSalida(int porcentaje) {
         if (estado != EstadoRehen.ESCOLTADO || porcentaje <= 0)
             throw new IllegalStateException("Primero debe comenzar la escolta");
@@ -99,16 +105,7 @@ public final class Rehen {
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * Ejemplo en consola (PowerShell; desde la carpeta java21):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.counterstrike.MainCounterStrike
- * Elena y Omar muestran por separado calma, integridad, escolta, progreso y estado.
- * Salida esperada:
- *   [REHÉN] Elena | ubicación=Archivo de oficinas | calma=50/100 | integridad=92/100 | escolta=Astra | progreso=100% | estado=RESCATADO
- *   [REHÉN] Omar | ubicación=Sala de juntas | calma=36/100 | integridad=86/100 | escolta=Astra | progreso=100% | estado=RESCATADO
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+// Extracto de la simulación integrada con semilla 42.
+//   [REHÉN] Elena | ubicación=Archivo de oficinas | calma=50/100 | integridad=92/100 | escolta=Astra | progreso=100% | estado=RESCATADO
+//   [REHÉN] Omar | ubicación=Sala de juntas | calma=36/100 | integridad=86/100 | escolta=Astra | progreso=100% | estado=RESCATADO

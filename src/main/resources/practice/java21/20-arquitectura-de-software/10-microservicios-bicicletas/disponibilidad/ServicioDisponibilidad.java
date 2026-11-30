@@ -15,6 +15,7 @@ import java.io.IOException;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class ServicioDisponibilidad {
+    // Serializa el resultado del servicio a una respuesta HTTP de texto con longitud explícita.
     private static void responder(HttpExchange ex, int estado, String cuerpo) throws IOException {
         byte[] datos = cuerpo.getBytes(StandardCharsets.UTF_8);
         ex.getResponseHeaders().set("Content-Type", "text/plain; charset=utf-8");
@@ -22,6 +23,7 @@ public class ServicioDisponibilidad {
         ex.getResponseBody().write(datos);
     }
 
+    // Expone consultas y reserva de stock mediante HTTP; este proceso es propietario del contador de disponibilidad.
     public static void main(String[] args) throws Exception {
         AtomicInteger stock = new AtomicInteger(1);
         HttpServer servidor = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 4);
@@ -34,6 +36,7 @@ public class ServicioDisponibilidad {
         servidor.createContext("/reservar", ex -> {
             try (ex) {
                 if (!ex.getRequestMethod().equals("POST")) { responder(ex, 405, "Metodo"); return; }
+                // La transición atómica evita que dos solicitudes consuman simultáneamente la única unidad disponible.
                 boolean aceptada = stock.compareAndSet(1, 0);
                 responder(ex, aceptada ? 200 : 409, aceptada ? "OK" : "Sin stock");
             }

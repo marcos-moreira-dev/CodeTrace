@@ -11,17 +11,21 @@ public class ServidorIdempotente {
     private int total;
     private final Map<String,Peticion> procesadas = new HashMap<>();
     private final Map<String,Integer> respuestas = new HashMap<>();
+    // Aplica una petición nueva una sola vez por identificador mientras se conserve el historial.
     public int recibir(Peticion p) {
         Peticion anterior = procesadas.get(p.id());
+        // Un reintento idéntico recupera la respuesta original; un ID con otro contenido es un conflicto.
         if (anterior != null) {
             if (!anterior.equals(p)) throw new IllegalArgumentException("ID reutilizado");
             return respuestas.get(p.id());
         }
+        // Solo una petición no registrada modifica el estado acumulado.
         total = Math.addExact(total, p.cantidad());
         procesadas.put(p.id(), p);
         respuestas.put(p.id(), total);
         return total;
     }
+    // Expone el estado actual para verificar que un duplicado no incrementó el total.
     public int total() { return total; }
 }
 

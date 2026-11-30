@@ -6,6 +6,7 @@
 // Ejecutar: java ProductoEscalar
 
 public class ProductoEscalar {
+    // Calcula el producto interno de dos vectores de dimensión tres; el resultado es un escalar.
     public static void main(String[] args) {
         int[] a = {1, 2, 3}, b = {4, 5, 6};
         int producto = 0;

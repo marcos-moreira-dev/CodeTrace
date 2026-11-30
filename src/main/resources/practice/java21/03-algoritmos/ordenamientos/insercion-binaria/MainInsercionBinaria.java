@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar desde COPIA de java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-curso-java" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp "$env:TEMP\ct-curso-java" codetrace.practica.algoritmos.insercionbinaria.MainInsercionBinaria
+// Compilar: javac --release 21 -encoding UTF-8 -d . InsercionBinaria.java MainInsercionBinaria.java
+// Ejecutar: java -cp . codetrace.practica.algoritmos.insercionbinaria.MainInsercionBinaria
 
 package codetrace.practica.algoritmos.insercionbinaria;
 import java.util.Arrays;
@@ -12,6 +12,7 @@ import java.util.Arrays;
  * algoritmo general O(n log n). Casos: repetidos, vacio, ordenado.
  */
 public final class MainInsercionBinaria{
+    // Comprueba la ordenación con elementos repetidos y el caso de un arreglo vacío.
     public static void main(String[] args){
         int[] datos={5,1,3,3,2};
         InsercionBinaria.ordenar(datos);
@@ -26,15 +27,3 @@ public final class MainInsercionBinaria{
  * Insercion binaria: [1, 2, 3, 3, 5]
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.algoritmos.insercionbinaria.MainInsercionBinaria
- * Salida esperada:
- *   Insercion binaria: [1, 2, 3, 3, 5]
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */

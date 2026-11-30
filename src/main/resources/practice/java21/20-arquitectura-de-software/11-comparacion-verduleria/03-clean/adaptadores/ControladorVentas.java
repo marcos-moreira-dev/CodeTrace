@@ -11,7 +11,9 @@ import casosdeuso.EntradaVenta;
 
 public class ControladorVentas {
     private final EntradaVenta entrada;
+    // Recibe únicamente la frontera de entrada del caso de uso.
     public ControladorVentas(EntradaVenta entrada) { this.entrada = entrada; }
+    // Adapta la acción de entrada y la entrega a la operación de aplicación.
     public void recibir(int cantidad) { entrada.vender(cantidad); }
 }
 

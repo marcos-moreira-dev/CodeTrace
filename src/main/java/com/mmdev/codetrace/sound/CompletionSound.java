@@ -21,7 +21,7 @@ public final class CompletionSound {
         if (!initialized) initialize();
         if (clip == null) return false;
         try {
-            clip.play();
+            clip.play(0.9 * SoundPreferences.current().gain());
             return true;
         } catch (RuntimeException problem) {
             failure = problem.getMessage();

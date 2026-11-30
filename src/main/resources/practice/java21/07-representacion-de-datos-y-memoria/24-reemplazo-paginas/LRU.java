@@ -6,6 +6,7 @@
 // Ejecutar: java MainReemplazo
 
 class LRU {
+    // Cuenta fallos usando la antigüedad del último acceso a cada marco.
     static int fallos(int[] referencias, int capacidad) {
         int[] marcos = new int[capacidad], ultimo = new int[capacidad];
         java.util.Arrays.fill(marcos, -1);
@@ -16,6 +17,7 @@ class LRU {
             for (int j = 0; j < capacidad; j++) {
                 if (marcos[j] == referencias[t]) indice = j;
             }
+            // Ante un fallo, selecciona el marco con menor marca temporal; los marcos vacíos tienen prioridad inicial.
             if (indice < 0) {
                 fallos++;
                 indice = 0;
@@ -24,6 +26,7 @@ class LRU {
                 }
                 marcos[indice] = referencias[t];
             }
+            // Actualiza la recencia tanto en aciertos como en cargas nuevas.
             ultimo[indice] = t;
         }
         return fallos;

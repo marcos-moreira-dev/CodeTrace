@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar desde copia del paquete (PowerShell): New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: java -cp "$env:TEMP\ct-java21" codetrace.practica.recorridos.MainRecorridos
+// Compilar: javac --release 21 -encoding UTF-8 -d . Recorridos.java MainRecorridos.java
+// Ejecutar: java -cp . codetrace.practica.recorridos.MainRecorridos
 
 package codetrace.practica.recorridos;
 
@@ -20,6 +20,7 @@ import java.util.Map;
  * depende del orden de vecinos, no es una ordenación universal.
  */
 public final class MainRecorridos {
+    // Compara el orden de descubrimiento de BFS y DFS sobre las mismas dependencias.
     public static void main(String[] args) {
         Map<String, List<String>> grafo = new LinkedHashMap<>();
         grafo.put("A", List.of("B", "C"));
@@ -39,16 +40,3 @@ public final class MainRecorridos {
  * La diferencia procede de la cola FIFO y la pila LIFO, con vecinos ordenados.
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.recorridos.MainRecorridos
- * Salida esperada:
- *   BFS: [A, B, C, D, E]
- *   DFS: [A, B, D, C, E]
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */

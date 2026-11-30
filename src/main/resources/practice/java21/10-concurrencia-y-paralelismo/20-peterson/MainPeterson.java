@@ -5,6 +5,7 @@
 // Ejecutar: java MainPeterson
 
 public class MainPeterson {
+    // Presenta el resultado de explorar las intercalaciones del modelo de exclusión mutua.
     public static void main(String[] args) throws Exception {
         System.out.println("Exclusion mutua en el modelo: " + PetersonSimulado.seguro());
     }

@@ -15,6 +15,7 @@ namespace CodeTrace.Practica.Grafo;
 /// </summary>
 public static class MainGrafo
 {
+    // Comprueba que registrar una arista dirigida no crea automáticamente la inversa.
     public static void Main()
     {
         var g = new Grafo();

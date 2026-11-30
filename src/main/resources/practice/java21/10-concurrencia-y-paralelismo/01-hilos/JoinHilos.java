@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.*;
 import java.util.concurrent.locks.*;
 
 public class JoinHilos {
+    // Espera la terminación con plazo y señala un fallo si el hilo continúa activo.
     static void esperar(Thread hilo) throws InterruptedException {
         hilo.join(3000);
         if (hilo.isAlive()) {
@@ -17,12 +18,14 @@ public class JoinHilos {
         }
     }
 
+    // Distribuye dos cálculos entre trabajadores y reúne sus resultados después de que ambos terminan.
     public static void main(String[] args) throws Exception {
         int[] resultados = new int[2];
         Thread a = new Thread(() -> resultados[0] = 4);
         Thread b = new Thread(() -> resultados[1] = 9);
         a.start();
         b.start();
+        // La finalización observada mediante join hace visibles al hilo principal las escrituras del trabajador.
         esperar(a);
         esperar(b);
         System.out.println(resultados[0] + resultados[1]);

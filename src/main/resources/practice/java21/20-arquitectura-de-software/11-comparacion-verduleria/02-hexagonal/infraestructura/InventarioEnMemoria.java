@@ -12,7 +12,9 @@ import dominio.Verdura;
 
 public class InventarioEnMemoria implements Inventario {
     private Verdura verdura = new Verdura("tomate", 5);
+    // Implementa el contrato de salida recuperando el estado local.
     public Verdura leer() { return verdura; }
+    // Implementa el contrato de persistencia en memoria, sustituible sin cambiar la aplicación.
     public void guardar(Verdura nueva) { verdura = nueva; }
 }
 

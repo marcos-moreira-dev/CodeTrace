@@ -1,6 +1,7 @@
 // CodeTrace | Referencia: C++20 / g++ 13+
-// Compilar desde copia (PowerShell): g++ -std=c++20 -Wall -Wextra ".\03-algoritmos\bfs-dfs\bfs_dfs.cpp" -o "$env:TEMP\ct-cpp-ejemplo.exe"
-// Ejecutar: & "$env:TEMP\ct-cpp-ejemplo.exe"
+// Compilar: g++ -std=c++20 -Wall -Wextra bfs_dfs.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include <deque>
 #include <iostream>
@@ -19,6 +20,7 @@
  * adyacencias y guardan hasta O(V) vértices auxiliares.
  */
 using Grafo = std::map<std::string, std::vector<std::string>>;
+// Explora por niveles mediante una cola FIFO y marca cada vértice al descubrirlo.
 void bfs(const Grafo& g, const std::string& inicio) {
     std::deque<std::string> cola{inicio};
     std::set<std::string> visto{inicio};
@@ -28,6 +30,7 @@ void bfs(const Grafo& g, const std::string& inicio) {
         for (const auto& w : g.at(v)) if (visto.insert(w).second) cola.push_back(w);
     }
 }
+// Profundiza usando una pila explícita y descarta vértices ya procesados.
 void dfs(const Grafo& g, const std::string& inicio) {
     std::stack<std::string> pila;
     std::set<std::string> visto;
@@ -37,10 +40,12 @@ void dfs(const Grafo& g, const std::string& inicio) {
         if (!visto.insert(v).second) continue;
         std::cout << v << ' ';
         const auto& vecinos = g.at(v);
+        // Apila los vecinos en orden inverso para visitar primero el que figura al inicio de la lista.
         for (auto it = vecinos.rbegin(); it != vecinos.rend(); ++it)
             if (!visto.contains(*it)) pila.push(*it);
     }
 }
+// Contrasta los órdenes de recorrido de un mismo grafo dirigido.
 int main() {
     Grafo g{{"A", {"B", "C"}}, {"B", {"D"}}, {"C", {"E"}}, {"D", {}}, {"E", {}}};
     std::cout << "BFS: "; bfs(g, "A");
@@ -48,14 +53,6 @@ int main() {
     std::cout << '\n';
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\03-algoritmos\bfs-dfs\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Salida esperada:
- *   BFS: A B C D E 
- *   DFS: A B D C E 
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   BFS: A B C D E 
+//   DFS: A B D C E

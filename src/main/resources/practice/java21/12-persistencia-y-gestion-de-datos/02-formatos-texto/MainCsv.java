@@ -9,6 +9,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 public class MainCsv {
+    // Guarda registros textuales, los recupera y comprueba el rechazo de una fila mal formada.
     public static void main(String[] args) throws Exception {
         Path ruta = Files.createTempFile("ventas-", ".csv");
         try {

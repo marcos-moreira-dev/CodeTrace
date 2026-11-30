@@ -6,10 +6,12 @@
 // Ejecutar: java OperacionesConjuntos
 
 public class OperacionesConjuntos {
+    // Representa dos subconjuntos del universo {0,1,2,3,4} mediante indicadores de pertenencia.
     public static void main(String[] args) {
         boolean[] a = {true, true, false, true, false};
         boolean[] b = {false, true, true, false, true};
         String union = "", interseccion = "", diferencia = "";
+        // Evalúa las condiciones de pertenencia a la unión, intersección y diferencia para cada elemento del universo.
         for (int i = 0; i < a.length; i++) {
             if (a[i] || b[i]) union += i + " ";
             if (a[i] && b[i]) interseccion += i + " ";

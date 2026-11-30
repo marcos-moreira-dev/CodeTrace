@@ -6,6 +6,7 @@
 // Comprobar: observar FuenteEjemplo.class después de compilar; no es un archivo fuente.
 
 public class FuenteEjemplo {
+    // Proporciona una operación simple cuyo archivo fuente se transforma en bytecode ejecutable por la JVM.
     public static void main(String[] args) throws Exception {
         int cajas = 3;
         int unidades = 4;

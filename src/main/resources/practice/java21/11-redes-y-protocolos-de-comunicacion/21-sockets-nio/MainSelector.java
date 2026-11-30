@@ -7,6 +7,7 @@
 import java.util.concurrent.*;
 
 public class MainSelector {
+    // Coordina un cliente bloqueante con un servidor basado en selección de canales no bloqueantes.
     public static void main(String[] args) throws Exception {
         ExecutorService pool = Executors.newSingleThreadExecutor();
         try (ServidorSelector servidor = new ServidorSelector()) {

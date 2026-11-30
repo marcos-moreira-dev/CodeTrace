@@ -1,6 +1,6 @@
 # CodeTrace | Referencia: Python 3.12
-# Comprobar desde COPIA de esta unidad: python -c "import ast,pathlib; ast.parse(pathlib.Path('lista.py').read_text(encoding='utf-8'))"
-# Ejecutar: python -B main.py (cliente de esta carpeta, sin __pycache__)
+# Ejecutar: python -B main.py
+# Comandos desde la carpeta del ejercicio, en una copia.
 
 """Lista circular simple: la cola apunta de vuelta a la cabeza.
 
@@ -13,17 +13,22 @@ from typing import Generic, TypeVar
 T = TypeVar("T")
 
 @dataclass
+# Nodo que conserva el dato y el enlace al siguiente elemento.
 class Nodo(Generic[T]):
     dato: T
     siguiente: Nodo[T] | None = None
 
+# Mantiene el último nodo como acceso al anillo; su siguiente es la cabeza.
 class ListaCircular(Generic[T]):
+    # Representa el anillo vacío con último nulo y cantidad cero.
     def __init__(self) -> None:
         self.ultimo: Nodo[T] | None = None
         self.cantidad = 0
 
+    # Inserta al final en O(1) sin romper el enlace de retorno a la cabeza.
     def agregar(self, dato: T) -> None:
         n = Nodo(dato)
+        # El primer nodo se enlaza consigo mismo; en los demás casos se conserva la cabeza.
         if self.ultimo is None:
             n.siguiente = n
         else:
@@ -32,10 +37,12 @@ class ListaCircular(Generic[T]):
         self.ultimo = n
         self.cantidad += 1
 
+    # Adelanta el último para cambiar el inicio lógico en O(1), sin mover nodos.
     def rotar(self) -> None:
         if self.ultimo is not None:
             self.ultimo = self.ultimo.siguiente
 
+    # Visita exactamente la cantidad de nodos para no recorrer el ciclo indefinidamente.
     def valores(self) -> list[T]:
         r: list[T] = []
         if self.ultimo is None:
@@ -47,11 +54,5 @@ class ListaCircular(Generic[T]):
             actual = actual.siguiente
         return r
 
-# CodeTrace | EJEMPLO DE CONSOLA (practica)
-# 
-# Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
-#   python -B .\02-estructuras-datos\linked-list\circular\main.py
-# Nota: lista.py es un componente; la salida corresponde al cliente main.py.
 # Salida esperada:
 #   ['Luis', 'Mia', 'Ana']
-# CodeTrace | FIN EJEMPLO DE CONSOLA

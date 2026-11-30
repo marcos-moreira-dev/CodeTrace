@@ -5,6 +5,7 @@
 // Ejecutar: java MainSerial
 
 public class MainSerial {
+    // Demuestra el intercambio de dos mensajes completos a través de un canal que los entrega fragmentados.
     public static void main(String[] args) {
         Receptor receptor = new Receptor();
         CanalBytesSimulado.enviar(Emisor.codificar("TEMP25"), receptor);

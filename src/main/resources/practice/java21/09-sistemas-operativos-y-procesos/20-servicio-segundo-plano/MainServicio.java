@@ -11,6 +11,7 @@ import java.util.concurrent.TimeUnit;
 
 public class MainServicio {
     // Usar el ejecutable de la JVM actual evita depender de PATH o de un shell.
+    // Configura el proceso que atenderá las solicitudes del cliente.
     static ProcessBuilder comando(String clase, String... args) {
         String ejecutable = Path.of(System.getProperty("java.home"), "bin",
                 System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java").toString();
@@ -24,6 +25,7 @@ public class MainServicio {
         return new ProcessBuilder(comando);
     }
 
+    // Limita la espera de cierre del servicio temporal.
     static void esperar(Process proceso) throws Exception {
         if (!proceso.waitFor(8, TimeUnit.SECONDS)) {
             proceso.destroyForcibly();
@@ -32,12 +34,14 @@ public class MainServicio {
         }
     }
 
+    // Recoge las respuestas acotadas del servicio después de su terminación.
     static String salida(Process proceso) throws Exception {
         esperar(proceso); // Salidas de estos hijos son pequeñas y acotadas.
         if (proceso.exitValue() != 0) throw new IllegalStateException("Fallo del hijo");
         return new String(proceso.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
     }
 
+    // Inicia un servicio independiente, consulta su estado y solicita un cierre explícito.
     public static void main(String[] args) throws Exception {
         Process servicio = comando("ServicioTemporal").start();
         try {

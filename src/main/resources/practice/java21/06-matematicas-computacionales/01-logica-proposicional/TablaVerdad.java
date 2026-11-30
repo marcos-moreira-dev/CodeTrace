@@ -6,6 +6,7 @@
 // Ejecutar: java TablaVerdad
 
 public class TablaVerdad {
+    // Enumera exhaustivamente los valores de verdad de dos proposiciones y compara tres conectivas.
     public static void main(String[] args) {
         boolean[] valores = {false, true};
         for (boolean p : valores) {

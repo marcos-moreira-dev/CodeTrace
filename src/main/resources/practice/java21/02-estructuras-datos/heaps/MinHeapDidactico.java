@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: ejecutar desde el cliente que utiliza este componente
+// Compilar: javac --release 21 -encoding UTF-8 -d . MinHeapDidactico.java MainColaPrioridad.java
+// Ejecutar: java -cp . codetrace.practica.heaps.MainColaPrioridad
 package codetrace.practica.heaps;
 
 import java.util.ArrayList;
@@ -16,6 +16,7 @@ import java.util.List;
 public final class MinHeapDidactico {
     private final List<Integer> datos = new ArrayList<>();
 
+    // Añade una hoja y asciende mientras su prioridad sea menor que la del padre.
     public void insertar(int numero) {
         datos.add(numero);
         int i = datos.size() - 1;
@@ -27,6 +28,7 @@ public final class MinHeapDidactico {
         }
     }
 
+    // Retira la raíz mínima y hunde la última hoja hasta recuperar el invariante.
     public int extraerMinimo() {
         if (datos.isEmpty()) throw new IllegalStateException("Heap vacío");
         int primero = datos.get(0);
@@ -35,6 +37,7 @@ public final class MinHeapDidactico {
             datos.set(0, ultimo);
             int i = 0;
             while (true) {
+                // Identifica el menor entre el nodo y sus hijos existentes.
                 int menor = i, izq = 2 * i + 1, der = izq + 1;
                 if (izq < datos.size() && datos.get(izq) < datos.get(menor)) menor = izq;
                 if (der < datos.size() && datos.get(der) < datos.get(menor)) menor = der;
@@ -46,8 +49,10 @@ public final class MinHeapDidactico {
         return primero;
     }
 
+    // Indica si el montículo carece de elementos.
     public boolean vacio() { return datos.isEmpty(); }
 
+    // Permuta valores conservando la forma del árbol implícito.
     private void intercambiar(int a, int b) {
         int tmp = datos.get(a);
         datos.set(a, datos.get(b));
@@ -55,20 +60,9 @@ public final class MinHeapDidactico {
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.heaps.MainColaPrioridad
- * Nota: MinHeapDidactico.java es un componente; la salida corresponde al cliente MainColaPrioridad.java.
- * Salida esperada:
- *   1
- *   2
- *   5
- *   7
- *   9
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   1
+//   2
+//   5
+//   7
+//   9

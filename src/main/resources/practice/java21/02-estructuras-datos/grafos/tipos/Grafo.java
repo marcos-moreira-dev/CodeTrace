@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar en PowerShell (copia del paquete): New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: usar desde el cliente del mismo ejercicio
+// Compilar: javac --release 21 -encoding UTF-8 -d . Grafo.java Orientacion.java MainTiposGrafo.java
+// Ejecutar: java -cp . codetrace.practica.grafostipos.MainTiposGrafo
 
 package codetrace.practica.grafostipos;
 
@@ -32,20 +32,24 @@ public final class Grafo {
     private final Map<String, LinkedHashMap<String, Double>> adyacencia =
             new LinkedHashMap<>();
 
+    // Fija la orientación y la posibilidad de almacenar pesos diferentes de uno.
     public Grafo(Orientacion orientacion, boolean ponderado) {
         this.orientacion = Objects.requireNonNull(orientacion);
         this.ponderado = ponderado;
     }
 
+    // Registra un vértice válido sin alterar sus adyacencias existentes.
     public void vertice(String id) {
         if (id == null || id.isBlank()) throw new IllegalArgumentException("ID vacío");
         adyacencia.computeIfAbsent(id, ignored -> new LinkedHashMap<>());
     }
 
+    // Usa peso unitario para una conexión sin costo explícito.
     public void conectar(String desde, String hasta) {
         conectar(desde, hasta, 1.0);
     }
 
+    // Valida el arco simple y su peso antes de actualizar la adyacencia.
     public void conectar(String desde, String hasta, double peso) {
         if (desde == null || hasta == null || desde.equals(hasta))
             throw new IllegalArgumentException("Grafo simple: no hay lazos");
@@ -57,19 +61,25 @@ public final class Grafo {
         if (!dirigido()) adyacencia.get(hasta).put(desde, peso);
     }
 
+    // Expone una instantánea de las identidades del grafo.
     public Set<String> vertices() {
         return Collections.unmodifiableSet(new LinkedHashSet<>(adyacencia.keySet()));
     }
 
+    // Devuelve una copia de los destinos y pesos salientes.
     public Map<String, Double> vecinos(String id) {
         if (!adyacencia.containsKey(id)) throw new IllegalArgumentException("Sin vértice: " + id);
         return Collections.unmodifiableMap(new LinkedHashMap<>(adyacencia.get(id)));
     }
 
+    // Indica si las conexiones tienen orientación.
     public boolean dirigido() { return orientacion == Orientacion.DIRIGIDO; }
+    // Indica si se admiten costos distintos de uno.
     public boolean ponderado() { return ponderado; }
+    // Cuenta los vértices registrados, incluidos los aislados.
     public int cantidadVertices() { return adyacencia.size(); }
 
+    // Cuenta aristas lógicas; divide entre dos en el caso no dirigido porque cada arista tiene dos entradas.
     public int cantidadAristas() {
         int sumatoria = adyacencia.values().stream().mapToInt(Map::size).sum();
         return dirigido() ? sumatoria : sumatoria / 2;
@@ -93,6 +103,7 @@ public final class Grafo {
         return componentes;
     }
 
+    // Comprueba que exista una sola componente no vacía en el grafo no dirigido.
     public boolean conexo() {
         if (dirigido()) throw new IllegalStateException("No confundir conexo con fuertemente conexo");
         return cantidadVertices() > 0 && componentesConexas() == 1;
@@ -114,6 +125,7 @@ public final class Grafo {
                 String actual = cola.removeFirst();
                 for (String vecino : adyacencia.get(actual).keySet()) {
                     Integer asignado = color.get(vecino);
+                    // Detecta una arista incompatible con la coloración en dos grupos.
                     if (asignado != null && asignado.equals(color.get(actual))) return false;
                     if (asignado == null) {
                         color.put(vecino, 1 - color.get(actual));
@@ -125,6 +137,7 @@ public final class Grafo {
         return true;
     }
 
+    // Verifica que cada vértice esté conectado a todos los restantes.
     public boolean completo() {
         if (dirigido()) throw new IllegalStateException("Solo completo no dirigido aquí");
         for (String v : adyacencia.keySet()) {
@@ -142,6 +155,7 @@ public final class Grafo {
         return true;
     }
 
+    // Detecta aristas hacia la pila activa mediante DFS de tres estados.
     private boolean cicloDesde(String v, Map<String, Integer> estado) {
         estado.put(v, 1); // Gris: en la pila actual
         for (String siguiente : adyacencia.get(v).keySet()) {
@@ -152,26 +166,16 @@ public final class Grafo {
         return false;
     }
 
+    // Caracteriza un árbol no dirigido por conectividad y exactamente V−1 aristas.
     public boolean arbol() {
         if (dirigido()) throw new IllegalStateException("Árbol no dirigido en este modelo");
         return conexo() && cantidadAristas() == cantidadVertices() - 1;
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.grafostipos.MainTiposGrafo
- * Nota: Grafo.java es un componente; la salida corresponde al cliente MainTiposGrafo.java.
- * Salida esperada:
- *   Dirigido acíclico (DAG): true
- *   Después de introducir un ciclo: false
- *   Árbol=true, bipartito=true, componentes=1
- *   Tras agregar un vértice aislado, componentes=2
- *   Triángulo completo=true, bipartito=false
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Dirigido acíclico (DAG): true
+//   Después de introducir un ciclo: false
+//   Árbol=true, bipartito=true, componentes=1
+//   Tras agregar un vértice aislado, componentes=2
+//   Triángulo completo=true, bipartito=false

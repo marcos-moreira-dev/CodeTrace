@@ -8,6 +8,7 @@
 import java.nio.file.*;
 
 public class EliminarArchivo {
+    // Comprueba el resultado de eliminar una entrada existente y repetir la operación cuando ya no existe.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {

@@ -11,6 +11,7 @@ import java.util.concurrent.TimeUnit;
 
 public class Padre {
     // Usar el ejecutable de la JVM actual evita depender de PATH o de un shell.
+    // Configura una JVM hija para observar su propio ciclo de terminación.
     static ProcessBuilder comando(String clase, String... args) {
         String ejecutable = Path.of(System.getProperty("java.home"), "bin",
                 System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java").toString();
@@ -24,6 +25,7 @@ public class Padre {
         return new ProcessBuilder(comando);
     }
 
+    // Espera que el hijo finalice, incluyendo las acciones de cierre que puedan ejecutarse.
     static void esperar(Process proceso) throws Exception {
         if (!proceso.waitFor(8, TimeUnit.SECONDS)) {
             proceso.destroyForcibly();
@@ -32,12 +34,14 @@ public class Padre {
         }
     }
 
+    // Recupera la salida del hijo después de que concluya su terminación normal.
     static String salida(Process proceso) throws Exception {
         esperar(proceso); // Salidas de estos hijos son pequeñas y acotadas.
         if (proceso.exitValue() != 0) throw new IllegalStateException("Fallo del hijo");
         return new String(proceso.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
     }
 
+    // Observa el trabajo ordinario y la acción de cierre de una JVM independiente.
     public static void main(String[] args) throws Exception {
         Process hijo = comando("HijoConShutdownHook").start();
         try {

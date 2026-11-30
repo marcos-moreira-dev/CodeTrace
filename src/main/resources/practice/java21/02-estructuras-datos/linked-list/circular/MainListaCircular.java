@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar en COPIA desde java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-practice" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp "$env:TEMP\ct-practice" codetrace.practica.estructuras.listacircular.MainListaCircular
+// Compilar: javac --release 21 -encoding UTF-8 -d . ListaCircular.java MainListaCircular.java
+// Ejecutar: java -cp . codetrace.practica.estructuras.listacircular.MainListaCircular
 
 package codetrace.practica.estructuras.listacircular;
 
@@ -16,6 +16,7 @@ import java.util.List;
  * de turnos tipo round-robin; no es una cola concurrente.
  */
 public final class MainListaCircular {
+    // Comprueba la lista vacía y la rotación de turnos sin perder elementos.
     public static void main(String[] args) {
         var turnos = new ListaCircular<String>();
         if (!turnos.valores().isEmpty()) throw new AssertionError("Vacía");
@@ -33,15 +34,3 @@ public final class MainListaCircular {
  * La rotación hace que el último turno pase al final del recorrido.
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.estructuras.listacircular.MainListaCircular
- * Salida esperada:
- *   Turnos: [Luis, Mia, Ana]
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */

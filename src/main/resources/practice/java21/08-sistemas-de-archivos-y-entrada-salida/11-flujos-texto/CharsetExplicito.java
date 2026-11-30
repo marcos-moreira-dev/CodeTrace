@@ -8,6 +8,7 @@
 import java.nio.charset.StandardCharsets;
 
 public class CharsetExplicito {
+    // Compara tamaños de dos representaciones de un texto y recupera el original con su codificación correcta.
     public static void main(String[] args) throws Exception {
         String palabra = "café";
         byte[] utf8 = palabra.getBytes(StandardCharsets.UTF_8);

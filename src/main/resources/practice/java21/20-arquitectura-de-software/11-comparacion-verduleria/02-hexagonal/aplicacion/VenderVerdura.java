@@ -13,12 +13,15 @@ import aplicacion.puertos.Inventario;
 
 public class VenderVerdura implements Venta {
     private final Inventario inventario;
+    // Recibe la abstracción de inventario definida por la aplicación, no su implementación externa.
     public VenderVerdura(Inventario inventario) { this.inventario = inventario; }
+    // Coordina la lectura, la regla de dominio y el guardado mediante el puerto de salida.
     public Verdura vender(int cantidad) {
         Verdura nueva = inventario.leer().vender(cantidad);
         inventario.guardar(nueva);
         return nueva;
     }
+    // Expone la consulta de existencias a través del puerto de entrada.
     public int stock() { return inventario.leer().stock(); }
 }
 

@@ -11,6 +11,7 @@ import java.util.concurrent.TimeUnit;
 
 public class Padre {
     // Usar el ejecutable de la JVM actual evita depender de PATH o de un shell.
+    // Configura una JVM nueva que carga las mismas clases sin compartir sus variables estáticas.
     static ProcessBuilder comando(String clase, String... args) {
         String ejecutable = Path.of(System.getProperty("java.home"), "bin",
                 System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java").toString();
@@ -24,6 +25,7 @@ public class Padre {
         return new ProcessBuilder(comando);
     }
 
+    // Acota la espera por el proceso independiente y evita dejarlo activo tras un timeout.
     static void esperar(Process proceso) throws Exception {
         if (!proceso.waitFor(8, TimeUnit.SECONDS)) {
             proceso.destroyForcibly();
@@ -32,12 +34,14 @@ public class Padre {
         }
     }
 
+    // Recoge el resultado del hijo después de comprobar su terminación correcta.
     static String salida(Process proceso) throws Exception {
         esperar(proceso); // Salidas de estos hijos son pequeñas y acotadas.
         if (proceso.exitValue() != 0) throw new IllegalStateException("Fallo del hijo");
         return new String(proceso.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
     }
 
+    // Compara dos instancias del estado estático en espacios de memoria separados.
     public static void main(String[] args) throws Exception {
         // La clase Hijo también existe en esta JVM, con su propia variable estática.
         Hijo.cantidad = 10;

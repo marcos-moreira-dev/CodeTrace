@@ -6,7 +6,9 @@
 
 public class Cliente {
     private final int id;
+    // Identifica al participante que solicita el servicio.
     public Cliente(int id) { this.id = id; }
+    // Intenta ocupar una silla; un resultado falso indica que la sala está llena.
     public boolean llegar(Barberia barberia) { return barberia.entrar(id); }
 }
 

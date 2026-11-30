@@ -3,23 +3,14 @@
 // Dominio: Marcador de ronda que notifica resultados a los espectadores.
 // Patrón observer: Varios observadores reciben cambios sin ser consultados continuamente.
 // Glosario: Ronda: segmento breve de una partida; marcador: registro de resultados.
-// Compilar: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: ejecutar desde el cliente que utiliza este componente
+// Compilar: javac --release 21 -encoding UTF-8 -d . CentroEventos.java Evento.java MainObserver.java Observador.java
+// Ejecutar: java -cp . codetrace.observer.MainObserver
 package codetrace.observer;
+// Contrato del receptor que permite al publicador notificar implementaciones diferentes.
 public interface Observador {
+    // Recibe el evento publicado para realizar la reacción propia del suscriptor.
     void actualizar(Evento evento);
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.observer.MainObserver
- * Nota: Observador.java es un componente; la salida corresponde al cliente MainObserver.java.
- * Salida esperada:
- *   Nueva venta
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Nueva venta

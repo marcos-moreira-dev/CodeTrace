@@ -6,8 +6,10 @@
 // Ejecutar: java FragmentacionInterna
 
 public class FragmentacionInterna {
+    // Calcula el espacio desperdiciado dentro de las unidades de asignación reservadas.
     public static void main(String[] args) {
         int unidad = 8, solicitado = 10;
+        // Redondea la cantidad solicitada hacia arriba para obtener suficientes unidades completas.
         int bloques = (solicitado + unidad - 1) / unidad;
         System.out.println(bloques * unidad - solicitado);
     }

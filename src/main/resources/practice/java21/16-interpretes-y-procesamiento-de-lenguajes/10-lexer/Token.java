@@ -4,6 +4,7 @@
 // Compilar: javac --release 21 -encoding UTF-8 Token.java Lexer.java MainLexer.java
 // Ejecutar: java MainLexer
 
+// Representa una unidad léxica: categoría, lexema original y desplazamiento dentro de la fuente.
 public record Token(String tipo, String texto, int posicion) { }
 
 // Salida esperada:

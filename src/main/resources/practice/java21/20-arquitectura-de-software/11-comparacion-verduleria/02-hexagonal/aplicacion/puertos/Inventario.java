@@ -10,7 +10,9 @@ package aplicacion.puertos;
 import dominio.Verdura;
 
 public interface Inventario {
+    // Contrato de salida para recuperar el estado necesario por el caso de uso.
     Verdura leer();
+    // Contrato de salida para persistir un nuevo estado sin imponer tecnología.
     void guardar(Verdura verdura);
 }
 

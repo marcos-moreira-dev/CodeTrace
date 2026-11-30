@@ -5,6 +5,7 @@
 // Ejecutar: java MainPrefijoMasLargo
 
 public class MainPrefijoMasLargo {
+    // Compara destinos que coinciden con un prefijo específico, uno menos específico y la ruta por defecto.
     public static void main(String[] args) throws Exception {
         TablaRutas tabla = new TablaRutas(
             new Ruta(0, 0, "R0"),

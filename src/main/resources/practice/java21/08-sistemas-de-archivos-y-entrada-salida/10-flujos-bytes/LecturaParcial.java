@@ -8,6 +8,7 @@
 import java.nio.file.*;
 
 public class LecturaParcial {
+    // Demuestra la lectura por bloques cuando el último bloque es más corto que el buffer.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {
@@ -17,6 +18,7 @@ public class LecturaParcial {
             try (var entrada = Files.newInputStream(archivo)) {
                 int n;
                 while ((n = entrada.read(buffer)) != -1) {
+                    // Procesa solo los bytes realmente recibidos; los restantes podrían contener datos de la lectura anterior.
                     for (int i = 0; i < n; i++) total += buffer[i];
                 }
             }

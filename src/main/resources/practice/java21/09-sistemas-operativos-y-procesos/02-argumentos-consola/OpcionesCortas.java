@@ -5,6 +5,7 @@
 // Ejecutar: java OpcionesCortas -v -n 3
 
 public class OpcionesCortas {
+    // Interpreta opciones de una interfaz de línea de comandos sin delegar su significado al sistema operativo.
     public static void main(String[] args) throws Exception {
         boolean verbose = false;
         int cantidad = 0;
@@ -12,6 +13,7 @@ public class OpcionesCortas {
             switch (args[i]) {
                 case "-v" -> verbose = true;
                 case "-n" -> {
+                    // Consume el argumento asociado a -n y rechaza una opción sin valor.
                     if (++i == args.length) throw new IllegalArgumentException("Falta cantidad");
                     cantidad = Integer.parseInt(args[i]);
                 }

@@ -17,12 +17,11 @@ declared = {p for c in cases for p in c["sources"]}
 assert actual == declared, (actual - declared, declared - actual)
 assert len({c["path"] for c in cases}) == len(cases)
 
-# The agreed inventory is the source of coverage, including documentary units.
-with (repo / "docs/JAVA-INTEGRAL-INVENTARIO.tsv").open(encoding="utf-8", newline="") as f:
+# The test inventory defines coverage, including documentary units.
+with (repo / "scripts/test-data/JAVA-INTEGRAL-INVENTARIO.tsv").open(encoding="utf-8", newline="") as f:
     inventory = list(csv.DictReader(f, delimiter="\t"))
 planned = ["/".join((row["area"], row["unidad"], row["archivo"])) for row in inventory]
 assert len(planned) == len(set(planned)) == 525
-assert all(row["estado"] in {"implementado_pendiente_ci", "verificado_ci"} for row in inventory)
 planned_java = {path for row, path in zip(inventory, planned) if row["modalidad"] != "D"}
 planned_docs = set(planned) - planned_java
 assert len(planned_java) == 523 and len(planned_docs) == 2

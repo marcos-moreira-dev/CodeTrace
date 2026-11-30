@@ -5,6 +5,7 @@
 // Ejecutar: java MainPostfija
 
 public class MainPostfija {
+    // Contrasta la precedencia natural con la agrupación explícita mediante paréntesis.
     public static void main(String[] args) throws Exception {
         System.out.println(ShuntingYard.convertir("2 + 3 * 4"));
         System.out.println(ShuntingYard.convertir("( 2 + 3 ) * 4"));

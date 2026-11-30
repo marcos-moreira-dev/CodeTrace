@@ -5,10 +5,12 @@
 // Ejecutar: java ParidadImpar
 
 public class ParidadImpar {
+    // Comprueba que los bits recibidos, incluida la paridad, sumen un número impar de unos.
     static boolean valido(int dato, int bit) {
         return ((Integer.bitCount(dato) + bit) & 1) == 1;
     }
 
+    // Genera la paridad impar y verifica la detección de una alteración de un bit.
     public static void main(String[] args) {
         int dato = 0b1010;
         int bit = 1 - (Integer.bitCount(dato) & 1);

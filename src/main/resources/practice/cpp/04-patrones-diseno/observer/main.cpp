@@ -1,10 +1,15 @@
-// CodeTrace | Referencia: C++20, proyecto Observer
-// Compilar: g++ -std=c++20 04-patrones-diseno/observer/main.cpp -o observer
+// CodeTrace | Referencia: C++20 / g++ 13+
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 #include "CentroEventos.hpp"
 #include <iostream>
+// Observador concreto que presenta en consola los eventos recibidos.
 struct Consola final : IObservador {
+    // Representa el evento sin intervenir en el sujeto.
     void actualizar(const std::string& e) override { std::cout << e << '\n'; }
 };
+// Registra un observador cuya vida útil cubre la publicación y emite un evento de prueba.
 int main() {
     CentroEventos centro;
     Consola pantalla;
@@ -12,19 +17,5 @@ int main() {
     centro.publicar("Factura 001");
 }
 
-/*
- * Salida esperada de consola:
- *   Se muestran los datos o el resultado calculado del ejemplo.
- * Verificacion: terminar sin excepciones inesperadas.
- */
-
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\04-patrones-diseno\observer\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Salida esperada:
- *   Factura 001
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Factura 001

@@ -5,13 +5,16 @@
 // Ejecutar: java PrePostcondiciones
 
 public class PrePostcondiciones {
+    // Calcula un precio total bajo el contrato de cantidad y precio unitario no negativos.
     static int total(int cantidad, int centavos) {
         if (cantidad < 0 || centavos < 0) throw new IllegalArgumentException("Entrada");
         int total = Math.multiplyExact(cantidad, centavos);
+        // La postcondición verifica que una operación válida conserva el dominio esperado del resultado.
         if (total < 0) throw new AssertionError("Postcondicion");
         return total;
     }
 
+    // Demuestra el cumplimiento del contrato y el rechazo de una entrada inválida.
     public static void main(String[] args) throws Exception {
         System.out.println("Precio: " + total(3, 250));
         try { total(-1, 250); }

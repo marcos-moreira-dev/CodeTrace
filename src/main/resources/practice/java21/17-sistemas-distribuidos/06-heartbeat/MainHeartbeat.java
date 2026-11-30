@@ -5,6 +5,7 @@
 // Ejecutar: java MainHeartbeat
 
 public class MainHeartbeat {
+    // Demuestra cómo se activa una sospecha al vencer el plazo y se retira al recibir un nuevo latido.
     public static void main(String[] args) {
         Nodo nodo = new Nodo("A");
         DetectorFallos detector = new DetectorFallos(5);

@@ -5,10 +5,12 @@
 // Compilar: javac --release 21 -encoding UTF-8 DireccionVirtual.java TablaPaginas.java MainTraduccion.java
 // Ejecutar: java MainTraduccion
 
+// Separa una dirección virtual en sus dos componentes lógicos.
 class DireccionVirtual {
     final int pagina;
     final int desplazamiento;
 
+    // Usa el cociente para identificar la página y el resto para localizar el dato dentro de ella.
     DireccionVirtual(int direccion, int tamano) {
         pagina = direccion / tamano;
         desplazamiento = direccion % tamano;

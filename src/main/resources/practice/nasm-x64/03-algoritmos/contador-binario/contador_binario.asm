@@ -1,6 +1,9 @@
 ; CodeTrace | Referencia: NASM x86-64 / Linux ELF64 (WSL)
-; Comprobar: nasm -f elf64 ARCHIVO.asm -o ARCHIVO.o; ld ARCHIVO.o -o app
+; Compilar: nasm -f elf64 contador_binario.asm -o app.o
+; Enlazar: ld app.o -o app
 ; Ejecutar: ./app
+; Consultar código de salida: echo $?
+; Desde la carpeta del ejercicio, en Linux/WSL.
 
 ; Cliente de un bucle y un contador en registros.
 ;
@@ -10,22 +13,17 @@
 ; mediante el syscall de salida Linux.
 global _start
 section .text
+; Inicializa el contador de iteraciones en cero.
 _start:
     xor rcx, rcx
+; Actualiza el contador y compara su nuevo valor con el límite de diez.
 ciclo:
     inc rcx
     cmp rcx, 10
+    ; Repite solamente mientras el contador sea menor que el límite.
     jl ciclo
     mov eax, 60
     xor edi, edi
     syscall
 
-; CodeTrace | EJEMPLO DE CONSOLA (practica)
-; 
-; Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
-;   wsl nasm -f elf64 03-algoritmos/contador-binario/contador_binario.asm -o /tmp/ct-ejemplo.o
-;   wsl ld /tmp/ct-ejemplo.o -o /tmp/ct-ejemplo
-;   wsl sh -c '/tmp/ct-ejemplo; printf "codigo-de-salida:%s\n" "$?"'
-; Salida esperada:
-;   codigo-de-salida:0
-; CodeTrace | FIN EJEMPLO DE CONSOLA
+; Salida esperada: sin texto; código de salida 0.

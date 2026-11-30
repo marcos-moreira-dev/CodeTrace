@@ -10,6 +10,7 @@ import java.nio.file.*;
 import java.util.List;
 
 public class LeerEventosJfr {
+    // Genera el evento conocido que servirá como entrada reproducible al lector de JFR.
     static void grabar(Path ruta) throws Exception {
         EventFactory fabrica = EventFactory.create(
                 List.of(new AnnotationElement(Name.class, "codetrace.Pedido")),
@@ -26,6 +27,7 @@ public class LeerEventosJfr {
         } finally { fabrica.unregister(); }
     }
 
+    // Lee los eventos grabados y recupera los campos del tipo de evento que interesa.
     public static void main(String[] args) throws Exception {
         Path ruta = Files.createTempFile("practica-", ".jfr");
         try {
@@ -34,6 +36,7 @@ public class LeerEventosJfr {
             try (RecordingFile archivo = new RecordingFile(ruta)) {
                 while (archivo.hasMoreEvents()) {
                     RecordedEvent evento = archivo.readEvent();
+                    // Filtra los eventos propios para no depender de otros registros de diagnóstico de la JVM.
                     if (evento.getEventType().getName().equals("codetrace.Pedido")) {
                         System.out.println("Cantidad: " + evento.getInt("cantidad"));
                         encontrados++;

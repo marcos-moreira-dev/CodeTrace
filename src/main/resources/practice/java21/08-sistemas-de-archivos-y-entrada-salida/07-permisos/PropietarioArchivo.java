@@ -9,6 +9,7 @@ import java.nio.file.*;
 import java.nio.file.attribute.FileOwnerAttributeView;
 
 public class PropietarioArchivo {
+    // Consulta el propietario de un archivo temporal sin cambiar la identidad ni los permisos del proceso.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {

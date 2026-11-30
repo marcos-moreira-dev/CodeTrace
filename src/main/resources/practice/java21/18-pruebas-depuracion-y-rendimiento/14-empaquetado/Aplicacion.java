@@ -6,6 +6,7 @@
 // Crear carpeta dist; jar --create --file dist/aplicacion.jar --main-class Aplicacion -C build . ; opcional: jpackage --type app-image --name Demo --input dist --main-jar aplicacion.jar --dest paquete (imagen local, sin instalador).
 
 public class Aplicacion {
+    // Es el punto de entrada que se declara en el manifiesto de un JAR ejecutable.
     public static void main(String[] args) throws Exception {
         System.out.println("Aplicacion empaquetada");
     }

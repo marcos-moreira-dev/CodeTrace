@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar (PowerShell): New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: java -cp "$env:TEMP\ct-java21" codetrace.practica.grafosscc.MainComponentesFuertes
+// Compilar: javac --release 21 -encoding UTF-8 -d . ComponentesFuertes.java MainComponentesFuertes.java
+// Ejecutar: java -cp . codetrace.practica.grafosscc.MainComponentesFuertes
 
 package codetrace.practica.grafosscc;
 
@@ -25,6 +25,7 @@ import java.util.Set;
  * O(V+E), con memoria auxiliar O(V+E).
  */
 public final class MainComponentesFuertes {
+    // Comprueba que una conexión unidireccional entre dos ciclos no los convierte en una única componente fuerte.
     public static void main(String[] args) {
         Map<String, List<String>> grafo = Map.of(
             "A", List.of("B"), "B", List.of("C"),
@@ -52,15 +53,3 @@ public final class MainComponentesFuertes {
  * La canonización ordena la impresión; no altera las tres SCC calculadas.
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.grafosscc.MainComponentesFuertes
- * Salida esperada:
- *   Componentes fuertes: [[A, B, C], [D, E], [F]]
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */

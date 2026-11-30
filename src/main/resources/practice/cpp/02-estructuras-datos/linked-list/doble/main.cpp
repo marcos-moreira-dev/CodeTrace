@@ -1,7 +1,7 @@
-// CodeTrace | Referencia: C++20 / g++ 13+ / STL
-// Compilar en COPIA desde la carpeta: g++ -std=c++20 -Wall -Wextra -Werror main.cpp -o ejemplo
-// Ejecutar: ./ejemplo en Linux/WSL (ejemplo.exe en Windows)
-// Para unidades con .cpp de implementación: compilar main.cpp + *.cpp.
+// CodeTrace | Referencia: C++20 / g++ 13+
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include "ListaDoble.hpp"
 #include <iostream>
@@ -15,6 +15,7 @@
  *
  * La extracción del extremo cuesta O(1), sin recorridos intermedios.
  */
+// Comprueba la simetría de los recorridos y la extracción directa del último nodo.
 int main(){
     ListaDoble<int> l;
     for(int x:{2,3,5})l.agregarFinal(x);
@@ -24,13 +25,5 @@ int main(){
     std::cout<<"Lista doble OK\n";
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\02-estructuras-datos\linked-list\doble\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Salida esperada:
- *   Lista doble OK
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Lista doble OK

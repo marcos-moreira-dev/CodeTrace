@@ -1,26 +1,22 @@
-// CodeTrace | Referencia: C17, GCC 13+.
-// Desde PowerShell en una COPIA del paquete:
-// Compilar: gcc -std=c17 -Wall -Wextra '.\04-patrones-diseno\observer\basico\Observer.c' -o "$env:TEMP\codetrace-c.exe"
-// Ejecutar: & "$env:TEMP\codetrace-c.exe"
+// CodeTrace | Referencia: C17 / GCC 13+
+// Compilar: gcc -std=c17 -Wall -Wextra Observer.c -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include <stdio.h>
+// Contrato funcional de una reacción a un valor publicado.
 typedef void (*Observador)(int);
+// Entrega el dato al callback recibido, si existe.
 void informar(int nuevoValor, Observador callback) {
     if (callback != NULL) callback(nuevoValor);
 }
+// Implementa una reacción concreta de presentación.
 void consola(int valor) { printf("Cambio: %d\n", valor); }
+// Conecta la reacción de consola con la operación de notificación.
 int main(void) {
     informar(42, consola);
     return 0;
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   gcc -std=c17 -Wall -Wextra .\04-patrones-diseno\observer\basico\*.c -o "$env:TEMP\ct-ejemplo-c.exe"
- *   & "$env:TEMP\ct-ejemplo-c.exe"
- * Salida esperada:
- *   Cambio: 42
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Cambio: 42

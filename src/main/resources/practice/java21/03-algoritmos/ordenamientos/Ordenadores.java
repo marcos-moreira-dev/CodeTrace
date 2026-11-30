@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar desde copia del paquete (PowerShell): New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: ejecutar desde el archivo cliente del mismo ejercicio
+// Compilar: javac --release 21 -encoding UTF-8 -d . Ordenadores.java MainOrdenamientos.java
+// Ejecutar: java -cp . codetrace.practica.ordenamientos.MainOrdenamientos
 
 package codetrace.practica.ordenamientos;
 
@@ -15,6 +15,7 @@ package codetrace.practica.ordenamientos;
 public final class Ordenadores {
     private Ordenadores() {}
 
+    // Amplía un prefijo ordenado desplazando las claves mayores a la clave elegida.
     public static void insercion(int[] datos) {
         for (int i = 1; i < datos.length; i++) {
             int elegido = datos[i], j = i - 1;
@@ -26,11 +27,13 @@ public final class Ordenadores {
         }
     }
 
+    // Reserva un arreglo auxiliar y ordena el intervalo completo mediante división y mezcla.
     public static void mezcla(int[] datos) {
         int[] auxiliar = new int[datos.length];
         ordenar(datos, auxiliar, 0, datos.length);
     }
 
+    // Divide un intervalo semiabierto, ordena sus mitades y las combina.
     private static void ordenar(int[] a, int[] temp, int lo, int hi) {
         if (hi - lo <= 1) return;
         int medio = lo + (hi - lo) / 2;
@@ -38,6 +41,7 @@ public final class Ordenadores {
         ordenar(a, temp, medio, hi);
         int i = lo, j = medio;
         for (int k = lo; k < hi; k++) {
+            // Ante claves iguales toma primero la mitad izquierda, preservando el orden relativo.
             if (j == hi || (i < medio && a[i] <= a[j])) temp[k] = a[i++];
             else temp[k] = a[j++];
         }
@@ -57,18 +61,22 @@ public final class Ordenadores {
                     ultimo=i;
                 }
             }
+            // El sufijo posterior al último intercambio ya está ordenado y puede excluirse.
             limite=ultimo;
         }
     }
 
     /** HeapSort in-place, O(n log n), no estable, memoria O(1). */
     public static void heap(int[] a){
+        // Construye un max-heap desde el último nodo interno hacia la raíz.
         for(int i=a.length/2-1;i>=0;i--)hundir(a,a.length,i);
+        // Extrae el máximo al final del rango y restaura el heap restante.
         for(int fin=a.length-1;fin>0;fin--){
             int t=a[0];a[0]=a[fin];a[fin]=t;
             hundir(a,fin,0);
         }
     }
+    // Restaura la propiedad de max-heap descendiendo por el hijo mayor.
     private static void hundir(int[] a,int n,int i){
         while(true){
             int mayor=i,iz=2*i+1,de=iz+1;
@@ -86,6 +94,7 @@ public final class Ordenadores {
      * No estable. Demo determinista para estudiar la particion.
      */
     public static void rapido(int[] a){quick(a,0,a.length-1);}
+    // Particiona el intervalo alrededor del pivote y ordena recursivamente ambas regiones.
     private static void quick(int[] a,int lo,int hi){
         if(lo>=hi)return;
         int pivote=a[hi],i=lo;
@@ -95,6 +104,7 @@ public final class Ordenadores {
                 i++;
             }
         }
+        // Coloca el pivote en su posición definitiva antes de excluirlo de las llamadas recursivas.
         int t=a[i];a[i]=a[hi];a[hi]=t;
         quick(a,lo,i-1);
         quick(a,i+1,hi);
@@ -102,20 +112,9 @@ public final class Ordenadores {
 
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.ordenamientos.MainOrdenamientos
- * Nota: Ordenadores.java es un componente; la salida corresponde al cliente MainOrdenamientos.java.
- * Salida esperada:
- *   Insercion: [1, 2, 3, 5, 7, 8, 9]
- *   Burbuja: [1, 2, 3, 5, 7, 8, 9]
- *   Mezcla: [1, 2, 3, 5, 7, 8, 9]
- *   HeapSort: [1, 2, 3, 5, 7, 8, 9]
- *   QuickSort: [1, 2, 3, 5, 7, 8, 9]
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Insercion: [1, 2, 3, 5, 7, 8, 9]
+//   Burbuja: [1, 2, 3, 5, 7, 8, 9]
+//   Mezcla: [1, 2, 3, 5, 7, 8, 9]
+//   HeapSort: [1, 2, 3, 5, 7, 8, 9]
+//   QuickSort: [1, 2, 3, 5, 7, 8, 9]

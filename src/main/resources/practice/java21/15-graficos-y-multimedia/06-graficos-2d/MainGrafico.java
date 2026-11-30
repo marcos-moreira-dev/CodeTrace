@@ -7,6 +7,7 @@
 import java.awt.image.BufferedImage;
 
 public class MainGrafico {
+    // Comprueba el color de un píxel exterior y uno interior para validar la rasterización.
     public static void main(String[] args) throws Exception {
         BufferedImage imagen = DibujarFormas.crear();
         System.out.printf("Fondo: %06x%n", imagen.getRGB(0, 0) & 0xffffff);

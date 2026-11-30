@@ -8,15 +8,18 @@
 import java.nio.ByteBuffer;
 
 public class FlipClearCompact {
+    // Simula una lectura parcial seguida de una nueva llegada de datos al mismo buffer.
     public static void main(String[] args) throws Exception {
         ByteBuffer b = ByteBuffer.allocate(4);
         b.put(new byte[]{1, 2, 3});
         b.flip();
         System.out.println(b.get());
+        // Desplaza al inicio los bytes aún no leídos y deja la posición lista para anexar otros.
         b.compact();
         b.put((byte) 4);
         b.flip();
         while (b.hasRemaining()) System.out.println(b.get());
+        // Restablece los índices para una nueva escritura, sin prometer el borrado del contenido.
         b.clear();
         System.out.println(b.position() + "/" + b.limit());
     }

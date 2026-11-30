@@ -8,9 +8,11 @@
 package modelo;
 
 public record PedidoPan(int cantidad) {
+    // Impide construir pedidos fuera de las cantidades admitidas por el dominio.
     public PedidoPan {
         if (cantidad < 1 || cantidad > 100) throw new IllegalArgumentException("Cantidad");
     }
+    // Aplica la regla de precio usando centavos enteros, sin formato de presentación.
     public int totalCentavos() { return cantidad * 25; }
 }
 

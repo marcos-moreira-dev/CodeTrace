@@ -12,7 +12,9 @@ import dominio.Verdura;
 public class InventarioEnMemoria {
     private Verdura verdura = new Verdura("tomate", 5);
 
+    // Recupera el estado almacenado para que la capa de servicio lo utilice.
     public Verdura leer() { return verdura; }
+    // Reemplaza el estado almacenado sin decidir si la venta es válida.
     public void guardar(Verdura nueva) { verdura = nueva; }
 }
 

@@ -7,8 +7,10 @@
 import java.security.SecureRandom;
 
 public class SecureRandomDemo {
+    // Ilustra la generación de parámetros aleatorios de uso criptográfico.
     public static void main(String[] args) throws Exception {
         SecureRandom generador = new SecureRandom();
+        // El nonce distingue operaciones; la sal distingue derivaciones de claves. Sus tamaños no prueban su calidad estadística.
         byte[] nonce = new byte[12], sal = new byte[16];
         generador.nextBytes(nonce);
         generador.nextBytes(sal);

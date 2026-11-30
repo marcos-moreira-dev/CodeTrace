@@ -1,21 +1,17 @@
 // CodeTrace | Referencia: Go 1.24.
-// Desde PowerShell en una COPIA del paquete:
-// Compilar y ejecutar: go run '.\03-algoritmos\euclides\Euclides.go'
+// Ejecutar: go run Euclides.go
+// Desde la carpeta del ejercicio, en una copia.
 
 package main
 import "fmt"
+// Calcula el máximo común divisor de enteros positivos mediante reducciones sucesivas.
 func mcd(a, b int) int {
+    // Sustituye los operandos por divisor y resto, conservando el máximo común divisor.
     for b != 0 { a, b = b, a%b }
     return a
 }
+// Muestra el divisor común máximo de dos números concretos.
 func main() { fmt.Println("MCD:", mcd(48, 18)) }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   go run (Get-ChildItem .\03-algoritmos\euclides\*.go).FullName
- * Salida esperada:
- *   MCD: 6
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   MCD: 6

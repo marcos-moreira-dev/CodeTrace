@@ -10,6 +10,7 @@ import infraestructura.CabanasEnMemoria;
 import presentacion.ConsolaCabanas;
 
 public class Main {
+    // Ensambla desde el exterior las implementaciones que satisfacen los contratos internos del dominio.
     public static void main(String[] args) {
         var consola = new ConsolaCabanas(new ReservarCabana(new CabanasEnMemoria()));
         consola.reservar("Mirador");

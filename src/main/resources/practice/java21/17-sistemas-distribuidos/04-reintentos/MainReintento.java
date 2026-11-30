@@ -5,6 +5,7 @@
 // Ejecutar: java MainReintento
 
 public class MainReintento {
+    // Contrasta una recuperación dentro del límite de intentos con un fallo persistente.
     public static void main(String[] args) {
         System.out.println("Exito: " + ReintentoAcotado.enviar(new CanalSimulado(2), 3));
         System.out.println("Exito: " + ReintentoAcotado.enviar(new CanalSimulado(5), 2));

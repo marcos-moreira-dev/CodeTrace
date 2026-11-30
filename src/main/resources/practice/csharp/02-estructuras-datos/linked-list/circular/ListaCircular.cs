@@ -1,6 +1,7 @@
 // CodeTrace | Referencia: C# 12 / .NET 8
-// Compilar en COPIA desde esta unidad: dotnet new console -f net8.0 -o "$env:TEMP\ct-cs-curso" --force; Remove-Item "$env:TEMP\ct-cs-curso\Program.cs"; Copy-Item *.cs "$env:TEMP\ct-cs-curso"; dotnet build "$env:TEMP\ct-cs-curso"
-// Ejecutar: dotnet run --project "$env:TEMP\ct-cs-curso"
+// Compilar: dotnet build (desde un proyecto de consola con ambos archivos .cs)
+// Ejecutar: dotnet run
+// Comandos desde la carpeta del ejercicio, en una copia.
 
 using System;
 using System.Collections.Generic;
@@ -9,6 +10,7 @@ namespace CodeTrace.Practica.LinkedList.Circular;
 /// <summary>Lista circular con último cuyo siguiente enlaza al primero.</summary>
 public sealed class ListaCircular<T>
 {
+    // El nodo de un anillo unitario se apunta a sí mismo.
     private sealed class Nodo
     {
         public T Valor;
@@ -17,6 +19,7 @@ public sealed class ListaCircular<T>
     }
     private Nodo? _ultimo;
     private int _cantidad;
+    // Añade al final en O(1), preservando el enlace del último a la cabeza.
     public void Agregar(T valor)
     {
         var n=new Nodo(valor);
@@ -27,7 +30,9 @@ public sealed class ListaCircular<T>
         }
         _ultimo=n;_cantidad++;
     }
+    // Desplaza el inicio lógico sin copiar ni mover los nodos.
     public void Rotar(){if(_ultimo is not null)_ultimo=_ultimo.Siguiente;}
+    // Devuelve una vista materializada de una vuelta completa; el contador evita un bucle infinito.
     public IReadOnlyList<T> Valores()
     {
         var r=new List<T>();
@@ -38,18 +43,5 @@ public sealed class ListaCircular<T>
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $d=Join-Path $env:TEMP "ct-ejemplo-csharp"
- *   if (Test-Path $d) { Remove-Item $d -Recurse -Force }
- *   dotnet new console -f net8.0 -o $d --force
- *   Remove-Item "$d\Program.cs" -ErrorAction SilentlyContinue
- *   Copy-Item .\02-estructuras-datos\linked-list\circular\*.cs $d -Force
- *   dotnet run --project $d
- * Nota: ListaCircular.cs es un componente; la salida corresponde al cliente MainListaCircular.cs.
- * Salida esperada:
- *   Luis, Mia, Ana
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Luis, Mia, Ana

@@ -1,7 +1,7 @@
-// CodeTrace | Referencia: C++20 / g++ 13+ / STL
-// Compilar en COPIA desde la carpeta: g++ -std=c++20 -Wall -Wextra -Werror main.cpp -o ejemplo
-// Ejecutar: ./ejemplo en Linux/WSL (ejemplo.exe en Windows)
-// Para unidades con .cpp de implementación: compilar main.cpp + *.cpp.
+// CodeTrace | Referencia: C++20 / g++ 13+
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #pragma once
 #include <deque>
@@ -17,26 +17,21 @@ template<class T>
 class DequeCurso {
     std::deque<T> datos;
 public:
+    // Agrega un elemento al extremo delantero mediante el contrato de deque.
     void insertarPrimero(T v){datos.push_front(std::move(v));}
+    // Agrega un elemento al extremo posterior sin desplazar toda la secuencia.
     void insertarUltimo(T v){datos.push_back(std::move(v));}
+    // Extrae el elemento delantero y rechaza la operación sobre una estructura vacía.
     T quitarPrimero(){
         if(datos.empty())throw std::out_of_range("Deque vacío");
         T v=std::move(datos.front());datos.pop_front();return v;
     }
+    // Extrae el elemento posterior; permite comportamiento LIFO junto con insertarUltimo.
     T quitarUltimo(){
         if(datos.empty())throw std::out_of_range("Deque vacío");
         T v=std::move(datos.back());datos.pop_back();return v;
     }
 };
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\02-estructuras-datos\deque\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Nota: DequeCurso.hpp es un componente; la salida corresponde al cliente main.cpp.
- * Salida esperada:
- *   Deque correcta
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Deque correcta

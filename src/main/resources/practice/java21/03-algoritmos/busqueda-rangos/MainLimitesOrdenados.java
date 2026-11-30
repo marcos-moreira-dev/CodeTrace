@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar desde COPIA de java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-curso-java" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp "$env:TEMP\ct-curso-java" codetrace.practica.algoritmos.limites.MainLimitesOrdenados
+// Compilar: javac --release 21 -encoding UTF-8 -d . LimitesOrdenados.java MainLimitesOrdenados.java
+// Ejecutar: java -cp . codetrace.practica.algoritmos.limites.MainLimitesOrdenados
 
 package codetrace.practica.algoritmos.limites;
 
@@ -12,6 +12,7 @@ package codetrace.practica.algoritmos.limites;
  * Relacion con paginacion por cursor y consultas de rango.
  */
 public final class MainLimitesOrdenados{
+    // Comprueba el rango semiabierto de valores repetidos y la posición de inserción de un valor ausente.
     public static void main(String[] args){
         int[] a={1,3,3,3,5,9};
         int l=LimitesOrdenados.lowerBound(a,3);
@@ -29,16 +30,3 @@ public final class MainLimitesOrdenados{
  * Insertar 4 en indice: 4
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.algoritmos.limites.MainLimitesOrdenados
- * Salida esperada:
- *   Valor 3: [1, 4)
- *   Insertar 4 en indice: 4
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */

@@ -19,6 +19,7 @@ import java.io.IOException;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class ServicioReservas {
+    // Construye la respuesta HTTP del servicio de reservas sin exponer sus detalles internos.
     private static void responder(HttpExchange ex, int estado, String cuerpo) throws IOException {
         byte[] datos = cuerpo.getBytes(StandardCharsets.UTF_8);
         ex.getResponseHeaders().set("Content-Type", "text/plain; charset=utf-8");
@@ -26,6 +27,7 @@ public class ServicioReservas {
         ex.getResponseBody().write(datos);
     }
 
+    // Expone la operación de reserva y consume el servicio de disponibilidad mediante un contrato de red.
     public static void main(String[] args) throws Exception {
         int puertoDisponibilidad = Integer.parseInt(args[0]);
         AtomicInteger recibos = new AtomicInteger();
@@ -35,6 +37,7 @@ public class ServicioReservas {
             servidor.createContext("/reservas", ex -> {
                 try (ex) {
                     if (!ex.getRequestMethod().equals("POST")) { responder(ex, 405, "Metodo"); return; }
+                    // Delega la actualización de stock al servicio propietario en lugar de compartir su estado en memoria.
                     HttpRequest solicitud = HttpRequest.newBuilder(
                             URI.create("http://127.0.0.1:" + puertoDisponibilidad + "/reservar"))
                             .timeout(Duration.ofSeconds(3)).POST(HttpRequest.BodyPublishers.noBody()).build();
@@ -43,6 +46,7 @@ public class ServicioReservas {
                     catch (InterruptedException e) {
                         Thread.currentThread().interrupt(); responder(ex, 503, "Interrumpido"); return;
                     } catch (IOException e) { responder(ex, 503, "No disponible"); return; }
+                    // Traduce el resultado remoto a una creación, un conflicto o un fallo del servicio dependiente; el modelo no garantiza una transacción distribuida.
                     if (r.statusCode() == 200) responder(ex, 201, "R" + recibos.incrementAndGet());
                     else if (r.statusCode() == 409) responder(ex, 409, "Sin stock");
                     else responder(ex, 503, "No disponible");

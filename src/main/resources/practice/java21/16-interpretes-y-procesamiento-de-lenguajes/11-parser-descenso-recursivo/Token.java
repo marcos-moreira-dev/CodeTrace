@@ -4,6 +4,7 @@
 // Compilar: javac --release 21 -encoding UTF-8 Token.java Lexer.java Nodo.java Parser.java MainParser.java
 // Ejecutar: java MainParser
 
+// Unidad léxica que el parser consulta para elegir producciones de la gramática y localizar errores.
 public record Token(String tipo, String texto, int posicion) { }
 
 // Salida esperada:

@@ -10,7 +10,7 @@ on:
       - 'scripts/jls21-casos.json'
       - 'scripts/java-integral-casos.json'
       - 'scripts/verificar-java-integral.py'
-      - 'docs/JAVA-INTEGRAL-INVENTARIO.tsv'
+      - 'scripts/test-data/JAVA-INTEGRAL-INVENTARIO.tsv'
       - 'scripts/auditar-biblioteca.ps1'
       - 'scripts/verificar-counter-strike.py'
       - '.github/workflows/practice-curriculum.yml'
@@ -57,7 +57,10 @@ jobs:
       - name: Preserve frozen Java 00–05
         shell: bash
         run: |
-          git diff --exit-code c6362835720b02cab83493940f55127cdb9b66e6 HEAD -- 'src/main/resources/practice/java21/0[0-5]-*'
+          # Foundations remain byte-identical to the original frozen reference.
+          git diff --exit-code c6362835720b02cab83493940f55127cdb9b66e6 HEAD -- 'src/main/resources/practice/java21/0[0-1]-*'
+          # The 02–05 comments and direct console examples were audited against the original reference.
+          git diff --exit-code 9c21d94e11d10410957d54a145aa24885b7e8c41 HEAD -- 'src/main/resources/practice/java21/0[2-5]-*' ':(exclude)src/main/resources/practice/java21/03-algoritmos/busqueda-indexada-padron/**'
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

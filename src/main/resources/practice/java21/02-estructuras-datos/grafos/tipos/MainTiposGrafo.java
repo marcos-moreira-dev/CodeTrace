@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar en PowerShell (copia del paquete): New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: java -cp "$env:TEMP\ct-java21" codetrace.practica.grafostipos.MainTiposGrafo
+// Compilar: javac --release 21 -encoding UTF-8 -d . Grafo.java Orientacion.java MainTiposGrafo.java
+// Ejecutar: java -cp . codetrace.practica.grafostipos.MainTiposGrafo
 
 package codetrace.practica.grafostipos;
 
@@ -23,6 +23,7 @@ import static codetrace.practica.grafostipos.Orientacion.*;
  * y este archivo construye instancias contrastantes y verifica su tipo.
  */
 public final class MainTiposGrafo {
+    // Contrasta propiedades independientes mediante un DAG, un árbol, un vértice aislado y un triángulo ponderado.
     public static void main(String[] args) {
         Grafo dag = new Grafo(DIRIGIDO, false);
         dag.conectar("Compilador", "Pruebas");
@@ -61,19 +62,3 @@ public final class MainTiposGrafo {
  * El ciclo invalida un DAG; el vértice aislado crea otra componente.
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.grafostipos.MainTiposGrafo
- * Salida esperada:
- *   Dirigido acíclico (DAG): true
- *   Después de introducir un ciclo: false
- *   Árbol=true, bipartito=true, componentes=1
- *   Tras agregar un vértice aislado, componentes=2
- *   Triángulo completo=true, bipartito=false
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */

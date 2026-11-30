@@ -5,10 +5,12 @@
 // Ejecutar: java ParidadPar
 
 public class ParidadPar {
+    // Acepta palabras cuya cantidad total de unos, incluida la paridad, sea par.
     static boolean valido(int dato, int bit) {
         return ((Integer.bitCount(dato) + bit) & 1) == 0;
     }
 
+    // Contrasta un error de un bit detectable con dos errores que conservan la paridad.
     public static void main(String[] args) {
         int dato = 0b1011;
         int bit = Integer.bitCount(dato) & 1;

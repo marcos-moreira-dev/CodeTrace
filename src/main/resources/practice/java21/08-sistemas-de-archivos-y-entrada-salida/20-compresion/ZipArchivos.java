@@ -11,11 +11,13 @@ import java.util.zip.*;
 import java.nio.charset.StandardCharsets;
 
 public class ZipArchivos {
+    // Construye un ZIP de prueba y extrae una entrada conservando la jerarquía de nombres.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {
             Path zip = dir.resolve("ventas.zip");
             try (ZipOutputStream salida = new ZipOutputStream(Files.newOutputStream(zip))) {
+                // Inicia una entrada del contenedor con una ruta relativa, independiente del archivo ZIP.
                 salida.putNextEntry(new ZipEntry("ventas/pan.txt"));
                 salida.write("pan".getBytes(StandardCharsets.UTF_8));
                 salida.closeEntry();
@@ -24,7 +26,9 @@ public class ZipArchivos {
             try (ZipInputStream entrada = new ZipInputStream(Files.newInputStream(zip))) {
                 ZipEntry item;
                 while ((item = entrada.getNextEntry()) != null) {
+                    // Resuelve el nombre de la entrada respecto del directorio de extracción y normaliza su ruta.
                     Path ruta = destino.resolve(item.getName()).normalize();
+                    // Rechaza escapes léxicos de la raíz en este escenario controlado, sin asumir seguridad frente a enlaces.
                     if (!ruta.startsWith(destino) || ruta.equals(destino)) {
                         throw new IOException("Ruta fuera del destino");
                     }

@@ -1,6 +1,7 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar desde COPIA de java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-curso-java" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp "$env:TEMP\ct-curso-java" codetrace.practica.algoritmos.burbuja.MainBurbuja
+// Compilar: javac --release 21 -encoding UTF-8 -d . BurbujaOptimizada.java MainBurbuja.java
+// Ejecutar: java codetrace.practica.algoritmos.burbuja.MainBurbuja
+// Desde la carpeta del ejercicio, en una copia.
 
 package codetrace.practica.algoritmos.burbuja;
 
@@ -13,34 +14,26 @@ package codetrace.practica.algoritmos.burbuja;
  */
 public final class BurbujaOptimizada {
     private BurbujaOptimizada() {}
+    // Ordena in situ y devuelve la cantidad de comparaciones realizadas.
     public static int ordenar(int[] a) {
         int comparaciones=0, limite=a.length;
         while(limite>1){
             int ultimo=0;
             for(int j=1;j<limite;j++){
                 comparaciones++;
+                // Solo intercambia inversiones estrictas, por lo que conserva el orden de claves iguales.
                 if(a[j-1]>a[j]){
                     int v=a[j-1];a[j-1]=a[j];a[j]=v;
                     ultimo=j;
                 }
             }
+            // El sufijo posterior al último intercambio ya no necesita comparaciones. Cero termina el algoritmo.
             limite=ultimo;
         }
         return comparaciones;
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.algoritmos.burbuja.MainBurbuja
- * Nota: BurbujaOptimizada.java es un componente; la salida corresponde al cliente MainBurbuja.java.
- * Salida esperada:
- *   Ordenado: [1, 2, 3, 4, 5]
- *   Comparaciones: mejor=4, peor=10
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Ordenado: [1, 2, 3, 4, 5]
+//   Comparaciones: mejor=4, peor=10

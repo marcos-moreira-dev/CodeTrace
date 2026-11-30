@@ -1,7 +1,7 @@
-// CodeTrace | Referencia: C++20 / GCC g++ 13+ / Linux o MinGW compatible
-// Compilar en COPIA desde esta carpeta: g++ -std=c++20 -Wall -Wextra -Werror *.cpp -o ejemplo
-// Ejecutar: ./ejemplo (Linux/WSL), o .\ejemplo.exe (Windows)
-// Interfaz en .hpp, implementación en .cpp, cliente en main.cpp.
+// CodeTrace | Referencia: C++20 / g++ 13+
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp arbol_bst.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include "ArbolBST.hpp"
 #include <iostream>
@@ -16,6 +16,7 @@
  * objeto y la propiedad se expresa por unique_ptr, no new/delete.
  * Para inserciones ya ordenadas este árbol puede degenerarse.
  */
+// Comprueba el orden de búsqueda mediante el recorrido de un árbol con varias ramas.
 int main() {
     std::unique_ptr<Nodo> raiz;
     for (int x : {8, 3, 10, 1, 6, 4, 7}) insertar(raiz, x);
@@ -31,15 +32,4 @@ int main() {
  * Salida esperada de consola (exacta para los datos del cliente):
  * 1 3 4 6 7 8 10
  * Verificacion: exit code 0 y ninguna excepcion inesperada.
- */
-
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\02-estructuras-datos\arbol-bst\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Salida esperada:
- *   1 3 4 6 7 8 10 
- * CodeTrace | FIN EJEMPLO DE CONSOLA
  */

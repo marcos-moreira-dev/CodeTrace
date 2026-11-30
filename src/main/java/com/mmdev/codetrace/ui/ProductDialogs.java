@@ -1,6 +1,7 @@
 package com.mmdev.codetrace.ui;
 
 import com.mmdev.codetrace.app.AppVersion;
+import com.mmdev.codetrace.sound.NotificationSounds;
 import javafx.geometry.Insets;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
@@ -223,6 +224,13 @@ public final class ProductDialogs {
                 .showAndWait();
     }
 
+    /** Completion already has its own independently configurable sound. */
+    public static void completion(Window owner, String title, String message) {
+        Dialog<ButtonType> result = dialog(owner, title, title, message, Severity.SUCCESS, ButtonType.OK);
+        result.setOnShown(null);
+        result.showAndWait();
+    }
+
     public record Confirmation(ButtonType choice, boolean doNotShowAgain) { }
 
     /** User may opt out of the REAL FILE execution warning, never by default. */
@@ -308,6 +316,12 @@ public final class ProductDialogs {
         }
         body.setPadding(new Insets(12, 18, 12, 18));
         pane.setContent(body);
+        result.setOnShown(event -> NotificationSounds.play(switch (severity) {
+            case INFO -> NotificationSounds.Cue.INFO;
+            case SUCCESS -> NotificationSounds.Cue.SUCCESS;
+            case WARNING, QUESTION -> NotificationSounds.Cue.WARNING;
+            case ERROR -> NotificationSounds.Cue.ERROR;
+        }));
         return result;
     }
 }

@@ -5,11 +5,13 @@
 // Ejecutar: java MainTransaccion
 
 public class MainTransaccion {
+    // Consulta una copia del estado confirmado, no los cambios pendientes de la transacción.
     static void mostrar(TransaccionSimulada tx) {
         Cuenta[] cuentas = tx.estado();
         System.out.println(cuentas[0].saldoCentavos() + " " + cuentas[1].saldoCentavos());
     }
 
+    // Contrasta una transferencia confirmada con una transacción que debe revertir cambios previos tras un error.
     public static void main(String[] args) throws Exception {
         TransaccionSimulada tx = new TransaccionSimulada(new Cuenta("A", 1000), new Cuenta("B", 500));
         tx.comenzar();

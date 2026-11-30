@@ -7,6 +7,7 @@
 import java.nio.file.*;
 
 public class MainRegistros {
+    // Comprueba la persistencia al cerrar y reabrir un archivo con registros de tamaño fijo.
     public static void main(String[] args) throws Exception {
         Path ruta = Files.createTempFile("registros-", ".bin");
         try {

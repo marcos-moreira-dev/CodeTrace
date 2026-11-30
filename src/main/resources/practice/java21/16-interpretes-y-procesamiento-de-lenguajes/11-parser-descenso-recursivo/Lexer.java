@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Lexer {
+    // Entrega al analizador sintáctico una secuencia de tokens sin espacios separadores.
     public static List<Token> analizar(String fuente) {
         if (fuente.length() > 256) throw new IllegalArgumentException("Fuente larga");
         List<Token> tokens = new ArrayList<>();
@@ -17,17 +18,21 @@ public class Lexer {
             if (Character.isWhitespace(c)) { i++; continue; }
             int inicio = i++;
             String tipo;
+            // Agrupa todos los dígitos consecutivos antes de emitir un token NUM.
             if (c >= '0' && c <= '9') {
                 tipo = "NUM";
                 while (i < fuente.length() && fuente.charAt(i) >= '0' && fuente.charAt(i) <= '9') i++;
+            // Agrupa letras, dígitos y guiones bajos según las reglas de identificadores.
             } else if (Character.isLetter(c) || c == '_') {
                 tipo = "ID";
                 while (i < fuente.length() && (Character.isLetterOrDigit(fuente.charAt(i)) || fuente.charAt(i) == '_')) i++;
             } else if ("+-*/()".indexOf(c) >= 0) {
                 tipo = String.valueOf(c);
             } else throw new IllegalArgumentException("Caracter invalido en " + inicio);
+            // Conserva la categoría y posición del lexema para que el parser pueda reconocer la gramática.
             tokens.add(new Token(tipo, fuente.substring(inicio, i), inicio));
         }
+        // El token final permite comprobar que el parser consumió toda la expresión.
         tokens.add(new Token("EOF", "", i));
         return tokens;
     }

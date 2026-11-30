@@ -14,8 +14,11 @@ import java.util.Optional;
 
 public class RepositorioEnMemoria implements RepositorioCaballos {
     private final HashMap<String,Caballo> datos = new HashMap<>();
+    // Prepara datos de demostración en el adaptador de almacenamiento.
     public RepositorioEnMemoria() { guardar(new Caballo("Luna", true)); }
+    // Implementa la consulta requerida por el puerto mediante un mapa local.
     public Optional<Caballo> buscar(String id) { return Optional.ofNullable(datos.get(id)); }
+    // Implementa la escritura reemplazando el estado asociado a la identidad.
     public void guardar(Caballo caballo) { datos.put(caballo.id(), caballo); }
 }
 

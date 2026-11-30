@@ -5,6 +5,7 @@
 // Ejecutar: java ModeloInanicion
 
 public class ModeloInanicion {
+    // Modela el aplazamiento repetido de un trabajo de baja prioridad mientras se atienden otros más prioritarios.
     public static void main(String[] args) throws Exception {
         int esperaBaja = 0;
         for (int reloj = 0; reloj < 5; reloj++) {

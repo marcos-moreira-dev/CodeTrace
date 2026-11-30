@@ -13,7 +13,9 @@ import java.util.function.Consumer;
 
 public class BusEventos {
     private final List<Consumer<PedidoListo>> suscriptores = new ArrayList<>();
+    // Registra una reacción interesada en los hechos publicados.
     public void suscribir(Consumer<PedidoListo> escucha) { suscriptores.add(escucha); }
+    // Distribuye el evento sincrónicamente a una instantánea de los suscriptores; no ofrece entrega persistente ni reintentos.
     public void publicar(PedidoListo evento) {
         for (var escucha : List.copyOf(suscriptores)) escucha.accept(evento);
     }

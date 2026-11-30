@@ -11,16 +11,21 @@ import java.util.concurrent.*;
 
 public class Servidor implements AutoCloseable {
     private final ServerSocket escucha = new ServerSocket(0, 4, InetAddress.getLoopbackAddress());
+    // Limita la espera de conexiones entrantes.
     public Servidor() throws IOException { escucha.setSoTimeout(3000); }
+    // Expone el puerto asignado por el sistema operativo.
     public int puerto() { return escucha.getLocalPort(); }
+    // Intenta reconstruir un registro de cuatro bytes desde un flujo TCP.
     public void atender() throws IOException {
         try (Socket cliente = escucha.accept()) {
             cliente.setSoTimeout(3000);
             InputStream entrada = cliente.getInputStream();
             byte[] registro = new byte[4];
             int acumulado = 0;
+            // Mantiene el desplazamiento de escritura para conservar las partes recibidas anteriormente.
             while (acumulado < registro.length) {
                 int n = entrada.read(registro, acumulado, registro.length - acumulado);
+                // EOF antes de completar el registro indica truncamiento, no una trama válida.
                 if (n == -1) break;
                 acumulado += n;
             }
@@ -28,6 +33,7 @@ public class Servidor implements AutoCloseable {
             cliente.getOutputStream().write(resultado.getBytes(StandardCharsets.UTF_8));
         }
     }
+    // Libera el socket de escucha.
     public void close() throws IOException { escucha.close(); }
 }
 

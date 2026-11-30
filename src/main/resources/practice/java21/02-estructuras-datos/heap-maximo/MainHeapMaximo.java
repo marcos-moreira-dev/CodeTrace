@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar en COPIA desde java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-practice" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp "$env:TEMP\ct-practice" codetrace.practica.estructuras.heapmaximo.MainHeapMaximo
+// Compilar: javac --release 21 -encoding UTF-8 -d . HeapMaximo.java MainHeapMaximo.java
+// Ejecutar: java -cp . codetrace.practica.estructuras.heapmaximo.MainHeapMaximo
 
 package codetrace.practica.estructuras.heapmaximo;
 
@@ -15,6 +15,7 @@ import java.util.List;
  * eficientemente; para ordenar todo, extraemos repetidamente.
  */
 public final class MainHeapMaximo {
+    // Verifica que las extracciones producen prioridades de mayor a menor hasta vaciar el montículo.
     public static void main(String[] args) {
         var h=new HeapMaximo();
         for(int x:List.of(4,1,9,7,2))h.insertar(x);
@@ -31,15 +32,3 @@ public final class MainHeapMaximo {
  * La extracción validada es 9, 7, 4, 2, 1; no se imprimen esos valores.
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.estructuras.heapmaximo.MainHeapMaximo
- * Salida esperada:
- *   Max heap verificado
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */

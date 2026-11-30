@@ -10,13 +10,18 @@ package modelo;
 public class Libro {
     private final String titulo;
     private boolean prestado;
+    // Inicializa un libro que comienza disponible.
     public Libro(String titulo) { this.titulo = titulo; }
+    // Expone la identificación legible del libro para los consumidores del modelo.
     public String titulo() { return titulo; }
+    // Consulta el estado de disponibilidad sin modificarlo.
     public boolean disponible() { return !prestado; }
+    // Protege la transición a prestado e impide préstamos duplicados.
     public void prestar() {
         if (prestado) throw new IllegalStateException("Ocupado");
         prestado = true;
     }
+    // Restaura la disponibilidad únicamente si existía un préstamo activo.
     public void devolver() {
         if (!prestado) throw new IllegalStateException("No prestado");
         prestado = false;

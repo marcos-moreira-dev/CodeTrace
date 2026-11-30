@@ -6,7 +6,9 @@
 
 public class Consumidor implements Runnable {
     private final BufferCircular buffer;
+    // Conecta al consumidor con el mismo canal acotado que usa el productor.
     public Consumidor(BufferCircular buffer) { this.buffer = buffer; }
+    // Extrae y agrega valores hasta recibir el marcador de fin, que queda fuera del dominio de datos.
     public void run() {
         try {
             int dato, suma = 0;

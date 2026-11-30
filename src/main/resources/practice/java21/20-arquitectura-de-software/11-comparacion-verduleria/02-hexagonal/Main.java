@@ -10,6 +10,7 @@ import infraestructura.ConsolaVentas;
 import infraestructura.InventarioEnMemoria;
 
 public class Main {
+    // Compone el puerto de entrada y el adaptador de persistencia para repetir la misma venta del ejemplo en capas.
     public static void main(String[] args) {
         var consola = new ConsolaVentas(new VenderVerdura(new InventarioEnMemoria()));
         consola.vender(2);

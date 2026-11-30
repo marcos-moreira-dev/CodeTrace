@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp "$env:TEMP\ct-java21" codetrace.practica.monedas.MainMonedas
+// Compilar: javac --release 21 -encoding UTF-8 -d . Monedas.java MainMonedas.java
+// Ejecutar: java -cp . codetrace.practica.monedas.MainMonedas
 package codetrace.practica.monedas;
 
 /**
@@ -18,6 +18,7 @@ package codetrace.practica.monedas;
 public final class MainMonedas {
     private MainMonedas() {}
 
+    // Expone un contraejemplo donde la elección voraz de monedas no alcanza el mínimo global.
     public static void main(String[] args) {
         int[] monedas = {1, 3, 4};
         int monto = 6;
@@ -33,16 +34,3 @@ public final class MainMonedas {
  * Para formar 6, el voraz usa 4+1+1 y la solución óptima usa 3+3.
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.monedas.MainMonedas
- * Salida esperada:
- *   Voraz: 3
- *   Óptimo DP: 2
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */

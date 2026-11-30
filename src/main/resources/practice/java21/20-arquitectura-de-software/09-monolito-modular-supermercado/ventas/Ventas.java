@@ -11,7 +11,9 @@ import inventario.Inventario;
 
 public class Ventas {
     private final Inventario inventario;
+    // Depende de la API del módulo inventario dentro del mismo proceso.
     public Ventas(Inventario inventario) { this.inventario = inventario; }
+    // Solicita el descuento de existencias antes de comunicar el éxito de la venta.
     public void vender(int cantidad) {
         inventario.descontar(cantidad);
         System.out.println("Venta: " + cantidad);

@@ -11,6 +11,7 @@ import java.nio.file.Files;
 
 public class Padre {
     // Usar el ejecutable de la JVM actual evita depender de PATH o de un shell.
+    // Prepara el proceso hijo cuyo entorno de entrada y salida se configurará antes de lanzarlo.
     static ProcessBuilder comando(String clase, String... args) {
         String ejecutable = Path.of(System.getProperty("java.home"), "bin",
                 System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java").toString();
@@ -24,6 +25,7 @@ public class Padre {
         return new ProcessBuilder(comando);
     }
 
+    // Acota la espera por la terminación del hijo antes de consultar los archivos de salida.
     static void esperar(Process proceso) throws Exception {
         if (!proceso.waitFor(8, TimeUnit.SECONDS)) {
             proceso.destroyForcibly();
@@ -32,12 +34,14 @@ public class Padre {
         }
     }
 
+    // Utilidad de captura directa para hijos con salida acotada; aquí se emplean archivos redirigidos.
     static String salida(Process proceso) throws Exception {
         esperar(proceso); // Salidas de estos hijos son pequeñas y acotadas.
         if (proceso.exitValue() != 0) throw new IllegalStateException("Fallo del hijo");
         return new String(proceso.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
     }
 
+    // Conecta los tres flujos estándar del hijo con archivos de prueba independientes.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "redireccion-");
         Path entrada = dir.resolve("entrada.txt");
@@ -46,6 +50,7 @@ public class Padre {
         Process hijo = null;
         try {
             Files.writeString(entrada, "8\n");
+            // La redirección se establece antes de crear el proceso; el hijo conserva su interfaz estándar de E/S.
             hijo = comando("Hijo").redirectInput(entrada.toFile())
                     .redirectOutput(salida.toFile()).redirectError(error.toFile()).start();
             esperar(hijo);

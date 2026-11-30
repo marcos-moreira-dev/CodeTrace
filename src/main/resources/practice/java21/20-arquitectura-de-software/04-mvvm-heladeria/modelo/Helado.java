@@ -8,11 +8,13 @@
 package modelo;
 
 public record Helado(String sabor, int cantidad) {
+    // Valida las opciones admitidas por el dominio antes de construir el producto.
     public Helado {
         if (!"vainilla".equals(sabor) && !"chocolate".equals(sabor))
             throw new IllegalArgumentException("Sabor");
         if (cantidad < 1 || cantidad > 10) throw new IllegalArgumentException("Cantidad");
     }
+    // Calcula el precio de acuerdo con el sabor y cantidad, sin depender de la interfaz.
     public int totalCentavos() { return cantidad * ("chocolate".equals(sabor) ? 150 : 100); }
 }
 

@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar (PowerShell): New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: usar desde el cliente de la misma carpeta
+// Compilar: javac --release 21 -encoding UTF-8 -d . ComponentesFuertes.java MainComponentesFuertes.java
+// Ejecutar: java -cp . codetrace.practica.grafosscc.MainComponentesFuertes
 
 package codetrace.practica.grafosscc;
 
@@ -31,6 +31,7 @@ import java.util.Set;
 public final class ComponentesFuertes {
     private ComponentesFuertes() {}
 
+    // Realiza la primera DFS y añade cada vértice al terminar de explorar sus descendientes.
     private static <T> void finalizar(T v, Map<T, List<T>> grafo,
             Set<T> vistos, List<T> orden) {
         if (!vistos.add(v)) return;
@@ -38,6 +39,7 @@ public final class ComponentesFuertes {
         orden.add(v);
     }
 
+    // Recorre el grafo transpuesto para reunir los vértices de la componente actual.
     private static <T> void recolectar(T v, Map<T, List<T>> invertido,
             Set<T> vistos, Set<T> componente) {
         if (!vistos.add(v)) return;
@@ -45,6 +47,7 @@ public final class ComponentesFuertes {
         for (T w : invertido.get(v)) recolectar(w, invertido, vistos, componente);
     }
 
+    // Calcula las componentes fuertes mediante el orden de finalización y una segunda DFS sobre aristas invertidas.
     public static <T> List<Set<T>> kosaraju(Map<T, List<T>> entrada) {
         if (entrada == null) throw new IllegalArgumentException("Grafo nulo");
         Map<T, List<T>> grafo = new LinkedHashMap<>();
@@ -57,6 +60,7 @@ public final class ComponentesFuertes {
             for (T w : vecinos) grafo.putIfAbsent(w, List.of());
         }
 
+        // Construye el grafo transpuesto, invirtiendo la dirección de cada arco.
         Map<T, List<T>> invertido = new LinkedHashMap<>();
         for (T v : grafo.keySet()) invertido.put(v, new ArrayList<>());
         for (var e : grafo.entrySet())
@@ -65,10 +69,12 @@ public final class ComponentesFuertes {
         List<T> orden = new ArrayList<>();
         Set<T> vistos = new HashSet<>();
         for (T v : grafo.keySet()) finalizar(v, grafo, vistos, orden);
+        // Procesa las raíces de la segunda DFS en orden decreciente de finalización.
         Collections.reverse(orden);
 
         vistos.clear();
         List<Set<T>> resultado = new ArrayList<>();
+        // Cada vértice todavía no visitado inicia exactamente una nueva componente.
         for (T v : orden) {
             if (vistos.contains(v)) continue;
             Set<T> componente = new LinkedHashSet<>();
@@ -79,16 +85,5 @@ public final class ComponentesFuertes {
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.grafosscc.MainComponentesFuertes
- * Nota: ComponentesFuertes.java es un componente; la salida corresponde al cliente MainComponentesFuertes.java.
- * Salida esperada:
- *   Componentes fuertes: [[A, B, C], [D, E], [F]]
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Componentes fuertes: [[A, B, C], [D, E], [F]]

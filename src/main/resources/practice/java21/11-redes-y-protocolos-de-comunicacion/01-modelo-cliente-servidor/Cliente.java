@@ -5,6 +5,7 @@
 // Ejecutar: java MainClienteServidor
 
 public class Cliente {
+    // Inicia una petición de consulta y recibe el resultado del servicio; aquí no existe transporte de red.
     public String solicitar(Servidor servidor, String producto) {
         return servidor.consultar(producto);
     }

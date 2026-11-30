@@ -1,6 +1,7 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar desde copia del paquete (PowerShell): New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: java -cp "$env:TEMP\ct-java21" codetrace.practica.mochila.Mochila01
+// Compilar: javac --release 21 -encoding UTF-8 -d . Mochila01.java
+// Ejecutar: java codetrace.practica.mochila.Mochila01
+// Desde la carpeta del ejercicio, en una copia.
 
 package codetrace.practica.mochila;
 
@@ -19,20 +20,25 @@ package codetrace.practica.mochila;
 public final class Mochila01 {
     private Mochila01() {}
 
+    // Calcula el beneficio máximo con capacidad limitada y una sola selección por artículo.
     public static int mejorValor(int[] pesos, int[] valores, int capacidad) {
         if (pesos == null || valores == null || pesos.length != valores.length
                 || capacidad < 0) throw new IllegalArgumentException("Entradas");
+        // Cada posición guarda el mejor beneficio alcanzable para esa capacidad.
         int[] dp = new int[capacidad + 1];
         for (int i = 0; i < pesos.length; i++) {
             if (pesos[i] <= 0 || valores[i] < 0)
                 throw new IllegalArgumentException("Peso/beneficio");
+            // Recorre capacidades de mayor a menor para no reutilizar el artículo de esta iteración.
             for (int c = capacidad; c >= pesos[i]; c--) {
+                // Compara excluir el artículo con incluirlo utilizando la capacidad restante.
                 dp[c] = Math.max(dp[c], dp[c - pesos[i]] + valores[i]);
             }
         }
         return dp[capacidad];
     }
 
+    // Demuestra la combinación óptima de artículos para capacidad ocho.
     public static void main(String[] args) {
         int[] pesos = {2, 3, 4, 5};
         int[] valores = {3, 4, 5, 8};
@@ -40,15 +46,5 @@ public final class Mochila01 {
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.mochila.Mochila01
- * Salida esperada:
- *   Óptimo: 12
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Óptimo: 12

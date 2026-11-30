@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar desde COPIA: javac --release 21 -encoding UTF-8 -d "$env:TEMP\\ct-java21" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp "$env:TEMP\\ct-java21" codetrace.practica.ordenamientos.MainOrdenamientos
+// Compilar: javac --release 21 -encoding UTF-8 -d . Ordenadores.java MainOrdenamientos.java
+// Ejecutar: java -cp . codetrace.practica.ordenamientos.MainOrdenamientos
 
 package codetrace.practica.ordenamientos;
 import java.util.Arrays;
@@ -20,6 +20,7 @@ import java.util.function.Consumer;
  * NO demuestra el costo asintotico ni un benchmark JIT fiable.
  */
 public final class MainOrdenamientos {
+    // Verifica cinco algoritmos sobre las mismas entradas, incluidos arreglos vacíos y claves repetidas.
     public static void main(String[] args){
         int[] entrada={9,3,8,1,7,2,5};
         Map<String,Consumer<int[]>> metodos=new LinkedHashMap<>();
@@ -30,6 +31,7 @@ public final class MainOrdenamientos {
         metodos.put("QuickSort",Ordenadores::rapido);
         int[] esperado={1,2,3,5,7,8,9};
         for(var e:metodos.entrySet()){
+            // Cada algoritmo recibe una copia idéntica para evitar que el ordenamiento anterior altere la comparación.
             int[] copia=entrada.clone();
             e.getValue().accept(copia);
             if(!Arrays.equals(copia,esperado))
@@ -55,19 +57,3 @@ public final class MainOrdenamientos {
  * QuickSort: [1, 2, 3, 5, 7, 8, 9]
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.ordenamientos.MainOrdenamientos
- * Salida esperada:
- *   Insercion: [1, 2, 3, 5, 7, 8, 9]
- *   Burbuja: [1, 2, 3, 5, 7, 8, 9]
- *   Mezcla: [1, 2, 3, 5, 7, 8, 9]
- *   HeapSort: [1, 2, 3, 5, 7, 8, 9]
- *   QuickSort: [1, 2, 3, 5, 7, 8, 9]
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */

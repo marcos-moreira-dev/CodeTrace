@@ -8,6 +8,7 @@
 import java.nio.file.*;
 
 public class DirectorioTemporal {
+    // Aísla archivos de trabajo en un directorio temporal de nombre único y elimina sus recursos al terminar.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {

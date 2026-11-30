@@ -6,6 +6,7 @@
 // Ejecutar: java MainReemplazo
 
 class FIFO {
+    // Cuenta fallos de página aplicando la política de reemplazar la más antigua por llegada.
     static int fallos(int[] referencias, int capacidad) {
         int[] marcos = new int[capacidad];
         java.util.Arrays.fill(marcos, -1);
@@ -13,6 +14,7 @@ class FIFO {
         for (int pagina : referencias) {
             boolean presente = false;
             for (int marco : marcos) if (marco == pagina) presente = true;
+            // Solo una referencia ausente carga una página y avanza el puntero circular de reemplazo.
             if (!presente) {
                 fallos++;
                 marcos[siguiente] = pagina;

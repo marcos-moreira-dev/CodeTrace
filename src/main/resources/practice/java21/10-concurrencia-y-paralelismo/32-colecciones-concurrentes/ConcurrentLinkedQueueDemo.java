@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.*;
 import java.util.concurrent.locks.*;
 
 public class ConcurrentLinkedQueueDemo {
+    // Coordina los productores y espera que terminen antes de vaciar la cola.
     static void ejecutar(Runnable... tareas) throws Exception {
         ExecutorService pool = Executors.newFixedThreadPool(tareas.length);
         try {
@@ -22,11 +23,13 @@ public class ConcurrentLinkedQueueDemo {
         }
     }
 
+    // Agrega elementos concurrentemente y verifica el conjunto de datos mediante su suma y el vaciado de la cola.
     public static void main(String[] args) throws Exception {
         ConcurrentLinkedQueue<Integer> cola = new ConcurrentLinkedQueue<>();
         ejecutar(() -> { cola.offer(1); cola.offer(2); }, () -> { cola.offer(3); cola.offer(4); });
         int total = 0;
         Integer dato;
+        // Extrae elementos sin bloquear; aquí null indica que todos los productores ya terminaron y no queda trabajo.
         while ((dato = cola.poll()) != null) total += dato;
         System.out.println("Suma: " + total);
         System.out.println("Vacia: " + cola.isEmpty());

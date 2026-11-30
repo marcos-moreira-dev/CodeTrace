@@ -9,6 +9,7 @@ import java.security.cert.CertificateFactory;
 import java.security.cert.X509Certificate;
 
 public class LeerCertificado {
+    // Interpreta los bytes DER como un certificado X.509, sin validar una cadena de confianza.
     public static X509Certificate leer(byte[] der) throws Exception {
         try (ByteArrayInputStream entrada = new ByteArrayInputStream(der)) {
             return (X509Certificate) CertificateFactory.getInstance("X.509").generateCertificate(entrada);

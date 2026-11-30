@@ -7,11 +7,13 @@
 
 
 public class IntercalacionIncremento {
+    // Representa una intercalación de instrucciones donde dos incrementos leen el mismo valor antes de escribir.
     public static void main(String[] args) throws Exception {
         int contador = 0;
         int lecturaA = contador;
         int lecturaB = contador;
         contador = lecturaA + 1;
+        // La segunda escritura reemplaza el resultado de la primera en vez de acumular otro incremento.
         contador = lecturaB + 1;
         System.out.println("Esperado: 2");
         System.out.println("Observado: " + contador);

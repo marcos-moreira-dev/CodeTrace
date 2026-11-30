@@ -12,14 +12,18 @@ import entidades.Cita;
 public class AgendarCita implements EntradaCita {
     private final RepositorioCitas repositorio;
     private final SalidaCita salida;
+    // Inyecta contratos de persistencia y presentación definidos por la capa de casos de uso.
     public AgendarCita(RepositorioCitas repositorio, SalidaCita salida) {
         this.repositorio = repositorio; this.salida = salida;
     }
+    // Orquesta la creación de la entidad, verifica disponibilidad y comunica el resultado mediante el puerto de salida.
     public void agendar(int hora, String mascota) {
         Cita cita;
         try { cita = new Cita(hora, mascota); }
         catch (IllegalArgumentException e) { salida.rechazada("Datos invalidos"); return; }
+        // Comprueba una restricción que requiere consultar el estado de otras citas.
         if (repositorio.ocupada(hora)) { salida.rechazada("Hora ocupada"); return; }
+        // Persiste únicamente la cita válida y disponible antes de comunicar su aceptación.
         repositorio.guardar(cita);
         salida.aceptada(cita.hora(), cita.mascota());
     }

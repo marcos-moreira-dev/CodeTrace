@@ -10,7 +10,9 @@ package dominio;
 import java.util.Optional;
 
 public interface RepositorioCabanas {
+    // Contrato del núcleo para recuperar una entidad por su nombre.
     Optional<Cabana> buscar(String nombre);
+    // Contrato del núcleo para conservar una entidad modificada sin conocer infraestructura.
     void guardar(Cabana cabana);
 }
 

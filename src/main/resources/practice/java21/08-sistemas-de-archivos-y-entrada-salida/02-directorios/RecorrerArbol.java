@@ -8,12 +8,14 @@
 import java.nio.file.*;
 
 public class RecorrerArbol {
+    // Recorre un árbol de directorios y calcula la profundidad relativa de un archivo.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {
             Path sub = Files.createDirectories(dir.resolve("ventas").resolve("enero"));
             Files.writeString(sub.resolve("a.txt"), "A");
             try (var rutas = Files.walk(dir)) {
+                // Filtra archivos regulares para distinguirlos de los directorios visitados.
                 for (Path p : rutas.filter(Files::isRegularFile).toList()) {
                     System.out.println(p.getFileName());
                     System.out.println("Profundidad: " + dir.relativize(p).getNameCount());

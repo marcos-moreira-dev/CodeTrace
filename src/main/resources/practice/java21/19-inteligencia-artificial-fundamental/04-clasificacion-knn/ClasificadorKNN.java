@@ -5,27 +5,33 @@
 // Ejecutar: java ClasificadorKNN
 
 public class ClasificadorKNN {
+    // Predice una de dos clases mediante los votos de las k muestras etiquetadas más cercanas.
     static int clasificar(int[][] muestras, int[] clases, int[] punto, int k) {
         if (k < 1 || k > muestras.length || clases.length != muestras.length)
             throw new IllegalArgumentException("Datos");
+        // Marca vecinos ya elegidos para que cada muestra aporte como máximo un voto.
         boolean[] usados = new boolean[muestras.length];
         int[] votos = new int[2];
         for (int vecino = 0; vecino < k; vecino++) {
             int mejor = -1;
             long menor = Long.MAX_VALUE;
+            // Busca el vecino pendiente con menor distancia Manhattan.
             for (int i = 0; i < muestras.length; i++) {
                 if (usados[i]) continue;
                 long d = 0;
                 for (int j = 0; j < punto.length; j++)
                     d += Math.abs((long) punto[j] - muestras[i][j]);
+                // La comparación estricta conserva el primer vecino si las distancias empatan.
                 if (d < menor) { menor = d; mejor = i; }
             }
             usados[mejor] = true;
             votos[clases[mejor]]++;
         }
+        // La mayoría determina la clase; el empate se resuelve con la etiqueta 0.
         return votos[1] > votos[0] ? 1 : 0;
     }
 
+    // Contrasta dos consultas cercanas a regiones distintas de las muestras etiquetadas.
     public static void main(String[] args) {
         int[][] muestras = {{1,1},{2,1},{1,2},{8,8},{9,8},{8,9}};
         int[] clases = {0,0,0,1,1,1};

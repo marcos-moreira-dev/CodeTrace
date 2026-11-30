@@ -6,12 +6,14 @@
 // Ejecutar: java IntercambioValores
 
 public class IntercambioValores {
+// Intercambia únicamente las copias locales de los argumentos primitivos.
 static void intercambiar(int a, int b) {
         int aux = a;
         a = b;
         b = aux;
     }
 
+    // Contrasta el intercambio de valores locales con una modificación sobre un objeto compartido.
     public static void main(String[] args) {
         int a = 2, b = 7;
         intercambiar(a, b);

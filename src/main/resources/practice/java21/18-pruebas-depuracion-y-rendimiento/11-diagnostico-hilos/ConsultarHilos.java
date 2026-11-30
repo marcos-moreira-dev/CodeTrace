@@ -7,8 +7,10 @@
 import java.lang.management.*;
 
 public class ConsultarHilos {
+    // Identifica el hilo de plataforma actual y consulta el detector de interbloqueos de la JVM.
     public static void main(String[] args) throws Exception {
         ThreadMXBean bean = ManagementFactory.getThreadMXBean();
+        // Obtiene información de diagnóstico para el identificador del hilo que ejecuta el ejemplo.
         ThreadInfo info = bean.getThreadInfo(Thread.currentThread().threadId());
         System.out.println("Hilo encontrado: " + (info != null));
         System.out.println("Nombre coincide: " + (info != null && info.getThreadName().equals(Thread.currentThread().getName())));

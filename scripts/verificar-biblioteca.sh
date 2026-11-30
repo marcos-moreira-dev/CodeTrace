@@ -15,7 +15,9 @@ import sys
 root=Path(sys.argv[1])
 items=[x.split("\t",1) for x in (root/"catalog.tsv").read_text(encoding="utf-8").splitlines()
        if x and not x.startswith("#")]
-assert len(items)==2122, len(items)
+import json
+added={r["path"] for r in json.loads(Path("scripts/test-data/practice-resources.json").read_text(encoding="utf-8"))}
+assert len(items)==2122+len(added), len(items)
 assert len({p for p,_ in items})==14
 assert len(set(map(tuple,items)))==len(items)
 # The integrator intentionally lives in the 05 root; all pattern
@@ -33,6 +35,8 @@ actual={str(x.relative_to(root)).replace("\\","/") for x in root.rglob("*")
 declared={p+"/"+path for p,path in items}
 assert actual==declared, (actual-declared,declared-actual)
 for pack,path in items:
+    if pack+"/"+path in added:
+        continue  # separately verified by the exact resource manifest
     if pack=="java21" and path=="20-arquitectura-de-software/11-comparacion-verduleria/01-en-capas/README.md":
         assert (root/pack/path).read_text(encoding="utf-8").startswith("# Comparación — verdulería en capas"), path
         continue
@@ -51,7 +55,7 @@ for pack,path in items:
     assert any(word in head for word in ("compilar","comprobar","ejecutar","verificar","tipos/sintaxis")), (pack,path)
 # Documentar la salida de TODOS los clientes identificables (sin suponer que cada fuente es cliente).
 import re
-clientes=[x for x in root.rglob("*") if x.is_file() and
+clientes=[x for x in root.rglob("*") if x.is_file() and x.relative_to(root).as_posix() not in added and
     re.search(r"/(?:Main[A-Z][^/]*\.(?:java|kt|ts|cs)|main\.(?:py|rb|js|go|cpp|c))$",
               x.as_posix())]
 assert len(clientes)>=260, len(clientes)
@@ -126,6 +130,12 @@ for archivo in clientes:
 assert len(clientes)>=50, len(clientes)
 print("OK: ejecutados",len(clientes),"clientes Java 21")
 PY
+
+# The two clients must agree on the same deterministic comparisons and results.
+gcc -std=c17 -Wall -Wextra -Wpedantic -Werror "$base/c/03-algoritmos/busqueda-indexada-padron/main.c" "$base/c/03-algoritmos/busqueda-indexada-padron/padron.c" -o "$tmp/padron"
+"$tmp/padron" > "$tmp/padron-c.txt"
+java -cp "$tmp/java" codetrace.practica.padron.MainPadronIndexado > "$tmp/padron-java.txt"
+diff -u "$tmp/padron-c.txt" "$tmp/padron-java.txt"
 
 python3 scripts/verificar-jls21.py
 python3 scripts/verificar-java-integral.py
@@ -417,4 +427,5 @@ for path in root.rglob("*"):
 print("OK: rutas de la biblioteca sin colisiones por mayusculas/minusculas")
 PY
 
-echo "OK: catálogo v39, 14 paquetes, 2122 fuentes documentadas y clientes seleccionados"
+python3 scripts/validar-recursos-cierre.py
+echo "OK: catálogo v40, 14 paquetes, referencias y clientes seleccionados"

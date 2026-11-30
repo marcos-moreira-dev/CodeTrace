@@ -8,6 +8,7 @@
 package dominio;
 
 public record Cabana(String nombre, boolean libre) {
+    // Aplica la transición de disponibilidad en el núcleo del dominio, sin acceder al repositorio.
     public Cabana reservar() {
         if (!libre) throw new IllegalStateException("Ocupada");
         return new Cabana(nombre, false);

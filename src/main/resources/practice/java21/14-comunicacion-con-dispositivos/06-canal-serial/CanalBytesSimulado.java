@@ -7,6 +7,7 @@
 import java.util.Arrays;
 
 public class CanalBytesSimulado {
+    // Fragmenta el flujo de bytes para demostrar que una entrega del canal no equivale a un mensaje completo.
     public static void enviar(byte[] datos, Receptor receptor) {
         for (int i = 0; i < datos.length; i += 2)
             receptor.recibir(Arrays.copyOfRange(datos, i, Math.min(i + 2, datos.length)));

@@ -3,8 +3,8 @@
 // Dominio: Comunicaciones del torneo: crear avisos para participantes.
 // Patrón factory: Una fábrica devuelve un mensaje sin exponer el tipo concreto.
 // Glosario: Torneo: competición entre varios equipos y partidas.
-// Compilar: New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: java -cp "$env:TEMP\ct-java21" MainFactoryBasica
+// Compilar: javac --release 21 -encoding UTF-8 -d . Correo.java Factory.java MainFactoryBasica.java Mensaje.java
+// Ejecutar: java -cp . MainFactoryBasica
 
 /**
  * Cliente de una fábrica simple, distinto de Factory Method GoF.
@@ -21,6 +21,7 @@
  * visible también en el mapa de dependencias de CodeTrace.
  */
 public final class MainFactoryBasica {
+    // Obtiene un producto mediante la fábrica simple y lo utiliza sin instanciar directamente su clase concreta.
     public static void main(String[] args) {
         Mensaje mensaje = Factory.crear("cliente@example.invalid");
         System.out.println(mensaje.enviar());
@@ -33,15 +34,3 @@ public final class MainFactoryBasica {
  * El cliente recibe el contrato Mensaje sin construir Correo directamente.
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out MainFactoryBasica
- * Salida esperada:
- *   Correo a cliente@example.invalid
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */

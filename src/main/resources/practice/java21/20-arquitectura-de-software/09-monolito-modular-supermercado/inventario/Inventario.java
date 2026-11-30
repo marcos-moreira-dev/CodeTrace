@@ -9,8 +9,11 @@ package inventario;
 
 public class Inventario {
     private final Existencias existencias = new Existencias();
+    // Expone la operación pública de entrada de existencias y delega su regla al modelo interno.
     public void ingresar(int n) { existencias.agregar(n); }
+    // Expone la salida de existencias sin revelar la entidad interna.
     public void descontar(int n) { existencias.retirar(n); }
+    // Ofrece una consulta pública del estado administrado por el módulo.
     public int stock() { return existencias.cantidad(); }
 }
 

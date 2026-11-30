@@ -1,7 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar en COPIA desde la raíz java21 (PowerShell):
-// javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-curso-java" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp "$env:TEMP\ct-curso-java" MainListaSimple
+// Compilar: javac --release 21 -encoding UTF-8 -d . ListaSimple.java MainListaSimple.java
+// Ejecutar: java -cp . MainListaSimple
 
 /**
  * Cliente: lista simplemente enlazada genérica.
@@ -15,6 +14,7 @@
  * comportamiento de un contenedor inicialmente vacío.
  */
 public final class MainListaSimple {
+    // Comprueba el tamaño inicial vacío y el incremento tras insertar tres nodos.
     public static void main(String[] args) {
         ListaSimple<String> materias = new ListaSimple<>();
         if (materias.size() != 0) throw new AssertionError("Debe iniciar vacía");
@@ -32,15 +32,3 @@ public final class MainListaSimple {
  * Insertar al inicio aumenta el tamaño de cero a tres elementos.
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out MainListaSimple
- * Salida esperada:
- *   Elementos insertados: 3
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */

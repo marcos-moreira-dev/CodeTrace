@@ -5,7 +5,9 @@
 // Ejecutar: java PruebaCalculadora
 
 public class Calculadora {
+    // Unidad bajo prueba: suma dos enteros y detecta resultados no representables.
     public static int sumar(int a, int b) { return Math.addExact(a, b); }
+    // Unidad bajo prueba: calcula el cociente entero y rechaza operaciones aritméticas inválidas.
     public static int dividir(int a, int b) { return Math.divideExact(a, b); }
 }
 

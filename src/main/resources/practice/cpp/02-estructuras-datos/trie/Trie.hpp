@@ -1,7 +1,7 @@
-// CodeTrace | Referencia: C++20 / g++ 13+ / STL
-// Compilar en COPIA desde la carpeta: g++ -std=c++20 -Wall -Wextra -Werror main.cpp -o ejemplo
-// Ejecutar: ./ejemplo en Linux/WSL (ejemplo.exe en Windows)
-// Para unidades con .cpp de implementación: compilar main.cpp + *.cpp.
+// CodeTrace | Referencia: C++20 / g++ 13+
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #pragma once
 #include <map>
@@ -15,11 +15,13 @@
  * en cada nodo como un BST de strings.
  */
 class Trie{
+    // Representa un prefijo mediante hijos por carácter y una marca de fin de palabra.
     struct Nodo{
         std::map<char,std::unique_ptr<Nodo>> hijos;
         bool final=false;
     };
     Nodo raiz;
+    // Sigue los caracteres de un prefijo y devuelve ausencia si falta algún enlace.
     const Nodo* nodo(std::string_view texto)const{
         auto n=&raiz;
         for(char c:texto){
@@ -30,6 +32,7 @@ class Trie{
         return n;
     }
 public:
+    // Reutiliza los prefijos existentes y crea únicamente las ramas necesarias.
     void insertar(std::string_view palabra){
         auto n=&raiz;
         for(char c:palabra){
@@ -37,22 +40,16 @@ public:
             if(!hijo)hijo=std::make_unique<Nodo>();
             n=hijo.get();
         }
+        // Marca una palabra completa sin eliminar posibles extensiones.
         n->final=true;
     }
+    // Distingue una palabra registrada de un prefijo no terminal.
     bool contiene(std::string_view palabra)const{
         auto n=nodo(palabra);return n&&n->final;
     }
+    // Comprueba que existe un camino para todos los caracteres indicados.
     bool prefijo(std::string_view texto)const{return nodo(texto)!=nullptr;}
 };
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\02-estructuras-datos\trie\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Nota: Trie.hpp es un componente; la salida corresponde al cliente main.cpp.
- * Salida esperada:
- *   Trie de prefijos OK
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Trie de prefijos OK

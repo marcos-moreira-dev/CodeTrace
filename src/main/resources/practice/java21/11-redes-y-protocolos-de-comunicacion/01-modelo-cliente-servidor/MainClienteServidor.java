@@ -5,6 +5,7 @@
 // Ejecutar: java MainClienteServidor
 
 public class MainClienteServidor {
+    // Ilustra la separación de roles al consultar un producto disponible y otro ausente.
     public static void main(String[] args) throws Exception {
         Servidor servidor = new Servidor();
         Cliente cliente = new Cliente();

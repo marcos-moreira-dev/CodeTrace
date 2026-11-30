@@ -14,15 +14,19 @@ import java.util.List;
 public class Servidor implements AutoCloseable {
     private static final int MAX_CLIENTES = 3;
     private final ServerSocket escucha = new ServerSocket(0, MAX_CLIENTES, InetAddress.getLoopbackAddress());
+    // Limita el número de trabajadores activos y el tamaño de la cola de conexiones pendientes.
     private final ThreadPoolExecutor trabajadores = new ThreadPoolExecutor(2, 2, 0,
             TimeUnit.SECONDS, new ArrayBlockingQueue<>(MAX_CLIENTES),
             new ThreadPoolExecutor.AbortPolicy());
+    // Configura el plazo de aceptación e inicia los trabajadores antes de recibir clientes.
     public Servidor() throws IOException {
         escucha.setSoTimeout(4000);
         trabajadores.prestartAllCoreThreads();
     }
+    // Devuelve el puerto local disponible para los clientes.
     public int puerto() { return escucha.getLocalPort(); }
 
+    // Procesa una petición delimitada y cierra su conexión sin conservar recursos del cliente.
     private static void responder(Socket socket) throws IOException {
         try (socket) {
             socket.setSoTimeout(3000);
@@ -33,6 +37,7 @@ public class Servidor implements AutoCloseable {
         }
     }
 
+    // Delega conexiones aceptadas al pool y espera los resultados de las tareas admitidas.
     public void atender() throws Exception {
         List<Future<?>> tareas = new ArrayList<>();
         
@@ -41,6 +46,7 @@ public class Servidor implements AutoCloseable {
             for (int i = 0; i < MAX_CLIENTES; i++) {
                 Socket socket = escucha.accept();
                 try {
+                    // La tarea puede esperar en la cola si los dos trabajadores están ocupados.
                     tareas.add(trabajadores.submit(() -> { responder(socket); return null; }));
                 } catch (RuntimeException | Error e) {
                     socket.close();
@@ -54,6 +60,7 @@ public class Servidor implements AutoCloseable {
                 throw new IllegalStateException("Trabajadores no terminados");
         }
     }
+    // Solicita el cierre del ejecutor y libera el socket de escucha.
     public void close() throws IOException {
         trabajadores.shutdownNow();
         escucha.close();

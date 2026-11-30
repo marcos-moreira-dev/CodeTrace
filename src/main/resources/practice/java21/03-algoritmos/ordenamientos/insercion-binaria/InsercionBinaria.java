@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar desde COPIA de java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-curso-java" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp "$env:TEMP\ct-curso-java" codetrace.practica.algoritmos.insercionbinaria.MainInsercionBinaria
+// Compilar: javac --release 21 -encoding UTF-8 -d . InsercionBinaria.java MainInsercionBinaria.java
+// Ejecutar: java -cp . codetrace.practica.algoritmos.insercionbinaria.MainInsercionBinaria
 
 package codetrace.practica.algoritmos.insercionbinaria;
 
@@ -12,30 +12,22 @@ package codetrace.practica.algoritmos.insercionbinaria;
  */
 public final class InsercionBinaria{
     private InsercionBinaria(){}
+    // Ordena por inserción usando búsqueda binaria para localizar el hueco dentro del prefijo ordenado.
     public static void ordenar(int[] a){
         for(int i=1;i<a.length;i++){
             int clave=a[i],lo=0,hi=i;
             while(lo<hi){
                 int medio=lo+(hi-lo)/2;
+                // Busca el límite superior para insertar después de claves iguales.
                 if(a[medio]<=clave)lo=medio+1;
                 else hi=medio;
             }
+            // Desplaza las posiciones necesarias; la búsqueda logarítmica no elimina este costo lineal.
             for(int j=i;j>lo;j--)a[j]=a[j-1];
             a[lo]=clave;
         }
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.algoritmos.insercionbinaria.MainInsercionBinaria
- * Nota: InsercionBinaria.java es un componente; la salida corresponde al cliente MainInsercionBinaria.java.
- * Salida esperada:
- *   Insercion binaria: [1, 2, 3, 3, 5]
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Insercion binaria: [1, 2, 3, 3, 5]

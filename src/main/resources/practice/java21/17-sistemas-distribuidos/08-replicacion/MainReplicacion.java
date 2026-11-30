@@ -5,6 +5,7 @@
 // Ejecutar: java MainReplicacion
 
 public class MainReplicacion {
+    // Ilustra el retraso de una secundaria respecto a una primaria y el descarte de una versión antigua.
     public static void main(String[] args) {
         Replica primaria = new Replica(), secundaria = new Replica();
         primaria.escribir(10);
@@ -13,6 +14,7 @@ public class MainReplicacion {
         System.out.println("Primaria: " + primaria.leer());
         System.out.println("Secundaria antes: " + secundaria.leer());
         secundaria.replicar(primaria.version(), primaria.leer());
+        // Simula la entrega tardía de una actualización que no debe sobrescribir el dato nuevo.
         secundaria.replicar(1, 10);
         System.out.println("Secundaria despues: " + secundaria.leer());
     }

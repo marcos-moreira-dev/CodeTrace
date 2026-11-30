@@ -6,8 +6,10 @@
 // Ejecutar: java NewtonRaphson
 
 public class NewtonRaphson {
+    // Aproxima la raíz positiva de x²−2 mediante sucesivas correcciones de Newton.
     public static void main(String[] args) {
         double x = 2;
+        // Actualiza el punto mediante la intersección de su tangente con el eje horizontal; la fórmula requiere x distinto de cero.
         for (int i = 0; i < 8; i++) x = (x + 2 / x) / 2;
         System.out.printf(java.util.Locale.ROOT, "%.6f%n", x);
     }

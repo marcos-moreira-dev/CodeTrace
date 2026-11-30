@@ -8,8 +8,10 @@
 import java.nio.charset.StandardCharsets;
 
 public class Utf8Bytes {
+    // Codifica texto en UTF-8, inspecciona los octetos y recupera el texto con la misma codificación.
     public static void main(String[] args) {
         byte[] bytes = "Añ".getBytes(StandardCharsets.UTF_8);
+        // Muestra los valores sin signo de los octetos, no caracteres independientes.
         for (byte b : bytes) {
             System.out.printf(java.util.Locale.ROOT, "%02x%n", Byte.toUnsignedInt(b));
         }

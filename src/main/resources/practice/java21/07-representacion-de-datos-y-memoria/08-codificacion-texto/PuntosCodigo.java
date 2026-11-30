@@ -6,6 +6,7 @@
 // Ejecutar: java PuntosCodigo
 
 public class PuntosCodigo {
+    // Distingue longitud UTF-16 y cantidad de puntos de código mediante un símbolo suplementario.
     public static void main(String[] args) {
         String texto = "A😀";
         System.out.println(texto.length());
@@ -13,6 +14,7 @@ public class PuntosCodigo {
         for (int i = 0; i < texto.length();) {
             int punto = texto.codePointAt(i);
             System.out.println(Integer.toHexString(punto));
+            // Avanza una o dos unidades UTF-16 para no dividir un par sustituto válido.
             i += Character.charCount(punto);
         }
     }

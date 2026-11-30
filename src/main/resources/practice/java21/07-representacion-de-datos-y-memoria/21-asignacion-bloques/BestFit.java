@@ -6,9 +6,11 @@
 // Ejecutar: java MainAsignacion
 
 class BestFit {
+    // Busca entre todos los bloques el menor capaz de alojar la solicitud; devuelve su dirección o -1.
     static int elegir(Bloque[] bloques, int solicitado) {
         Bloque mejor = null;
         for (Bloque b : bloques) {
+            // Compara solo candidatos que satisfacen la capacidad para minimizar el espacio sobrante inmediato.
             if (b.tamano >= solicitado && (mejor == null || b.tamano < mejor.tamano)) {
                 mejor = b;
             }

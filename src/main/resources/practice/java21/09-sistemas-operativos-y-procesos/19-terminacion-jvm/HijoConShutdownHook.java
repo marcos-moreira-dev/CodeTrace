@@ -5,6 +5,7 @@
 // Ejecutar: java Padre
 
 public class HijoConShutdownHook {
+    // Registra una acción de limpieza que la JVM ejecutará al iniciar su cierre ordenado.
     public static void main(String[] args) throws Exception {
         Runtime.getRuntime().addShutdownHook(new Thread(() -> System.out.println("Liberar recursos")));
         System.out.println("Trabajo completo");

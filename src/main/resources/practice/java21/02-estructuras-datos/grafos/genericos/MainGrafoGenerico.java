@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar desde copia (PowerShell): New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: java -cp "$env:TEMP\ct-java21" codetrace.practica.grafosgenericos.MainGrafoGenerico
+// Compilar: javac --release 21 -encoding UTF-8 -d . GrafoGenerico.java Vertice.java MainGrafoGenerico.java
+// Ejecutar: java -cp . codetrace.practica.grafosgenericos.MainGrafoGenerico
 
 package codetrace.practica.grafosgenericos;
 
@@ -21,8 +21,10 @@ package codetrace.practica.grafosgenericos;
  * las estructuras hash necesitan equals/hashCode coherentes.
  */
 public final class MainGrafoGenerico {
+    // Contiene los datos del dominio asociados a la identidad independiente del vértice.
     record Servidor(String region, String ip) { }
 
+    // Modela una red ponderada y comprueba que cambiar atributos no cambia la igualdad por identificador.
     public static void main(String[] args) {
         var gye = new Vertice<>("GYE", new Servidor("Guayaquil", "10.0.0.1"));
         var uio = new Vertice<>("UIO", new Servidor("Quito", "10.0.0.2"));
@@ -49,16 +51,3 @@ public final class MainGrafoGenerico {
  * El mapa mantiene orden de inserción y los records muestran sus componentes.
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.grafosgenericos.MainGrafoGenerico
- * Salida esperada:
- *   Vértices: 3
- *   Latencias desde GYE: {UIO [Servidor[region=Quito, ip=10.0.0.2]]=12.0, CUE [Servidor[region=Cuenca, ip=10.0.0.3]]=18.0}
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */

@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar desde copia del paquete (PowerShell): New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: ejecutar desde el archivo cliente del mismo ejercicio
+// Compilar: javac --release 21 -encoding UTF-8 -d . Recorridos.java MainRecorridos.java
+// Ejecutar: java -cp . codetrace.practica.recorridos.MainRecorridos
 
 package codetrace.practica.recorridos;
 
@@ -23,6 +23,7 @@ import java.util.Set;
 public final class Recorridos {
     private Recorridos() {}
 
+    // Recorre los vértices alcanzables por niveles usando una cola FIFO.
     public static List<String> bfs(Map<String, List<String>> grafo, String inicio) {
         if (!grafo.containsKey(inicio)) throw new IllegalArgumentException("Origen ausente");
         List<String> orden = new ArrayList<>();
@@ -34,12 +35,14 @@ public final class Recorridos {
             String actual = cola.removeFirst();
             orden.add(actual);
             for (String vecino : grafo.getOrDefault(actual, List.of())) {
+                // Marca al encolar para impedir que se agregue dos veces el mismo vértice.
                 if (visitados.add(vecino)) cola.addLast(vecino);
             }
         }
         return orden;
     }
 
+    // Explora en profundidad mediante una pila explícita, sin recursión.
     public static List<String> dfs(Map<String, List<String>> grafo, String inicio) {
         if (!grafo.containsKey(inicio)) throw new IllegalArgumentException("Origen ausente");
         List<String> orden = new ArrayList<>();
@@ -48,9 +51,11 @@ public final class Recorridos {
         pila.push(inicio);
         while (!pila.isEmpty()) {
             String actual = pila.pop();
+            // Descarta entradas repetidas al extraerlas de la pila.
             if (!visitados.add(actual)) continue;
             orden.add(actual);
             List<String> vecinos = grafo.getOrDefault(actual, List.of());
+            // Apila los vecinos al revés para visitar primero el que figura al inicio de la lista.
             for (int i = vecinos.size() - 1; i >= 0; i--) {
                 if (!visitados.contains(vecinos.get(i))) pila.push(vecinos.get(i));
             }
@@ -59,17 +64,6 @@ public final class Recorridos {
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.recorridos.MainRecorridos
- * Nota: Recorridos.java es un componente; la salida corresponde al cliente MainRecorridos.java.
- * Salida esperada:
- *   BFS: [A, B, C, D, E]
- *   DFS: [A, B, D, C, E]
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   BFS: [A, B, C, D, E]
+//   DFS: [A, B, D, C, E]

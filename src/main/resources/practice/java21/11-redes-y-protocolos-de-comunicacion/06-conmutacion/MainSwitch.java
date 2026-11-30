@@ -5,6 +5,7 @@
 // Ejecutar: java MainSwitch
 
 public class MainSwitch {
+    // Demuestra cómo el aprendizaje de MAC cambia una inundación inicial por reenvíos selectivos.
     public static void main(String[] args) throws Exception {
         SwitchSimulado sw = new SwitchSimulado(3);
         System.out.println(sw.recibir(1, "A", "B"));

@@ -5,6 +5,7 @@
 // Ejecutar: java MainHttp
 
 public class MainHttp {
+    // Inicia un servicio HTTP local, realiza una consulta y cierra el servidor al concluir.
     public static void main(String[] args) throws Exception {
         try (ServidorHttp servidor = new ServidorHttp()) {
             ClienteHttp.consultar(servidor.puerto());

@@ -3,8 +3,9 @@
 // Dominio: Editor de las notas de una ronda en un juego ficticio.
 // Patrón command: Deshacer o rehacer acciones encapsuladas.
 // Glosario: Ronda: segmento breve de una partida; deshacer: restaurar la nota anterior.
-// Compilar en COPIA desde java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-practice" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: desde el cliente Main... de la misma carpeta
+// Compilar: javac --release 21 -encoding UTF-8 -d . AgregarTexto.java Editor.java Comando.java MainCommand.java
+// Ejecutar: java codetrace.practica.patrones.command.MainCommand
+// Desde la carpeta del ejercicio, en una copia.
 
 package codetrace.practica.patrones.command;
 
@@ -13,20 +14,11 @@ package codetrace.practica.patrones.command;
  * Se preserva el estado anterior para implementar undo determinista.
  */
 public interface Comando {
+    // Aplica la petición encapsulada al receptor correspondiente.
     void ejecutar();
+    // Revierte una ejecución previa cuando el comando conserva la información necesaria.
     void deshacer();
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.patrones.command.MainCommand
- * Nota: Comando.java es un componente; la salida corresponde al cliente MainCommand.java.
- * Salida esperada:
- *   Hola
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Hola

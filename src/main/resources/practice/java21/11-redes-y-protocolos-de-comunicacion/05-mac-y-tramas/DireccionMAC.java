@@ -5,6 +5,7 @@
 // Ejecutar: java DireccionMAC
 
 public class DireccionMAC {
+    // Presenta los seis octetos de una dirección MAC local de ejemplo y comprueba su bit individual/de grupo.
     public static void main(String[] args) throws Exception {
         byte[] mac = {2, 0, 0, 0, 0, 17};
         for (int i = 0; i < mac.length; i++) {

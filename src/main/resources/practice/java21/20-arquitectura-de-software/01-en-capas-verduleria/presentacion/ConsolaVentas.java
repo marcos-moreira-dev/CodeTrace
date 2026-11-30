@@ -12,8 +12,10 @@ import dominio.Verdura;
 
 public class ConsolaVentas {
     private final ServicioVentas servicio;
+    // Recibe la capa de servicio a la que delegará las operaciones de usuario.
     public ConsolaVentas(ServicioVentas servicio) { this.servicio = servicio; }
 
+    // Transforma el resultado del servicio en mensajes de consola y presenta el stock actualizado.
     public void vender(int cantidad) {
         try {
             Verdura resultado = servicio.vender(cantidad);

@@ -3,8 +3,8 @@
 // Dominio: Informe del torneo que se publica con formatos diferentes.
 // Patrón template-method: Fijar el proceso común y personalizar sus pasos concretos.
 // Glosario: Reporte: resumen de datos de las rondas, no instrucciones tácticas.
-// Compilar en COPIA desde java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-practice" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: desde el cliente Main... de la misma carpeta
+// Compilar: javac --release 21 -encoding UTF-8 -d . MainTemplateMethod.java ProcesoReporte.java ReporteCsv.java ReporteTexto.java
+// Ejecutar: java -cp . codetrace.practica.patrones.templatemethod.MainTemplateMethod
 
 package codetrace.practica.patrones.templatemethod;
 
@@ -13,29 +13,22 @@ package codetrace.practica.patrones.templatemethod;
  * Las subclases no pueden alterar el orden de validación y formato.
  */
 public abstract class ProcesoReporte {
+    // Método plantilla: fija la validación y la secuencia de pasos que ninguna subclase puede reemplazar.
     public final String ejecutar(String titulo,int total) {
         if(titulo==null||titulo.isBlank()||total<0)
             throw new IllegalArgumentException("Reporte inválido");
         return encabezado(titulo)+detalle(total)+pie();
     }
+    // Punto de extensión obligatorio para representar el encabezado.
     protected abstract String encabezado(String titulo);
+    // Punto de extensión obligatorio para representar los datos del reporte.
     protected abstract String detalle(int total);
+    // Paso opcional que ofrece un comportamiento predeterminado a las subclases.
     protected String pie(){return "\n";} // Hook opcional.
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.patrones.templatemethod.MainTemplateMethod
- * Nota: ProcesoReporte.java es un componente; la salida corresponde al cliente MainTemplateMethod.java.
- * Salida esperada:
- *   == ventas ==
- *   Total: 15
- *   titulo,total
- *   ventas,15
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   == ventas ==
+//   Total: 15
+//   titulo,total
+//   ventas,15

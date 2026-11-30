@@ -6,7 +6,9 @@
 
 public class Escritor implements Runnable {
     private final RecursoCompartido recurso;
+    // Asocia la tarea de escritura con el recurso compartido.
     public Escritor(RecursoCompartido recurso) { this.recurso = recurso; }
+    // Solicita una actualización exclusiva del valor.
     public void run() {
         recurso.escribir();
     }

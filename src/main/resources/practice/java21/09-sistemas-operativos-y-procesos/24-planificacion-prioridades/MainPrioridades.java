@@ -5,6 +5,7 @@
 // Ejecutar: java MainPrioridades
 
 public class MainPrioridades {
+    // Contrasta una prioridad fija con una prioridad aumentada por espera sobre la misma carga.
     public static void main(String[] args) throws Exception {
         ProcesoSimulado[] procesos = {
             new ProcesoSimulado("A", 0, 3, 5),

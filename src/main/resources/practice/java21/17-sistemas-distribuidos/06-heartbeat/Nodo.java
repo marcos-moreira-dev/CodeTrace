@@ -6,8 +6,11 @@
 
 public class Nodo {
     private final String id;
+    // Identifica al participante que emitirá avisos de actividad.
     public Nodo(String id) { this.id = id; }
+    // Expone la identidad estable usada para correlacionar latidos.
     public String id() { return id; }
+    // Simula la entrega de una señal de actividad al detector.
     public void latido(DetectorFallos detector, int instante) { detector.recibir(id, instante); }
 }
 

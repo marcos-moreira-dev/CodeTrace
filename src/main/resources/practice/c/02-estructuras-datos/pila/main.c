@@ -1,7 +1,7 @@
-/* CodeTrace | Referencia: C17 / GCC 13+
- * Compilar: gcc -std=c17 -Wall -Wextra ARCHIVO.c -o "$env:TEMP\ct-ejemplo.exe"
- * Ejecutar: & "$env:TEMP\ct-pila.exe"
- */
+// CodeTrace | Referencia: C17 / GCC 13+
+// Compilar: gcc -std=c17 -Wall -Wextra main.c pila.c -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include "pila.h"
 #include <stdio.h>
@@ -15,10 +15,8 @@
  * El diseño hace visible la propiedad de recursos y la compilación
  * de varias unidades de traducción, sin MVC artificial.
  *
- * Compilar este caso desde la raíz del paquete:
- * gcc -std=c17 -Wall -Wextra -include stdint.h 02-estructuras-datos/pila/main.c 02-estructuras-datos/pila/pila.c -o pila.exe
- * Ejecutar: ./pila.exe
  */
+// Crea una pila mediante su API opaca, verifica el orden LIFO y libera los recursos.
 int main(void) {
     Pila *pila = pila_crear(3);
     if (!pila) return EXIT_FAILURE;
@@ -35,16 +33,4 @@ int main(void) {
  * 20
  * 10
  * Verificacion: exit code 0 y ninguna excepcion inesperada.
- */
-
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   gcc -std=c17 -Wall -Wextra .\02-estructuras-datos\pila\*.c -o "$env:TEMP\ct-ejemplo-c.exe"
- *   & "$env:TEMP\ct-ejemplo-c.exe"
- * Salida esperada:
- *   20
- *   10
- * CodeTrace | FIN EJEMPLO DE CONSOLA
  */

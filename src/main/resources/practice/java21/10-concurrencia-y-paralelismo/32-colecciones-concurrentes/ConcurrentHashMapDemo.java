@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.*;
 import java.util.concurrent.locks.*;
 
 public class ConcurrentHashMapDemo {
+    // Coordina los productores que actualizan el mapa y espera su terminación.
     static void ejecutar(Runnable... tareas) throws Exception {
         ExecutorService pool = Executors.newFixedThreadPool(tareas.length);
         try {
@@ -22,9 +23,11 @@ public class ConcurrentHashMapDemo {
         }
     }
 
+    // Comprueba una actualización concurrente por clave sin separar lectura y escritura.
     public static void main(String[] args) throws Exception {
         ConcurrentHashMap<String, Integer> ventas = new ConcurrentHashMap<>();
         Runnable tarea = () -> {
+            // merge acumula cada venta de forma atómica para la clave compartida.
             for (int i = 0; i < 500; i++) ventas.merge("pan", 1, Integer::sum);
         };
         ejecutar(tarea, tarea);

@@ -9,6 +9,7 @@ import java.nio.file.*;
 import java.nio.charset.StandardCharsets;
 
 public class LecturaTexto {
+    // Recupera un archivo textual por unidades lógicas de línea, sin tratar cada octeto como carácter.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {

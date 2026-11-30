@@ -10,10 +10,12 @@ package adaptadores;
 import casosdeuso.SalidaVenta;
 
 public class PresentadorVentas implements SalidaVenta {
+    // Representa los datos de éxito recibidos por la frontera de salida.
     public void aceptada(String nombre, int cantidad, int stock) {
         System.out.println("Venta: " + nombre + " x" + cantidad);
         System.out.println("Stock: " + stock);
     }
+    // Presenta el rechazo y el stock conservado sin consultar directamente al repositorio.
     public void rechazada(int stock) {
         System.out.println("Venta rechazada");
         System.out.println("Stock: " + stock);

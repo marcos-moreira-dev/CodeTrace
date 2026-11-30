@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.*;
 import java.util.concurrent.locks.*;
 
 public class CallableFuture {
+    // Contrasta una tarea que devuelve un valor con otra que termina excepcionalmente.
     public static void main(String[] args) throws Exception {
         ExecutorService pool = Executors.newSingleThreadExecutor();
         try {
@@ -16,6 +17,7 @@ public class CallableFuture {
             Future<Integer> mal = pool.submit(() -> { throw new IllegalArgumentException("Dato"); });
             System.out.println(bien.get(3, TimeUnit.SECONDS));
             try { mal.get(3, TimeUnit.SECONDS); }
+            // Recupera la causa del fallo de la tarea, encapsulada al consultar el futuro.
             catch (ExecutionException e) { System.out.println(e.getCause().getClass().getSimpleName()); }
         } finally { pool.shutdownNow(); }
     }

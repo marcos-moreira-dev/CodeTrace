@@ -8,6 +8,7 @@
 package casosdeuso;
 
 public interface EntradaCita {
+    // Frontera de entrada que expone la operación de aplicación sin detalles de consola.
     void agendar(int hora, String mascota);
 }
 

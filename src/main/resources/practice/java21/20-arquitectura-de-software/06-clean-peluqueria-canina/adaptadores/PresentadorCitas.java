@@ -10,9 +10,11 @@ package adaptadores;
 import casosdeuso.SalidaCita;
 
 public class PresentadorCitas implements SalidaCita {
+    // Convierte una respuesta de éxito del caso de uso en un mensaje de presentación.
     public void aceptada(int hora, String mascota) {
         System.out.println("Cita: " + mascota + " a las " + hora);
     }
+    // Representa el motivo de rechazo sin decidir la validez de la cita.
     public void rechazada(String motivo) { System.out.println("Rechazada: " + motivo); }
 }
 

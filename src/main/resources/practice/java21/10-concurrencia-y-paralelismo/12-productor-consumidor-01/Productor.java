@@ -6,7 +6,9 @@
 
 public class Productor implements Runnable {
     private final BufferCircular buffer;
+    // Vincula la tarea generadora con el buffer compartido.
     public Productor(BufferCircular buffer) { this.buffer = buffer; }
+    // Produce una secuencia finita y publica el centinela para que el consumidor pueda terminar.
     public void run() {
         try {
             for (int n = 1; n <= 4; n++) buffer.poner(n);

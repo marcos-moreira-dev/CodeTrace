@@ -11,10 +11,12 @@ import viewmodel.HeladoViewModel;
 
 public class VistaHeladeria {
     private final HeladoViewModel vm;
+    // Vincula la vista al ViewModel mediante una suscripción a sus cambios de estado.
     public VistaHeladeria(HeladoViewModel vm) {
         this.vm = vm;
         vm.observar(evento -> System.out.println(evento.getNewValue()));
     }
+    // Entrega la acción del usuario al ViewModel sin ejecutar reglas de precio.
     public void seleccionar(String sabor, int cantidad) { vm.elegir(sabor, cantidad); }
 }
 

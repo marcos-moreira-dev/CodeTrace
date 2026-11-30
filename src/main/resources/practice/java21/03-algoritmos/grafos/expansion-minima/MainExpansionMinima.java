@@ -1,6 +1,7 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar desde copia en PowerShell: New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: java -cp "$env:TEMP\ct-java21" codetrace.practica.grafosmst.MainExpansionMinima
+// Compilar: javac --release 21 -encoding UTF-8 -d . UnionFind.java ExpansionMinima.java MainExpansionMinima.java
+// Ejecutar: java codetrace.practica.grafosmst.MainExpansionMinima
+// Desde la carpeta del ejercicio, en una copia.
 
 package codetrace.practica.grafosmst;
 
@@ -25,6 +26,7 @@ import static codetrace.practica.grafosmst.ExpansionMinima.Arista;
  * bosque de expansión mínima (una solución por componente).
  */
 public final class MainExpansionMinima {
+    // Contrasta costos de Prim y Kruskal, incluyendo un grafo con un vértice aislado.
     public static void main(String[] args) {
         List<Arista> red = List.of(
             new Arista(0, 1, 3), new Arista(0, 2, 1),
@@ -40,6 +42,7 @@ public final class MainExpansionMinima {
                 || prim.aristas().size() != 4 || kruskal.componentes() != 1)
             throw new AssertionError("MST incorrecto");
 
+        // Un vértice aislado aumenta el número de componentes, no el costo del bosque.
         var bosque = ExpansionMinima.kruskal(6, red);
         System.out.println("Seis vértices, dos componentes: " + bosque.componentes());
         if (bosque.componentes() != 2) throw new AssertionError("Bosque incorrecto");
@@ -52,19 +55,4 @@ public final class MainExpansionMinima {
  *   Kruskal: [Arista[a=0, b=2, peso=1], Arista[a=3, b=4, peso=1], Arista[a=1, b=2, peso=2], Arista[a=1, b=3, peso=4]] = 8
  *   Seis vértices, dos componentes: 2
  * Los algoritmos tienen igual costo pero pueden registrar aristas en otro orden.
- */
-
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.grafosmst.MainExpansionMinima
- * Salida esperada:
- *   Prim:    [Arista[a=0, b=2, peso=1], Arista[a=2, b=1, peso=2], Arista[a=1, b=3, peso=4], Arista[a=3, b=4, peso=1]] = 8
- *   Kruskal: [Arista[a=0, b=2, peso=1], Arista[a=3, b=4, peso=1], Arista[a=1, b=2, peso=2], Arista[a=1, b=3, peso=4]] = 8
- *   Seis vértices, dos componentes: 2
- * CodeTrace | FIN EJEMPLO DE CONSOLA
  */

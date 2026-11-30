@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.*;
 import java.util.concurrent.locks.*;
 
 public class SemaforoContador {
+    // Modela dos unidades de capacidad disponibles y comprueba el rechazo de una tercera adquisición inmediata.
     public static void main(String[] args) throws Exception {
         Semaphore capacidad = new Semaphore(2);
         capacidad.acquire(2);

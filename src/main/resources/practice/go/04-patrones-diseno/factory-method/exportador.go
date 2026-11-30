@@ -1,21 +1,18 @@
 // CodeTrace | Referencia: Go 1.23+, Factory Method por interfaces
-// Compilar: go run exportador.go fabrica.go main.go
+// Ejecutar: go run exportador.go fabrica.go main.go
+// Desde la carpeta del ejercicio, en una copia.
+
 package main
+// Contrato del producto que desacopla su uso del formato concreto.
 type Exportador interface {
     Exportar(contenido string) string
 }
+// Producto concreto que representa el contenido como texto.
 type ExportadorTexto struct{}
+// Implementa el formato que ofrece este producto.
 func (e ExportadorTexto) Exportar(contenido string) string {
     return "TEXTO: " + contenido
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   go run (Get-ChildItem .\04-patrones-diseno\factory-method\*.go).FullName
- * Nota: exportador.go es un componente; la salida corresponde al cliente main.go.
- * Salida esperada:
- *   TEXTO: Factura 001
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   TEXTO: Factura 001

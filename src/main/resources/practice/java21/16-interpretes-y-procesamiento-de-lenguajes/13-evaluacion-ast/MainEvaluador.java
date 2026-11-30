@@ -5,7 +5,9 @@
 // Ejecutar: java MainEvaluador
 
 public class MainEvaluador {
+    // Construye manualmente dos AST para probar una evaluación correcta y una división inválida.
     public static void main(String[] args) throws Exception {
+        // La multiplicación se sitúa en un subárbol de la suma, lo que preserva su precedencia.
         Expresion arbol = Expresion.binaria("+", Expresion.numero(2),
                 Expresion.binaria("*", Expresion.numero(3), Expresion.numero(4)));
         System.out.println(Evaluador.evaluar(arbol));

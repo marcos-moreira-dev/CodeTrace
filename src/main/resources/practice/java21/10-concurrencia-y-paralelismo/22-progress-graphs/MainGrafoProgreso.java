@@ -5,6 +5,7 @@
 // Ejecutar: java MainGrafoProgreso
 
 public class MainGrafoProgreso {
+    // Compara la cantidad de intercalaciones que respetan o violan la exclusión mutua.
     public static void main(String[] args) throws Exception {
         int[] cuenta = GrafoProgreso.contar();
         System.out.println("Seguras: " + cuenta[0]);

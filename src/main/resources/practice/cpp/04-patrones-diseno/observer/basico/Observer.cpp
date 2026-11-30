@@ -1,19 +1,23 @@
-// CodeTrace | Referencia: C++20, g++ 13+.
-// Desde PowerShell en una COPIA del paquete:
-// Compilar: g++ -std=c++20 -Wall -Wextra '.\04-patrones-diseno\observer\basico\Observer.cpp' -o "$env:TEMP\codetrace-cpp.exe"
-// Ejecutar: & "$env:TEMP\codetrace-cpp.exe"
+// CodeTrace | Referencia: C++20 / g++ 13+
+// Compilar: g++ -std=c++20 -Wall -Wextra Observer.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include <functional>
 #include <iostream>
 #include <vector>
+// Publicador que conserva callbacks en lugar de referencias a objetos de una jerarquía.
 class Emisor {
     std::vector<std::function<void(int)>> oyentes;
 public:
+    // Registra una reacción invocable para futuras notificaciones.
     void suscribir(std::function<void(int)> escucha) { oyentes.push_back(escucha); }
+    // Notifica a todos los callbacks registrados con el valor publicado.
     void actualizar(int valor) {
         for (const auto& escucha : oyentes) escucha(valor);
     }
 };
+// Conecta una reacción de consola y comprueba la publicación de un valor.
 int main() {
     Emisor emisor;
     emisor.suscribir([](int n) { std::cout << "Nuevo valor: " << n << '\n'; });
@@ -21,13 +25,5 @@ int main() {
     return 0;
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\04-patrones-diseno\observer\basico\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Salida esperada:
- *   Nuevo valor: 42
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Nuevo valor: 42

@@ -9,10 +9,12 @@ import java.nio.file.*;
 import java.nio.file.attribute.PosixFilePermissions;
 
 public class PermisosPosix {
+    // Demuestra la restricción de permisos de un archivo propio a su propietario.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "demo-");
         try {
             Path archivo = Files.writeString(dir.resolve("dato.txt"), "dato");
+            // Comprueba la disponibilidad del modelo POSIX antes de intentar modificar sus atributos.
             if (!Files.getFileStore(archivo).supportsFileAttributeView("posix")) {
                 System.out.println("POSIX no disponible");
                 return;

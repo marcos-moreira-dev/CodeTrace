@@ -7,6 +7,7 @@
 import java.util.concurrent.*;
 
 public class MainServidorVirtual {
+    // Comprueba que varias conexiones independientes pueden recibir respuestas mediante el modelo de hilos virtuales.
     public static void main(String[] args) throws Exception {
         ExecutorService tareas = Executors.newFixedThreadPool(4);
         try (Servidor servidor = new Servidor()) {

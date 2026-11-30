@@ -6,7 +6,9 @@
 
 public class CanalSimulado {
     private int fallosRestantes;
+    // Configura cuántos intentos iniciales fallarán para reproducir el escenario.
     public CanalSimulado(int fallos) { fallosRestantes = fallos; }
+    // Simula un fallo transitorio hasta agotar el contador y después acepta el envío.
     public boolean intentar() {
         if (fallosRestantes > 0) { fallosRestantes--; return false; }
         return true;

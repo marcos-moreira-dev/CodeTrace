@@ -38,6 +38,16 @@ public final class PracticeLibraryDialog {
         languages.setPrefHeight(380);
         languages.setPrefWidth(460);
         languages.setCellFactory(view -> new ListCell<>() {
+            {
+                setOnMouseClicked(event -> {
+                    if (event.getButton() == javafx.scene.input.MouseButton.PRIMARY
+                            && event.getClickCount() == 2 && !isEmpty() && getItem() != null) {
+                        languages.getSelectionModel().select(getItem());
+                        ((Button) dialog.getDialogPane().lookupButton(open)).fire();
+                        event.consume();
+                    }
+                });
+            }
             @Override
             protected void updateItem(Pack pack, boolean empty) {
                 super.updateItem(pack, empty);
@@ -79,12 +89,6 @@ public final class PracticeLibraryDialog {
         openButton.disableProperty().bind(
                 languages.getSelectionModel().selectedItemProperty().isNull());
         languages.getSelectionModel().selectFirst();
-        languages.setOnMouseClicked(event -> {
-            if (event.getClickCount() == 2
-                    && languages.getSelectionModel().getSelectedItem() != null) {
-                openButton.fire();
-            }
-        });
         dialog.setResultConverter(button -> button == open
                 ? languages.getSelectionModel().getSelectedItem() : null);
         return dialog.showAndWait();

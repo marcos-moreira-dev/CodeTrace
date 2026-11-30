@@ -7,6 +7,7 @@
 import java.io.*;
 
 public class Filtro {
+    // Transforma el flujo de entrada conservando únicamente los números pares.
     public static void main(String[] args) throws Exception {
         BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in));
         String linea;

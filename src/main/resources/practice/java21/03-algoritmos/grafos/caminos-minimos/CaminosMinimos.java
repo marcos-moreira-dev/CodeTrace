@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar en PowerShell (copia del paquete): New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: invocar desde el cliente MainCaminosMinimos
+// Compilar: javac --release 21 -encoding UTF-8 -d . GrafoPesado.java CaminosMinimos.java MainCaminosMinimos.java MainCasosLimite.java
+// Ejecutar: java -cp . codetrace.practica.grafoscaminos.MainCaminosMinimos
 
 package codetrace.practica.grafoscaminos;
 
@@ -26,8 +26,10 @@ import java.util.PriorityQueue;
 public final class CaminosMinimos {
     private CaminosMinimos() { }
 
+    // Entrada de cola con la distancia conocida al momento de insertar el vértice.
     private record Pendiente(int vertice, double distancia) { }
 
+    // Conserva las distancias y el árbol de predecesores desde una fuente.
     public static final class Resultado {
         private final double[] distancias;
         private final int[] anteriores;
@@ -39,10 +41,12 @@ public final class CaminosMinimos {
             this.origen = origen;
         }
 
+        // Consulta el costo mínimo calculado, infinito si el destino no es alcanzable.
         public double distancia(int destino) {
             return distancias[destino];
         }
 
+        // Reconstruye la ruta siguiendo predecesores desde el destino y luego invierte su orden.
         public List<Integer> camino(int destino) {
             if (!Double.isFinite(distancias[destino])) return List.of();
             List<Integer> invertido = new ArrayList<>();
@@ -55,6 +59,7 @@ public final class CaminosMinimos {
         }
     }
 
+    // Establece distancia cero para el origen e infinito para los demás vértices.
     private static Resultado inicializar(GrafoPesado grafo, int origen) {
         grafo.comprobar(origen);
         double[] dist = new double[grafo.vertices()];
@@ -78,11 +83,13 @@ public final class CaminosMinimos {
         pq.add(new Pendiente(origen, 0));
         while (!pq.isEmpty()) {
             Pendiente actual = pq.poll();
+            // Ignora candidatos de la cola cuya distancia ya fue mejorada.
             if (Double.compare(actual.distancia(), r.distancias[actual.vertice()]) != 0)
                 continue;
             for (var arista : grafo.vecinos(actual.vertice())) {
                 double alternativa = actual.distancia() + arista.peso();
                 int destino = arista.destino();
+                // Relaja una arista y registra el predecesor del camino más barato encontrado.
                 if (alternativa < r.distancias[destino]) {
                     r.distancias[destino] = alternativa;
                     r.anteriores[destino] = actual.vertice();
@@ -96,6 +103,7 @@ public final class CaminosMinimos {
     /** Admite pesos negativos, pero no ciclos negativos alcanzables. */
     public static Resultado bellmanFord(GrafoPesado grafo, int origen) {
         Resultado r = inicializar(grafo, origen);
+        // Hasta V−1 pasadas bastan para propagar costos mínimos de caminos simples.
         for (int pasada = 1; pasada < grafo.vertices(); pasada++) {
             boolean cambio = false;
             for (var arista : grafo.aristas()) {
@@ -108,6 +116,7 @@ public final class CaminosMinimos {
                     cambio = true;
                 }
             }
+            // Si ninguna relajación mejora el estado, las pasadas restantes no aportan cambios.
             if (!cambio) break;
         }
         for (var arista : grafo.aristas()) {
@@ -132,11 +141,13 @@ public final class CaminosMinimos {
             int desde = arista.origen(), hasta = arista.destino();
             dist[desde][hasta] = Math.min(dist[desde][hasta], arista.peso());
         }
+        // Introduce progresivamente cada vértice k como intermediario permitido de los caminos.
         for (int k = 0; k < n; k++) {
             for (int i = 0; i < n; i++) {
                 if (Double.isInfinite(dist[i][k])) continue;
                 for (int j = 0; j < n; j++) {
                     if (Double.isInfinite(dist[k][j])) continue;
+                    // Compara la mejor ruta conocida con la que pasa por k.
                     dist[i][j] = Math.min(dist[i][j], dist[i][k] + dist[k][j]);
                 }
             }
@@ -147,21 +158,10 @@ public final class CaminosMinimos {
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.grafoscaminos.MainCaminosMinimos
- * Nota: CaminosMinimos.java es un componente; la salida corresponde al cliente MainCaminosMinimos.java.
- * Salida esperada:
- *   Ruta A-E: [0, 2, 1, 3, 4]
- *   Dijkstra: 7.0
- *   Bellman-Ford: 7.0
- *   Floyd-Warshall: 7.0
- *   Bellman-Ford con arista negativa: 2.0
- *   Dijkstra rechaza pesos negativos correctamente
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Ruta A-E: [0, 2, 1, 3, 4]
+//   Dijkstra: 7.0
+//   Bellman-Ford: 7.0
+//   Floyd-Warshall: 7.0
+//   Bellman-Ford con arista negativa: 2.0
+//   Dijkstra rechaza pesos negativos correctamente

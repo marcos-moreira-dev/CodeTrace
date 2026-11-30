@@ -1,7 +1,7 @@
 // CodeTrace | Referencia: C++20 / g++ 13+
-// Compilar en COPIA desde esta unidad: g++ -std=c++20 -Wall -Wextra -Werror *.cpp -o ejemplo
-// Ejecutar: ./ejemplo (Linux/WSL) o .\ejemplo.exe (Windows)
-// Contratos en .hpp, implementaciones en .cpp, un main.cpp cliente.
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp Solicitud.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include "Solicitud.hpp"
 #include <iostream>
@@ -14,6 +14,7 @@
  * poseen su propia memoria. std::move en los setters evita copias
  * innecesarias; construir produce un producto independiente.
  */
+// Construye la solicitud por etapas y comprueba su configuración final.
 int main(){
     SolicitudBuilder b;
     auto s=b.ruta("/facturas").metodo("POST")
@@ -26,15 +27,4 @@ int main(){
  * Salida esperada de consola:
  *   POST /facturas (1 cabecera)
  * La validación del Builder entrega un producto con una cabecera.
- */
-
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\04-patrones-diseno\builder\solicitud\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Salida esperada:
- *   POST /facturas (1 cabecera)
- * CodeTrace | FIN EJEMPLO DE CONSOLA
  */

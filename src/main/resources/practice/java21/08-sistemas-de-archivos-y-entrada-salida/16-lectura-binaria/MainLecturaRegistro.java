@@ -9,6 +9,7 @@ import java.io.*;
 import java.nio.file.*;
 
 public class MainLecturaRegistro {
+    // Comprueba la correspondencia entre el formato de escritura y el de lectura de un registro persistido.
     public static void main(String[] args) throws IOException {
         Path archivo = Files.createTempFile(Path.of("."), "registro-", ".bin");
         try {

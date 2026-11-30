@@ -10,6 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.concurrent.*;
 
 public class Cliente {
+    // Abre una conexión exclusiva para una petición y lee su respuesta delimitada por el formato writeUTF/readUTF.
     public static String solicitar(int puerto, String mensaje) throws IOException {
         try (Socket socket = new Socket()) {
             socket.connect(new InetSocketAddress(InetAddress.getLoopbackAddress(), puerto), 3000);

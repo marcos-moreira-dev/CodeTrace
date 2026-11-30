@@ -5,6 +5,7 @@
 // Ejecutar: java MainAsignacion
 
 class WorstFit {
+    // Selecciona el mayor bloque capaz de alojar la solicitud, dejando un sobrante relativamente grande.
     static int elegir(Bloque[] bloques, int solicitado) {
         Bloque mayor = null;
         for (Bloque b : bloques) {

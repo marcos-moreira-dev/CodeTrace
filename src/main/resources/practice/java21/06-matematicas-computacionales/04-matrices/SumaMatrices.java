@@ -6,6 +6,7 @@
 // Ejecutar: java SumaMatrices
 
 public class SumaMatrices {
+    // Ilustra la suma elemento a elemento de dos matrices 2x2 compatibles.
     public static void main(String[] args) {
         int[][] a = {{1, 2}, {3, 4}};
         int[][] b = {{5, 6}, {7, 8}};

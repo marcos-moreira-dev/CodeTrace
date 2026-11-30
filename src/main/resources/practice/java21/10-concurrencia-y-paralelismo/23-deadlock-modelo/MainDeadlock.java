@@ -5,6 +5,7 @@
 // Ejecutar: java MainDeadlock
 
 public class MainDeadlock {
+    // Compara una espera circular con una dependencia que termina, sin provocar un bloqueo real.
     public static void main(String[] args) throws Exception {
         System.out.println("Ciclo: " + new EstadoBloqueos(new int[]{1, 0}).ciclo());
         System.out.println("Ciclo: " + new EstadoBloqueos(new int[]{1, -1}).ciclo());

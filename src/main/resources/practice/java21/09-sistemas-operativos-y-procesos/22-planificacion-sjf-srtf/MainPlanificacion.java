@@ -5,6 +5,7 @@
 // Ejecutar: java MainPlanificacion
 
 public class MainPlanificacion {
+    // Aplica ambas políticas a las mismas llegadas y ráfagas para observar el efecto de la expulsión.
     public static void main(String[] args) throws Exception {
         ProcesoSimulado[] procesos = {
             new ProcesoSimulado("A", 0, 4),

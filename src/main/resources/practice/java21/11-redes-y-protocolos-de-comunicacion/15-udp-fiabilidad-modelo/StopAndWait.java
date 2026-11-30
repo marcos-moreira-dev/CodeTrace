@@ -5,6 +5,7 @@
 // Ejecutar: java MainStopAndWait
 
 public class StopAndWait {
+    // Mantiene la misma secuencia durante los reintentos hasta obtener confirmación o agotar el límite.
     public static int enviar(CanalSimulado canal, int secuencia) {
         for (int intento = 1; intento <= 3; intento++)
             if (canal.transmitir(secuencia)) return intento;

@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.*;
 import java.util.concurrent.locks.*;
 
 public class RecuperacionTryLock {
+    // Lanza el trabajador que intentará adquirir ambos recursos.
     static Thread iniciar(Runnable tarea) {
         Thread hilo = new Thread(tarea);
         hilo.setDaemon(true);
@@ -16,14 +17,17 @@ public class RecuperacionTryLock {
         return hilo;
     }
 
+    // Fuerza un intento fallido sobre el segundo recurso y verifica que se libera el primero.
     public static void main(String[] args) throws Exception {
         ReentrantLock primero = new ReentrantLock(), segundo = new ReentrantLock();
         FutureTask<Boolean> trabajo = new FutureTask<>(() -> {
             primero.lock();
             try {
+                // Abandona la operación si el segundo recurso no está disponible dentro del plazo.
                 if (!segundo.tryLock(50, TimeUnit.MILLISECONDS)) return false;
                 try { return true; }
                 finally { segundo.unlock(); }
+            // Devuelve el primer recurso incluso si no fue posible completar la adquisición.
             } finally { primero.unlock(); }
         });
         segundo.lock();

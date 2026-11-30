@@ -4,6 +4,7 @@
 // Compilar: javac --release 21 -encoding UTF-8 ProcesoSimulado.java FCFS.java MainFCFS.java
 // Ejecutar: java MainFCFS
 
+// Describe los datos de planificación de una ráfaga: identidad, tiempo de llegada y duración de CPU.
 public record ProcesoSimulado(String id, int llegada, int duracion) { }
 
 // Salida esperada:

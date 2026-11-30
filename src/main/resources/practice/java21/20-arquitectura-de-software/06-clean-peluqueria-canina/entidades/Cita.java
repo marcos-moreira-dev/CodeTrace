@@ -8,6 +8,7 @@
 package entidades;
 
 public record Cita(int hora, String mascota) {
+    // Protege las reglas intrínsecas de horario y nombre de mascota sin consultar infraestructura.
     public Cita {
         if (hora < 9 || hora > 17 || mascota == null || mascota.isBlank())
             throw new IllegalArgumentException("Cita");

@@ -1,6 +1,7 @@
 // CodeTrace | Referencia: C17 / GCC 13+
-// Compilar en copia del paquete, PowerShell: gcc -std=c17 -Wall -Wextra ".\02-estructuras-datos\cola-circular\cola_circular.c" -o "$env:TEMP\ct-c-ejemplo.exe"
-// Ejecutar: & "$env:TEMP\ct-c-ejemplo.exe"
+// Compilar: gcc -std=c17 -Wall -Wextra cola_circular.c -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include <stdio.h>
 #include <stddef.h>
@@ -16,12 +17,14 @@
 enum { CAPACIDAD = 4 };
 typedef struct { int valores[CAPACIDAD]; size_t cabeza, n; } Cola;
 
+// Inserta al final lógico mediante el índice circular, sin mover los elementos existentes.
 static int encolar(Cola *c, int x) {
     if (c->n == CAPACIDAD) return 0;
     c->valores[(c->cabeza + c->n) % CAPACIDAD] = x;
     c->n++;
     return 1;
 }
+// Retira la cabeza FIFO y avanza el inicio lógico, liberando una posición.
 static int extraer(Cola *c, int *salida) {
     if (!c->n || !salida) return 0;
     *salida = c->valores[c->cabeza];
@@ -29,6 +32,7 @@ static int extraer(Cola *c, int *salida) {
     c->n--;
     return 1;
 }
+// Combina inserciones y extracciones para comprobar el orden de llegada.
 int main(void) {
     Cola cola = {0};
     int x;
@@ -41,15 +45,7 @@ int main(void) {
     return 0;
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   gcc -std=c17 -Wall -Wextra .\02-estructuras-datos\cola-circular\*.c -o "$env:TEMP\ct-ejemplo-c.exe"
- *   & "$env:TEMP\ct-ejemplo-c.exe"
- * Salida esperada:
- *   10
- *   20
- *   30
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   10
+//   20
+//   30

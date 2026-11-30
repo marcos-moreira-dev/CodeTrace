@@ -3,8 +3,8 @@
 // Dominio: Consulta de estadísticas de un torneo ficticio.
 // Patrón builder: Construir solicitudes gradualmente con datos opcionales.
 // Glosario: Estadística: resultado agregado de partidas; torneo: competición por equipos.
-// Compilar en COPIA desde java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-practice" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: desde el cliente Main... de la misma carpeta
+// Compilar: javac --release 21 -encoding UTF-8 -d . MainBuilder.java Solicitud.java
+// Ejecutar: java -cp . codetrace.practica.patrones.builder.MainBuilder
 
 package codetrace.practica.patrones.builder;
 
@@ -18,16 +18,22 @@ import java.util.Objects;
  * reutiliza el constructor. El Builder valida antes de construir.
  */
 public record Solicitud(String ruta,String metodo,List<String> cabeceras) {
+    // Protege los datos obligatorios y crea una copia inmutable de las cabeceras.
     public Solicitud {
         Objects.requireNonNull(ruta);Objects.requireNonNull(metodo);
         cabeceras=List.copyOf(cabeceras);
     }
+    // Acumula opciones de construcción sin exponer un producto parcialmente configurado.
     public static final class Builder {
         private String ruta,metodo="GET";
         private final List<String> cabeceras=new ArrayList<>();
+        // Configura el destino y permite encadenar otra opción.
         public Builder ruta(String ruta){this.ruta=ruta;return this;}
+        // Reemplaza el método predeterminado de la solicitud.
         public Builder metodo(String metodo){this.metodo=metodo;return this;}
+        // Agrega una cabecera opcional al estado de construcción.
         public Builder cabecera(String valor){cabeceras.add(valor);return this;}
+        // Valida las opciones acumuladas y materializa un producto independiente del constructor.
         public Solicitud construir(){
             if(ruta==null||!ruta.startsWith("/")||metodo==null||metodo.isBlank())
                 throw new IllegalStateException("Solicitud inválida");
@@ -36,16 +42,5 @@ public record Solicitud(String ruta,String metodo,List<String> cabeceras) {
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.patrones.builder.MainBuilder
- * Nota: Solicitud.java es un componente; la salida corresponde al cliente MainBuilder.java.
- * Salida esperada:
- *   POST /facturas (1 cabecera)
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   POST /facturas (1 cabecera)

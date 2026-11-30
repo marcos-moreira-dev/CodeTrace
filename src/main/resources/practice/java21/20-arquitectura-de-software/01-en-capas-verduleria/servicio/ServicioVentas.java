@@ -12,14 +12,17 @@ import persistencia.InventarioEnMemoria;
 
 public class ServicioVentas {
     private final InventarioEnMemoria inventario;
+    // Recibe la dependencia concreta de persistencia, propia de este ejemplo de arquitectura en capas.
     public ServicioVentas(InventarioEnMemoria inventario) { this.inventario = inventario; }
 
+    // Recupera el producto, delega la regla al dominio y guarda el nuevo estado solo si es válido.
     public Verdura vender(int cantidad) {
         Verdura nueva = inventario.leer().vender(cantidad);
         inventario.guardar(nueva);
         return nueva;
     }
 
+    // Consulta el dato persistido para ofrecerlo a la capa superior.
     public int stock() { return inventario.leer().stock(); }
 }
 

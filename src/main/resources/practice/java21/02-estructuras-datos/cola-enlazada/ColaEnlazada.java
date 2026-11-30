@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar en COPIA desde java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-practice" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: desde el cliente Main... de la misma carpeta
+// Compilar: javac --release 21 -encoding UTF-8 -d . ColaEnlazada.java MainColaEnlazada.java
+// Ejecutar: java -cp . codetrace.practica.estructuras.colaenlazada.MainColaEnlazada
 
 package codetrace.practica.estructuras.colaenlazada;
 
@@ -12,18 +12,23 @@ import java.util.NoSuchElementException;
  * Ambos extremos se modifican en O(1), memoria O(n).
  */
 public final class ColaEnlazada<T> {
+    // Representa un elemento y su sucesor en la secuencia FIFO.
     private static final class Nodo<E> {
         E dato; Nodo<E> siguiente;
+        // Inicializa un nodo aún no enlazado.
         Nodo(E dato) { this.dato = dato; }
     }
     private Nodo<T> primero, ultimo;
     private int cantidad;
+    // Añade un nodo al extremo posterior en tiempo constante.
     public void encolar(T dato) {
         var n = new Nodo<>(dato);
+        // La primera inserción establece ambos extremos de la cola.
         if (ultimo == null) primero = n;
         else ultimo.siguiente = n;
         ultimo = n; cantidad++;
     }
+    // Retira el primer nodo y restaura el estado vacío si era el último.
     public T desencolar() {
         if (primero == null) throw new NoSuchElementException("Cola vacía");
         T dato = primero.dato;
@@ -32,19 +37,9 @@ public final class ColaEnlazada<T> {
         cantidad--;
         return dato;
     }
+    // Consulta el número de nodos de la cola.
     public int cantidad() { return cantidad; }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.estructuras.colaenlazada.MainColaEnlazada
- * Nota: ColaEnlazada.java es un componente; la salida corresponde al cliente MainColaEnlazada.java.
- * Salida esperada:
- *   FIFO enlazada OK
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   FIFO enlazada OK

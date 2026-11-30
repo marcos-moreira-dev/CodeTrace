@@ -1,6 +1,8 @@
 package com.mmdev.codetrace.ui;
 
 import com.mmdev.codetrace.app.AppSettings;
+import com.mmdev.codetrace.sound.SoundPreferences;
+import com.mmdev.codetrace.sound.NotificationSounds;
 import com.mmdev.codetrace.app.FontResources;
 import com.mmdev.codetrace.reference.GraphLayoutEngine;
 import com.mmdev.codetrace.commands.ProjectCommandStore;
@@ -265,12 +267,45 @@ public final class PreferencesWindow {
                 previewSound.apply(false) ? "Reproducción solicitada."
                         : "No se pudo reproducir el sonido."));
         HBox previews = new HBox(9, sampleCorrect, sampleError);
+        SoundPreferences audio = SoundPreferences.current();
+        CheckBox confirmations = AppControls.checkBox("Reproducir confirmaciones e información");
+        confirmations.setSelected(audio.confirmations());
+        CheckBox warnings = AppControls.checkBox("Reproducir advertencias y errores");
+        warnings.setSelected(audio.warnings());
+        Slider volume = new Slider(0, 100, audio.volume());
+        volume.setBlockIncrement(5);
+        volume.setMajorTickUnit(25);
+        Label volumeValue = new Label(audio.volume() + " %");
+        volume.valueProperty().addListener((obs, oldValue, newValue) ->
+                volumeValue.setText(Math.round(newValue.doubleValue()) + " %"));
+        HBox volumeRow = new HBox(10, volume, volumeValue);
+        volumeRow.setAlignment(Pos.CENTER_LEFT);
+        HBox.setHgrow(volume, Priority.ALWAYS);
+
+        HBox notificationPreviews = new HBox(8);
+        String[] names = {"Éxito", "Información", "Advertencia", "Error"};
+        NotificationSounds.Cue[] cues = NotificationSounds.Cue.values();
+        for (int i = 0; i < cues.length; i++) {
+            NotificationSounds.Cue cue = cues[i];
+            Button cuePreview = new Button(names[i]);
+            cuePreview.setOnAction(event -> sampleStatus.setText(
+                    NotificationSounds.preview(cue, (int) Math.round(volume.getValue()))
+                            ? "Muestra solicitada." : "No se pudo reproducir el sonido."));
+            notificationPreviews.getChildren().add(cuePreview);
+        }
+        Label volumeHelp = new Label("El volumen afecta los efectos de la aplicación, no los archivos multimedia. "
+                + "Las muestras de teclado usan el volumen aplicado.");
+        volumeHelp.setWrapText(true);
+        volumeHelp.getStyleClass().add("prefs-feedback");
         VBox soundPanel = section("Sonido");
         soundPanel.getChildren().addAll(
-                groupHeading("Mecanografía"), sounds,
-                groupHeading("Finalización de archivos"), completionSound,
-                completionDialog,
-                groupHeading("Escuchar muestras"), previews, sampleStatus);
+                groupHeading("Mecanografía"), sounds, previews,
+                groupHeading("Finalización de archivos"), completionSound, completionDialog,
+                groupHeading("Notificaciones del sistema"), confirmations, warnings, notificationPreviews,
+                groupHeading("Volumen general"), volumeRow, volumeHelp, sampleStatus);
+        javafx.scene.control.ScrollPane soundPage = new javafx.scene.control.ScrollPane(soundPanel);
+        soundPage.setFitToWidth(true);
+        soundPage.setHbarPolicy(javafx.scene.control.ScrollPane.ScrollBarPolicy.NEVER);
 
         CommandSettingsPane commandEditor = null;
         javafx.scene.Node commandsPage;
@@ -330,7 +365,7 @@ public final class PreferencesWindow {
                 (obs, previous, selected) -> sectionContent.setCenter(
                         "Ventana".equals(selected) ? windowPanel
                                 : "Grafo".equals(selected) ? graphPanel
-                                : "Sonido".equals(selected) ? soundPanel
+                                : "Sonido".equals(selected) ? soundPage
                                 : "Avisos".equals(selected) ? noticesPanel
                                 : "Comandos".equals(selected) ? stableCommandsPage : editorPanel));
         navigation.getSelectionModel().selectFirst();
@@ -351,6 +386,8 @@ public final class PreferencesWindow {
                 }
             }
             CommandWarningPreferences.setMustConfirm(realFilesWarning.isSelected());
+            new SoundPreferences(confirmations.isSelected(), warnings.isSelected(),
+                    (int) Math.round(volume.getValue())).save();
             onApply.accept(new AppSettings(
                     families.getValue() == null ? current.fontFamily() : families.getValue(),
                     (int) Math.round(size.getValue()),

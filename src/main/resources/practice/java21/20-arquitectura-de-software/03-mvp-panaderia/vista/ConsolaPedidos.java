@@ -8,9 +8,11 @@
 package vista;
 
 public class ConsolaPedidos implements VistaPedidos {
+    // Implementa la representación del total recibido del presentador.
     public void mostrarTotal(int centavos) {
         System.out.println("Total: " + centavos + " centavos");
     }
+    // Presenta el mensaje de error sin interpretar las reglas del pedido.
     public void mostrarError(String mensaje) {
         System.out.println(mensaje);
     }

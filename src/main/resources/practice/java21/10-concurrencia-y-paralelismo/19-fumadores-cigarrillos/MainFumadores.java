@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.*;
 import java.util.concurrent.locks.*;
 
 public class MainFumadores {
+    // Ejecuta los cuatro participantes simultáneamente y recoge sus resultados o fallos.
     static void ejecutar(Runnable... tareas) throws Exception {
         ExecutorService pool = Executors.newFixedThreadPool(tareas.length);
         try {
@@ -22,6 +23,7 @@ public class MainFumadores {
         }
     }
 
+    // Comprueba que los tres turnos del modelo de sincronización condicional terminan.
     public static void main(String[] args) throws Exception {
         MesaIngredientes mesa = new MesaIngredientes();
         ejecutar(new Agente(mesa), new Fumador(mesa, 0), new Fumador(mesa, 1), new Fumador(mesa, 2));

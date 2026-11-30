@@ -11,6 +11,7 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 public class Main {
+    // Arranca cada servicio en una JVM independiente y redirige su señal de disponibilidad a un archivo temporal.
     private static Process iniciar(Path salida, String clase, String... args) throws Exception {
         String ejecutable = Path.of(System.getProperty("java.home"), "bin",
             System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java").toString();
@@ -20,6 +21,7 @@ public class Main {
         return new ProcessBuilder(comando).redirectOutput(salida.toFile())
                 .redirectError(ProcessBuilder.Redirect.DISCARD).start();
     }
+    // Espera con plazo a que el servicio publique su puerto de escucha asignado dinámicamente.
     private static int puerto(Process p, Path salida) throws Exception {
         long limite = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
         while (p.isAlive() && System.nanoTime() < limite) {
@@ -33,6 +35,7 @@ public class Main {
         }
         throw new IllegalStateException("Servicio no listo");
     }
+    // Solicita la terminación del proceso por cierre de entrada y aplica un límite para no dejar procesos huérfanos.
     private static void detener(Process p) throws Exception {
         if (p == null) return;
         try { p.getOutputStream().close(); }
@@ -43,6 +46,7 @@ public class Main {
             }
         }
     }
+    // Orquesta dos servicios separados, ejecuta el cliente y libera los procesos y archivos temporales incluso ante fallos.
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory("bicicletas-");
         Path salidaA = dir.resolve("disponibilidad.txt"), salidaB = dir.resolve("reservas.txt");

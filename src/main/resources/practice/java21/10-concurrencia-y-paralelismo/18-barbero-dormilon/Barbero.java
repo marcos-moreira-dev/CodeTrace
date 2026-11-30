@@ -6,7 +6,9 @@
 
 public class Barbero implements Runnable {
     private final Barberia barberia;
+    // Asocia al trabajador con la sala de espera compartida.
     public Barbero(Barberia barberia) { this.barberia = barberia; }
+    // Atiende clientes de la cola hasta recibir la señal de cierre.
     public void run() {
         try {
             while (barberia.siguiente() != -1) barberia.cortar();

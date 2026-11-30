@@ -13,7 +13,9 @@ import eventos.PedidoListo;
 
 public class Cocina {
     private final BusEventos bus;
+    // Recibe el mecanismo de publicación sin depender del consumidor de eventos.
     public Cocina(BusEventos bus) { this.bus = bus; }
+    // Aplica primero la transición de dominio y publica el hecho solo después de completarla.
     public void terminar(Pedido pedido) {
         pedido.marcarListo();
         bus.publicar(new PedidoListo(pedido.numero()));

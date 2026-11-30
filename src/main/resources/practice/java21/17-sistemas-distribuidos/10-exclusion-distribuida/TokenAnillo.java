@@ -8,19 +8,23 @@ public class TokenAnillo {
     private final int nodos;
     private int poseedor;
     private boolean ocupado;
+    // Inicializa un único token en el nodo cero de un anillo fijo.
     public TokenAnillo(int nodos) {
         if (nodos < 1) throw new IllegalArgumentException("Nodos");
         this.nodos = nodos;
     }
+    // Concede acceso exclusivo al poseedor solo si la sección está libre.
     public boolean entrar(int id) {
         if (id != poseedor || ocupado) return false;
         ocupado = true;
         return true;
     }
+    // Libera la sección sin transferir aún el permiso de acceso.
     public void salir(int id) {
         if (id != poseedor || !ocupado) throw new IllegalStateException("Sin acceso");
         ocupado = false;
     }
+    // Transfiere el token al siguiente nodo únicamente después de salir de la sección crítica.
     public void pasar(int id) {
         if (id != poseedor || ocupado) throw new IllegalStateException("Token ocupado");
         poseedor = (poseedor + 1) % nodos;

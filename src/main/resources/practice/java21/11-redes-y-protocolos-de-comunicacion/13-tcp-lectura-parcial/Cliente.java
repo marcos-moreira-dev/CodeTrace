@@ -10,6 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.concurrent.*;
 
 public class Cliente {
+    // Envía deliberadamente menos bytes que el tamaño de registro esperado y consulta el diagnóstico del servidor.
     public static String solicitar(int puerto) throws IOException {
         try (Socket socket = new Socket()) {
             socket.connect(new InetSocketAddress(InetAddress.getLoopbackAddress(), puerto), 3000);

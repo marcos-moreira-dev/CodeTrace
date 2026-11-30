@@ -38,7 +38,9 @@ class JavaIntegralIntegrationTest {
         var index = ReferenceTreeIndex.scan(root);
         var library = new BuiltInLibrary(temp.resolve("library"));
         var java = library.packs().getFirst();
-        assertEquals(1329, library.size(java));
+        assertEquals(1332, library.size(java));
+        assertEquals(3, index.recursiveFiles("03-algoritmos/busqueda-indexada-padron"));
+        assertTrue(index.isWorkable("03-algoritmos/busqueda-indexada-padron/MainPadronIndexado.java"));
         assertEquals(library.size(java), index.fileCount());
         assertEquals(library.size(java), index.recursiveFiles(""));
         assertEquals(74, index.recursiveFiles("20-arquitectura-de-software"));

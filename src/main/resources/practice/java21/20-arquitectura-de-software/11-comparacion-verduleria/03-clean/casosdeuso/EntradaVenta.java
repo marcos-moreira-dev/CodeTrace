@@ -8,6 +8,7 @@
 package casosdeuso;
 
 public interface EntradaVenta {
+    // Frontera de entrada que expresa la intención del usuario sin detalles de interfaz.
     void vender(int cantidad);
 }
 

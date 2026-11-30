@@ -6,6 +6,7 @@
 // Ejecutar: java MainAsignacion
 
 class FirstFit {
+    // Recorre bloques en el orden recibido y elige el primero con capacidad suficiente.
     static int elegir(Bloque[] bloques, int solicitado) {
         for (Bloque b : bloques) {
             if (b.tamano >= solicitado) return b.inicio;

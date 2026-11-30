@@ -5,6 +5,7 @@
 // Ejecutar: java MainTokenAnillo
 
 public class MainTokenAnillo {
+    // Comprueba que un nodo sin token no entra y que cada poseedor puede entrar, salir y cederlo.
     public static void main(String[] args) {
         TokenAnillo anillo = new TokenAnillo(3);
         System.out.println("Nodo 1 antes: " + anillo.entrar(1));

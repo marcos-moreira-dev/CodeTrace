@@ -1,7 +1,7 @@
 // CodeTrace | Referencia: C++20 / g++ 13+
-// Compilar en COPIA desde esta unidad: g++ -std=c++20 -Wall -Wextra -Werror *.cpp -o ejemplo
-// Ejecutar: ./ejemplo (Linux/WSL) o .\ejemplo.exe (Windows)
-// Contratos en .hpp, implementaciones en .cpp, un main.cpp cliente.
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp Reportes.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #pragma once
 #include <string>
@@ -14,34 +14,31 @@
 class ProcesoReporte{
 public:
     virtual ~ProcesoReporte()=default;
+    // Método plantilla no virtual que establece la secuencia del algoritmo.
     std::string ejecutar(const std::string& titulo,int total)const;
 protected:
+    // Paso obligatorio que cada variante implementa.
     virtual std::string encabezado(const std::string& titulo)const=0;
+    // Paso obligatorio para representar el dato del reporte.
     virtual std::string detalle(int total)const=0;
+    // Paso opcional con implementación común.
     virtual std::string pie()const;
 };
+// Variante concreta de presentación textual.
 class ReporteTexto final:public ProcesoReporte{
 protected:
     std::string encabezado(const std::string& titulo)const override;
     std::string detalle(int total)const override;
 };
+// Variante concreta de presentación tabular.
 class ReporteCsv final:public ProcesoReporte{
 protected:
     std::string encabezado(const std::string& titulo)const override;
     std::string detalle(int total)const override;
 };
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\04-patrones-diseno\template-method\reportes\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Nota: Reportes.hpp es un componente; la salida corresponde al cliente main.cpp.
- * Salida esperada:
- *   == ventas ==
- *   Total: 15
- *   titulo,total
- *   ventas,15
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   == ventas ==
+//   Total: 15
+//   titulo,total
+//   ventas,15

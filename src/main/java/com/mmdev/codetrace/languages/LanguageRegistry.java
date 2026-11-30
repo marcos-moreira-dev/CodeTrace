@@ -85,7 +85,7 @@ public final class LanguageRegistry {
             new RegexSupport("Markdown", List.of(".md", ".markdown"), markdownPattern()),
             new RegexSupport("CSS", List.of(".css", ".scss", ".less"), cssPattern()),
             new RegexSupport("JSON", List.of(".json", ".jsonc"), jsonPattern()),
-            new RegexSupport("XML", List.of(".xml", ".html", ".htm", ".svg"),
+            new RegexSupport("XML", List.of(".xml", ".html", ".htm", ".svg", ".csproj"),
                     xmlPattern()),
             new RegexSupport("YAML", List.of(".yaml", ".yml"), yamlPattern()),
             new RegexSupport("Properties", List.of(".properties", ".ini", ".conf"),

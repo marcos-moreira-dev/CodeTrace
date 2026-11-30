@@ -6,6 +6,7 @@
 // Ejecutar: java ObjetosHeap
 
 public class ObjetosHeap {
+    // Contrasta identidad de dos objetos distintos con igualdad de sus valores almacenados.
     public static void main(String[] args) {
         int[] a = new int[]{5};
         int[] b = new int[]{5};

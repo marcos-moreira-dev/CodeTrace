@@ -5,8 +5,10 @@
 // Ejecutar: java MainDiagnostico
 
 public class ProcesoInspeccionable {
+    // Ofrece un proceso propio con estado estable para practicar diagnóstico externo autorizado.
     public static void main(String[] args) throws Exception {
         System.out.println("LISTO");
+        // Hace visible la señal de disponibilidad antes de esperar la orden de terminación.
         System.out.flush();
         System.in.read(); // El padre conserva stdin abierto hasta terminar.
     }

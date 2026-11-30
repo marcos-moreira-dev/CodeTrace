@@ -13,11 +13,14 @@ public class RecursoCompartido {
     private final Semaphore recurso = new Semaphore(1);
     private int lectores, escritores, valor;
 
+    // El primer lector reserva el recurso para el grupo; el último lo libera.
+    // La entrada impide que nuevos lectores adelanten a escritores pendientes.
     public int leer() {
         // Los escritores pendientes cierran la puerta de entrada a nuevos lectores.
         entrada.acquireUninterruptibly();
         try {
             mutexLectores.acquireUninterruptibly();
+            // El contador y la adquisición del primer lector forman una sola operación.
             try { if (++lectores == 1) recurso.acquireUninterruptibly(); }
             finally { mutexLectores.release(); }
         } finally { entrada.release(); }
@@ -29,10 +32,13 @@ public class RecursoCompartido {
         }
     }
 
+    // Registra al escritor antes de esperar el recurso: así se cierra la entrada
+    // a lectores nuevos hasta que termine el último escritor pendiente.
     public void escribir() {
         mutexEscritores.acquireUninterruptibly();
         try { if (++escritores == 1) entrada.acquireUninterruptibly(); }
         finally { mutexEscritores.release(); }
+        // Solo un escritor puede modificar el valor, y ningún lector lo usa entonces.
         recurso.acquireUninterruptibly();
         try { valor++; }
         finally {

@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar en PowerShell (copia del paquete): New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: java -cp "$env:TEMP\ct-java21" codetrace.practica.grafoscaminos.MainCaminosMinimos
+// Compilar: javac --release 21 -encoding UTF-8 -d . GrafoPesado.java CaminosMinimos.java MainCaminosMinimos.java MainCasosLimite.java
+// Ejecutar: java -cp . codetrace.practica.grafoscaminos.MainCaminosMinimos
 
 package codetrace.practica.grafoscaminos;
 
@@ -25,6 +25,7 @@ import java.util.List;
  * una distancia mínima finita para rutas que lo alcanzan y recorren.
  */
 public final class MainCaminosMinimos {
+    // Contrasta los tres algoritmos en una red con pesos positivos y después verifica sus distintas precondiciones.
     public static void main(String[] args) {
         GrafoPesado red = new GrafoPesado(5);
         red.conectar(0, 1, 4); // A -> B
@@ -45,6 +46,7 @@ public final class MainCaminosMinimos {
                 || floyd != 7.0 || !dijkstra.camino(4).equals(List.of(0, 2, 1, 3, 4)))
             throw new AssertionError("Ruta o distancia incorrecta");
 
+        // Usa costos negativos abstractos para ilustrar un problema que Dijkstra no admite.
         GrafoPesado descuentos = new GrafoPesado(3);
         descuentos.conectar(0, 1, 4);
         descuentos.conectar(1, 2, -2);
@@ -71,20 +73,3 @@ public final class MainCaminosMinimos {
  * Verificación: las rutas y las distancias también se comprueban mediante aserciones.
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.grafoscaminos.MainCaminosMinimos
- * Salida esperada:
- *   Ruta A-E: [0, 2, 1, 3, 4]
- *   Dijkstra: 7.0
- *   Bellman-Ford: 7.0
- *   Floyd-Warshall: 7.0
- *   Bellman-Ford con arista negativa: 2.0
- *   Dijkstra rechaza pesos negativos correctamente
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */

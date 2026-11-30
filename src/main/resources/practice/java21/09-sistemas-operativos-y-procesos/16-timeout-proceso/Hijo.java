@@ -5,6 +5,7 @@
 // Ejecutar: java Padre
 
 public class Hijo {
+    // Mantiene el proceso activo el tiempo suficiente para provocar el vencimiento del plazo del padre.
     public static void main(String[] args) throws Exception {
         Thread.sleep(10000);
     }

@@ -5,6 +5,7 @@
 // Ejecutar: java LecturaSuciaSimulada
 
 public class LecturaSuciaSimulada {
+    // Reproduce una lectura de datos pendientes que posteriormente se descartan mediante rollback.
     public static void main(String[] args) throws Exception {
         int confirmado = 100;
         int borradorT1 = 70;

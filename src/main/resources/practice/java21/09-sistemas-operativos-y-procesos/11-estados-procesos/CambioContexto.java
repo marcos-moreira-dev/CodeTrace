@@ -5,9 +5,11 @@
 // Ejecutar: java CambioContexto
 
 public class CambioContexto {
+    // Simula la alternancia de dos procesos que conservan su estado lógico entre turnos de CPU.
     public static void main(String[] args) throws Exception {
         int[] contador = {0, 0};
         for (int paso = 0; paso < 4; paso++) {
+            // Selecciona el proceso que recibe el siguiente turno de ejecución del modelo.
             int activo = paso % contador.length;
             contador[activo]++;
             System.out.println("P" + activo + ": " + contador[activo]);

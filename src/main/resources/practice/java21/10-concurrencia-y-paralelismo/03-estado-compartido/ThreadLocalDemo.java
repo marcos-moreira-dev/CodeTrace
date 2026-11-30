@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.*;
 import java.util.concurrent.locks.*;
 
 public class ThreadLocalDemo {
+    // Espera la terminación con plazo y señala un fallo si el hilo continúa activo.
     static void esperar(Thread hilo) throws InterruptedException {
         hilo.join(3000);
         if (hilo.isAlive()) {
@@ -17,13 +18,16 @@ public class ThreadLocalDemo {
         }
     }
 
+    // Demuestra que una misma clave ThreadLocal proporciona valores independientes a dos hilos.
     public static void main(String[] args) throws Exception {
+        // Asocia un contexto con cada hilo, no con cada objeto que consulta la variable.
         ThreadLocal<String> contexto = ThreadLocal.withInitial(() -> "vacio");
         contexto.set("main");
         String[] resultado = new String[1];
         Thread hilo = new Thread(() -> {
             contexto.set("trabajador");
             try { resultado[0] = contexto.get(); }
+            // Retira el contexto del trabajador para no conservarlo después de su uso.
             finally { contexto.remove(); }
         });
         try {

@@ -4,7 +4,9 @@
 // Compilar: javac --release 21 -encoding UTF-8 Intercalacion.java GrafoProgreso.java MainGrafoProgreso.java
 // Ejecutar: java MainGrafoProgreso
 
+// Representa un punto del grafo de progreso mediante la etapa de cada participante.
 public record Intercalacion(int a, int b) {
+    // Identifica la zona prohibida donde ambos ocupan simultáneamente sus secciones críticas.
     public boolean insegura() { return a == 1 && b == 1; }
 }
 

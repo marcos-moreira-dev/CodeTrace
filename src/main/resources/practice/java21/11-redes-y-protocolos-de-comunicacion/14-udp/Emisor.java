@@ -10,6 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.concurrent.*;
 
 public class Emisor {
+    // Codifica un mensaje y lo entrega como un datagrama independiente al destino local.
     public static void enviar(int puerto, String mensaje) throws IOException {
         byte[] datos = mensaje.getBytes(StandardCharsets.UTF_8);
         try (DatagramSocket socket = new DatagramSocket(0, InetAddress.getLoopbackAddress())) {

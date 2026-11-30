@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.*;
 import java.util.concurrent.locks.*;
 
 public class MainLectoresEscritoresEquitativo {
+    // Ejecuta simultáneamente las operaciones de lectura y escritura y espera su finalización.
     static void ejecutar(Runnable... tareas) throws Exception {
         try (ExecutorService pool = Executors.newFixedThreadPool(tareas.length)) {
             java.util.ArrayList<Future<?>> resultados = new java.util.ArrayList<>();
@@ -19,6 +20,7 @@ public class MainLectoresEscritoresEquitativo {
         }
     }
 
+    // Ilustra el uso de un cerrojo de lectura-escritura con política de equidad.
     public static void main(String[] args) throws Exception {
         RecursoCompartido recurso = new RecursoCompartido();
         ejecutar(() -> recurso.leer(), recurso::escribir, recurso::escribir, () -> recurso.leer());

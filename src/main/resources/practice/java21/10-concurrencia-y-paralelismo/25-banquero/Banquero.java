@@ -5,7 +5,9 @@
 // Ejecutar: java MainBanquero
 
 public class Banquero {
+    // Comprueba si existe una secuencia de finalización que satisface todas las necesidades restantes.
     public static boolean seguro(int[] disponible, int[][] asignado, int[][] necesidad) {
+        // Simula los recursos que podrían quedar disponibles sin modificar las asignaciones reales.
         int[] trabajo = disponible.clone();
         boolean[] terminado = new boolean[asignado.length];
         int pendientes = terminado.length;
@@ -13,9 +15,11 @@ public class Banquero {
             boolean progreso = false;
             for (int i = 0; i < terminado.length; i++) {
                 if (terminado[i]) continue;
+                // Comprueba si cada recurso necesario para que el proceso termine cabe en la disponibilidad simulada.
                 boolean alcanza = true;
                 for (int r = 0; r < trabajo.length; r++)
                     if (necesidad[i][r] > trabajo[r]) alcanza = false;
+                // Pospone este candidato hasta que otros procesos liberen recursos.
                 if (!alcanza) continue;
                 // Al terminar, el proceso devuelve todos sus recursos asignados.
                 for (int r = 0; r < trabajo.length; r++) trabajo[r] += asignado[i][r];
@@ -23,6 +27,7 @@ public class Banquero {
                 pendientes--;
                 progreso = true;
             }
+            // Si ningún proceso pendiente puede terminar, no se ha encontrado una secuencia segura.
             if (!progreso) return false;
         }
         return true;

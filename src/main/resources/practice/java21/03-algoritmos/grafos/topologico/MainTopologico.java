@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar desde copia en PowerShell: New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: java -cp "$env:TEMP\ct-java21" codetrace.practica.grafostopologico.MainTopologico
+// Compilar: javac --release 21 -encoding UTF-8 -d . OrdenTopologico.java MainTopologico.java
+// Ejecutar: java -cp . codetrace.practica.grafostopologico.MainTopologico
 
 package codetrace.practica.grafostopologico;
 
@@ -19,6 +19,7 @@ import java.util.List;
  * Complejidad O(V+E); dos órdenes pueden ser distintos y ambos válidos.
  */
 public final class MainTopologico {
+    // Construye dependencias de un pipeline y comprueba que agregar una arista de retorno impide ordenarlas.
     public static void main(String[] args) {
         OrdenTopologico pipeline = new OrdenTopologico();
         pipeline.antesQue("Fuentes", "Compilar");
@@ -48,16 +49,3 @@ public final class MainTopologico {
  * Esta implementación de Kahn conserva el orden de inserción ante empates.
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.grafostopologico.MainTopologico
- * Salida esperada:
- *   Orden permitido: [Fuentes, Compilar, Pruebas, Empaquetar, Desplegar]
- *   Ciclo detectado correctamente
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */

@@ -5,11 +5,14 @@
 // Ejecutar: java MainPlanificacion
 
 public class SRTF {
+    // Simula la variante expulsiva de SJF seleccionando el menor tiempo de CPU restante.
     public static void ejecutar(ProcesoSimulado[] p) {
+        // Mantiene separadas las ráfagas originales y el trabajo todavía pendiente de cada proceso.
         int[] restante = new int[p.length];
         for (int i = 0; i < p.length; i++) restante[i] = p[i].duracion();
         int reloj = 0, pendientes = p.length;
         while (pendientes > 0) {
+            // Reevalúa los procesos listos en cada unidad de tiempo.
             int mejor = -1;
             for (int i = 0; i < p.length; i++) {
                 if (restante[i] > 0 && p[i].llegada() <= reloj
@@ -18,6 +21,7 @@ public class SRTF {
             if (mejor != -1) {
                 // Volver a seleccionar cada unidad de tiempo permite expulsión.
                 System.out.print(p[mejor].id());
+                // Descuenta una unidad ejecutada y contabiliza la finalización cuando no queda trabajo.
                 if (--restante[mejor] == 0) pendientes--;
             }
             reloj++;

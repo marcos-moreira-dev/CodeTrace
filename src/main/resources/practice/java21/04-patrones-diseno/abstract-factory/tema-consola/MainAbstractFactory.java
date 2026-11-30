@@ -3,8 +3,8 @@
 // Dominio: Interfaz del torneo, con paneles claros y oscuros.
 // Patrón abstract-factory: Crear familias de componentes compatibles sin conocer sus clases concretas.
 // Glosario: HUD: indicadores gráficos de la partida mostrados en pantalla.
-// Compilar en COPIA desde java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-practice" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp "$env:TEMP\ct-practice" codetrace.practica.patrones.abstractfactory.MainAbstractFactory
+// Compilar: javac --release 21 -encoding UTF-8 -d . Boton.java Dialogo.java Fabrica.java FabricaClara.java FabricaOscura.java MainAbstractFactory.java
+// Ejecutar: java -cp . codetrace.practica.patrones.abstractfactory.MainAbstractFactory
 
 package codetrace.practica.patrones.abstractfactory;
 
@@ -19,9 +19,11 @@ import java.util.List;
  * JavaFX. El ejemplo enseña familias compatibles sin forzar MVC.
  */
 public final class MainAbstractFactory {
+    // Consume los productos mediante la fábrica abstracta, sin construir directamente variantes concretas.
     private static String pantalla(Fabrica fabrica) {
         return fabrica.boton().pintar()+" / "+fabrica.dialogo().pintar();
     }
+    // Intercambia familias completas de productos y comprueba que cada tema genera su representación.
     public static void main(String[] args) {
         var resultados=List.of(
             pantalla(new FabricaClara()),
@@ -39,16 +41,3 @@ public final class MainAbstractFactory {
  * Las dos fábricas producen familias coherentes y distinguibles.
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.patrones.abstractfactory.MainAbstractFactory
- * Salida esperada:
- *   [ OK ] / Ventana clara
- *   < OK > / Ventana oscura
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */

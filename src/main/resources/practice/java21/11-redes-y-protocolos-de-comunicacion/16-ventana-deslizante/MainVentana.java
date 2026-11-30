@@ -5,6 +5,7 @@
 // Ejecutar: java MainVentana
 
 public class MainVentana {
+    // Llena una ventana de dos posiciones y demuestra cómo un ACK vuelve a habilitar el envío.
     public static void main(String[] args) throws Exception {
         VentanaDeslizante v = new VentanaDeslizante(2);
         System.out.println(v.enviar());

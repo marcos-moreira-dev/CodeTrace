@@ -1,6 +1,7 @@
 // CodeTrace | Referencia: C17 / GCC 13+
-// Compilar en copia del paquete, PowerShell: gcc -std=c17 -Wall -Wextra ".\03-algoritmos\bfs-matriz\bfs_matriz.c" -o "$env:TEMP\ct-c-ejemplo.exe"
-// Ejecutar: & "$env:TEMP\ct-c-ejemplo.exe"
+// Compilar: gcc -std=c17 -Wall -Wextra bfs_matriz.c -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include <stdio.h>
 
@@ -13,6 +14,7 @@
  * Esta diferencia ilustra cómo la estructura condiciona el algoritmo.
  */
 enum { V = 5 };
+// Explora por niveles utilizando una cola FIFO y una matriz de adyacencia de tamaño fijo.
 static void bfs(const int g[V][V], int origen) {
     int cola[V], visto[V] = {0};
     int inicio = 0, fin = 0;
@@ -23,12 +25,14 @@ static void bfs(const int g[V][V], int origen) {
         printf("%d ", actual);
         for (int i = 0; i < V; i++) {
             if (g[actual][i] && !visto[i]) {
+                // Marca al descubrir para garantizar que cada vértice se encole como máximo una vez.
                 visto[i] = 1;
                 cola[fin++] = i;
             }
         }
     }
 }
+// Construye un grafo dirigido y muestra los vértices alcanzables desde el origen.
 int main(void) {
     const int grafo[V][V] = {
         {0,1,1,0,0}, {0,0,0,1,0}, {0,0,0,0,1},
@@ -39,13 +43,5 @@ int main(void) {
     return 0;
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   gcc -std=c17 -Wall -Wextra .\03-algoritmos\bfs-matriz\*.c -o "$env:TEMP\ct-ejemplo-c.exe"
- *   & "$env:TEMP\ct-ejemplo-c.exe"
- * Salida esperada:
- *   0 1 2 3 4 
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   0 1 2 3 4

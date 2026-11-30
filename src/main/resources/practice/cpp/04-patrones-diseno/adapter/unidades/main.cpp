@@ -1,7 +1,7 @@
-// CodeTrace | Referencia: C++20 / GCC g++ 13+ / Linux o MinGW compatible
-// Compilar en COPIA desde esta carpeta: g++ -std=c++20 -Wall -Wextra -Werror *.cpp -o ejemplo
-// Ejecutar: ./ejemplo (Linux/WSL), o .\ejemplo.exe (Windows)
-// Interfaz en .hpp, implementación en .cpp, cliente en main.cpp.
+// CodeTrace | Referencia: C++20 / g++ 13+
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp adapter_unidades.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include "Sensores.hpp"
 #include <iostream>
@@ -18,6 +18,7 @@
  * No confundir Adapter con Decorator: el primero traduce contratos,
  * el segundo conserva el contrato y amplía comportamiento.
  */
+// Conecta el proveedor incompatible con el consumidor y verifica la conversión.
 int main() {
     Legado proveedor;
     Adaptador adaptado(proveedor);
@@ -26,13 +27,5 @@ int main() {
     if (contrato.leer() != 25.0) throw std::logic_error("Conversión");
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\04-patrones-diseno\adapter\unidades\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Salida esperada:
- *   Celsius: 25
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Celsius: 25

@@ -1,7 +1,7 @@
 // CodeTrace | Referencia: C++20 / g++ 13+
-// Compilar en COPIA desde esta unidad: g++ -std=c++20 -Wall -Wextra -Werror *.cpp -o ejemplo
-// Ejecutar: ./ejemplo (Linux/WSL) o .\ejemplo.exe (Windows)
-// Contratos en .hpp, implementaciones en .cpp, un main.cpp cliente.
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp Solicitud.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #pragma once
 #include <string>
@@ -18,6 +18,7 @@ struct Solicitud {
     std::vector<std::string> cabeceras;
 };
 
+// Acumula opciones de construcción antes de materializar una solicitud válida.
 class SolicitudBuilder{
     std::string ruta_,metodo_="GET";
     std::vector<std::string> cabeceras_;
@@ -25,17 +26,9 @@ public:
     SolicitudBuilder& ruta(std::string valor);
     SolicitudBuilder& metodo(std::string valor);
     SolicitudBuilder& cabecera(std::string texto);
+    // Contrato que finaliza la construcción y devuelve el producto por valor.
     Solicitud construir()const;
 };
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\04-patrones-diseno\builder\solicitud\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Nota: Solicitud.hpp es un componente; la salida corresponde al cliente main.cpp.
- * Salida esperada:
- *   POST /facturas (1 cabecera)
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   POST /facturas (1 cabecera)

@@ -7,6 +7,7 @@
 import java.io.*;
 
 public class ServicioTemporal {
+    // Mantiene un bucle de atención que recibe comandos hasta una orden de salida o el fin del flujo.
     public static void main(String[] args) throws Exception {
         BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in));
         String linea;

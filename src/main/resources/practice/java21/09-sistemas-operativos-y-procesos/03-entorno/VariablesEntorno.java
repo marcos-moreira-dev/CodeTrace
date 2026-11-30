@@ -5,6 +5,7 @@
 // Ejecutar: java VariablesEntorno
 
 public class VariablesEntorno {
+    // Consulta la presencia de una variable de entorno heredada, sin divulgar su contenido.
     public static void main(String[] args) throws Exception {
         String nombre = "CODETRACE_DEMO_OPCIONAL";
         System.out.println("Variable disponible: " + (System.getenv(nombre) != null));

@@ -10,11 +10,13 @@ import java.nio.MappedByteBuffer;
 import java.nio.channels.FileChannel;
 
 public class ArchivoMapeado {
+    // Accede a bytes de un archivo mediante una región mapeada en lugar de lecturas explícitas del canal.
     public static void main(String[] args) throws Exception {
         Path archivo = Files.createTempFile(Path.of("."), "mapa-", ".bin");
         archivo.toFile().deleteOnExit();
         Files.write(archivo, new byte[]{10, 20, 30});
         try (FileChannel canal = FileChannel.open(archivo, StandardOpenOption.READ)) {
+            // Mapea en solo lectura el intervalo de tres bytes a partir del comienzo del archivo.
             MappedByteBuffer mapa = canal.map(FileChannel.MapMode.READ_ONLY, 0, 3);
             System.out.println(mapa.get(1));
         }

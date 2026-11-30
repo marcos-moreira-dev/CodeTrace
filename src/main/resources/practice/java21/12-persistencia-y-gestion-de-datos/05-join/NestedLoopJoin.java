@@ -8,10 +8,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class NestedLoopJoin {
+    // Compara cada pareja de filas y conserva las que satisfacen la igualdad de claves.
     public static List<String> unir(String[][] izquierda, String[][] derecha) {
         List<String> resultado = new ArrayList<>();
         for (String[] a : izquierda)
             for (String[] b : derecha)
+                // La condición de unión excluye filas sin correspondencia y conserva todas las coincidencias.
                 if (a[0].equals(b[0])) resultado.add(a[1] + " -> " + b[1]);
         return resultado;
     }

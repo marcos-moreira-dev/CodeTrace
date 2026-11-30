@@ -2,7 +2,7 @@ name: Audit TypeScript book import
 on:
   pull_request:
     paths:
-      - 'curriculum/typescript-book/**'
+      - 'src/main/resources/practice/typescript/00-libro-typescript/**'
       - 'scripts/auditar-typescript-libro.py'
       - '.github/workflows/typescript-book-audit.yml'
   workflow_dispatch:

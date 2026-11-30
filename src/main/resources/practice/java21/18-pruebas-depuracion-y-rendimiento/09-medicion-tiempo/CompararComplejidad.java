@@ -5,9 +5,11 @@
 // Ejecutar: java CompararComplejidad
 
 public class CompararComplejidad {
+    // Compara el crecimiento de dos algoritmos contando operaciones en lugar de medir tiempos.
     public static void main(String[] args) throws Exception {
         for (int n : new int[]{10, 20}) {
             int lineal = 0, cuadratico = 0;
+            // El recorrido simple realiza n operaciones; el recorrido anidado realiza n².
             for (int i = 0; i < n; i++) lineal++;
             for (int i = 0; i < n; i++)
                 for (int j = 0; j < n; j++) cuadratico++;

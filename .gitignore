@@ -24,3 +24,8 @@ src/main/resources/fonts/*.ttf
 
 # Official Twemoji SVGs fetched for Windows packaging; six baseline glyphs tracked
 src/main/resources/emojis/twemoji/*.svg
+
+# Generated practice verification reports
+/resultados-cierre.json
+/resultados-cierre.json.tmp
+/typescript-book-audit.json

@@ -5,6 +5,7 @@
 // Ejecutar: java MainProtocolo
 
 public class ProtocoloTexto {
+    // Valida primero la sintaxis del mensaje y después aplica la regla de consulta del dominio.
     public Respuesta procesar(String texto) {
         Solicitud solicitud;
         try { solicitud = Solicitud.analizar(texto); }

@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.*;
 import java.util.concurrent.locks.*;
 
 public class MainFilosofos {
+    // Lanza todos los filósofos y comprueba que sus tareas terminan, con cierre acotado del ejecutor.
     static void ejecutar(Runnable... tareas) throws Exception {
         ExecutorService pool = Executors.newFixedThreadPool(tareas.length);
         try {
@@ -22,6 +23,7 @@ public class MainFilosofos {
         }
     }
 
+    // Crea cinco participantes que compiten por cinco tenedores y verifica cuántas comidas concluyen.
     public static void main(String[] args) throws Exception {
         Mesa mesa = new Mesa(5);
         Runnable[] tareas = new Runnable[5];

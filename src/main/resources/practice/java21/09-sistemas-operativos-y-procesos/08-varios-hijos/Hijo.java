@@ -5,6 +5,7 @@
 // Ejecutar: java Padre
 
 public class Hijo {
+    // Ejecuta una tarea independiente parametrizada mediante los argumentos del proceso.
     public static void main(String[] args) throws Exception {
         int n = Integer.parseInt(args[0]);
         System.out.println(n + " -> " + n * n);
