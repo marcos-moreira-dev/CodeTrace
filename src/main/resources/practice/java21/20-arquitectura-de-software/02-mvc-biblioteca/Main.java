@@ -10,6 +10,7 @@ import vista.VistaBiblioteca;
 import controlador.ControladorPrestamos;
 
 public class Main {
+    // Conecta modelo, vista y controlador y simula tres acciones de usuario sin interfaz gráfica.
     public static void main(String[] args) {
         var controlador = new ControladorPrestamos(new Biblioteca(), new VistaBiblioteca());
         controlador.actuar("prestar", "L1");

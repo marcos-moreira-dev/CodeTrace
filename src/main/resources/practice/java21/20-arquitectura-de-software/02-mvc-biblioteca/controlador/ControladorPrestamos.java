@@ -13,9 +13,11 @@ import vista.VistaBiblioteca;
 public class ControladorPrestamos {
     private final Biblioteca modelo;
     private final VistaBiblioteca vista;
+    // Establece las referencias al modelo que gestiona los datos y a la vista que los representa.
     public ControladorPrestamos(Biblioteca modelo, VistaBiblioteca vista) {
         this.modelo = modelo; this.vista = vista;
     }
+    // Traduce una acción de entrada a una operación del modelo y selecciona la respuesta de la vista.
     public void actuar(String accion, String id) {
         try {
             switch (accion) {

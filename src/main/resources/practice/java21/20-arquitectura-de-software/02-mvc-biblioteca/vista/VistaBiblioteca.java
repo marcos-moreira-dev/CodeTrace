@@ -10,9 +10,11 @@ package vista;
 import modelo.Libro;
 
 public class VistaBiblioteca {
+    // Representa el estado consultado del modelo sin cambiar sus reglas ni datos.
     public void mostrar(Libro libro) {
         System.out.println(libro.titulo() + ": " + (libro.disponible() ? "disponible" : "prestado"));
     }
+    // Presenta un resultado fallido comunicado por el controlador.
     public void error() { System.out.println("Operacion rechazada"); }
 }
 

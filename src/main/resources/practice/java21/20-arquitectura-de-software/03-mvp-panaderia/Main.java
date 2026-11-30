@@ -9,6 +9,7 @@ import presentador.PresentadorPedidos;
 import vista.ConsolaPedidos;
 
 public class Main {
+    // Inyecta una vista pasiva en el presentador y simula dos solicitudes de registro.
     public static void main(String[] args) {
         var presentador = new PresentadorPedidos(new ConsolaPedidos());
         presentador.registrar(4);

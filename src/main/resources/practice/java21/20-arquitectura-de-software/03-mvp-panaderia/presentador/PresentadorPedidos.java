@@ -12,7 +12,9 @@ import vista.VistaPedidos;
 
 public class PresentadorPedidos {
     private final VistaPedidos vista;
+    // Depende del contrato de vista, no de una implementación gráfica o de consola.
     public PresentadorPedidos(VistaPedidos vista) { this.vista = vista; }
+    // Coordina la creación del modelo y comunica a la vista únicamente el resultado que debe presentar.
     public void registrar(int cantidad) {
         try {
             PedidoPan pedido = new PedidoPan(cantidad);

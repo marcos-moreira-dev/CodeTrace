@@ -8,11 +8,13 @@
 package dominio;
 
 public record Verdura(String nombre, int stock) {
+    // Protege las invariantes del producto sin depender del almacenamiento ni de la presentación.
     public Verdura {
         if (nombre == null || nombre.isBlank() || stock < 0)
             throw new IllegalArgumentException("Verdura invalida");
     }
 
+    // Aplica la regla de existencias y devuelve un nuevo estado de dominio si la venta es válida.
     public Verdura vender(int cantidad) {
         if (cantidad <= 0 || cantidad > stock)
             throw new IllegalArgumentException("Stock insuficiente");

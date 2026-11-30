@@ -10,6 +10,7 @@ import servicio.ServicioVentas;
 import presentacion.ConsolaVentas;
 
 public class Main {
+    // Ensambla las dependencias de abajo hacia arriba y simula una venta válida y otra rechazada.
     public static void main(String[] args) {
         var consola = new ConsolaVentas(new ServicioVentas(new InventarioEnMemoria()));
         consola.vender(2);
