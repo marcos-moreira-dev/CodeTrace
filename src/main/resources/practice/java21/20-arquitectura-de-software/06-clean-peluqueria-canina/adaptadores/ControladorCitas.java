@@ -13,9 +13,11 @@ import casosdeuso.SalidaCita;
 public class ControladorCitas {
     private final EntradaCita entrada;
     private final SalidaCita salida;
+    // Recibe los contratos definidos en el interior, sin depender de implementaciones concretas.
     public ControladorCitas(EntradaCita entrada, SalidaCita salida) {
         this.entrada = entrada; this.salida = salida;
     }
+    // Convierte la entrada textual al tipo esperado por el caso de uso; los errores de formato no llegan al dominio.
     public void recibir(String hora, String mascota) {
         int numero;
         try { numero = Integer.parseInt(hora); }

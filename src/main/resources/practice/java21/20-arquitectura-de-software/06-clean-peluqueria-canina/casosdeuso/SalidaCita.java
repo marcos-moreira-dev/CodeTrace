@@ -8,7 +8,9 @@
 package casosdeuso;
 
 public interface SalidaCita {
+    // Frontera de salida para los datos de una cita aceptada.
     void aceptada(int hora, String mascota);
+    // Frontera de salida para comunicar un motivo de rechazo sin conocer el presentador.
     void rechazada(String motivo);
 }
 

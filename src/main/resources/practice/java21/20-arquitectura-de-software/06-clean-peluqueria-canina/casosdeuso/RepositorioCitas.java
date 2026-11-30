@@ -10,7 +10,9 @@ package casosdeuso;
 import entidades.Cita;
 
 public interface RepositorioCitas {
+    // Consulta disponibilidad mediante una abstracción requerida por el caso de uso.
     boolean ocupada(int hora);
+    // Conserva una cita sin imponer un mecanismo de persistencia concreto.
     void guardar(Cita cita);
 }
 

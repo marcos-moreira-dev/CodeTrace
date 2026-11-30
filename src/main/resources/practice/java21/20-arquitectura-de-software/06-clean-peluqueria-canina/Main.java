@@ -11,6 +11,7 @@ import adaptadores.PresentadorCitas;
 import infraestructura.CitasEnMemoria;
 
 public class Main {
+    // Ensambla los puertos de entrada y salida con adaptadores externos y comprueba tres resultados del caso de uso.
     public static void main(String[] args) {
         var presentador = new PresentadorCitas();
         var controlador = new ControladorCitas(new AgendarCita(new CitasEnMemoria(), presentador), presentador);

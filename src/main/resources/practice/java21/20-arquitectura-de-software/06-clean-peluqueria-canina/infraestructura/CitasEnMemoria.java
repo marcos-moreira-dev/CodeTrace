@@ -13,7 +13,9 @@ import java.util.HashMap;
 
 public class CitasEnMemoria implements RepositorioCitas {
     private final HashMap<Integer,Cita> citas = new HashMap<>();
+    // Implementa la consulta del puerto utilizando la hora como clave.
     public boolean ocupada(int hora) { return citas.containsKey(hora); }
+    // Implementa la persistencia en memoria y rechaza sobrescribir una cita existente.
     public void guardar(Cita cita) {
         if (citas.putIfAbsent(cita.hora(), cita) != null) throw new IllegalStateException("Ocupada");
     }

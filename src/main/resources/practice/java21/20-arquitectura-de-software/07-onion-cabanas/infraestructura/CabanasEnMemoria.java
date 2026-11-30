@@ -14,8 +14,11 @@ import java.util.Optional;
 
 public class CabanasEnMemoria implements RepositorioCabanas {
     private final HashMap<String,Cabana> datos = new HashMap<>();
+    // Inicializa el adaptador externo con una cabaña disponible de demostración.
     public CabanasEnMemoria() { guardar(new Cabana("Mirador", true)); }
+    // Satisface el contrato interno mediante un mapa de entidades.
     public Optional<Cabana> buscar(String nombre) { return Optional.ofNullable(datos.get(nombre)); }
+    // Actualiza la entidad almacenada por identidad.
     public void guardar(Cabana cabana) { datos.put(cabana.nombre(), cabana); }
 }
 

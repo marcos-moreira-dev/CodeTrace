@@ -11,7 +11,9 @@ import aplicacion.ReservarCabana;
 
 public class ConsolaCabanas {
     private final ReservarCabana servicio;
+    // Conecta la capa externa de presentación con el servicio de aplicación.
     public ConsolaCabanas(ReservarCabana servicio) { this.servicio = servicio; }
+    // Invoca el servicio y traduce su resultado o error a una salida textual.
     public void reservar(String nombre) {
         try {
             System.out.println("Reservada: " + servicio.ejecutar(nombre));
