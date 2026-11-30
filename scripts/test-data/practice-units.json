@@ -6113,7 +6113,7 @@
     "entrada": "",
     "salida": "leche 1\npan 2",
     "sha256": {
-      "main.cpp": "90cd31a834e8e6293d021ad26c9f65e5ed8d37dc7c14efd9202e67420f9e1d10"
+      "main.cpp": "0e6fea298f0b8ae664b88e88f993eaa1bed99eae48ce31804e2a65857cf080e0"
     }
   },
   {
@@ -6126,7 +6126,7 @@
     "entrada": "",
     "salida": "2\n3\n5",
     "sha256": {
-      "main.cpp": "bc992b64802acfe4cec6b6ef5f3a618b2f91ce03ceedac7cf092b7ccbdd7aa53"
+      "main.cpp": "8b55df9ec7256f6bec763e64d2c396a960a9dd3c837118818fad2fab5ff40260"
     }
   },
   {
@@ -6139,7 +6139,7 @@
     "entrada": "",
     "salida": "7\n2",
     "sha256": {
-      "main.cpp": "faecae38696e9bcff0e0bbf27a2c025d6863674cb212fae4ab9d9b7c754f170d"
+      "main.cpp": "f52b8612a20a546a67f54457b5fbe61f106c9aff83cb20456ab43fc073732daa"
     }
   },
   {
@@ -6152,7 +6152,7 @@
     "entrada": "",
     "salida": "3\n8",
     "sha256": {
-      "main.cpp": "3c07fd0a4c51a9e566e98443eaf7f109e1bc53cd1c00af20cf8d6dc52ba686bc"
+      "main.cpp": "7ede7c6292d5dfcf6476ccafdf05ae88878c858ea9d25ebd70d144cc40c1a61e"
     }
   },
   {
@@ -6165,7 +6165,7 @@
     "entrada": "",
     "salida": "8",
     "sha256": {
-      "main.cpp": "a06327cf4a5e2f048b219b8c8320449c77ebb7db9b62d65abb7801e3cfc622aa"
+      "main.cpp": "d8036eb8a5a97675bbd508a08dcd6d471adce3bf646ec2f000bd4b7581a1289a"
     }
   },
   {
@@ -6178,7 +6178,7 @@
     "entrada": "",
     "salida": "B\nA\nC",
     "sha256": {
-      "main.cpp": "7b3ac6d88ba6c94ef2f7c4899a394ecbebf7063606365fe4ddc59deec11d1a86"
+      "main.cpp": "e979263cbdc6fe50ec7085c4bba0081a8c0e6966ff7171666150b4d5ebda2842"
     }
   },
   {
@@ -6191,7 +6191,7 @@
     "entrada": "",
     "salida": "2",
     "sha256": {
-      "main.cpp": "1f01460db29484eb042f7723986f3c437a5b39a9e84c7c9eefe90cdf5bbd5657"
+      "main.cpp": "c0889fdfd4c0ffb223b665fa397bf295340e11fa4e3ac894f57877b4d7c2dad5"
     }
   },
   {
