@@ -1,7 +1,7 @@
 // CodeTrace | Referencia: C++20 / g++ 13+
-// Compilar en COPIA desde esta unidad: g++ -std=c++20 -Wall -Wextra -Werror *.cpp -o ejemplo
-// Ejecutar: ./ejemplo (Linux/WSL) o .\ejemplo.exe (Windows)
-// Contratos en .hpp, implementaciones en .cpp, un main.cpp cliente.
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp Comandos.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #pragma once
 #include <optional>
@@ -11,11 +11,13 @@
  * Command: una petición reversible como objeto.
  * Editor es el receptor; Comando encapsula la operación y undo.
  */
+// Contrato de una acción reversible.
 struct Comando{
     virtual ~Comando()=default;
     virtual void ejecutar()=0;
     virtual void deshacer()=0;
 };
+// Receptor responsable de conservar y modificar el documento.
 class Editor{
     std::string texto_;
 public:
@@ -23,6 +25,7 @@ public:
     void restaurar(std::string anterior);
     const std::string& texto()const;
 };
+// Comando concreto que conserva los datos de la operación y su estado previo.
 class AgregarTexto final:public Comando{
     Editor& receptor;
     std::string parte;
@@ -33,14 +36,5 @@ public:
     void deshacer()override;
 };
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\04-patrones-diseno\command\deshacer\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Nota: Comandos.hpp es un componente; la salida corresponde al cliente main.cpp.
- * Salida esperada:
- *   Hola
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Hola

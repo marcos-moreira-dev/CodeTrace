@@ -1,7 +1,7 @@
 // CodeTrace | Referencia: C++20 / g++ 13+
-// Compilar en COPIA desde esta unidad: g++ -std=c++20 -Wall -Wextra -Werror *.cpp -o ejemplo
-// Ejecutar: ./ejemplo (Linux/WSL) o .\ejemplo.exe (Windows)
-// Contratos en .hpp, implementaciones en .cpp, un main.cpp cliente.
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp Familias.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include "Familias.hpp"
 #include <iostream>
@@ -15,9 +15,11 @@
  * archivo, sino una fábrica coherente. El cliente adquiere y suelta
  * los productos mediante RAII; no se necesitan vistas reales.
  */
+// Consume los dos productos mediante la fábrica abstracta, sin conocer las variantes concretas.
 std::string pantalla(const Fabrica& f){
     return f.boton()->pintar()+" / "+f.dialogo()->pintar();
 }
+// Compara las familias clara y oscura utilizando el mismo consumidor.
 int main(){
     auto claro=fabricaClara(),oscuro=fabricaOscura();
     auto a=pantalla(*claro),b=pantalla(*oscuro);
@@ -31,16 +33,4 @@ int main(){
  *   [ OK ] / Ventana clara
  *   < OK > / Ventana oscura
  * La fábrica y los dos productos se liberan mediante RAII.
- */
-
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\04-patrones-diseno\abstract-factory\tema-consola\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Salida esperada:
- *   [ OK ] / Ventana clara
- *   < OK > / Ventana oscura
- * CodeTrace | FIN EJEMPLO DE CONSOLA
  */
