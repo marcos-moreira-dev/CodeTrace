@@ -1,6 +1,7 @@
-// CodeTrace | Referencia: C++20 / GCC 13+
-// Compilar/Comprobar: g++ -std=c++20 main.cpp estrategias.cpp -o app.exe
-// Ejecutar: ./app.exe
+// CodeTrace | Referencia: C++20 / g++ 13+
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp estrategias.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include "estrategia.hpp"
 #include <iostream>
@@ -11,22 +12,13 @@
  * entrega un unique_ptr y el destructor virtual permite liberar
  * correctamente el objeto concreto.
  *
- * Desde la carpeta: g++ -std=c++20 main.cpp estrategias.cpp -o app.exe
- * Ejecutar: ./app.exe
  */
+// Compara dos algoritmos de cálculo sobre el mismo subtotal mediante su contrato común.
 int main() {
     auto a = normal(), b = descuento();
     std::cout << a->total(100) << '\n' << b->total(100) << '\n';
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\04-patrones-diseno\strategy\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Salida esperada:
- *   100
- *   85
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   100
+//   85

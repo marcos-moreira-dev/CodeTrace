@@ -1,6 +1,7 @@
-// CodeTrace | Referencia: C++20 / GCC 13+
-// Compilar/Comprobar: g++ -std=c++20 main.cpp estrategias.cpp -o app.exe
-// Ejecutar: ./app.exe
+// CodeTrace | Referencia: C++20 / g++ 13+
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp estrategias.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #ifndef CODETRACE_ESTRATEGIA_HPP
 #define CODETRACE_ESTRATEGIA_HPP
@@ -9,21 +10,15 @@
 class Estrategia {
 public:
     virtual ~Estrategia() = default;
+    // Contrato de cálculo intercambiable que utiliza el consumidor.
     virtual double total(double subtotal) const = 0;
 };
+// Entrega una estrategia sin descuento mediante propiedad exclusiva.
 std::unique_ptr<Estrategia> normal();
+// Entrega la política alternativa de descuento.
 std::unique_ptr<Estrategia> descuento();
 #endif
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\04-patrones-diseno\strategy\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Nota: estrategia.hpp es un componente; la salida corresponde al cliente main.cpp.
- * Salida esperada:
- *   100
- *   85
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   100
+//   85
