@@ -1,7 +1,7 @@
-// CodeTrace | Referencia: C++20 / g++ 13+ / STL
-// Compilar en COPIA desde la carpeta: g++ -std=c++20 -Wall -Wextra -Werror main.cpp -o ejemplo
-// Ejecutar: ./ejemplo en Linux/WSL (ejemplo.exe en Windows)
-// Para unidades con .cpp de implementación: compilar main.cpp + *.cpp.
+// CodeTrace | Referencia: C++20 / g++ 13+
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include "GrafoPonderado.hpp"
 #include <iostream>
@@ -13,6 +13,7 @@
  * de Dijkstra/Bellman-Ford. std::unordered_map ofrece un contrato
  * hash, distinto del arreglo de índice entero usado en Java.
  */
+// Comprueba la dirección de los arcos y el registro de un vértice sin salidas.
 int main(){
     GrafoPonderado g;
     g.conectar("GYE","UIO",12);
@@ -23,13 +24,5 @@ int main(){
     std::cout<<"Arcos desde GYE: "<<g.vecinos("GYE").size()<<'\n';
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\02-estructuras-datos\grafos\ponderados\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Salida esperada:
- *   Arcos desde GYE: 2
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Arcos desde GYE: 2

@@ -1,7 +1,7 @@
-// CodeTrace | Referencia: C++20 / g++ 13+ / STL
-// Compilar en COPIA desde la carpeta: g++ -std=c++20 -Wall -Wextra -Werror main.cpp -o ejemplo
-// Ejecutar: ./ejemplo en Linux/WSL (ejemplo.exe en Windows)
-// Para unidades con .cpp de implementación: compilar main.cpp + *.cpp.
+// CodeTrace | Referencia: C++20 / g++ 13+
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #pragma once
 #include <queue>
@@ -17,21 +17,14 @@
 class HeapMaximo{
     std::priority_queue<int> heap;
 public:
+    // Agrega una prioridad dejando que la STL restaure el montículo.
     void insertar(int valor){heap.push(valor);}
+    // Retira la raíz máxima y conserva el orden parcial del montículo restante.
     int extraer(){
         if(heap.empty())throw std::out_of_range("Heap vacío");
         int v=heap.top();heap.pop();return v;
     }
 };
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\02-estructuras-datos\heap-maximo\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Nota: HeapMaximo.hpp es un componente; la salida corresponde al cliente main.cpp.
- * Salida esperada:
- *   Max heap correcto
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Max heap correcto

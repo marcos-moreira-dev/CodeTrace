@@ -1,7 +1,7 @@
-// CodeTrace | Referencia: C++20 / g++ 13+ / STL
-// Compilar en COPIA desde la carpeta: g++ -std=c++20 -Wall -Wextra -Werror main.cpp -o ejemplo
-// Ejecutar: ./ejemplo en Linux/WSL (ejemplo.exe en Windows)
-// Para unidades con .cpp de implementación: compilar main.cpp + *.cpp.
+// CodeTrace | Referencia: C++20 / g++ 13+
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #pragma once
 #include <memory>
@@ -15,18 +15,22 @@
  */
 template<class T>
 class ListaDobleCircular {
+    // Representa los dos enlaces del ciclo como referencias no propietarias.
     struct Nodo{
         T dato;
         Nodo* anterior=nullptr;
         Nodo* siguiente=nullptr;
+        // Inicializa el valor antes de enlazarlo con sus vecinos.
         explicit Nodo(T valor):dato(std::move(valor)){}
     };
     std::vector<std::unique_ptr<Nodo>> almacenamiento;
     Nodo* ultimo=nullptr;
 public:
+    // Inserta entre el último y el primero y conserva los cuatro enlaces bidireccionales afectados.
     void agregar(T valor){
         auto n=std::make_unique<Nodo>(std::move(valor));
         auto raw=n.get();
+        // Un único nodo se referencia a sí mismo en ambos sentidos.
         if(!ultimo){raw->anterior=raw;raw->siguiente=raw;}
         else{
             auto primero=ultimo->siguiente;
@@ -36,6 +40,7 @@ public:
         ultimo=raw;
         almacenamiento.push_back(std::move(n));
     }
+    // Recorre una sola vuelta del ciclo en el sentido seleccionado, limitado por el número de nodos.
     std::vector<T> valores(bool inverso=false)const{
         std::vector<T> r;
         if(!ultimo)return r;
@@ -48,14 +53,5 @@ public:
     }
 };
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\02-estructuras-datos\linked-list\doble-circular\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Nota: ListaDobleCircular.hpp es un componente; la salida corresponde al cliente main.cpp.
- * Salida esperada:
- *   Doble circular OK
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Doble circular OK

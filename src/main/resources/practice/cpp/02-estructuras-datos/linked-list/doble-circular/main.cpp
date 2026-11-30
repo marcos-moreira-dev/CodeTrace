@@ -1,7 +1,7 @@
-// CodeTrace | Referencia: C++20 / g++ 13+ / STL
-// Compilar en COPIA desde la carpeta: g++ -std=c++20 -Wall -Wextra -Werror main.cpp -o ejemplo
-// Ejecutar: ./ejemplo en Linux/WSL (ejemplo.exe en Windows)
-// Para unidades con .cpp de implementación: compilar main.cpp + *.cpp.
+// CodeTrace | Referencia: C++20 / g++ 13+
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include "ListaDobleCircular.hpp"
 #include <iostream>
@@ -15,6 +15,7 @@
  * a un contenedor de unique_ptr. Es la diferencia entre topología
  * y ciclo de vida, importante para C++ y sus destructores.
  */
+// Verifica que los recorridos directo e inverso enumeran los mismos nodos en sentidos opuestos.
 int main(){
     ListaDobleCircular<int> l;
     for(int x:{2,3,5})l.agregar(x);
@@ -24,13 +25,5 @@ int main(){
     std::cout<<"Doble circular OK\n";
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\02-estructuras-datos\linked-list\doble-circular\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Salida esperada:
- *   Doble circular OK
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Doble circular OK
