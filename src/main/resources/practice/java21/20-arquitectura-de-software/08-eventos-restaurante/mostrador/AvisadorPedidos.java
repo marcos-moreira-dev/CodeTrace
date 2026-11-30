@@ -10,6 +10,7 @@ package mostrador;
 import eventos.PedidoListo;
 
 public class AvisadorPedidos {
+    // Reacciona al hecho publicado sin consultar directamente a la cocina ni modificar el pedido.
     public void recibir(PedidoListo evento) {
         System.out.println("Mostrador: pedido " + evento.numero() + " listo");
     }

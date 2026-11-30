@@ -11,7 +11,9 @@ import inventario.Inventario;
 
 public class Compras {
     private final Inventario inventario;
+    // Recibe la interfaz pública del módulo inventario, sin acceder a su implementación interna.
     public Compras(Inventario inventario) { this.inventario = inventario; }
+    // Coordina el ingreso de existencias mediante el contrato público del otro módulo.
     public void comprar(int cantidad) {
         inventario.ingresar(cantidad);
         System.out.println("Compra: " + cantidad);

@@ -7,6 +7,7 @@
 
 package eventos;
 
+// Evento inmutable que comunica un hecho ya ocurrido y la identidad del pedido afectado.
 public record PedidoListo(int numero) { }
 
 // Salida esperada:

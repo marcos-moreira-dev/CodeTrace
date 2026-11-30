@@ -13,6 +13,7 @@ import java.net.http.*;
 import java.time.Duration;
 
 public class ClienteAlquiler {
+    // Comprueba el contrato HTTP de ambos servicios antes y después de reservar la única bicicleta disponible.
     public static void probar(int disponibilidad, int reservas) throws Exception {
         try (HttpClient cliente = HttpClient.newBuilder().proxy(ProxySelector.of(null))
                 .connectTimeout(Duration.ofSeconds(2)).build()) {
@@ -30,6 +31,7 @@ public class ClienteAlquiler {
             System.out.println("Reserva rechazada");
         }
     }
+    // Adapta cada operación del cliente a una petición HTTP local con tiempo de espera acotado.
     private static HttpResponse<String> solicitar(HttpClient cliente, int puerto, String ruta, boolean post)
             throws Exception {
         var b = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + puerto + ruta))

@@ -7,13 +7,17 @@
 
 package inventario;
 
+// Modelo interno del módulo: el acceso de paquete impide que compras o ventas manipulen directamente sus reglas.
 final class Existencias {
     private int cantidad;
+    // Consulta el estado de existencias dentro del módulo.
     int cantidad() { return cantidad; }
+    // Aplica la regla de entrada positiva y comprueba el desbordamiento del contador.
     void agregar(int n) {
         if (n <= 0) throw new IllegalArgumentException("Cantidad");
         cantidad = Math.addExact(cantidad, n);
     }
+    // Protege la invariante de stock no negativo al descontar unidades.
     void retirar(int n) {
         if (n <= 0 || n > cantidad) throw new IllegalArgumentException("Stock insuficiente");
         cantidad -= n;

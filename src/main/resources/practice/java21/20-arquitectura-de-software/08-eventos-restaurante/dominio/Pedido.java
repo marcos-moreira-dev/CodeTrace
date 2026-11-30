@@ -10,8 +10,11 @@ package dominio;
 public class Pedido {
     private final int numero;
     private boolean listo;
+    // Identifica un pedido inicialmente pendiente.
     public Pedido(int numero) { this.numero = numero; }
+    // Expone la identidad que se transmitirá en el evento de dominio.
     public int numero() { return numero; }
+    // Protege la transición única del estado pendiente al estado listo.
     public void marcarListo() {
         if (listo) throw new IllegalStateException("Ya listo");
         listo = true;

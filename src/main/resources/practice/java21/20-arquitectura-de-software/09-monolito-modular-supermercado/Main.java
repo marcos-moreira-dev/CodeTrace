@@ -10,6 +10,7 @@ import compras.Compras;
 import ventas.Ventas;
 
 public class Main {
+    // Ensambla módulos dentro de un único proceso y comprueba que compras y ventas comparten el inventario mediante su API.
     public static void main(String[] args) {
         Inventario inventario = new Inventario();
         Compras compras = new Compras(inventario);
