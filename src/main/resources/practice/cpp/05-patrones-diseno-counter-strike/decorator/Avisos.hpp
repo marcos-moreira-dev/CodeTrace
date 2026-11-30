@@ -1,5 +1,7 @@
 // CodeTrace | Referencia: C++20
-// Compilar: g++ -std=c++20 -Wall -Wextra (véase guía al final).
+// Compilar: g++ -std=c++20 -Wall -Wextra abstract-factory/FamiliasHud.cpp adapter/Ping.cpp builder/Sala.cpp chain-of-responsibility/Cadena.cpp command/Comandos.cpp composite/Recursos.cpp decorator/Avisos.cpp facade/Fachada.cpp factory-method/Exportadores.cpp factory/Chat.cpp infraestructura/Controlador.cpp infraestructura/Modelo.cpp infraestructura/Vista.cpp main.cpp observer/MarcadorObservable.cpp strategy-puntuacion/Reglas.cpp strategy/Economia.cpp template-method/Reportes.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde una copia de la raíz de 05-patrones-diseno-counter-strike.
 // Dominio: Counter-Strike — etiquetas de ronda y urgencia de un aviso.
 // Patrón: Decorator.
 // Glosario: CT/T = bandos; NPC = personaje no jugable; HUD = indicadores de pantalla.
@@ -14,20 +16,15 @@
 #include <stdexcept>
 namespace cs {
 
+// Contrato funcional que permite tratar avisos originales y decorados de la misma manera.
 using AvisoEquipo = std::function<std::string()>;
+// Devuelve un nuevo aviso que añade prioridad visual.
 AvisoEquipo urgente(AvisoEquipo aviso);
+// Devuelve un nuevo aviso que incorpora una etiqueta de ronda.
 AvisoEquipo de_ronda(AvisoEquipo aviso, int ronda);
 void demo_decorator();
 
 } // namespace cs
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $fuentes=(Get-ChildItem .\05-patrones-diseno-counter-strike -Recurse -Filter *.cpp).FullName
- *   g++ -std=c++20 -Wall -Wextra $fuentes -o "$env:TEMP\ct-counter-strike.exe"
- *   & "$env:TEMP\ct-counter-strike.exe" decorator
- * Salida esperada:
- *   [RONDA 12] [URGENTE] Rehén virtual rescatado
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   [RONDA 12] [URGENTE] Rehén virtual rescatado
