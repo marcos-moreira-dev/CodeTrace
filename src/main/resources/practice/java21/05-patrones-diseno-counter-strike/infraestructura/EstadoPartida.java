@@ -1,6 +1,7 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar: javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp $out codetrace.practica.counterstrike.MainCounterStrike
+// Desde una copia de la raíz de 05-patrones-diseno-counter-strike.
+// Compilar: javac --release 21 -encoding UTF-8 -d . MainCounterStrike.java abstract-factory/EtiquetaInventario.java abstract-factory/EtiquetaMarcador.java abstract-factory/FabricaHud.java abstract-factory/FabricaHudClara.java abstract-factory/FabricaHudOscura.java abstract-factory/InventarioClaro.java abstract-factory/InventarioOscuro.java abstract-factory/MarcadorClaro.java abstract-factory/MarcadorOscuro.java adapter/AdaptadorPing.java adapter/TelemetriaLegada.java adapter/VistaPing.java builder/ConfiguracionSala.java builder/ConfiguradorSala.java chain-of-responsibility/AvisoRonda.java chain-of-responsibility/ManejadorAviso.java chain-of-responsibility/ManejadorInventario.java chain-of-responsibility/ManejadorReconocimiento.java chain-of-responsibility/ManejadorRescate.java chain-of-responsibility/TipoAviso.java command/ComandoMarcador.java command/MarcadorPartida.java command/SumarRondaCt.java composite/ArchivoMapa.java composite/CarpetaMapa.java composite/RecursoMapa.java decorator/AvisoBase.java decorator/AvisoDeRonda.java decorator/AvisoEquipo.java decorator/AvisoUrgente.java decorator/DecoradorAviso.java facade/FachadaCounterStrike.java factory-method/CreadorCsv.java factory-method/CreadorReporte.java factory-method/CreadorTexto.java factory-method/ExportadorCsv.java factory-method/ExportadorResultado.java factory-method/ExportadorTexto.java infraestructura/Bando.java infraestructura/ControladorPartida.java infraestructura/Equipo.java infraestructura/EstadoPartida.java infraestructura/EstadoRehen.java infraestructura/Jugador.java infraestructura/MapaPartida.java infraestructura/ObjetoVirtual.java infraestructura/Rehen.java infraestructura/VistaConsola.java observer/MarcadorRonda.java observer/ObservadorPuntuacion.java observer/PantallaEspectador.java strategy/GestorEconomia.java strategy/PoliticaCompra.java strategy/PoliticaEco.java strategy/PoliticaEquipo.java
+// Ejecutar: java -cp . codetrace.practica.counterstrike.MainCounterStrike
 // Dominio: Counter-Strike, simulador narrativo de 3 rondas automáticas.
 // Glosario: CT = antiterroristas; T = terroristas; PV = vida del jugador.
 // Patrón de organización: infraestructura MVC, no un nuevo patrón GoF.
@@ -32,6 +33,7 @@ public final class EstadoPartida {
     private int rondaActual;
     private int segundosRestantes;
 
+    // Reúne la configuración y las entidades de una sesión y valida su consistencia inicial.
     public EstadoPartida(ConfiguracionSala configuracion, MapaPartida mapa,
                          Equipo ct, Equipo t, List<Rehen> rehenes) {
         this.configuracion = Objects.requireNonNull(configuracion);
@@ -55,8 +57,10 @@ public final class EstadoPartida {
     public int segundosRestantes() { return segundosRestantes; }
     public int puntosCt() { return marcadorCt.rondasCt(); }
     public int puntosT() { return puntosT; }
+    // Expone una instantánea del historial sin permitir que el consumidor altere los resultados.
     public List<String> historial() { return List.copyOf(historial); }
 
+    // Avanza la sesión a la siguiente ronda y reinicia el estado que pertenece únicamente a esa ronda.
     public void iniciarRonda(int numero) {
         if (numero != rondaActual + 1 || numero > configuracion.rondas())
             throw new IllegalArgumentException("Número de ronda incorrecto");
@@ -75,6 +79,7 @@ public final class EstadoPartida {
         for (Jugador jugador : t.jugadores()) jugador.prepararRonda();
     }
 
+    // Actualiza el reloj lógico de la simulación sin bloquear el hilo.
     public void avanzarReloj(int segundos) {
         if (segundos < 0) throw new IllegalArgumentException("Tiempo negativo");
         // El HUD no puede mostrar tiempo negativo cuando termina la ronda.
@@ -82,6 +87,7 @@ public final class EstadoPartida {
         segundosRestantes = Math.max(0, segundosRestantes - segundos);
     }
 
+    // Registra una sola resolución por ronda, modifica el marcador y conserva su motivo.
     public void registrarVictoria(Bando ganador, String motivo) {
         Objects.requireNonNull(ganador, "ganador");
         if (motivo == null || motivo.isBlank())
@@ -104,17 +110,8 @@ public final class EstadoPartida {
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * Ejemplo en consola (PowerShell; desde la carpeta java21):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.counterstrike.MainCounterStrike
- * La victoria CT usa Command; la victoria T incrementa su contador independiente.
- * Salida esperada:
- *   Marcador: CT 1 - 0 T
- *   Marcador: CT 1 - 1 T
- *   Marcador: CT 2 - 1 T
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+// Extracto de la simulación integrada con semilla 42.
+//   Marcador: CT 1 - 0 T
+//   Marcador: CT 1 - 1 T
+//   Marcador: CT 2 - 1 T

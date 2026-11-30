@@ -1,6 +1,7 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar: javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp $out codetrace.practica.counterstrike.MainCounterStrike
+// Desde una copia de la raíz de 05-patrones-diseno-counter-strike.
+// Compilar: javac --release 21 -encoding UTF-8 -d . MainCounterStrike.java abstract-factory/EtiquetaInventario.java abstract-factory/EtiquetaMarcador.java abstract-factory/FabricaHud.java abstract-factory/FabricaHudClara.java abstract-factory/FabricaHudOscura.java abstract-factory/InventarioClaro.java abstract-factory/InventarioOscuro.java abstract-factory/MarcadorClaro.java abstract-factory/MarcadorOscuro.java adapter/AdaptadorPing.java adapter/TelemetriaLegada.java adapter/VistaPing.java builder/ConfiguracionSala.java builder/ConfiguradorSala.java chain-of-responsibility/AvisoRonda.java chain-of-responsibility/ManejadorAviso.java chain-of-responsibility/ManejadorInventario.java chain-of-responsibility/ManejadorReconocimiento.java chain-of-responsibility/ManejadorRescate.java chain-of-responsibility/TipoAviso.java command/ComandoMarcador.java command/MarcadorPartida.java command/SumarRondaCt.java composite/ArchivoMapa.java composite/CarpetaMapa.java composite/RecursoMapa.java decorator/AvisoBase.java decorator/AvisoDeRonda.java decorator/AvisoEquipo.java decorator/AvisoUrgente.java decorator/DecoradorAviso.java facade/FachadaCounterStrike.java factory-method/CreadorCsv.java factory-method/CreadorReporte.java factory-method/CreadorTexto.java factory-method/ExportadorCsv.java factory-method/ExportadorResultado.java factory-method/ExportadorTexto.java infraestructura/Bando.java infraestructura/ControladorPartida.java infraestructura/Equipo.java infraestructura/EstadoPartida.java infraestructura/EstadoRehen.java infraestructura/Jugador.java infraestructura/MapaPartida.java infraestructura/ObjetoVirtual.java infraestructura/Rehen.java infraestructura/VistaConsola.java observer/MarcadorRonda.java observer/ObservadorPuntuacion.java observer/PantallaEspectador.java strategy/GestorEconomia.java strategy/PoliticaCompra.java strategy/PoliticaEco.java strategy/PoliticaEquipo.java
+// Ejecutar: java -cp . codetrace.practica.counterstrike.MainCounterStrike
 // Dominio: Counter-Strike; simulación automática del mapa cs_office.
 // Glosario: CT/T = bandos; MP9 = objeto virtual; HUD = información de pantalla.
 // Arquitectura: CONTROLADOR MVC. Coordina varios patrones de diseño existentes.
@@ -52,12 +53,14 @@ public final class ControladorPartida {
     private final long semilla;
     private final Random aleatorio;
 
+    // Recibe la vista y configura el generador reproducible de eventos del modelo.
     public ControladorPartida(VistaConsola vista, long semilla) {
         this.vista = Objects.requireNonNull(vista, "vista");
         this.semilla = semilla;
         this.aleatorio = new Random(semilla);
     }
 
+    // Orquesta una sesión completa, coordina los patrones y devuelve el estado final sin exigir interacción.
     public EstadoPartida simular() {
         // BUILDER: cada llamada fija una opción y construir() valida el conjunto.
         // cs_office es un mapa de rescate de Counter-Strike; no cargamos su arte.
@@ -256,18 +259,9 @@ public final class ControladorPartida {
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * Ejemplo en consola (PowerShell; desde la carpeta java21):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.counterstrike.MainCounterStrike
- * Con Random(42), los sorteos 30, 63 y 48 determinan rescate, fracaso y rescate.
- * Salida esperada:
- *   [AZAR] tirada=30 | desenlace=rescate
- *   [AZAR] tirada=63 | desenlace=sin rescate
- *   [AZAR] tirada=48 | desenlace=rescate
- *   Resultado: Gana CT
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+// Extracto de la simulación integrada con semilla 42.
+//   [AZAR] tirada=30 | desenlace=rescate
+//   [AZAR] tirada=63 | desenlace=sin rescate
+//   [AZAR] tirada=48 | desenlace=rescate
+//   Resultado: Gana CT
