@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar en COPIA desde java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-practice" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: desde el cliente Main... de la misma carpeta
+// Compilar: javac --release 21 -encoding UTF-8 -d . ListaDobleCircular.java MainListaDobleCircular.java
+// Ejecutar: java -cp . codetrace.practica.estructuras.listadoblecircular.MainListaDobleCircular
 
 package codetrace.practica.estructuras.listadoblecircular;
 
@@ -13,14 +13,18 @@ import java.util.List;
  * Inserción O(1); vista hacia delante/atrás O(n).
  */
 public final class ListaDobleCircular<T> {
+    // Mantiene ambos enlaces del ciclo para recorrerlo en sentidos opuestos.
     private static final class Nodo<E> {
         E valor; Nodo<E> siguiente, anterior;
+        // Inicializa un valor antes de conectarlo a sus vecinos.
         Nodo(E valor) { this.valor = valor; }
     }
     private Nodo<T> ultimo;
     private int cantidad;
+    // Inserta entre el último y el primero conservando los enlaces bidireccionales.
     public void agregar(T valor) {
         Nodo<T> n = new Nodo<>(valor);
+        // El único nodo se referencia a sí mismo como sucesor y predecesor.
         if (ultimo == null) {
             n.siguiente = n; n.anterior = n;
         } else {
@@ -30,6 +34,7 @@ public final class ListaDobleCircular<T> {
         }
         ultimo = n; cantidad++;
     }
+    // Recorre una vuelta desde el primero siguiendo sucesores.
     public List<T> adelante() {
         var r = new ArrayList<T>();
         if (ultimo == null) return r;
@@ -37,6 +42,7 @@ public final class ListaDobleCircular<T> {
         for (int i=0;i<cantidad;i++,actual=actual.siguiente) r.add(actual.valor);
         return r;
     }
+    // Recorre una vuelta desde el último siguiendo predecesores.
     public List<T> atras() {
         var r = new ArrayList<T>();
         if (ultimo == null) return r;
@@ -46,16 +52,5 @@ public final class ListaDobleCircular<T> {
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.estructuras.listadoblecircular.MainListaDobleCircular
- * Nota: ListaDobleCircular.java es un componente; la salida corresponde al cliente MainListaDobleCircular.java.
- * Salida esperada:
- *   [2, 3, 5] / [5, 3, 2]
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   [2, 3, 5] / [5, 3, 2]

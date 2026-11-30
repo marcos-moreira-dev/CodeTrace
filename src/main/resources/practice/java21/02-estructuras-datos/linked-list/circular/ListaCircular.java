@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar en COPIA desde java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-practice" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: desde el cliente Main... de la misma carpeta
+// Compilar: javac --release 21 -encoding UTF-8 -d . ListaCircular.java MainListaCircular.java
+// Ejecutar: java -cp . codetrace.practica.estructuras.listacircular.MainListaCircular
 
 package codetrace.practica.estructuras.listacircular;
 
@@ -14,25 +14,32 @@ import java.util.List;
  * recorrer completo O(n) limitando la visita por cantidad.
  */
 public final class ListaCircular<T> {
+    // Almacena un valor y su enlace al sucesor del ciclo.
     private static final class Nodo<E> {
         E valor; Nodo<E> siguiente;
+        // Inicializa un nodo todavía aislado.
         Nodo(E valor) { this.valor = valor; }
     }
     private Nodo<T> ultimo;
     private int cantidad;
+    // Inserta un nuevo último nodo conservando el enlace de regreso al primero.
     public void agregar(T valor) {
         Nodo<T> n = new Nodo<>(valor);
+        // El primer nodo forma por sí solo un ciclo cerrado.
         if (ultimo == null) n.siguiente = n;
         else { n.siguiente = ultimo.siguiente; ultimo.siguiente = n; }
         ultimo = n; cantidad++;
     }
+    // Desplaza el inicio lógico cambiando el último, sin mover nodos.
     public void rotar() {
         if (ultimo != null) ultimo = ultimo.siguiente;
     }
+    // Enumera exactamente una vuelta del ciclo desde el primero lógico.
     public List<T> valores() {
         var r = new ArrayList<T>();
         if (ultimo == null) return r;
         Nodo<T> actual = ultimo.siguiente;
+        // Limita la visita por ocupación porque no hay enlace terminal nulo.
         for (int i = 0; i < cantidad; i++) {
             r.add(actual.valor);
             actual = actual.siguiente;
@@ -41,16 +48,5 @@ public final class ListaCircular<T> {
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.estructuras.listacircular.MainListaCircular
- * Nota: ListaCircular.java es un componente; la salida corresponde al cliente MainListaCircular.java.
- * Salida esperada:
- *   Turnos: [Luis, Mia, Ana]
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Turnos: [Luis, Mia, Ana]

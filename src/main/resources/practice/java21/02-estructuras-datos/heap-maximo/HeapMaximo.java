@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar en COPIA desde java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-practice" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: desde el cliente Main... de la misma carpeta
+// Compilar: javac --release 21 -encoding UTF-8 -d . HeapMaximo.java MainHeapMaximo.java
+// Ejecutar: java -cp . codetrace.practica.estructuras.heapmaximo.MainHeapMaximo
 
 package codetrace.practica.estructuras.heapmaximo;
 
@@ -16,6 +16,7 @@ import java.util.NoSuchElementException;
  */
 public final class HeapMaximo {
     private final List<Integer> datos=new ArrayList<>();
+    // Anexa una hoja y la hace ascender hasta restablecer la propiedad de montículo máximo.
     public void insertar(int x) {
         datos.add(x);
         int i=datos.size()-1;
@@ -25,6 +26,7 @@ public final class HeapMaximo {
             intercambiar(i,p);i=p;
         }
     }
+    // Retira la raíz máxima y hunde la última hoja para restaurar el invariante.
     public int extraer() {
         if(datos.isEmpty())throw new NoSuchElementException("Heap vacío");
         int salida=datos.get(0);
@@ -33,6 +35,7 @@ public final class HeapMaximo {
             datos.set(0,ultimo);
             int i=0;
             while(true) {
+                // Selecciona el mayor entre el nodo actual y sus hijos existentes.
                 int mayor=i,a=2*i+1,b=a+1;
                 if(a<datos.size()&&datos.get(a)>datos.get(mayor))mayor=a;
                 if(b<datos.size()&&datos.get(b)>datos.get(mayor))mayor=b;
@@ -42,22 +45,13 @@ public final class HeapMaximo {
         }
         return salida;
     }
+    // Indica si quedan elementos para extraer.
     public boolean vacio() { return datos.isEmpty(); }
+    // Permuta dos valores sin alterar la forma implícita del árbol.
     private void intercambiar(int a,int b) {
         int x=datos.get(a);datos.set(a,datos.get(b));datos.set(b,x);
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.estructuras.heapmaximo.MainHeapMaximo
- * Nota: HeapMaximo.java es un componente; la salida corresponde al cliente MainHeapMaximo.java.
- * Salida esperada:
- *   Max heap verificado
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Max heap verificado

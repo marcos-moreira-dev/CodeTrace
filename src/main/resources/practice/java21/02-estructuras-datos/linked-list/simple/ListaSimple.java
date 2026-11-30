@@ -1,18 +1,22 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: ejecutar desde el cliente que utiliza este componente
+// Compilar: javac --release 21 -encoding UTF-8 -d . ListaSimple.java MainListaSimple.java
+// Ejecutar: java -cp . MainListaSimple
 // Sin main: es una clase o interfaz para compilar y reutilizar.
 
+// Lista genérica con almacenamiento por nodos e inserción en cabeza en O(1).
 public final class ListaSimple<T> {
+    // Representa un valor y el enlace unidireccional al siguiente elemento.
     private static final class Nodo<E> {
         E dato;
         Nodo<E> siguiente;
+        // Inicializa un nodo todavía no conectado.
         Nodo(E dato) { this.dato = dato; }
     }
 
     private Nodo<T> primero;
     private int cantidad;
 
+    // Enlaza el nuevo nodo antes de la cabeza anterior sin desplazar los datos.
     public void insertarInicio(T valor) {
         Nodo<T> nuevo = new Nodo<>(valor);
         nuevo.siguiente = primero;
@@ -20,21 +24,11 @@ public final class ListaSimple<T> {
         cantidad++;
     }
 
+    // Devuelve la cantidad de nodos almacenados.
     public int size() {
         return cantidad;
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out MainListaSimple
- * Nota: ListaSimple.java es un componente; la salida corresponde al cliente MainListaSimple.java.
- * Salida esperada:
- *   Elementos insertados: 3
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Elementos insertados: 3

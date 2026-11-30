@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar en COPIA desde java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-practice" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: desde el cliente Main... de la misma carpeta
+// Compilar: javac --release 21 -encoding UTF-8 -d . ListaDoble.java MainListaDoble.java
+// Ejecutar: java -cp . codetrace.practica.estructuras.listadoble.MainListaDoble
 
 package codetrace.practica.estructuras.listadoble;
 
@@ -14,14 +14,17 @@ import java.util.NoSuchElementException;
  * La complejidad no presupone acceso por índice O(1).
  */
 public final class ListaDoble<T> {
+    // Conserva un valor y referencias a ambos vecinos de la lista lineal.
     private static final class Nodo<E> {
         E valor;
         Nodo<E> anterior, siguiente;
+        // Inicializa un nodo aislado.
         Nodo(E valor) { this.valor = valor; }
     }
     private Nodo<T> primero, ultimo;
     private int cantidad;
 
+    // Inserta en cabeza actualizando el enlace anterior del antiguo primero.
     public void agregarPrimero(T valor) {
         Nodo<T> nuevo = new Nodo<>(valor);
         nuevo.siguiente = primero;
@@ -30,6 +33,7 @@ public final class ListaDoble<T> {
         primero = nuevo;
         cantidad++;
     }
+    // Anexa al final usando la referencia directa al último.
     public void agregarUltimo(T valor) {
         Nodo<T> nuevo = new Nodo<>(valor);
         nuevo.anterior = ultimo;
@@ -38,6 +42,7 @@ public final class ListaDoble<T> {
         ultimo = nuevo;
         cantidad++;
     }
+    // Retira el último nodo en tiempo constante mediante su enlace al predecesor.
     public T quitarUltimo() {
         if (ultimo == null) throw new NoSuchElementException("Lista vacía");
         T valor = ultimo.valor;
@@ -47,12 +52,15 @@ public final class ListaDoble<T> {
         cantidad--;
         return valor;
     }
+    // Consulta la ocupación sin recorrer la lista.
     public int cantidad() { return cantidad; }
+    // Enumera desde la cabeza hasta el enlace nulo final.
     public List<T> adelante() {
         var salida = new ArrayList<T>();
         for (Nodo<T> n = primero; n != null; n = n.siguiente) salida.add(n.valor);
         return salida;
     }
+    // Enumera desde la cola hacia la cabeza.
     public List<T> atras() {
         var salida = new ArrayList<T>();
         for (Nodo<T> n = ultimo; n != null; n = n.anterior) salida.add(n.valor);
@@ -60,17 +68,6 @@ public final class ListaDoble<T> {
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.estructuras.listadoble.MainListaDoble
- * Nota: ListaDoble.java es un componente; la salida corresponde al cliente MainListaDoble.java.
- * Salida esperada:
- *   Adelante: [Z, A]
- *   Atrás: [A, Z]
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Adelante: [Z, A]
+//   Atrás: [A, Z]
