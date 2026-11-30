@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: C++20
 // Compilar: g++ -std=c++20 -Wall -Wextra abstract-factory/FamiliasHud.cpp adapter/Ping.cpp builder/Sala.cpp chain-of-responsibility/Cadena.cpp command/Comandos.cpp composite/Recursos.cpp decorator/Avisos.cpp facade/Fachada.cpp factory-method/Exportadores.cpp factory/Chat.cpp infraestructura/Controlador.cpp infraestructura/Modelo.cpp infraestructura/Vista.cpp main.cpp observer/MarcadorObservable.cpp strategy-puntuacion/Reglas.cpp strategy/Economia.cpp template-method/Reportes.cpp -o main.exe
-// Ejecutar: main.exe
+// Ejecutar: main.exe decorator
 // Desde una copia de la raíz de 05-patrones-diseno-counter-strike.
 // Dominio: Counter-Strike — etiquetas de ronda y urgencia de un aviso.
 // Patrón: Decorator.
