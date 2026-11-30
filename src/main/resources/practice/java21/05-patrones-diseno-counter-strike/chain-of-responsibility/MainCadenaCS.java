@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar: javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp $out codetrace.practica.counterstrike.cadena.MainCadenaCS
+// Compilar: javac --release 21 -encoding UTF-8 -d . AvisoRonda.java MainCadenaCS.java ManejadorAviso.java ManejadorInventario.java ManejadorReconocimiento.java ManejadorRescate.java TipoAviso.java
+// Ejecutar: java -cp . codetrace.practica.counterstrike.cadena.MainCadenaCS
 // Dominio: Counter-Strike — avisos de una ronda enviados a responsables.
 // Patrón: Chain of Responsibility. Cada componente tiene su propia responsabilidad.
 // Glosario: Rehén = personaje virtual que se rescata; MP9 = nombre de subfusil en el inventario del videojuego; minimapa = vista pequeña del escenario.
@@ -10,6 +10,7 @@ import java.util.List;
 
 /** Cliente: sabe a quién enviar el aviso, no quién acabará resolviéndolo. */
 public final class MainCadenaCS {
+    // Configura la cadena y comprueba la atención por el primer responsable compatible y la ausencia de responsable.
     public static void main(String[] args) {
         ManejadorAviso primero = new ManejadorRescate();
         // El orden se decide una vez: rescate -> reconocimiento -> inventario.
@@ -41,18 +42,8 @@ public final class MainCadenaCS {
     }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * Ejemplo en consola (PowerShell; desde la carpeta java21):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.counterstrike.cadena.MainCadenaCS
- * Nota: MainCadenaCS.java pertenece al ejercicio; el punto de entrada es MainCadenaCS.java.
- * Salida esperada:
- *   Rescate: rehén virtual liberado
- *   Reconocimiento: rival marcado en el minimapa
- *   Inventario: MP9 registrado como objeto virtual
- *   Sin responsable: evento del servidor no reconocido
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Rescate: rehén virtual liberado
+//   Reconocimiento: rival marcado en el minimapa
+//   Inventario: MP9 registrado como objeto virtual
+//   Sin responsable: evento del servidor no reconocido
