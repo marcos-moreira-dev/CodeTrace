@@ -24,13 +24,19 @@ class Jugador {
     int vida_ = 100, armadura_ = 35;
 public:
     const std::string alias, bando;
+    // Fija la identidad de la entidad al construirla.
     Jugador(std::string alias, std::string bando);
+    // Consulta el saldo sin modificar el modelo.
     int creditos() const { return creditos_; }
+    // Consulta el atributo temporal de vida.
     int vida() const { return vida_; }
+    // Consulta el atributo temporal de armadura.
     int armadura() const { return armadura_; }
+    // Expone el inventario por referencia constante, evitando una copia.
     const std::vector<ObjetoVirtual>& inventario() const { return inventario_; }
     // Operación del modelo que valida una modificación del inventario.
     bool comprar(const ObjetoVirtual& item);
+    // Reinicia vida y armadura sin perder saldo ni inventario.
     void preparar_ronda();
     // Incorpora la recompensa ficticia al saldo de la sesión.
     void recompensar() { creditos_ += 300; }
@@ -45,12 +51,19 @@ public:
     // NPC del modo rescate, con ficha persistente durante la partida.
     const std::string nombre, ubicacion;
     const int integridad;
+    // Establece la identidad y los atributos iniciales del NPC.
     Rehen(std::string nombre, std::string ubicacion, int integridad, int calma);
+    // Consulta la calma actual del NPC.
     int calma() const { return calma_; }
+    // Consulta el progreso abstracto del objetivo.
     int progreso() const { return progreso_; }
+    // Consulta el alias asociado al objetivo sin copiar la cadena.
     const std::string& escolta() const { return escolta_; }
+    // Consulta el estado actual de la máquina de estados.
     EstadoRehen estado() const { return estado_; }
+    // Restablece el objetivo para una nueva ronda.
     void reiniciar();
+    // Valida y actualiza la transición abstracta del objetivo.
     void rescatar(const Jugador& jugador);
 };
 // Modelo de sesión que reúne entidades, marcador, reloj e historial.
@@ -61,7 +74,9 @@ struct Partida {
     Marcador marcador{};
     std::vector<std::string> historial{};
     int reloj = 115;
+    // Restablece el reloj y los atributos temporales de las entidades.
     void iniciar_ronda();
+    // Actualiza el marcador y añade el resultado al historial.
     void registrar(const std::string& ganador, const std::string& motivo);
 };
 }

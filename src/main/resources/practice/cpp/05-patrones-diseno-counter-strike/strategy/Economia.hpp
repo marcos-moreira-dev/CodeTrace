@@ -16,7 +16,9 @@
 #include <stdexcept>
 namespace cs {
 
+// Política concreta que representa el ahorro de créditos.
 std::string eco(int p);
+// Política alternativa que representa una asignación de créditos.
 std::string equipo(int p);
 // Contexto que conserva la estrategia funcional seleccionada.
 class Economia {
@@ -24,9 +26,12 @@ class Economia {
 public:
     // Inicializa el contexto con una política proporcionada por el cliente.
     explicit Economia(std::function<std::string(int)> politica) : politica_(std::move(politica)) {}
+    // Reemplaza la política conservada por el contexto.
     void cambiar(std::function<std::string(int)> politica);
+    // Ejecuta la política activa sin modificar el saldo recibido.
     std::string plan(int creditos) const;
 };
+// Demuestra el cambio de política durante la ejecución.
 void demo_strategy();
 
 } // namespace cs

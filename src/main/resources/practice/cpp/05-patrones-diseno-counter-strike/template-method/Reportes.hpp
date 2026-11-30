@@ -19,7 +19,9 @@ namespace cs {
 // Abstracción que define la plantilla no virtual y sus pasos variables.
 class Reporte {
 public:
+    // Permite destruir una variante a través de la clase base.
     virtual ~Reporte() = default;
+    // Ejecuta los pasos en un orden fijo común a todas las variantes.
     std::string generar(const std::string& mapa, int puntos) const;
 protected:
     // Punto de extensión para el encabezado.
@@ -29,14 +31,19 @@ protected:
 };
 // Variante concreta de presentación textual.
 class ReporteTexto final : public Reporte {
+    // Define el encabezado legible de la partida.
     std::string encabezado(const std::string& mapa) const override;
+    // Representa los puntos con su etiqueta.
     std::string detalle(int p) const override;
 };
 // Variante concreta de presentación tabular.
 class ReporteCsv final : public Reporte {
+    // Define las columnas y el mapa del registro de demostración.
     std::string encabezado(const std::string& mapa) const override;
+    // Completa el registro con los puntos sin etiqueta adicional.
     std::string detalle(int p) const override;
 };
+// Compara formatos utilizando el mismo algoritmo de generación.
 void demo_template();
 
 } // namespace cs

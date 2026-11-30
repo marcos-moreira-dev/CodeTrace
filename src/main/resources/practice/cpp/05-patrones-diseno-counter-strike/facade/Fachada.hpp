@@ -5,6 +5,7 @@
 // Dominio: Counter-Strike — rescate de NPC y marcador de una partida virtual.
 // Glosario: CT/T = bandos; MP9 = subfusil como objeto virtual; eco = ahorro.
 
+// Patrón: Facade.
 // Cabecera: declara la interfaz; las operaciones principales se definen en el .cpp.
 #pragma once
 #include "../infraestructura/Controlador.hpp"

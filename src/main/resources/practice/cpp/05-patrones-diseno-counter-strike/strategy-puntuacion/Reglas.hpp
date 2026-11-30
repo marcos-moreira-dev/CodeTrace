@@ -18,6 +18,7 @@ namespace cs {
 
 // Contrato del contexto funcional que consume un algoritmo intercambiable de puntuación.
 int puntos(int victorias, const std::function<int(int)>& regla);
+// Aplica dos fórmulas alternativas al mismo número de victorias.
 void demo_puntuacion();
 
 } // namespace cs

@@ -5,6 +5,7 @@
 // Dominio: Counter-Strike — rescate de NPC y marcador de una partida virtual.
 // Glosario: CT/T = bandos; MP9 = subfusil como objeto virtual; eco = ahorro.
 
+// Patrón: Facade.
 // Implementación: enlazar este .cpp junto con main.cpp y los demás módulos.
 #include "Fachada.hpp"
 

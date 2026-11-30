@@ -12,6 +12,7 @@ namespace cs {
 class ControladorPartida {
     VistaConsola& vista_;
 public:
+    // Recibe una vista prestada; no adquiere su propiedad.
     explicit ControladorPartida(VistaConsola& vista) : vista_(vista) {}
     // Ejecuta la demostración completa y retorna su modelo resultante.
     Partida simular();

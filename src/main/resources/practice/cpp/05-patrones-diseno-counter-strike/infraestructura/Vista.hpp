@@ -12,9 +12,13 @@ namespace cs {
 class VistaConsola {
     int ct_ = 0;
 public:
+    // Muestra la configuración inicial sin mutar el modelo.
     void presentar(const Partida&, int rondas, const std::string& ping, int recursos) const;
+    // Presenta el estado de un NPC mediante una consulta de solo lectura.
     void ficha(const Rehen&) const;
+    // Recibe los dos contadores; al recibir T, imprime el resultado combinado.
     void marcador(const std::string& equipo, int puntos);
+    // Presenta el resultado y el reporte producido por el subsistema de exportación.
     void finalizar(const Partida&, const std::string& reporte) const;
 };
 }

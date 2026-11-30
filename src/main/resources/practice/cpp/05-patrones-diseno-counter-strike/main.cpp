@@ -1,6 +1,8 @@
 // CodeTrace | Referencia: C++20
 // Compilar: g++ -std=c++20 -Wall -Wextra abstract-factory/FamiliasHud.cpp adapter/Ping.cpp builder/Sala.cpp chain-of-responsibility/Cadena.cpp command/Comandos.cpp composite/Recursos.cpp decorator/Avisos.cpp facade/Fachada.cpp factory-method/Exportadores.cpp factory/Chat.cpp infraestructura/Controlador.cpp infraestructura/Modelo.cpp infraestructura/Vista.cpp main.cpp observer/MarcadorObservable.cpp strategy-puntuacion/Reglas.cpp strategy/Economia.cpp template-method/Reportes.cpp -o main.exe
 // Ejecutar: main.exe
+// Sin argumentos: partida completa. Con un argumento: demostración del patrón indicado.
+// Ejemplo: main.exe observer
 // Desde una copia de la raíz de 05-patrones-diseno-counter-strike.
 // Dominio: Counter-Strike — rescate de NPC y marcador de una partida virtual.
 // Glosario: CT/T = bandos; MP9 = subfusil como objeto virtual; eco = ahorro.
@@ -38,11 +40,13 @@ int main(int argc, char** argv) {
         {"strategy", demo_strategy}, {"strategy-puntuacion", demo_puntuacion},
         {"template-method", demo_template}
     };
+    // Busca el nombre solicitado sin crear una entrada nueva en el mapa.
     const auto it = patrones.find(argv[1]);
     if (it == patrones.end()) {
         std::cerr << "Patrón desconocido\n";
         return 1;
     }
+    // Invoca el callback registrado para el patrón encontrado.
     it->second();
 }
 

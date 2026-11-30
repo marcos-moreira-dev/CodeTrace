@@ -22,9 +22,12 @@ class MarcadorObservable {
     using Receptor = std::function<void(const std::string&, int)>;
     std::vector<Receptor> observadores_;
 public:
+    // Incorpora un callback que recibirá las siguientes publicaciones.
     void suscribir(Receptor receptor);
+    // Publica equipo y puntos sin almacenar ni modificar el marcador.
     void anotar(const std::string& equipo, int puntos) const;
 };
+// Demuestra la notificación de dos resultados a un receptor.
 void demo_observer();
 
 } // namespace cs
