@@ -1,6 +1,6 @@
 # CodeTrace | Referencia: POSIX sh (Linux/WSL)
-# Comprobar: sh -n 03-algoritmos/frecuencia-de-palabras/frecuencia_de_palabras.sh
-# Ejecutar: sh 03-algoritmos/frecuencia-de-palabras/frecuencia_de_palabras.sh
+# Ejecutar: sh frecuencia_de_palabras.sh
+# Desde la carpeta del ejercicio, en una copia.
 
 #!/bin/sh
 # Cliente de procesamiento de texto con tuberías POSIX.
@@ -9,16 +9,12 @@
 # coordina procesos externos: no se reinventan colecciones ni estructuras
 # de datos OOP. La complejidad depende de sort, no solo del bucle shell.
 set -eu
+# Envía una palabra por línea; la clasificación reúne iguales y el conteo reduce cada grupo.
 printf '%s\n' manzana pera manzana naranja pera manzana |
     sort |
     uniq -c
 
-# CodeTrace | EJEMPLO DE CONSOLA (practica)
-# 
-# Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
-#   wsl sh 03-algoritmos/frecuencia-de-palabras/frecuencia_de_palabras.sh
 # Salida esperada:
 #         3 manzana
 #         1 naranja
 #         2 pera
-# CodeTrace | FIN EJEMPLO DE CONSOLA
