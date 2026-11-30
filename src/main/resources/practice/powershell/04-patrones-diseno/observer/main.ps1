@@ -1,16 +1,15 @@
 # CodeTrace | Referencia: PowerShell 7+, callbacks en dos archivos
-# Compilar: pwsh -NoProfile -File 04-patrones-diseno/observer/main.ps1
+# Ejecutar: pwsh -NoProfile -File main.ps1
+# Desde la carpeta del ejercicio, en una copia.
+# Carga las operaciones del sujeto observable; el cliente no implementa la distribución de eventos.
 . "$PSScriptRoot/Eventos.ps1"
+# Conecta la reacción de presentación al publicador.
 Registrar-Observador -Handler {
     param([string]$evento)
     Write-Host "Evento: $evento"
 }
+# Emite un hecho para que los suscriptores reaccionen sin acoplar el emisor a la consola.
 Publicar-Evento -Evento "Factura 001"
 
-# CodeTrace | EJEMPLO DE CONSOLA (practica)
-# 
-# Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
-#   pwsh -NoProfile -File .\04-patrones-diseno\observer\main.ps1
 # Salida esperada:
 #   Evento: Factura 001
-# CodeTrace | FIN EJEMPLO DE CONSOLA

@@ -1,6 +1,6 @@
 # CodeTrace | Referencia: PowerShell 7.4
-# Comprobar: pwsh -NoProfile -File ".\03-algoritmos\frecuencias-objetos\frecuencias_objetos.ps1"
-# Ejecutar: pwsh -NoProfile -File ".\03-algoritmos\frecuencias-objetos\frecuencias_objetos.ps1"
+# Ejecutar: pwsh -NoProfile -File frecuencias_objetos.ps1
+# Desde la carpeta del ejercicio, en una copia.
 
 <#
 Cliente de frecuencia de valores mediante Group-Object.
@@ -11,20 +11,16 @@ sin implementar un árbol o un comparador artificial en PowerShell.
 El costo concreto depende de la implementación de Group-Object.
 #>
 $palabras = @('red', 'datos', 'red', 'algoritmo', 'datos', 'red')
+# Agrupa por valor, ordena los grupos por frecuencia y proyecta las columnas de interés.
 $palabras |
     Group-Object |
     Sort-Object Count -Descending |
     Select-Object Name, Count |
     Format-Table -AutoSize
 
-# CodeTrace | EJEMPLO DE CONSOLA (practica)
-# 
-# Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
-#   pwsh -NoProfile -File .\03-algoritmos\frecuencias-objetos\frecuencias_objetos.ps1
 # Salida esperada:
 #   Name       Count
 #   ----       -----
 #   red            3
 #   datos          2
 #   algoritmo      1
-# CodeTrace | FIN EJEMPLO DE CONSOLA
