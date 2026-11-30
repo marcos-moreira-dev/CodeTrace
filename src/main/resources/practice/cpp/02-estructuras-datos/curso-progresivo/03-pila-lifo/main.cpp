@@ -4,6 +4,7 @@
 
 #include <iostream>
 #include <stack>
+// Simula un historial donde se deshace primero la última acción registrada.
 int main() {
     std::stack<int> historial;
     historial.push(2); historial.push(7);

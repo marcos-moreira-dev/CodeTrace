@@ -1,7 +1,7 @@
-// CodeTrace | Referencia: C++20 / g++ 13+ / STL
-// Compilar en COPIA desde la carpeta: g++ -std=c++20 -Wall -Wextra -Werror main.cpp -o ejemplo
-// Ejecutar: ./ejemplo en Linux/WSL (ejemplo.exe en Windows)
-// Para unidades con .cpp de implementación: compilar main.cpp + *.cpp.
+// CodeTrace | Referencia: C++20 / g++ 13+
+// Compilar: g++ -std=c++20 -Wall -Wextra main.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #pragma once
 #include <memory>
@@ -17,14 +17,19 @@
  * Insertar O(log n), memoria O(n).
  */
 class ArbolAVL{
+    // Cada nodo posee exclusivamente sus subárboles y conserva su altura para calcular el balance.
     struct Nodo{
         int valor,altura=1;
         std::unique_ptr<Nodo> izq,der;
+        // Inicializa una hoja de altura uno.
         explicit Nodo(int x):valor(x){}
     };
     std::unique_ptr<Nodo> raiz;
+    // Considera que un subárbol vacío tiene altura cero.
     static int h(const std::unique_ptr<Nodo>& n){return n?n->altura:0;}
+    // Recalcula la altura a partir del mayor de los dos hijos.
     static void actualizar(Nodo& n){n.altura=1+std::max(h(n.izq),h(n.der));}
+    // Transfiere la propiedad de los subárboles para elevar al hijo izquierdo sin alterar el orden de las claves.
     static std::unique_ptr<Nodo> rotarDerecha(std::unique_ptr<Nodo> y){
         auto x=std::move(y->izq);
         y->izq=std::move(x->der);
@@ -33,6 +38,7 @@ class ArbolAVL{
         actualizar(*x);
         return x;
     }
+    // Eleva al hijo derecho conservando el orden de búsqueda y actualiza las alturas afectadas.
     static std::unique_ptr<Nodo> rotarIzquierda(std::unique_ptr<Nodo> x){
         auto y=std::move(x->der);
         x->der=std::move(y->izq);
@@ -41,6 +47,7 @@ class ArbolAVL{
         actualizar(*y);
         return y;
     }
+    // Inserta una clave única y restaura el balance en el retorno de la recursión.
     static std::unique_ptr<Nodo> agregar(std::unique_ptr<Nodo> n,int x){
         if(!n)return std::make_unique<Nodo>(x);
         if(x<n->valor)n->izq=agregar(std::move(n->izq),x);
@@ -48,20 +55,24 @@ class ArbolAVL{
         else return n;
         actualizar(*n);
         int b=h(n->izq)-h(n->der);
+        // Distingue desequilibrio izquierda-izquierda de izquierda-derecha.
         if(b>1){
             if(x>n->izq->valor)n->izq=rotarIzquierda(std::move(n->izq));
             return rotarDerecha(std::move(n));
         }
+        // Distingue desequilibrio derecha-derecha de derecha-izquierda.
         if(b< -1){
             if(x<n->der->valor)n->der=rotarDerecha(std::move(n->der));
             return rotarIzquierda(std::move(n));
         }
         return n;
     }
+    // Realiza un recorrido inorden sin transferir la propiedad de los nodos.
     static void recorrer(const Nodo* n,std::vector<int>& r){
         if(!n)return;
         recorrer(n->izq.get(),r);r.push_back(n->valor);recorrer(n->der.get(),r);
     }
+    // Comprueba recursivamente las alturas almacenadas y el invariante AVL.
     static int validar(const Nodo* n){
         if(!n)return 0;
         int a=validar(n->izq.get()),b=validar(n->der.get());
@@ -70,21 +81,15 @@ class ArbolAVL{
         return n->altura;
     }
 public:
+    // Sustituye la raíz por la resultante de insertar y reequilibrar.
     void insertar(int x){raiz=agregar(std::move(raiz),x);}
+    // Devuelve una copia ordenada de las claves.
     std::vector<int> inorden()const{
         std::vector<int> r;recorrer(raiz.get(),r);return r;
     }
+    // Devuelve la altura después de verificar el balance.
     int altura()const{return validar(raiz.get());}
 };
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\02-estructuras-datos\arbol-avl\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Nota: ArbolAVL.hpp es un componente; la salida corresponde al cliente main.cpp.
- * Salida esperada:
- *   Altura AVL: 4
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Altura AVL: 4

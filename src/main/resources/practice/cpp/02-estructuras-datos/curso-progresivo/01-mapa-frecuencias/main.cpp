@@ -5,6 +5,7 @@
 #include <iostream>
 #include <map>
 #include <string>
+// Acumula frecuencias por palabra y enumera los pares ordenados por clave.
 int main() {
     std::map<std::string,int> cuenta;
     for (const std::string palabra : {"pan","leche","pan"}) ++cuenta[palabra];

@@ -4,6 +4,7 @@
 
 #include <iostream>
 #include <queue>
+// Simula una fila de turnos que se atiende por orden de llegada.
 int main() {
     std::queue<int> turnos;
     turnos.push(3); turnos.push(8);
