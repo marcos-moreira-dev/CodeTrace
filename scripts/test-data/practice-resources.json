@@ -3912,13 +3912,13 @@
   },
   {
     "path": "c/03-algoritmos/curso-progresivo/03-recursion/main.c",
-    "sha256": "2fac709db9d4d85634642f692bb4143aa3946cb230e3dac1c9d0bb1d0945d49f",
-    "git_blob": "66d1bf3e5890297fff37040ade175778793b36c6"
+    "sha256": "bdf8ffb9f25e5e34aeeaab9f578c2451713d230e0c9b385dfa558312e61ab7ad",
+    "git_blob": "0dad4b24f53c1ff82524d7c19af9d2b8a9d2761e"
   },
   {
     "path": "c/03-algoritmos/curso-progresivo/04-programacion-dinamica/main.c",
-    "sha256": "66814bc1ecdffa9358da54173ad41244fa2040f7f2f6248fb50fdca088b52962",
-    "git_blob": "1dcb757b20e931e90378a8fb84744d70b31465b4"
+    "sha256": "ddee3f0ef7f7e38a3ac74d7b2bc6394dd2edd226c1097f567fa730f000c1b9fa",
+    "git_blob": "fce1594bebc63aa17f0bcb3294faeb3052f298b6"
   },
   {
     "path": "cpp/01-fundamentos/curso-progresivo/01-inicializacion/main.cpp",
@@ -4372,28 +4372,28 @@
   },
   {
     "path": "c/02-estructuras-datos/implementaciones/01-lista-doble/estructura.h",
-    "sha256": "af3ccc152a648cb9e6b2aefdf7275d335c963f8161e7ec795a6b5c686ed12531",
-    "git_blob": "4cbb4853bf0282cea3e9ae52b420a5f3701e8e1f"
+    "sha256": "91f0ed6ae8f6710f40695027a317a610ee8f46f975b9e9e4d202f93622962d4a",
+    "git_blob": "7fa7702b2c8dbca020e2c7498edd512119f2d2ab"
   },
   {
     "path": "c/02-estructuras-datos/implementaciones/01-lista-doble/estructura.c",
-    "sha256": "2f5c9458c0fc764b080def62c6a00a9c7e798f20d04a4c34687e4334d39f6962",
-    "git_blob": "a474b5467eddfc9017f4d71048ebcc9d863f390e"
+    "sha256": "e381bfb5df4535b6ac82ae7a7ff5a4510f5ec090705c4de4ac5169e5ab7d704d",
+    "git_blob": "32c642149d816e733fdf9bba0311a18a45d8bab9"
   },
   {
     "path": "c/02-estructuras-datos/implementaciones/01-lista-doble/main.c",
-    "sha256": "102f94df88d70e3b4f0bbfd437f917834730204383f30b24576a24bb6c13c286",
-    "git_blob": "92a9c800eb6f885c724e3e7f5b27868824299f41"
+    "sha256": "aef35c401a34adbbcac1ed123c7ce7ffec817ae2a4240b6d96bd74a0d14b9be9",
+    "git_blob": "4bbb26681b438c051ec387d25f2737550aa0e615"
   },
   {
     "path": "c/02-estructuras-datos/implementaciones/02-lista-circular/estructura.h",
-    "sha256": "c996e4b4aef76674c1108f2cf6a0e4597c6ba6d3fcf7d6ddbcce98e2ddb21d3c",
-    "git_blob": "579ba3f82b9898dc395ea49a4a007eeae710bc02"
+    "sha256": "c32a05faa76ac59d6e922d7ebbd4f51e1ba691914f8e9ed21f99acf153f1b7ca",
+    "git_blob": "4818ea440c37fa105ca74cc01063d7142d19a9f6"
   },
   {
     "path": "c/02-estructuras-datos/implementaciones/02-lista-circular/estructura.c",
-    "sha256": "b8c98f5dc7674b2823f82157e51504bbfa1b0ae4fa1ad64ddef48dd4b2009e3b",
-    "git_blob": "b851b6e6b5ad12f64341d7daf52c3f878e03c99f"
+    "sha256": "4ef73dfc065d0f88be631f0db484562b297d060f17849bb86fbbfff4b4f7e1a6",
+    "git_blob": "da74c78aaaf58f518d2b218d39e7036dea23d4ca"
   },
   {
     "path": "c/02-estructuras-datos/implementaciones/02-lista-circular/main.c",
