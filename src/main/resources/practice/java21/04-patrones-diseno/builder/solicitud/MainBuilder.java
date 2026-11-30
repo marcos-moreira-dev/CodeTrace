@@ -3,8 +3,8 @@
 // Dominio: Consulta de estadísticas de un torneo ficticio.
 // Patrón builder: Construir solicitudes gradualmente con datos opcionales.
 // Glosario: Estadística: resultado agregado de partidas; torneo: competición por equipos.
-// Compilar en COPIA desde java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-practice" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp "$env:TEMP\ct-practice" codetrace.practica.patrones.builder.MainBuilder
+// Compilar: javac --release 21 -encoding UTF-8 -d . MainBuilder.java Solicitud.java
+// Ejecutar: java -cp . codetrace.practica.patrones.builder.MainBuilder
 
 package codetrace.practica.patrones.builder;
 
@@ -18,6 +18,7 @@ package codetrace.practica.patrones.builder;
  * preferible: con dos campos triviales basta un constructor.
  */
 public final class MainBuilder {
+    // Construye una solicitud mediante pasos explícitos y comprueba el producto obtenido.
     public static void main(String[] args) {
         Solicitud s=new Solicitud.Builder().ruta("/facturas")
             .metodo("POST").cabecera("Content-Type: application/json").construir();
@@ -33,15 +34,3 @@ public final class MainBuilder {
  * El record Solicitud es inmutable y el Builder valida sus opciones.
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.patrones.builder.MainBuilder
- * Salida esperada:
- *   POST /facturas (1 cabecera)
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
