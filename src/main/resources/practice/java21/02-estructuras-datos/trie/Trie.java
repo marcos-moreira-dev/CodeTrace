@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar en COPIA desde java21: javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-practice" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: desde el cliente Main... de la misma carpeta
+// Compilar: javac --release 21 -encoding UTF-8 -d . Trie.java MainTrie.java
+// Ejecutar: java -cp . codetrace.practica.estructuras.trie.MainTrie
 
 package codetrace.practica.estructuras.trie;
 
@@ -14,19 +14,23 @@ import java.util.Map;
  * Para Unicode fuera del BMP, un trie de code points sería distinto.
  */
 public final class Trie {
+    // Representa un prefijo y registra si también corresponde a una palabra completa.
     private static final class Nodo {
         Map<Character,Nodo> hijos = new HashMap<>();
         boolean fin;
     }
     private final Nodo raiz=new Nodo();
 
+    // Reutiliza los prefijos existentes y crea únicamente los nodos de caracteres que faltan.
     public void insertar(String palabra) {
         if (palabra==null) throw new IllegalArgumentException("null");
         Nodo actual=raiz;
         for(char c:palabra.toCharArray())
             actual=actual.hijos.computeIfAbsent(c,k->new Nodo());
+        // Marca el final de palabra sin afectar otros caminos que continúen desde ese nodo.
         actual.fin=true;
     }
+    // Sigue los caracteres del texto hasta encontrar el nodo del prefijo o detectar ausencia.
     private Nodo nodo(String texto) {
         if(texto==null)throw new IllegalArgumentException("null");
         Nodo actual=raiz;
@@ -36,22 +40,13 @@ public final class Trie {
         }
         return actual;
     }
+    // Exige tanto el camino de caracteres como la marca de palabra completa.
     public boolean contiene(String palabra) {
         Nodo n=nodo(palabra); return n!=null&&n.fin;
     }
+    // Comprueba la existencia del camino de prefijo sin exigir marca de fin.
     public boolean comienzaCon(String prefijo) { return nodo(prefijo)!=null; }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.estructuras.trie.MainTrie
- * Nota: Trie.java es un componente; la salida corresponde al cliente MainTrie.java.
- * Salida esperada:
- *   Prefijo 'cas': true
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Prefijo 'cas': true

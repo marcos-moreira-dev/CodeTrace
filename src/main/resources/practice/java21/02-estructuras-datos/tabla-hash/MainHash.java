@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar desde copia del paquete, PowerShell: New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: java -cp "$env:TEMP\ct-java21" codetrace.practica.hash.MainHash
+// Compilar: javac --release 21 -encoding UTF-8 -d . TablaHash.java MainHash.java
+// Ejecutar: java -cp . codetrace.practica.hash.MainHash
 
 package codetrace.practica.hash;
 
@@ -16,6 +16,7 @@ package codetrace.practica.hash;
  * reproducir internamente la implementación de HashMap.
  */
 public final class MainHash {
+    // Comprueba dos claves con el mismo hash, una actualización y una búsqueda sin coincidencia.
     public static void main(String[] args) {
         TablaHash tabla = new TablaHash(8);
         tabla.poner("FB", 10);
@@ -37,18 +38,3 @@ public final class MainHash {
  * Las claves FB y Ea colisionan, pero conservan valores independientes.
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.hash.MainHash
- * Salida esperada:
- *   FB=15
- *   Ea=20
- *   Ausente=null
- *   Claves distintas=2
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */

@@ -1,7 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar en COPIA desde la raíz java21 (PowerShell):
-// javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-curso-java" (Get-ChildItem -Recurse -Filter *.java).FullName
-// Ejecutar: java -cp "$env:TEMP\ct-curso-java" MainPila
+// Compilar: javac --release 21 -encoding UTF-8 -d . Pila.java MainPila.java
+// Ejecutar: java -cp . MainPila
 
 /**
  * Cliente de pila LIFO de capacidad fija implementada con arreglo.
@@ -12,6 +11,7 @@
  * de Java no sea este mismo objeto didáctico.
  */
 public final class MainPila {
+    // Comprueba el orden LIFO de las extracciones y el número de elementos restantes.
     public static void main(String[] args) {
         Pila<String> pila = new Pila<>();
         pila.apilar("A"); pila.apilar("B"); pila.apilar("C");
@@ -27,15 +27,3 @@ public final class MainPila {
  * Desapilar devuelve C, luego B; solo A permanece en la pila.
  */
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out MainPila
- * Salida esperada:
- *   LIFO comprobado
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */

@@ -1,6 +1,6 @@
 // CodeTrace | Referencia: Java 21 LTS / JDK 21
-// Compilar desde copia del paquete, PowerShell: New-Item -ItemType Directory -Force "$env:TEMP\ct-java21" | Out-Null; javac --release 21 -encoding UTF-8 -d "$env:TEMP\ct-java21" (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)
-// Ejecutar: Compilar como parte del ejercicio; sin main propio
+// Compilar: javac --release 21 -encoding UTF-8 -d . TablaHash.java MainHash.java
+// Ejecutar: java -cp . codetrace.practica.hash.MainHash
 
 package codetrace.practica.hash;
 
@@ -22,17 +22,20 @@ public final class TablaHash {
     private final Integer[] valores;
     private int cantidad;
 
+    // Reserva arreglos paralelos de claves y valores con capacidad fija.
     public TablaHash(int capacidad) {
         if (capacidad < 4) throw new IllegalArgumentException("Capacidad mínima 4");
         claves = new String[capacidad];
         valores = new Integer[capacidad];
     }
 
+    // Busca una posición por sondeo lineal y actualiza la clave existente o inserta una nueva.
     public void poner(String clave, int valor) {
         Objects.requireNonNull(clave);
         int i = Math.floorMod(clave.hashCode(), claves.length);
         for (int pasos = 0; pasos < claves.length; pasos++) {
             if (claves[i] == null) {
+                // Limita el factor de carga para evitar una tabla excesivamente saturada.
                 if ((cantidad + 1) * 10 > claves.length * 7)
                     throw new IllegalStateException("Capacidad didáctica agotada");
                 claves[i] = clave;
@@ -49,6 +52,7 @@ public final class TablaHash {
         throw new IllegalStateException("Tabla llena");
     }
 
+    // Repite la secuencia de sondeo de la inserción hasta hallar la clave o una celda nunca ocupada.
     public Integer obtener(String clave) {
         Objects.requireNonNull(clave);
         int i = Math.floorMod(clave.hashCode(), claves.length);
@@ -60,22 +64,12 @@ public final class TablaHash {
         return null;
     }
 
+    // Cuenta claves distintas, no operaciones de actualización.
     public int tamaño() { return cantidad; }
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   $out=Join-Path $env:TEMP "ct-practica-java"
- *   New-Item -ItemType Directory -Force -Path $out | Out-Null
- *   javac --release 21 -encoding UTF-8 -d $out (Get-ChildItem -Recurse -Filter *.java).FullName
- *   java -cp $out codetrace.practica.hash.MainHash
- * Nota: TablaHash.java es un componente; la salida corresponde al cliente MainHash.java.
- * Salida esperada:
- *   FB=15
- *   Ea=20
- *   Ausente=null
- *   Claves distintas=2
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   FB=15
+//   Ea=20
+//   Ausente=null
+//   Claves distintas=2
