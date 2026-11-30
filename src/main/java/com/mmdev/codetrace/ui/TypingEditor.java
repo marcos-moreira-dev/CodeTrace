@@ -20,6 +20,8 @@ import javafx.scene.control.skin.VirtualFlow;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.Clipboard;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.input.ScrollEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -63,6 +65,7 @@ public final class TypingEditor extends BorderPane {
     private long correctTypedEvents;
     private long incorrectTypedEvents;
     private boolean synchronizingLine;
+    private long scrollRequest;
     private boolean turboMode;
     private int searchFirst = -1;
     private int searchLast = -1;
@@ -106,13 +109,26 @@ public final class TypingEditor extends BorderPane {
         lines.getSelectionModel().selectedItemProperty().addListener(
                 (observed, before, chosen) -> {
                     if (chosen != null && !synchronizingLine) {
+                        scrollRequest++;
                         session.moveCaret(chosen.first());
                         lines.refresh();
                     }
                 });
         // A click on a different line uses the selection listener above.
         // Clicking the CURRENT line must preserve its current character position.
-        lines.setOnMouseClicked(event -> lines.requestFocus());
+        // A manual scroll or pointer gesture supersedes any queued caret scroll.
+        lines.addEventFilter(ScrollEvent.SCROLL, event -> scrollRequest++);
+        lines.addEventFilter(MouseEvent.MOUSE_PRESSED, event -> scrollRequest++);
+        lines.setOnMouseClicked(event -> {
+            javafx.scene.Node target = event.getPickResult().getIntersectedNode();
+            while (target != null && target != lines) {
+                if (target instanceof ListCell<?>) {
+                    lines.requestFocus();
+                    break;
+                }
+                target = target.getParent();
+            }
+        });
         addEventFilter(KeyEvent.KEY_PRESSED, this::handlePressed);
         addEventFilter(KeyEvent.KEY_TYPED, this::handleTyped);
         setCenter(lines);
@@ -188,6 +204,7 @@ public final class TypingEditor extends BorderPane {
             position++;
         }
         searchLast = position;
+        scrollRequest++;
         synchronizingLine = true;
         try {
             lines.getSelectionModel().select(zeroBasedLine);
@@ -204,11 +221,15 @@ public final class TypingEditor extends BorderPane {
         if (percent < 20 || percent > 100) {
             throw new IllegalArgumentException("Opacity out of range");
         }
-        pendingOpacity = percent / 100.0;
+        double opacity = percent / 100.0;
+        if (pendingOpacity == opacity) return;
+        pendingOpacity = opacity;
         lines.refresh();
     }
 
     public void setFontSettings(String family, int size) {
+        if (java.util.Objects.equals(fontFamily, family) && fontSize == size) return;
+        scrollRequest++;
         fontFamily = family;
         fontSize = size;
         lines.setFixedCellSize(cellHeight());
@@ -536,8 +557,10 @@ public final class TypingEditor extends BorderPane {
         // Only line transitions trigger scrolling, never every typed glyph.
         // Defer until the selection model and JavaFX skin have settled.
         if (scrollToLine && selected != previouslySelected) {
+            long request = ++scrollRequest;
             Platform.runLater(() -> {
-                if (lines.getSelectionModel().getSelectedIndex() == selected) {
+                if (request == scrollRequest && lines.getScene() != null
+                        && lines.getSelectionModel().getSelectedIndex() == selected) {
                     keepLineWithContext(selected);
                 }
             });
@@ -611,18 +634,26 @@ public final class TypingEditor extends BorderPane {
             rowWidth += width + 1.0;
         }
 
-        if (session.caret() == line.last()) {
-            // A zero-content caret AFTER the last glyph adds no extra source
-            // character and never shifts the existing letters.
-            StackPane caret = new StackPane();
-            caret.setMouseTransparent(true);
-            caret.getStyleClass().addAll("trace-character",
-                    "trace-pending", "trace-caret", "trace-end-caret");
-            sizeTile(caret, columnWidth, tileHeight);
-            row.getChildren().add(caret);
-            rowWidth += columnWidth + 1.0;
-        }
+        // Reserve the end-caret slot even when inactive: selecting a different
+        // line must not change its width or the horizontal scrollbar extent.
+        StackPane caret = new StackPane();
+        caret.setMouseTransparent(true);
+        caret.getStyleClass().addAll("trace-character",
+                "trace-pending", "trace-caret", "trace-end-caret");
+        caret.setOpacity(session.caret() == line.last() ? 1.0 : 0.0);
+        sizeTile(caret, columnWidth, tileHeight);
+        row.getChildren().add(caret);
+        rowWidth += columnWidth + 1.0;
 
+        // The right margin belongs to the scrollable row, beyond the last glyph.
+        double rightMargin = 18.0;
+        javafx.scene.layout.Region margin = new javafx.scene.layout.Region();
+        margin.setMinWidth(rightMargin);
+        margin.setPrefWidth(rightMargin);
+        margin.setMaxWidth(rightMargin);
+        margin.setMouseTransparent(true);
+        row.getChildren().add(margin);
+        rowWidth += rightMargin + 1.0;
         row.setMinWidth(rowWidth);
         row.setPrefWidth(rowWidth);
         // The gutter is part of the same virtualized line cell, not an overlay.

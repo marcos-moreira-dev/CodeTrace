@@ -299,7 +299,7 @@ public final class CodeTraceApp extends Application {
                 manualModeMenu, directModeMenu);
         practiceModeMenu.setDisable(true);
         MenuItem bundledLibrary = new MenuItem("Biblioteca de práctica...");
-        bundledLibrary.setOnAction(event -> openPracticeLibrary());
+        bundledLibrary.setOnAction(event -> openPracticeLibrary(bundledLibrary));
         Menu practiceMenu = new Menu("Práctica", null,
                 skipImportsMenu, turboMenu,
                 new javafx.scene.control.SeparatorMenuItem(), practiceModeMenu,
@@ -687,7 +687,8 @@ public final class CodeTraceApp extends Application {
         }
     }
 
-    private void openPracticeLibrary() {
+    private void openPracticeLibrary(MenuItem entry) {
+        if (entry.isDisable()) return;
         final BuiltInLibrary library;
         try {
             library = new BuiltInLibrary();
@@ -699,7 +700,9 @@ public final class CodeTraceApp extends Application {
         if (selection.isEmpty() || !confirmDiscard()) return;
         BuiltInLibrary.Pack selectedPack = selection.get();
         long requestId = ++referenceRequest;
-        setStatus("Abriendo biblioteca " + selectedPack.name() + "...");
+        entry.setDisable(true);
+        statusReset.stop();
+        status.setText("Abriendo biblioteca " + selectedPack.name() + "...");
         Task<Path> prepare = new Task<>() {
             @Override
             protected Path call() throws Exception {
@@ -707,6 +710,7 @@ public final class CodeTraceApp extends Application {
             }
         };
         prepare.setOnSucceeded(event -> {
+            entry.setDisable(false);
             if (requestId != referenceRequest) return;
             Path root = prepare.getValue();
             activateReference(root);
@@ -717,12 +721,14 @@ public final class CodeTraceApp extends Application {
             setStatus("Biblioteca de práctica · " + selectedPack.name());
         });
         prepare.setOnFailed(event -> {
+            entry.setDisable(false);
             if (requestId == referenceRequest) {
                 showFailure("Biblioteca de práctica",
                         "No se pudo preparar la biblioteca interna: "
                                 + prepare.getException().getMessage());
             }
         });
+        prepare.setOnCancelled(event -> entry.setDisable(false));
         Thread loader = new Thread(prepare, "codetrace-practice-library-loader");
         loader.setDaemon(true);
         loader.start();
@@ -1473,6 +1479,7 @@ public final class CodeTraceApp extends Application {
         long generation = ++autoCreateGeneration;
         long request = referenceRequest;
         Path root = reference;
+        setStatus("Autocreando archivos y carpetas virtuales...");
         Runnable batch = new Runnable() {
             @Override public void run() {
                 if (generation != autoCreateGeneration
@@ -1481,15 +1488,17 @@ public final class CodeTraceApp extends Application {
                         || practiceMode != PracticeMode.DIRECT) return;
                 VirtualTreeRecreator.Progress progress = recreator.nextBatch(150);
                 if (!progress.finished()) {
+                    // Existing reference rows remain usable while creation progresses.
+                    tree.refreshStatuses();
                     javafx.application.Platform.runLater(this);
                 } else {
                     if (progress.created() > 0) {
                         dirty = true;
                         updateTitle();
-                        refreshReconstructionStatuses();
-                        refreshMetrics();
                     }
-                    tree.refreshStatuses();
+                    tree.refreshVirtualChildren();
+                    refreshReconstructionStatuses();
+                    refreshMetrics();
                     setStatus("Autocreación virtual: " + progress.created()
                             + " elementos nuevos · " + progress.omitted()
                             + " omitidos · transcripción pendiente");

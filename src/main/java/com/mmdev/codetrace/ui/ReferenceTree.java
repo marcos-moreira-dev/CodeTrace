@@ -276,6 +276,11 @@ public final class ReferenceTree extends TreeView<Path> {
         refreshStatuses();
     }
 
+    /** Refresh the virtual-child snapshot after automatic creation without rebuilding the tree. */
+    public void refreshVirtualChildren() {
+        virtualChildren = VirtualChildrenIndex.snapshot(workspace);
+    }
+
     public void refreshStatuses() {
         refresh();
         if (projectionVisible) projectedView.refresh();
