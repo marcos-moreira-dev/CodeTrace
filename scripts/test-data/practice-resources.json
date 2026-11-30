@@ -3882,33 +3882,33 @@
   },
   {
     "path": "c/02-estructuras-datos/curso-progresivo/01-vector-dinamico/main.c",
-    "sha256": "2a3ba402fb3be544bf73a02819ccb918011ff665700ff0ecb7e9ea8fef2621e4",
-    "git_blob": "21d74b3d0a1634fa5122356a79023937cbf6672b"
+    "sha256": "c05bb1b679b1fd2deee896ce460d5393b4ec863aee54625fae191fbd5d2fabd0",
+    "git_blob": "1210934c4954217c420d4f84b79107db22276e08"
   },
   {
     "path": "c/02-estructuras-datos/curso-progresivo/02-lista-doble/main.c",
-    "sha256": "da31b894c19e5fe868492e42429179ed4bcc31f6b2f2ea018cb543ad6394e202",
-    "git_blob": "6822f7a8f0d7ba38d39c512eb83d27018c68c360"
+    "sha256": "92b9d5d7beddadba0489243a8ef550f7c8a79c1374aef0333e3131ebd747b741",
+    "git_blob": "7e7ef25c05e470ab02237863bb527e60935f096a"
   },
   {
     "path": "c/02-estructuras-datos/curso-progresivo/03-lista-circular/main.c",
-    "sha256": "213cef3687d611e21dce8740776241537e05f2b637000f5064d00cd3914a4843",
-    "git_blob": "f7cf201d8c486936ad8079a8287c1341be0033d0"
+    "sha256": "81228957ec45f410b1ee9f85da3345b8178361abf0213309839f31eaeca9e41c",
+    "git_blob": "6ffb0b006436d5bcf5467943cc95f6076bbfb7a5"
   },
   {
     "path": "c/02-estructuras-datos/curso-progresivo/04-heap-maximo/main.c",
-    "sha256": "dc64c8290997717cf648b90dfb59bb76af320a8e021b9316f38a057a0d123d11",
-    "git_blob": "02dcdcdd7a6377f28697779139db6efe1f9fc885"
+    "sha256": "f1d9f745be848972d6773e466364f412e4ef886846a1b5ee0ad32a9f54465ca4",
+    "git_blob": "9785bbf499c96e7116446dae2d7dce5bd156552f"
   },
   {
     "path": "c/03-algoritmos/curso-progresivo/01-insercion/main.c",
-    "sha256": "941364453c5ada61b286dcdaf3640daae527f9f6832a1acd2ff7eb61a1b8d054",
-    "git_blob": "9faae0bdb823920408558726708df5713d8ce6d0"
+    "sha256": "5422926ea841e9270300ebdeb97a986969615c4e64a76f9a012691a789c4062c",
+    "git_blob": "d9666b41e1b28ae76c0be239ba8a740028a176de"
   },
   {
     "path": "c/03-algoritmos/curso-progresivo/02-criba/main.c",
-    "sha256": "165fd1479b7ba6e8119af3c1019995edbcdd23925f1ff66f5a9e110ca607e045",
-    "git_blob": "dcfeae030174c3883db850bce965be839eb8c2e3"
+    "sha256": "850c88e3aefc431769dbdd905f1bf03c174dd94a82cd7dfd64b2465d57845d0b",
+    "git_blob": "1a1a937d26394adce84b79deed6976d7bc515848"
   },
   {
     "path": "c/03-algoritmos/curso-progresivo/03-recursion/main.c",
