@@ -3,6 +3,7 @@
 
 #include "proxy.hpp"
 #include <iostream>
+// Contrasta dos representantes del mismo servicio con permisos diferentes.
 int main() {
     Real real;
     Proxy visitante(real, false), encargado(real, true);

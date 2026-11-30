@@ -4,6 +4,8 @@
 class Pedido {
     std::unique_ptr<Estado> estado = inicial();
 public:
+    // Delega la decisión al estado actual y reemplaza el objeto solo si existe transición.
     void avanzar() { if (auto siguiente = estado->avanzar()) estado = std::move(siguiente); }
+    // Consulta el estado por su contrato sin comprobar clases concretas.
     std::string_view nombre() const { return estado->nombre(); }
 };

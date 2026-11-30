@@ -3,6 +3,7 @@
 
 #include "pedido.hpp"
 #include <iostream>
+// Comprueba la transición al estado terminal y que otra solicitud de avance no lo modifica.
 int main() {
     Pedido pedido;
     std::cout << pedido.nombre() << '\n';
