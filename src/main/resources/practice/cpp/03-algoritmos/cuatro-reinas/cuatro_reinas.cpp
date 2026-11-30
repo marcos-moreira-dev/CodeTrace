@@ -1,6 +1,7 @@
 // CodeTrace | Referencia: C++20 / g++ 13+
-// Compilar desde copia (PowerShell): g++ -std=c++20 -Wall -Wextra ".\03-algoritmos\cuatro-reinas\cuatro_reinas.cpp" -o "$env:TEMP\ct-cpp-ejemplo.exe"
-// Ejecutar: & "$env:TEMP\ct-cpp-ejemplo.exe"
+// Compilar: g++ -std=c++20 -Wall -Wextra cuatro_reinas.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include <cmath>
 #include <iostream>
@@ -14,7 +15,9 @@
  * El árbol de búsqueda es combinatorio; la poda mejora casos,
  * pero no convierte el problema general en uno de tiempo lineal.
  */
+// Explora las columnas de la siguiente fila, conservando solo configuraciones parciales compatibles.
 void resolver(int fila, std::vector<int>& columnas, int& soluciones) {
+    // Al completar todas las filas se ha encontrado una solución válida.
     if (fila == static_cast<int>(columnas.size())) {
         ++soluciones;
         for (int c : columnas) std::cout << c << ' ';
@@ -23,12 +26,14 @@ void resolver(int fila, std::vector<int>& columnas, int& soluciones) {
     }
     for (int col = 0; col < static_cast<int>(columnas.size()); col++) {
         bool valida = true;
+        // Descarta posiciones que comparten columna o diagonal con una reina anterior.
         for (int f = 0; f < fila; f++)
             if (columnas[f] == col || std::abs(columnas[f] - col) == fila - f)
                 valida = false;
         if (valida) { columnas[fila] = col; resolver(fila + 1, columnas, soluciones); }
     }
 }
+// Enumera las soluciones para un tablero de cuatro filas.
 int main() {
     std::vector<int> columnas(4);
     int soluciones = 0;
@@ -36,15 +41,7 @@ int main() {
     std::cout << "Soluciones: " << soluciones << '\n';
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\03-algoritmos\cuatro-reinas\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Salida esperada:
- *   1 3 0 2 
- *   2 0 3 1 
- *   Soluciones: 2
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   1 3 0 2 
+//   2 0 3 1 
+//   Soluciones: 2

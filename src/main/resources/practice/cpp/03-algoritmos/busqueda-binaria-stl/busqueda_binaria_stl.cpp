@@ -1,6 +1,7 @@
-// CodeTrace | Referencia: C++20 / GCC 13+
-// Compilar/Comprobar: g++ -std=c++20 -Wall -Wextra 03-algoritmos/busqueda-binaria-stl/busqueda_binaria_stl.cpp -o app.exe
-// Ejecutar: ./app.exe
+// CodeTrace | Referencia: C++20 / g++ 13+
+// Compilar: g++ -std=c++20 -Wall -Wextra busqueda_binaria_stl.cpp -o main.exe
+// Ejecutar: main.exe
+// Desde la carpeta del ejercicio, en una copia.
 
 #include <algorithm>
 #include <iostream>
@@ -12,6 +13,7 @@
  * de inserción no equivale a encontrar el dato.
  * En vector, O(log n) comparaciones y espacio O(1).
  */
+// Localiza la primera aparición de una clave repetida mediante lower_bound y verifica igualdad.
 int main() {
     const std::vector<int> datos{1, 3, 3, 8, 13};
     auto it = std::lower_bound(datos.begin(), datos.end(), 3);
@@ -19,13 +21,5 @@ int main() {
         std::cout << "Índice: " << (it - datos.begin()) << '\n';
 }
 
-/*
- * CodeTrace | EJEMPLO DE CONSOLA (practica)
- * 
- * Ejemplo en consola (PowerShell; desde la carpeta del lenguaje):
- *   g++ -std=c++20 -Wall -Wextra .\03-algoritmos\busqueda-binaria-stl\*.cpp -o "$env:TEMP\ct-ejemplo-cpp.exe"
- *   & "$env:TEMP\ct-ejemplo-cpp.exe"
- * Salida esperada:
- *   Índice: 1
- * CodeTrace | FIN EJEMPLO DE CONSOLA
- */
+// Salida esperada:
+//   Índice: 1
