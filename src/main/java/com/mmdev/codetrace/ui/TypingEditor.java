@@ -63,7 +63,6 @@ public final class TypingEditor extends BorderPane {
     private long correctTypedEvents;
     private long incorrectTypedEvents;
     private boolean synchronizingLine;
-    private boolean turboMode;
     private boolean highlightPending;
     private Runnable onPracticePolicyChanged = () -> {};
     private int searchFirst = -1;
@@ -305,11 +304,12 @@ public final class TypingEditor extends BorderPane {
     }
 
     public void setTurboMode(boolean enabled) {
-        turboMode = enabled;
+        session.setTurboMode(enabled);
+        refreshCommentPolicy();
     }
 
     public boolean isTurboMode() {
-        return turboMode;
+        return session.isTurboMode();
     }
 
     public void setOnNotice(Consumer<String> callback) {
@@ -438,12 +438,11 @@ public final class TypingEditor extends BorderPane {
     }
 
     private void typeAndNotify(String committed) {
-        // Symbols are bypassed only during an intentional typing action.
-        // Navigation and line selection never silently change progress.
-        if (turboMode) session.skipTurboSymbols();
+        // The session owns every automatic omission and cursor transition.
         int previous = session.caret();
-        boolean wasIncorrect = previous > 0
-                && session.state(previous - 1) == TypingSession.State.INCORRECT;
+        int previousTarget = session.previousTypingPosition();
+        boolean wasIncorrect = previousTarget >= 0
+                && session.state(previousTarget) == TypingSession.State.INCORRECT;
         session.type(committed);
         int afterTyping = session.caret();
         if (afterTyping > previous) {
@@ -456,6 +455,7 @@ public final class TypingEditor extends BorderPane {
                 // NOT physical keystrokes. Never count them as mistakes or
                 // trigger an incorrect-typing sound when the caret advances.
                 if ("\n".equals(session.cell(i).expected())
+                        || !session.isTypingTarget(i)
                         || session.state(i) == TypingSession.State.SKIPPED) continue;
                 typedSlot = i;
                 if (session.state(i) == TypingSession.State.CORRECT)
@@ -465,10 +465,9 @@ public final class TypingEditor extends BorderPane {
             if (typedSlot >= previous)
                 onTypedCharacter.accept(session.state(typedSlot)
                         == TypingSession.State.CORRECT);
-            if (turboMode) session.skipTurboSymbols();
-        } else if (previous > 0 && wasIncorrect
-                && !"\n".equals(session.cell(previous - 1).expected())
-                && session.state(previous - 1) == TypingSession.State.CORRECT) {
+        } else if (wasIncorrect
+                && !"\n".equals(session.cell(previousTarget).expected())
+                && session.state(previousTarget) == TypingSession.State.CORRECT) {
             // A separately committed combining accent can fix the last
             // grapheme without advancing the caret (LATAM/IME keyboards).
             correctTypedEvents++;
@@ -598,8 +597,7 @@ public final class TypingEditor extends BorderPane {
         for (int index = line.first(); index < line.last(); index++) {
             TypingSession.Cell cell = session.cell(index);
             String original = cell.expected();
-            boolean pending = highlightPending && cell.state() == TypingSession.State.PENDING
-                    && !EmojiUnits.isEmoji(original);
+            boolean pending = highlightPending && session.isPendingTarget(index);
             String visible = pending && original.equals(" ") ? "·"
                     : pending && original.equals("\t") ? "→"
                     : original.equals("\t") ? "    " : original;

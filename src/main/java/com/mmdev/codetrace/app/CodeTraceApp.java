@@ -374,7 +374,7 @@ public final class CodeTraceApp extends Application {
         consoleButton.setTooltip(new Tooltip("Mostrar u ocultar la consola de comandos"));
         consoleButton.setOnAction(event -> setConsoleVisible(!consolePane.isVisible()));
         progressFilter.setGraphic(ToolbarIcons.feather("sliders", 15));
-        highlightPending.getStyleClass().addAll("toolbar-action", "pending-toggle");
+        highlightPending.getStyleClass().addAll("toolbar-action", "turbo-toggle", "pending-toggle");
         highlightPending.setTooltip(new Tooltip("Resaltar en amarillo los caracteres pendientes del archivo activo. F4: ir al siguiente pendiente o incorrecto."));
         highlightPending.setAccessibleText("Mostrar caracteres pendientes");
         highlightPending.setDisable(true);
@@ -772,6 +772,7 @@ public final class CodeTraceApp extends Application {
         sessions.forEach((path, session) -> {
             session.setIncludeComments(includeComments, path);
             session.setOmitDependencies(omitDependencies, path);
+            session.setTurboMode(settings.turboMode());
         });
         hashes = new LinkedHashMap<>(next.hashes());
         graphLayouts = new LinkedHashMap<>(next.graphLayouts());
@@ -892,6 +893,7 @@ public final class CodeTraceApp extends Application {
             // which source positions are required to complete the exercise.
             session.setIncludeComments(includeComments, file.getFileName().toString());
             session.setOmitDependencies(omitDependencies, file.getFileName().toString());
+            session.setTurboMode(settings.turboMode());
             hashes.putIfAbsent(relative, ReferenceFingerprint.sha256(file));
             TypingSession current = session;
             // Completion feedback tracks typing transitions, not the
@@ -1913,10 +1915,13 @@ public final class CodeTraceApp extends Application {
         settings.save();
         turboToggle.setSelected(enabled);
         turboMenu.setSelected(enabled);
+        sessions.values().forEach(session -> session.setTurboMode(enabled));
         for (Tab tab : tabs.getTabs()) {
             TypingEditor editor = editorIn(tab);
             if (editor != null) editor.setTurboMode(enabled);
         }
+        refreshReconstructionStatuses();
+        refreshMetrics();
         setStatus(enabled ? "Turbo activado · símbolos omitidos, no contados"
                 : "Turbo desactivado · escribe todos los símbolos");
     }
@@ -1990,6 +1995,7 @@ public final class CodeTraceApp extends Application {
         consolePane.resetExecutionAcknowledgement();
         turboToggle.setSelected(settings.turboMode());
         turboMenu.setSelected(settings.turboMode());
+        sessions.values().forEach(session -> session.setTurboMode(settings.turboMode()));
         zoom.setValue(next.fontSize());
         if (!concentration) {
             explorerToggle.setSelected(next.showExplorer());
@@ -2010,6 +2016,7 @@ public final class CodeTraceApp extends Application {
                 graph.setLayoutMode(next.graphLayoutMode());
             }
         }
+        refreshReconstructionStatuses();
         refreshMetrics();
     }
 

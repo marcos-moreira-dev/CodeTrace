@@ -26,6 +26,7 @@ public final class TypingSession {
     /** Rule-derived, reversible mask for import/dependency declaration rows. */
     private final BitSet ignoredDependencies = new BitSet();
     private boolean dependenciesOmitted;
+    private boolean turboMode;
     private int caret;
     // O(1) counters: all user mutations pass through changeSlot().
     private int visibleUnits;
@@ -94,6 +95,39 @@ public final class TypingSession {
 
     public boolean dependenciesOmitted() { return dependenciesOmitted; }
 
+    /** Turbo is a reversible practice policy, not a change to the reference. */
+    public void setTurboMode(boolean enabled) {
+        if (turboMode == enabled) return;
+        turboMode = enabled;
+        advanceEmoji();
+        recount();
+    }
+
+    public boolean isTurboMode() { return turboMode; }
+
+    private boolean isTurboSymbol(int position) {
+        return turboMode && TurboSymbols.isAutomatic(reference.get(position));
+    }
+
+    /** Shared by navigation, input, diagnostics and the visual editor. */
+    public boolean isTypingTarget(int position) {
+        Objects.checkIndex(position, size());
+        return !EmojiUnits.isEmoji(reference.get(position))
+                && !ignoredComments.get(position) && !ignoredDependencies.get(position)
+                && !isTurboSymbol(position);
+    }
+
+    public boolean isPendingTarget(int position) {
+        return isVisible(position) && isTypingTarget(position)
+                && state(position) == State.PENDING;
+    }
+
+    public int previousTypingPosition() {
+        int position = caret - 1;
+        while (position >= 0 && !isTypingTarget(position)) position--;
+        return position;
+    }
+
     public int size() {
         return reference.size();
     }
@@ -133,7 +167,8 @@ public final class TypingSession {
         int start = caret < count ? (caret + 1) % count : 0;
         for (int offset = 0; offset < count; offset++) {
             int i = (start + offset) % count;
-            if (isVisible(i) && (state(i) == State.PENDING || state(i) == State.INCORRECT))
+            if (isVisible(i) && isTypingTarget(i)
+                    && (state(i) == State.PENDING || state(i) == State.INCORRECT))
                 return i;
         }
         return -1;
@@ -186,11 +221,12 @@ public final class TypingSession {
             return State.SKIPPED;
         }
         String actual = entered.get(position);
-        if (actual == null) {
-            return State.PENDING;
-        }
-        return equalsNormalized(reference.get(position), actual)
-                ? State.CORRECT : State.INCORRECT;
+        if (actual != null && equalsNormalized(reference.get(position), actual))
+            return State.CORRECT;
+        // Automatic punctuation is resolved by the active policy, but an
+        // earlier mistype remains in its original slot when Turbo is disabled.
+        if (isTurboSymbol(position)) return State.SKIPPED;
+        return actual == null ? State.PENDING : State.INCORRECT;
     }
 
     public Cell cell(int position) {
@@ -217,28 +253,27 @@ public final class TypingSession {
             // including when the base occupies the final reference position.
             int cp = character.codePointAt(0);
             int kind = Character.getType(cp);
-            if (caret > 0 && (kind == Character.NON_SPACING_MARK
+            int previousPosition = previousTypingPosition();
+            if (previousPosition >= 0 && (kind == Character.NON_SPACING_MARK
                     || kind == Character.COMBINING_SPACING_MARK
                     || kind == Character.ENCLOSING_MARK)
-                    && entered.get(caret - 1) != null) {
-                String previous = entered.get(caret - 1);
-                changeSlot(caret - 1, previous + character, skipped.get(caret - 1));
+                    && entered.get(previousPosition) != null) {
+                String previous = entered.get(previousPosition);
+                changeSlot(previousPosition, previous + character, skipped.get(previousPosition));
                 continue;
             }
-            advanceEmoji();
+            advanceAutomatic(true);
             if (caret >= size()) return;
             changeSlot(caret, character, false);
             caret++;
-            advanceEmoji();
+            advanceAutomatic(true);
         }
     }
 
     public void backspace() {
-        while (caret > 0 && (EmojiUnits.isEmoji(reference.get(caret - 1))
-                || ignoredComments.get(caret - 1)
-                || ignoredDependencies.get(caret - 1))) caret--;
-        if (caret > 0) {
-            caret--;
+        int previous = previousTypingPosition();
+        if (previous >= 0) {
+            caret = previous;
             changeSlot(caret, null, false);
         }
     }
@@ -257,8 +292,7 @@ public final class TypingSession {
         int before = caret;
         caret = position;
         if (position < before) {
-            while (caret > 0 && (ignoredComments.get(caret)
-                    || ignoredDependencies.get(caret))) caret--;
+            while (caret > 0 && !isTypingTarget(caret)) caret--;
         }
         advanceEmoji();
     }
@@ -274,6 +308,7 @@ public final class TypingSession {
         }
         if (caret >= fromInclusive && caret < toExclusive) {
             caret = toExclusive;
+            advanceEmoji();
         }
     }
 
@@ -422,10 +457,18 @@ public final class TypingSession {
     }
 
     private void advanceEmoji() {
-        while (caret < size() && (EmojiUnits.isEmoji(reference.get(caret))
-                || ignoredComments.get(caret)
-                || ignoredDependencies.get(caret))) {
+        advanceAutomatic(false);
+    }
+
+    /** Navigation never persists a skip; intentional typing preserves crossed symbols. */
+    private void advanceAutomatic(boolean commitTurbo) {
+        while (caret < size() && !isTypingTarget(caret)) {
             if (EmojiUnits.isEmoji(reference.get(caret))) skipped.set(caret);
+            else if (commitTurbo && isTurboSymbol(caret)
+                    && !ignoredComments.get(caret) && !ignoredDependencies.get(caret)
+                    && entered.get(caret) == null && !skipped.get(caret)) {
+                changeSlot(caret, null, true);
+            }
             caret++;
         }
     }

@@ -6,6 +6,70 @@ import org.junit.jupiter.api.Test;
 
 class TypingSessionTest {
     @Test
+    void turboDiagnosticsCountOnlyTypingTargetsAndDoNotPersistNavigation() {
+        TypingSession session = new TypingSession("a(b); c");
+        session.setTurboMode(true);
+        assertEquals(4, session.pendingVisibleCount());
+        assertFalse(session.isPendingTarget(1));
+        assertEquals(TypingSession.State.SKIPPED, session.state(1));
+        assertEquals(2, session.nextUnresolvedPosition());
+        session.moveCaret(3);
+        assertEquals(5, session.caret());
+        session.moveCaret(4);
+        assertEquals(2, session.caret());
+        assertTrue(session.skippedSlots().isEmpty());
+        session.setTurboMode(false);
+        assertEquals(7, session.pendingVisibleCount());
+        assertTrue(session.isPendingTarget(1));
+    }
+
+    @Test
+    void turboBackspaceAndDeleteNeverTargetAutomaticSymbols() {
+        TypingSession session = new TypingSession("a(b);");
+        session.setTurboMode(true);
+        session.type("ab");
+        assertTrue(session.finishedExercise());
+        assertEquals(0, session.pendingVisibleCount());
+        assertEquals(3, session.skippedCount());
+        session.backspace();
+        assertEquals(2, session.caret());
+        assertEquals(1, session.pendingVisibleCount());
+        assertEquals(TypingSession.State.SKIPPED, session.state(1));
+        session.moveCaret(1);
+        assertEquals(0, session.caret());
+        session.deleteAtCaret();
+        assertEquals(2, session.pendingVisibleCount());
+        session.type("ab");
+        assertTrue(session.finishedExercise());
+    }
+
+    @Test
+    void turboReversiblyExcludesEarlierIncorrectPunctuation() {
+        TypingSession session = new TypingSession("a;b");
+        session.type("a!b");
+        assertEquals(1, session.incorrectVisibleCount());
+        session.setTurboMode(true);
+        assertEquals(0, session.incorrectVisibleCount());
+        assertTrue(session.finishedExercise());
+        assertEquals("!", session.enteredSlots().get(1));
+        session.setTurboMode(false);
+        assertEquals(1, session.incorrectVisibleCount());
+        assertFalse(session.finishedExercise());
+    }
+
+    @Test
+    void turboKeepsCombiningAccentsAndWhitespaceAsTypingTargets() {
+        TypingSession session = new TypingSession("í; \t");
+        session.setTurboMode(true);
+        session.type("i");
+        session.type("\u0301");
+        assertEquals(TypingSession.State.CORRECT, session.state(0));
+        assertEquals(2, session.pendingVisibleCount());
+        session.type(" \t");
+        assertTrue(session.finishedExercise());
+    }
+
+    @Test
     void pendingDiagnosticsIgnoreStructuralNewlinesAndExplicitSkips() {
         TypingSession session = new TypingSession("a \t\nb");
         assertEquals(4, session.pendingVisibleCount());

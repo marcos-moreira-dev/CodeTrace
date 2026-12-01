@@ -1600,12 +1600,8 @@
 .reference-flat-explorer .virtual-tree-disclosure .ikonli-font-icon {
     -fx-icon-color: #475c6d;
 }
-.pending-toggle:selected {
-    -fx-background-color: #ffedab;
-    -fx-border-color: #c0a044;
-}
-.pending-toggle:selected:hover {
-    -fx-background-color: #ffe18a;
+.pending-toggle:selected .ikonli-font-icon {
+    -fx-icon-color: #244e6e;
 }
 .trace-highlight-pending {
     -fx-background-color: #ffdf66;
