@@ -22,8 +22,8 @@ public final class MediaZoomControl extends HBox {
         getStyleClass().addAll("status-zoom-control", "media-zoom-control");
         setAlignment(Pos.CENTER_RIGHT);
         setSpacing(5);
-        Button decrease = new Button("−");
-        Button increase = new Button("+");
+        Button decrease = ToolbarIcons.control("", "minus", "Alejar", 13);
+        Button increase = ToolbarIcons.control("", "plus", "Acercar", 13);
         decrease.getStyleClass().add("zoom-step");
         increase.getStyleClass().add("zoom-step");
         decrease.setTooltip(new Tooltip("Alejar"));

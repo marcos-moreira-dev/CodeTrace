@@ -44,8 +44,8 @@ public final class ProjectSearchWindow {
     private final CheckBox regex = AppControls.checkBox("Expresión regular");
     private final Label state = new Label("Introduce un texto para buscar.");
     private final ListView<Hit> results = new ListView<>();
-    private final Button search = new Button("Buscar");
-    private final Button stop = new Button("Detener");
+    private final Button search = ToolbarIcons.control("Buscar", "search", "Buscar", 14);
+    private final Button stop = ToolbarIcons.control("Detener", "square", "Detener", 14);
     private Task<ProjectTextSearch.Result> active;
     private long generation;
     private Path lastProject;
@@ -100,7 +100,7 @@ public final class ProjectSearchWindow {
         });
         results.getSelectionModel().selectedIndexProperty().addListener(
                 (obs, old, selected) -> currentHit = selected.intValue());
-        Button jump = new Button("Ir a coincidencia");
+        Button jump = ToolbarIcons.control("Ir a coincidencia", "corner-down-right", "Ir a coincidencia", 14);
         jump.setOnAction(event -> navigateSelected());
         HBox footer = new HBox(10, state, jump);
         footer.setAlignment(Pos.CENTER_LEFT);

@@ -34,6 +34,7 @@ public final class TypingSession {
     private int skippedVisible;
     private int correctAll;
     private int incorrectAll;
+    private int incorrectVisible;
 
     public TypingSession(String original) {
         reference = List.copyOf(graphemes(normalizeLineEndings(Objects.requireNonNull(original))));
@@ -114,6 +115,28 @@ public final class TypingSession {
     /** For the per-file bar, deliberate skips are resolved but not correct. */
     public int resolvedVisibleCount() {
         return resolvedVisible;
+    }
+
+    /** Counts use the same evaluable slots as finishedExercise(), in O(1). */
+    public int pendingVisibleCount() {
+        return visibleUnits - resolvedVisible - incorrectVisible;
+    }
+
+    public int incorrectVisibleCount() {
+        return incorrectVisible;
+    }
+
+    /** Search after the caret, wrapping once; rules and structural newlines are excluded. */
+    public int nextUnresolvedPosition() {
+        int count = size();
+        if (count == 0 || resolvedVisible == visibleUnits) return -1;
+        int start = caret < count ? (caret + 1) % count : 0;
+        for (int offset = 0; offset < count; offset++) {
+            int i = (start + offset) % count;
+            if (isVisible(i) && (state(i) == State.PENDING || state(i) == State.INCORRECT))
+                return i;
+        }
+        return -1;
     }
 
     /** Dynamic denominator used by both completion feedback and progress bars. */
@@ -347,6 +370,8 @@ public final class TypingSession {
         if (before == State.INCORRECT) incorrectAll--;
         if (after == State.INCORRECT) incorrectAll++;
         if (isVisible(position)) {
+            if (before == State.INCORRECT) incorrectVisible--;
+            if (after == State.INCORRECT) incorrectVisible++;
             if (before == State.CORRECT) correctVisible--;
             if (after == State.CORRECT) correctVisible++;
             if (before == State.CORRECT || before == State.SKIPPED) resolvedVisible--;
@@ -364,12 +389,14 @@ public final class TypingSession {
         skippedVisible = 0;
         correctAll = 0;
         incorrectAll = 0;
+        incorrectVisible = 0;
         for (int i = 0; i < size(); i++) {
             State value = state(i);
             if (value == State.CORRECT) correctAll++;
             if (value == State.INCORRECT) incorrectAll++;
             if (!isVisible(i)) continue;
             visibleUnits++;
+            if (value == State.INCORRECT) incorrectVisible++;
             if (value == State.CORRECT) correctVisible++;
             if (value == State.CORRECT || value == State.SKIPPED) resolvedVisible++;
             if (value == State.SKIPPED) skippedVisible++;

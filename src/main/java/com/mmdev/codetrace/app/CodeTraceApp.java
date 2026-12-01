@@ -128,6 +128,8 @@ public final class CodeTraceApp extends Application {
     private final Label projectInfo = new Label();
     private final ProgressBar fileProgress = new ProgressBar(0);
     private final MenuButton progressFilter = new MenuButton("Reglas de práctica");
+    private final ToggleButton highlightPending = new ToggleButton("Pendientes",
+            ToolbarIcons.feather("edit-3", 15));
     private final SplitPane split = new SplitPane();
     private final SplitPane workspaceSplit = new SplitPane();
     private double consoleDivider = 0.73;
@@ -371,15 +373,27 @@ public final class CodeTraceApp extends Application {
         consoleButton.getStyleClass().add("toolbar-action");
         consoleButton.setTooltip(new Tooltip("Mostrar u ocultar la consola de comandos"));
         consoleButton.setOnAction(event -> setConsoleVisible(!consolePane.isVisible()));
+        progressFilter.setGraphic(ToolbarIcons.feather("sliders", 15));
+        highlightPending.getStyleClass().addAll("toolbar-action", "pending-toggle");
+        highlightPending.setTooltip(new Tooltip("Resaltar en amarillo los caracteres pendientes del archivo activo. F4: ir al siguiente pendiente o incorrecto."));
+        highlightPending.setAccessibleText("Mostrar caracteres pendientes");
+        highlightPending.setDisable(true);
+        highlightPending.setOnAction(event -> {
+            TypingEditor editor = selectedEditor();
+            if (editor != null) {
+                editor.setHighlightPending(highlightPending.isSelected());
+                editor.focusEditor();
+            }
+        });
         progressFilter.getStyleClass().addAll("practice-rules-button", "toolbar-action");
         progressFilter.setTooltip(new Tooltip(
                 "Configurar contenido evaluado y ayudas de escritura"));
         tabsActions.getStyleClass().addAll("toolbar-action", "tabs-actions");
-        tabsActions.setGraphic(new FontIcon("fth-layers"));
+        tabsActions.setGraphic(ToolbarIcons.feather("copy", 15));
         tabsActions.setTooltip(new Tooltip("Administrar pestañas abiertas"));
         installTabActions();
         ToolBar toolbar = new ToolBar(openButton, openProjectButton, saveButton,
-                new Separator(Orientation.VERTICAL), progressFilter, symbols,
+                new Separator(Orientation.VERTICAL), progressFilter, highlightPending, symbols,
                 new Separator(Orientation.VERTICAL), tabsActions, consoleButton);
         top.getChildren().addAll(menu, toolbar);
         root.setTop(top);
@@ -462,7 +476,7 @@ public final class CodeTraceApp extends Application {
         explorerSearch.setAccessibleText("Buscar por nombre en el explorador");
         explorerSearch.textProperty().addListener((obs, old, current) ->
                 tree.searchNames(current));
-        Button clearSearch = new Button("×");
+        Button clearSearch = ToolbarIcons.control("", "x", "Limpiar búsqueda del explorador", 14);
         clearSearch.getStyleClass().add("tree-search-clear");
         clearSearch.setTooltip(new Tooltip("Limpiar búsqueda del explorador"));
         clearSearch.setOnAction(event -> explorerSearch.clear());
@@ -598,6 +612,10 @@ public final class CodeTraceApp extends Application {
                 });
 
         Scene scene = new Scene(root, 1160, 760);
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.F4), () -> {
+            TypingEditor editor = selectedEditor();
+            if (editor != null) editor.jumpToNextUnresolved();
+        });
         scene.getStylesheets().add(getClass()
                 .getResource("/css/codetrace.css").toExternalForm());
         stage.setTitle("CodeTrace");
@@ -918,7 +936,8 @@ public final class CodeTraceApp extends Application {
                     javafx.application.Platform.runLater(() -> {
                         if (current != sessions.get(relative)
                                 || reference == null
-                                || documents.find(relative) == null) return;
+                                || documents.find(relative) == null
+                                || !current.finishedExercise()) return;
                         if (settings.completionSound() && !completionSound.play()
                                 && !soundProblemReported) {
                             soundProblemReported = true;
@@ -943,6 +962,7 @@ public final class CodeTraceApp extends Application {
                         }
                     });
             activeEditor.set(editor);
+            editor.setOnPracticePolicyChanged(() -> completion.update(current.finishedExercise()));
             editor.setOnNotice(this::setStatus);
             editor.setPracticePermission(
                     () -> practiceMode == PracticeMode.DIRECT || virtualFileExists(relative),
@@ -1524,6 +1544,10 @@ public final class CodeTraceApp extends Application {
     private void refreshMetrics() {
         TypingEditor editor = selectedEditor();
         boolean hasEditor = editor != null;
+        highlightPending.setDisable(!hasEditor);
+        highlightPending.setText(hasEditor
+                ? "Pendientes (" + editor.session().pendingVisibleCount() + ")" : "Pendientes");
+        if (hasEditor) editor.setHighlightPending(highlightPending.isSelected());
         skipImportsButton.setDisable(!hasEditor || !selectedDependencyFile());
         skipImportsMenu.setDisable(!hasEditor || !selectedDependencyFile());
         skipImportsButton.setSelected(omitDependencies);
@@ -1548,7 +1572,10 @@ public final class CodeTraceApp extends Application {
             fileInfo.setTooltip(null);
             TypingSession typing = editor.session();
             fileInfo.setText(typing.correctCount() + " correctos · "
-                    + editor.correctCpm() + " CPM");
+                    + editor.correctCpm() + " CPM · "
+                    + typing.pendingVisibleCount() + " pendientes · "
+                    + typing.incorrectVisibleCount() + " incorrectos");
+            fileInfo.setTooltip(new Tooltip("Pendientes e incorrectos del archivo activo. F4: ir al siguiente carácter sin resolver."));
         }
         if (catalogue == null) {
             projectInfo.setText("");

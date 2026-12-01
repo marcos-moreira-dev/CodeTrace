@@ -9,6 +9,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.SVGPath;
 import javafx.scene.shape.StrokeLineCap;
 import javafx.scene.shape.StrokeLineJoin;
+import org.kordamp.ikonli.javafx.FontIcon;
 
 /** Consistent vector glyphs used by the desktop toolbar.  * <p><strong>Engineering rationale.</strong> Reusable toolbar icon factories keep spacing, accessible labels and vector appearance consistent. They should communicate commands clearly without containing the commands' business logic or choosing when execution is permitted.</p>
 */
@@ -31,6 +32,22 @@ public final class ToolbarIcons {
         button.setTooltip(new Tooltip(tooltip));
         button.setAccessibleText(tooltip);
         button.getStyleClass().add("toolbar-action");
+        return button;
+    }
+
+    /** Feather controls share one compact size and accessible button factory. */
+    public static FontIcon feather(String name, int size) {
+        FontIcon icon = new FontIcon("fth-" + name);
+        icon.setIconSize(size);
+        icon.setIconColor(Color.web("#4A6076"));
+        icon.setMouseTransparent(true);
+        return icon;
+    }
+
+    public static Button control(String title, String icon, String description, int size) {
+        Button button = new Button(title, feather(icon, size));
+        button.setAccessibleText(description);
+        button.setTooltip(new Tooltip(description));
         return button;
     }
 

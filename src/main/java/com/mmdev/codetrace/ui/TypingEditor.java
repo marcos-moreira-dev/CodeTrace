@@ -64,6 +64,8 @@ public final class TypingEditor extends BorderPane {
     private long incorrectTypedEvents;
     private boolean synchronizingLine;
     private boolean turboMode;
+    private boolean highlightPending;
+    private Runnable onPracticePolicyChanged = () -> {};
     private int searchFirst = -1;
     private int searchLast = -1;
     private Consumer<String> onNotice = ignored -> {};
@@ -143,7 +145,33 @@ public final class TypingEditor extends BorderPane {
     }
 
     /** Redraw after the comments training rule changes, without mutating text. */
-    public void refreshCommentPolicy() { synchronizeLine(true); }
+    public void refreshCommentPolicy() {
+        onPracticePolicyChanged.run();
+        synchronizeLine(true);
+    }
+
+    public void setOnPracticePolicyChanged(Runnable callback) {
+        onPracticePolicyChanged = java.util.Objects.requireNonNull(callback);
+    }
+
+    /** A view-only option; never changes source slots or the saved session. */
+    public void setHighlightPending(boolean enabled) {
+        if (highlightPending == enabled) return;
+        highlightPending = enabled;
+        lines.refresh();
+    }
+
+    public void jumpToNextUnresolved() {
+        int target = session.nextUnresolvedPosition();
+        if (target < 0) {
+            onNotice.accept("No quedan caracteres pendientes ni incorrectos.");
+            return;
+        }
+        session.moveCaret(target);
+        synchronizeLine(true);
+        lines.scrollTo(lineIndex.findLine(target));
+        lines.requestFocus();
+    }
 
     /** Used for GUI regression tests, and guaranteed independent of typed input. */
     public String visibleLineText(int lineNumber) {
@@ -570,26 +598,30 @@ public final class TypingEditor extends BorderPane {
         for (int index = line.first(); index < line.last(); index++) {
             TypingSession.Cell cell = session.cell(index);
             String original = cell.expected();
-            String visible = original.equals("\t") ? "    " : original;
+            boolean pending = highlightPending && cell.state() == TypingSession.State.PENDING
+                    && !EmojiUnits.isEmoji(original);
+            String visible = pending && original.equals(" ") ? "·"
+                    : pending && original.equals("\t") ? "→"
+                    : original.equals("\t") ? "    " : original;
             Text glyph = new Text(visible);
             glyph.setFont(EmojiUnits.isEmoji(original)
                     ? Font.font("Segoe UI Emoji", fontSize) : font);
             glyph.setMouseTransparent(true);
-            glyph.setOpacity(cell.state() != TypingSession.State.PENDING ? 1.0
+            glyph.setOpacity(pending || cell.state() != TypingSession.State.PENDING ? 1.0
                     : syntaxColors[index].equals(KEYWORD)
                         ? Math.max(0.92, pendingOpacity) : pendingOpacity);
             glyph.setFill(switch (cell.state()) {
                 case CORRECT -> CORRECT;
                 case INCORRECT -> INCORRECT;
                 case SKIPPED -> SKIPPED;
-                case PENDING -> syntaxColors[index];
+                case PENDING -> pending ? Color.web("#594700") : syntaxColors[index];
             });
 
             // Every position gets exactly the same width regardless of its
             // result. Tabs and wider Unicode graphemes preserve their extent.
             double width = original.equals("\t")
                     ? columnWidth * 4 : Math.max(columnWidth,
-                            glyph.getLayoutBounds().getWidth());
+                            pending && original.equals(" ") ? columnWidth : glyph.getLayoutBounds().getWidth());
             StackPane tile = new StackPane(glyph);
             tile.setAlignment(Pos.CENTER);
             tile.setMouseTransparent(true);
@@ -600,6 +632,7 @@ public final class TypingEditor extends BorderPane {
                         case SKIPPED -> "trace-skipped";
                         case PENDING -> "trace-pending";
                     });
+            if (pending) tile.getStyleClass().add("trace-highlight-pending");
             if (index == session.caret()) {
                 tile.getStyleClass().add("trace-caret");
             }

@@ -35,6 +35,7 @@ public final class SymbolPalette extends MenuButton {
     public SymbolPalette(Layout initialLayout, Consumer<Layout> onLayoutChanged,
                          Runnable onSymbolCopied) {
         super("Símbolos");
+        setGraphic(ToolbarIcons.feather("code", 15));
         this.onLayoutChanged = onLayoutChanged;
         this.onSymbolCopied = onSymbolCopied;
         getStyleClass().addAll("symbol-menu-button", "toolbar-action");

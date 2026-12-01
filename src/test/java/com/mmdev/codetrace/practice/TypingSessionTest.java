@@ -6,6 +6,42 @@ import org.junit.jupiter.api.Test;
 
 class TypingSessionTest {
     @Test
+    void pendingDiagnosticsIgnoreStructuralNewlinesAndExplicitSkips() {
+        TypingSession session = new TypingSession("a \t\nb");
+        assertEquals(4, session.pendingVisibleCount());
+        session.type("a!");
+        assertEquals(2, session.pendingVisibleCount());
+        assertEquals(1, session.incorrectVisibleCount());
+        session.skip(2, 3);
+        assertEquals(1, session.pendingVisibleCount());
+        assertEquals(4, session.nextUnresolvedPosition());
+        session.moveCaret(4);
+        session.type("b");
+        assertEquals(0, session.pendingVisibleCount());
+        assertEquals(1, session.nextUnresolvedPosition());
+        session.moveCaret(1);
+        session.type(" ");
+        assertEquals(0, session.incorrectVisibleCount());
+        assertTrue(session.finishedExercise());
+        assertEquals(-1, session.nextUnresolvedPosition());
+    }
+
+    @Test
+    void pendingDiagnosticsFollowCommentRulesAndRestore() {
+        TypingSession session = new TypingSession("a\n// comment\n");
+        session.setIncludeComments(false, "sample.c");
+        assertEquals(1, session.pendingVisibleCount());
+        session.type("a");
+        assertTrue(session.finishedExercise());
+        session.setIncludeComments(true, "sample.c");
+        assertTrue(session.pendingVisibleCount() > 0);
+        TypingSession restored = TypingSession.restore(session.expectedText(),
+                session.enteredSlots(), session.skippedSlots(), session.caret());
+        assertEquals(session.pendingVisibleCount(), restored.pendingVisibleCount());
+        assertFalse(restored.finishedExercise());
+    }
+
+    @Test
     void intentionallySkippedSymbolsResolvePracticeWithoutInflatingAciertos() {
         TypingSession session = new TypingSession("a{}\n");
         session.type("a");

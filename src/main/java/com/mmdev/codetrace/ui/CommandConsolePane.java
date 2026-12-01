@@ -32,10 +32,10 @@ public final class CommandConsolePane extends BorderPane {
     private final CommandRunner executor = new CommandRunner();
     private final ComboBox<Preset> presets = new ComboBox<>();
     private final TextArea output = new TextArea();
-    private final Button run = new Button("Ejecutar");
-    private final Button stop = new Button("Detener");
+    private final Button run = ToolbarIcons.control("Ejecutar", "play", "Ejecutar", 14);
+    private final Button stop = ToolbarIcons.control("Detener", "square", "Detener", 14);
     private final Label emptyMessage = new Label();
-    private final Button configure = new Button("Configurar comandos...");
+    private final Button configure = ToolbarIcons.control("Configurar comandos...", "settings", "Configurar comandos...", 14);
     private final VBox emptyState = new VBox(12, emptyMessage, configure);
     private final Runnable onConfigure;
     private Path project;
@@ -66,9 +66,9 @@ public final class CommandConsolePane extends BorderPane {
 
         run.setOnAction(event -> runSelected());
         stop.setOnAction(event -> executor.stop());
-        Button clear = new Button("Limpiar");
+        Button clear = ToolbarIcons.control("Limpiar", "trash-2", "Limpiar", 14);
         clear.setOnAction(event -> output.clear());
-        Button close = new Button("×");
+        Button close = ToolbarIcons.control("", "x", "Ocultar consola", 14);
         close.setTooltip(new Tooltip("Ocultar consola"));
         close.getStyleClass().add("console-close");
         close.setOnAction(event -> onClose.run());

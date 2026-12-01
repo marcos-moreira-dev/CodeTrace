@@ -33,6 +33,8 @@ final class VirtualExplorerView extends ListView<ExplorerRows.Row> {
             private final HBox row = new HBox(6);
             private final Region indentation = new Region();
             private final Button disclosure = new Button();
+            private final org.kordamp.ikonli.javafx.FontIcon collapsed = ToolbarIcons.feather("chevron-right", 14);
+            private final org.kordamp.ikonli.javafx.FontIcon expanded = ToolbarIcons.feather("chevron-down", 14);
             private final Label filename = new Label();
             private final Label fileCount = new Label();
             private final Tooltip tooltip = new Tooltip();
@@ -94,7 +96,9 @@ final class VirtualExplorerView extends ListView<ExplorerRows.Row> {
                 indentation.setMaxWidth(entry.depth() * 15.0);
                 disclosure.setVisible(entry.directory());
                 disclosure.setManaged(entry.directory());
-                disclosure.setText(owner.projectedExpanded(entry.relative()) ? "▾" : "▸");
+                boolean open = entry.directory() && owner.projectedExpanded(entry.relative());
+                disclosure.setGraphic(open ? expanded : collapsed);
+                disclosure.setAccessibleText(open ? "Contraer carpeta" : "Expandir carpeta");
                 filename.setText(path.getFileName() == null
                         ? path.toString() : path.getFileName().toString());
                 filename.setTextFill(isSelected()
