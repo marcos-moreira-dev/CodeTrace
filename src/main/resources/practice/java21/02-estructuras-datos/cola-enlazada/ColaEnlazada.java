@@ -13,16 +13,25 @@ import java.util.NoSuchElementException;
  */
 public final class ColaEnlazada<T> {
     private static final class Nodo<E> {
-        E dato; Nodo<E> siguiente;
-        Nodo(E dato) { this.dato = dato; }
+        E dato;
+        Nodo<E> siguiente;
+
+        Nodo(E dato) {
+            this.dato = dato;
+        }
     }
-    private Nodo<T> primero, ultimo;
+    private Nodo<T> primero;
+    private Nodo<T> ultimo;
     private int cantidad;
     public void encolar(T dato) {
-        var n = new Nodo<>(dato);
-        if (ultimo == null) primero = n;
-        else ultimo.siguiente = n;
-        ultimo = n; cantidad++;
+        Nodo<T> nuevo = new Nodo<>(dato);
+        if (ultimo == null) {
+            primero = nuevo;
+        } else {
+            ultimo.siguiente = nuevo;
+        }
+        ultimo = nuevo;
+        cantidad++;
     }
     public T desencolar() {
         if (primero == null) throw new NoSuchElementException("Cola vacía");

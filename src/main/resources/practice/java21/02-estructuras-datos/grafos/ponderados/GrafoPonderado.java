@@ -23,8 +23,10 @@ public final class GrafoPonderado {
     }
     public void conectar(int desde,int hacia,double peso) {
         if(!Double.isFinite(peso))throw new IllegalArgumentException("Peso finito");
-        ady.get(desde).add(new Arista(hacia,peso));
-        ady.get(hacia); // Validación de índice destino.
+        // Validar los dos extremos antes de modificar el grafo.
+        var salientes = ady.get(desde);
+        ady.get(hacia);
+        salientes.add(new Arista(hacia, peso));
     }
     public List<Arista> vecinos(int v) { return List.copyOf(ady.get(v)); }
 }

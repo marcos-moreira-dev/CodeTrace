@@ -8,3 +8,7 @@ Las imágenes reales de las ocho aplicaciones JavaFX existen en el ZIP de feedba
 
 ## Revisión de legibilidad — Builder, Command y Template Method
 Se reescribieron nueve fuentes de estas tres unidades para mostrar instrucciones y nombres de variables claramente. Se conservan las cabeceras, los tipos, las salidas de consola y el propósito. Template Method pasa el título a detalle, y prueba un segundo título; CSV admite títulos simples. La regresión de esta revisión todavía debe ejecutarse.
+
+## Entrega 2 — estructuras de datos Java 21
+
+22 unidades / 47 fuentes inventariadas y revisadas por roles; guías de construcción para todas, nueve diagramas selectivos. Se mejora la legibilidad de ColaEnlazada y ListaDobleCircular. GrafoPonderado valida el destino antes de mutar; el cliente prueba un destino inválido. GrafoGenerico aclara el coste de copiar vecinos y HashAbierto aclara que ambos ejemplos usan sondeo lineal. Se conserva el catálogo de 244 fuentes. La auditoría acumulada de las dos categorías abarca 103 fuentes, sin implicar que todas se hayan reescrito. La compilación y regresión del motor de esta entrega permanecen pendientes.

@@ -18,6 +18,13 @@ public final class MainGrafoPonderado {
         g.conectar(0,1,4.5);g.conectar(0,2,7);g.conectar(1,0,6);
         if(g.vecinos(0).size()!=2||g.vecinos(1).size()!=1
                 ||g.vecinos(2).size()!=0)throw new AssertionError("Direcciones");
+        // Una operación rechazada no debe dejar una arista inválida.
+        try {
+            g.conectar(0, 99, 1);
+            throw new AssertionError("Aceptó destino inválido");
+        } catch (IndexOutOfBoundsException esperado) {
+            if (g.vecinos(0).size() != 2) throw new AssertionError("Mutación parcial");
+        }
         System.out.println("Aristas de origen: "+g.vecinos(0));
     }
 }

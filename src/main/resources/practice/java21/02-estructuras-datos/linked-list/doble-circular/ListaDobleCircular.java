@@ -14,34 +14,49 @@ import java.util.List;
  */
 public final class ListaDobleCircular<T> {
     private static final class Nodo<E> {
-        E valor; Nodo<E> siguiente, anterior;
-        Nodo(E valor) { this.valor = valor; }
+        E valor;
+        Nodo<E> siguiente;
+        Nodo<E> anterior;
+
+        Nodo(E valor) {
+            this.valor = valor;
+        }
     }
     private Nodo<T> ultimo;
     private int cantidad;
     public void agregar(T valor) {
         Nodo<T> n = new Nodo<>(valor);
         if (ultimo == null) {
-            n.siguiente = n; n.anterior = n;
+            n.siguiente = n;
+            n.anterior = n;
         } else {
             Nodo<T> primero = ultimo.siguiente;
-            n.anterior = ultimo; n.siguiente = primero;
-            ultimo.siguiente = n; primero.anterior = n;
+            n.anterior = ultimo;
+            n.siguiente = primero;
+            ultimo.siguiente = n;
+            primero.anterior = n;
         }
-        ultimo = n; cantidad++;
+        ultimo = n;
+        cantidad++;
     }
     public List<T> adelante() {
         var r = new ArrayList<T>();
         if (ultimo == null) return r;
         var actual = ultimo.siguiente;
-        for (int i=0;i<cantidad;i++,actual=actual.siguiente) r.add(actual.valor);
+        for (int i = 0; i < cantidad; i++) {
+            r.add(actual.valor);
+            actual = actual.siguiente;
+        }
         return r;
     }
     public List<T> atras() {
         var r = new ArrayList<T>();
         if (ultimo == null) return r;
         var actual = ultimo;
-        for (int i=0;i<cantidad;i++,actual=actual.anterior) r.add(actual.valor);
+        for (int i = 0; i < cantidad; i++) {
+            r.add(actual.valor);
+            actual = actual.anterior;
+        }
         return r;
     }
 }

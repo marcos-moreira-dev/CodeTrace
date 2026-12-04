@@ -18,7 +18,7 @@ import java.util.Set;
  * estructuras de datos: se almacena cada vértice y un mapa de
  * destinos hacia pesos de sus aristas.
  *
- * <p>Memoria O(V+E); consultar vecinos promedio O(1) por mapa.
+ * <p>Memoria O(V+E); localizar el mapa de vecinos O(1) promedio; copiarlo cuesta O(grado).
  * Aquí se prohíben pesos no finitos, pero se permiten negativos
  * como propiedad de los datos. La elección del algoritmo es
  * responsabilidad de quien consulta el grafo.

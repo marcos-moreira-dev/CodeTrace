@@ -6,7 +6,7 @@ package codetrace.practica.estructuras.hashabierto;
 
 /**
  * Tabla hash con DIRECCIONAMIENTO ABIERTO y probing lineal.
- * Esta unidad contrasta con la tabla de encadenamiento. Se usa
+ * Esta unidad contrasta con la tabla de carga limitada. Se usa
  * capacidad fija sin borrados ni resize: la búsqueda debe detenerse
  * al encontrar celda vacía o después de inspeccionar capacidad.
  * Promedio O(1) con factor de carga bajo; peor O(n).
