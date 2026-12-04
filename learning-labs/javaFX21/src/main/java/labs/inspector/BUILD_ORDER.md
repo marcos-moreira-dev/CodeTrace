@@ -19,6 +19,6 @@ Escribe el código a mano, prueba cada cambio y compara con la captura real cuan
 
 ## Flujo de información
 
-![Flujo del inspector](../../../../../diagramas/inspector-flujo.svg)
+![Flujo del inspector](../../../../../../diagramas/inspector-flujo.svg)
 
 Distingue la lectura de archivos en segundo plano de la selección visual y sus propiedades.

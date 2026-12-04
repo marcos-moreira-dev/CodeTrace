@@ -19,6 +19,6 @@ Escribe el código a mano, prueba cada cambio y compara con la captura real cuan
 
 ## Anatomía visual
 
-![Anatomía del workspace](../../../../../diagramas/workspace-anatomia.svg)
+![Anatomía del workspace](../../../../../../diagramas/workspace-anatomia.svg)
 
 El diagrama explica la composición de contenedores, no sustituye la captura real.
