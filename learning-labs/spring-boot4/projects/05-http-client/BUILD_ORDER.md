@@ -22,8 +22,14 @@ Ejecuta `mvn compile` y, en otra terminal, `java -cp target/classes labs.partner
 
 ## Reto
 
-El socio responde READY. Si no está disponible, la ruta traduce el fallo a 502. Este ejemplo limita la dirección a localhost y no estudia reintentos, timeouts personalizados, autenticación ni tolerancia a fallos.
+El socio responde READY. Si no está disponible, la ruta traduce el fallo a 502. Este ejemplo limita la dirección a localhost y no estudia reintentos, políticas adaptativas de timeout, autenticación ni tolerancia a fallos.
 
 ## Ejecución
 
 Desde esta carpeta, `mvn test` y después `mvn spring-boot:run`. Las pruebas HTTP usan puerto aleatorio; detén la ejecución manual con Ctrl+C. Ningún proyecto necesita PostgreSQL. Trabaja en una copia.
+
+## Diagrama explicativo
+
+![http](http.svg)
+
+El adaptador limita conexión y lectura a tres segundos para que un socio local defectuoso no bloquee indefinidamente la demostración.

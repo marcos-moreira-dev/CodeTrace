@@ -23,3 +23,7 @@ Dos plazas se aceptan, nueve se rechazan. Un JSON truncado produce INVALID_JSON.
 ## Ejecución
 
 Desde esta carpeta, `mvn test` y después `mvn spring-boot:run`. Las pruebas HTTP usan puerto aleatorio; detén la ejecución manual con Ctrl+C. Ningún proyecto necesita PostgreSQL. Trabaja en una copia.
+
+## Diagrama explicativo
+
+![validacion](validacion.svg)

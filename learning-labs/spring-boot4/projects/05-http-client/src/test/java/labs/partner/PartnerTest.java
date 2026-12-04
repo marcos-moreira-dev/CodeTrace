@@ -3,6 +3,7 @@ package labs.partner;
 import com.sun.net.httpserver.HttpServer;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.jupiter.api.AfterAll;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
@@ -17,6 +18,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class PartnerTest {
+    private static final AtomicBoolean FAIL = new AtomicBoolean();
     private static final HttpServer stub = startStub();
     @LocalServerPort int port;
     private final HttpClient client = HttpClient.newHttpClient();
@@ -38,7 +40,7 @@ class PartnerTest {
                 try {
                     byte[] body = "READY".getBytes(StandardCharsets.UTF_8);
                     exchange.getResponseHeaders().set("Content-Type", "text/plain");
-                    exchange.sendResponseHeaders(200, body.length);
+                    exchange.sendResponseHeaders(FAIL.get() ? 503 : 200, body.length);
                     exchange.getResponseBody().write(body);
                 } finally {
                     exchange.close();
@@ -66,5 +68,11 @@ class PartnerTest {
         var response = call("GET", "/partner-status", null);
         assertEquals(200, response.statusCode());
         assertTrue(response.body().contains("READY"));
+        FAIL.set(true);
+        try {
+            assertEquals(502, call("GET", "/partner-status", null).statusCode());
+        } finally {
+            FAIL.set(false);
+        }
     }
 }

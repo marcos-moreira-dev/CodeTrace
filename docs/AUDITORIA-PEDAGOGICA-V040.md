@@ -42,3 +42,7 @@ Cinco nuevos proyectos independientes junto al catálogo ya validado: CRUD en me
 ## Entrega 9 — integración y ergonomía de recursos
 
 El catálogo de fuentes conserva 1037 entradas; la versión de caché pasa a v16 para no sobrescribir referencias v15 de sesiones antiguas. El diálogo muestra cantidades de fuentes y guías separadas. Las guías con nombres reservados BUILD_ORDER.md y documentos pedagógicos específicos se excluyen de la práctica y se visualizan como Markdown de consulta; README.md ordinario conserva su tratamiento anterior. Se unificó la extracción de recursos y se rechazan enlaces simbólicos dentro del paquete. La política SVG permite únicamente referencias de marcador a fragmentos internos, conservando el bloqueo de archivos externos, scripts y funciones activas. Se agregan pruebas unitarias e integradas; pendiente Maven completo y visualización real en WebView.
+
+## Complemento de laboratorios
+
+Siete diagramas selectivos adicionales: JOIN y SAVEPOINT en PostgreSQL; CRUD, DI, validación, cliente HTTP y módulos en Spring. El cliente HTTP incorpora límites de tres segundos de conexión/lectura y su prueba comprueba el caso 502. Los diagramas y pruebas aún requieren comprobación integral del artefacto final.

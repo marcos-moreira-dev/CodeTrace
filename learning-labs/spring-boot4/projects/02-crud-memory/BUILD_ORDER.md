@@ -27,3 +27,7 @@ Crea Cable con cantidad 3; actualízala a 7; elimina y verifica 404. Rechaza nom
 ## Ejecución
 
 Desde esta carpeta, `mvn test` y después `mvn spring-boot:run`. Las pruebas HTTP usan puerto aleatorio; detén la ejecución manual con Ctrl+C. Ningún proyecto necesita PostgreSQL. Trabaja en una copia.
+
+## Diagrama explicativo
+
+![crud](crud.svg)

@@ -28,7 +28,7 @@ class CrudTest {
     void fullLifecycle() throws Exception {
         var created = call("POST", "/items", "{\"name\":\"Cable\",\"quantity\":3}");
         assertEquals(201, created.statusCode());
-        String path = created.headers().firstValue("Location").orElseThrow();
+        String path = URI.create(created.headers().firstValue("Location").orElseThrow()).getPath();
         assertTrue(call("GET", path, null).body().contains("Cable"));
         assertEquals(200, call("PUT", path, "{\"name\":\"Cable\",\"quantity\":7}").statusCode());
         assertTrue(call("GET", path, null).body().contains("\"quantity\":7"));

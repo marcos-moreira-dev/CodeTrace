@@ -23,3 +23,7 @@ CABLE comienza en 5. Una orden de 3 deja 2; otra de 3 devuelve 409 sin cambiar l
 ## Ejecución
 
 Desde esta carpeta, `mvn test` y después `mvn spring-boot:run`. Las pruebas HTTP usan puerto aleatorio; detén la ejecución manual con Ctrl+C. Ningún proyecto necesita PostgreSQL. Trabaja en una copia.
+
+## Diagrama explicativo
+
+![modulos](modulos.svg)

@@ -23,3 +23,7 @@ Prueba PricingService sin Spring, inyectando una implementación directamente. D
 ## Ejecución
 
 Desde esta carpeta, `mvn test` y después `mvn spring-boot:run`. Las pruebas HTTP usan puerto aleatorio; detén la ejecución manual con Ctrl+C. Ningún proyecto necesita PostgreSQL. Trabaja en una copia.
+
+## Diagrama explicativo
+
+![inyeccion](inyeccion.svg)

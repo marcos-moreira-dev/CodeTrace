@@ -20,3 +20,7 @@ INNER JOIN: 4 filas. LEFT JOIN: 5 filas, incluida Monitor con valores NULL de st
 ## Reto
 
 Compara Mouse en South (cantidad 0) con Monitor (sin fila): no representan exactamente lo mismo.
+
+## Diagrama explicativo
+
+![join](join.svg)

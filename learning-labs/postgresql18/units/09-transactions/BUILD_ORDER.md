@@ -20,3 +20,7 @@ Antes del savepoint: North=4, South=3. Tras segundo UPDATE: 4,4. Tras ROLLBACK T
 ## Reto
 
 Explica por qué una transferencia real necesita completar las dos escrituras y COMMIT, o revertirlas juntas.
+
+## Diagrama explicativo
+
+![savepoint](savepoint.svg)
