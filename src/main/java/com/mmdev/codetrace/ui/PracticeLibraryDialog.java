@@ -49,8 +49,9 @@ public final class PracticeLibraryDialog {
                 Label title = new Label(pack.name());
                 title.getStyleClass().add("library-pack-title");
                 title.setWrapText(true);
-                String countText = library.size(pack)
-                        + (BuiltInLibrary.LEARNING_LABS.equals(pack) ? " recursos" : " fuentes");
+                String countText = library.studyPack(pack)
+                        ? library.projectCount(pack) + (pack.equals(BuiltInLibrary.POSTGRESQL) ? " unidades" : " proyectos")
+                        : library.size(pack) + " fuentes";
                 int guides = library.guideCount(pack);
                 if (guides > 0) countText += " · " + guides + " guías";
                 Label count = new Label(countText);
@@ -68,7 +69,7 @@ public final class PracticeLibraryDialog {
         Label title = new Label("Biblioteca de práctica");
         title.getStyleClass().add("prefs-section-heading");
         Label detail = new Label(
-                "Fuentes y guías se cuentan por separado. Los laboratorios incluyen código y recursos. Disponible sin conexión.");
+                "Lenguajes y tecnologías de aprendizaje independientes. Abre BUILD_ORDER.md para saber cómo reconstruir cada programa. Disponible sin conexión.");
         detail.getStyleClass().add("prefs-feedback");
         detail.setWrapText(true);
 

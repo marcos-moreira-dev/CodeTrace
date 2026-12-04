@@ -20,6 +20,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  flat-study-projects:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Materialize the exact offline learner projects
+        run: mvn -B -ntp -Dtest=StudyLayoutTest "-Dcodetrace.studyExport=$RUNNER_TEMP/study-layout" test
+      - name: Compile each flattened JavaFX project
+        run: |
+          for pom in "$RUNNER_TEMP"/study-layout/javafx21/*/pom.xml; do
+            mvn -B -ntp -f "$pom" compile
+          done
+      - name: Execute the standalone Spring Boot tests from flattened folders
+        run: |
+          for pom in "$RUNNER_TEMP"/study-layout/spring-boot4/*/pom.xml; do
+            mvn -B -ntp -f "$pom" verify
+          done
   windows-feedback:
     runs-on: windows-latest
     timeout-minutes: 5

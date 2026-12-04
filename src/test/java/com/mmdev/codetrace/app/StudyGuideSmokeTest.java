@@ -34,9 +34,9 @@ class StudyGuideSmokeTest {
     @Test
     void rendersPackagedGuideAndOpensSqlWithoutTypingTheGuide() throws Exception {
         var library = new BuiltInLibrary(temp);
-        Path root = library.open(BuiltInLibrary.LEARNING_LABS);
-        Path guide = root.resolve("postgresql18/units/06-joins/BUILD_ORDER.md");
-        Path sql = root.resolve("postgresql18/units/06-joins/exercise.sql");
+        Path root = library.open(BuiltInLibrary.POSTGRESQL);
+        Path guide = root.resolve("06-joins/BUILD_ORDER.md");
+        Path sql = root.resolve("06-joins/exercise.sql");
         CountDownLatch finished = new CountDownLatch(1);
         AtomicReference<Throwable> failure = new AtomicReference<>();
         Platform.startup(() -> {

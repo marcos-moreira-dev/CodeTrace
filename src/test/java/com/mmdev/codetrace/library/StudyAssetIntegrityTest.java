@@ -17,8 +17,10 @@ class StudyAssetIntegrityTest {
     void teachingImagesResolveAndRenderWithoutNetwork() throws Exception {
         var library = new BuiltInLibrary(temp);
         int images = 0;
-        for (var pack : library.allPacks()) {
-            boolean labs = pack.equals(BuiltInLibrary.LEARNING_LABS);
+        var packs = new java.util.ArrayList<>(library.allPacks());
+        packs.add(BuiltInLibrary.LEARNING_LABS);
+        for (var pack : packs) {
+            boolean labs = pack.equals(BuiltInLibrary.LEARNING_LABS) || library.studyPack(pack);
             List<String> entries = labs ? library.entries(pack) : library.guideEntries(pack);
             if (entries.isEmpty()) continue;
             Path root = library.open(pack);

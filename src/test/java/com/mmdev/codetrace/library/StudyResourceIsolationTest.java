@@ -47,7 +47,7 @@ class StudyResourceIsolationTest {
                         java.util.Map.of(relative, fingerprint)));
         var library = new BuiltInLibrary(base.resolve(BuiltInLibrary.CATALOG_VERSION));
         Path current = library.open(library.packs().getFirst());
-        assertTrue(current.startsWith(base.resolve("v16")));
+        assertTrue(current.startsWith(base.resolve("v17")));
         assertEquals("legacy reference with existing session fingerprint", Files.readString(legacy));
         assertTrue(Files.isRegularFile(current.resolve("01-fundamentos/sintaxis/Tipos.java")));
         var restored = com.mmdev.codetrace.progress.SessionArchive.load(archive);

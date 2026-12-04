@@ -146,3 +146,7 @@ La versión publicada 0.3.5 sigue siendo la estable hasta validar la candidata. 
 - [Capturas originales JavaFX](learning-labs/javaFX21/screenshots/README.md): ocho PNG reales con SHA-256.
 - [Auditoría pedagógica](docs/AUDITORIA-PEDAGOGICA-V040.md) y [notas de la candidata](docs/NOTAS-DE-VERSION-v0.4.0-DRAFT.md).
 - QA local en Windows: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-v040.ps1`. Docker solo para SQL; se genera un ZIP combinado. Las capturas ya están incluidas y no se regeneran salvo que se use -CaptureJavaFX. `-NoApp` omite la ejecución interactiva del motor; `-SkipDocker` omite SQL.
+
+### Biblioteca de estudio: organización directa
+
+JavaFX 21, PostgreSQL 18 y Spring Boot 4 aparecen como tres entradas independientes, junto a los 14 lenguajes. Cada tecnología abre su GUIA.md de consulta. Los proyectos se presentan sin niveles Maven src/main/java/labs intermedios: las clases de estudio están junto a BUILD_ORDER.md, y se mantienen los paquetes semánticos de dominio cuando aportan claridad. Los POM de estas carpetas son autónomos; el repositorio conserva los laboratorios originales y sus pruebas. La caché v17 no modifica v15/v16. Las guías explican su propósito y los recorridos top-down, bottom-up e híbrido.

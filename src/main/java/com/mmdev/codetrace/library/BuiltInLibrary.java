@@ -25,8 +25,8 @@ import java.util.Set;
   * <p><strong>Engineering rationale.</strong> Practice packs are bundled, offline teaching content distinct from the user's selected reference folder. Extraction must use controlled destinations and paths, and loading a lesson should still enter the usual read-only reference and transcription workflow instead of creating a second editor.</p>
 */
 public final class BuiltInLibrary {
-    /** v16 preserves older cached references while adding study guides and revised sources. */
-    public static final String CATALOG_VERSION = "v16";
+    /** v17 preserves v15/v16 sessions and separates study technologies. */
+    public static final String CATALOG_VERSION = "v17";
 
     public record Pack(String id, String name, String extension) {
         public Pack {
@@ -55,6 +55,11 @@ public final class BuiltInLibrary {
     /** Independent content collection; the original language catalog stays stable. */
     public static final Pack LEARNING_LABS =
             new Pack("learning-labs", "Laboratorios · JavaFX / PostgreSQL / Spring Boot", ".md");
+    public static final Pack JAVAFX = new Pack("javafx21", "JavaFX 21", ".java");
+    public static final Pack POSTGRESQL = new Pack("postgresql18", "PostgreSQL 18", ".sql");
+    public static final Pack SPRING_BOOT = new Pack("spring-boot4", "Spring Boot 4", ".java");
+    private static final List<Pack> STUDY_PACKS = List.of(JAVAFX, POSTGRESQL, SPRING_BOOT);
+    private final Map<String, List<StudyLayout.Resource>> studyLayouts;
     private final List<String> labEntries;
     private final Map<String, List<String>> guides;
 
@@ -71,6 +76,10 @@ public final class BuiltInLibrary {
         this.cacheRoot = Objects.requireNonNull(cacheRoot);
         this.catalog = readCatalog();
         this.labEntries = readLabCatalog();
+        this.studyLayouts = Map.of(
+                JAVAFX.id(), StudyLayout.read(JAVAFX.id()),
+                POSTGRESQL.id(), StudyLayout.read(POSTGRESQL.id()),
+                SPRING_BOOT.id(), StudyLayout.read(SPRING_BOOT.id()));
         this.guides = Map.of(
                 "java21", readGuides("java21"),
                 "typescript", readGuides("typescript"));
@@ -80,7 +89,7 @@ public final class BuiltInLibrary {
 
     public List<Pack> allPacks() {
         var result = new ArrayList<>(PACKS);
-        result.add(LEARNING_LABS);
+        result.addAll(1, STUDY_PACKS);
         return List.copyOf(result);
     }
 
@@ -90,7 +99,18 @@ public final class BuiltInLibrary {
 
     public List<String> entries(Pack pack) {
         validate(pack);
+        if (STUDY_PACKS.contains(pack))
+            return studyLayouts.get(pack.id()).stream().map(StudyLayout.Resource::destination).toList();
         return LEARNING_LABS.equals(pack) ? labEntries : catalog.get(pack.id());
+    }
+
+    public boolean studyPack(Pack pack) {
+        return STUDY_PACKS.contains(pack);
+    }
+
+    public int projectCount(Pack pack) {
+        if (!studyPack(pack)) return 0;
+        return (int) entries(pack).stream().filter(p -> p.endsWith("/BUILD_ORDER.md")).count();
     }
 
     /** Supplemental assets are deliberately counted separately from source files. */
@@ -115,9 +135,17 @@ public final class BuiltInLibrary {
         ensureDirectory(folder);
         String prefix = LEARNING_LABS.equals(pack) ? "/learning-labs/"
                 : "/practice/" + pack.id() + "/";
-        for (String name : entries(pack)) materialize(folder, prefix, name);
-        for (String name : guideEntries(pack))
-            materialize(folder, "/practice-guides/" + pack.id() + "/", name);
+        if (studyPack(pack)) {
+            for (var resource : studyLayouts.get(pack.id())) {
+                materialize(folder, "/learning-labs/" + resource.source(),
+                        resource.destination(), pack.id());
+            }
+        } else {
+            for (String name : entries(pack)) materialize(folder, prefix + name, name, null);
+            for (String name : guideEntries(pack))
+                materialize(folder, "/practice-guides/" + pack.id() + "/" + name,
+                        name, pack.id());
+        }
         return folder;
     }
 
@@ -132,7 +160,7 @@ public final class BuiltInLibrary {
         }
     }
 
-    private static void materialize(Path folder, String prefix, String name) throws IOException {
+    private static void materialize(Path folder, String resource, String name, String studyId) throws IOException {
         Path file = folder.resolve(name).normalize();
         if (!file.startsWith(folder) || file.equals(folder))
             throw new IOException("Invalid bundled path: " + name);
@@ -145,9 +173,13 @@ public final class BuiltInLibrary {
                 && !Files.isRegularFile(file, LinkOption.NOFOLLOW_LINKS)) {
             throw new IOException("Unsafe library file: " + file);
         }
-        try (InputStream input = BuiltInLibrary.class.getResourceAsStream(prefix + name)) {
-            if (input == null) throw new IOException("Bundled resource missing: " + prefix + name);
+        try (InputStream input = BuiltInLibrary.class.getResourceAsStream(resource)) {
+            if (input == null) throw new IOException("Bundled resource missing: " + resource);
             byte[] original = input.readAllBytes();
+            if (studyId != null && name.endsWith("/BUILD_ORDER.md")) {
+                original = StudyLayout.guide(studyId, new String(original, StandardCharsets.UTF_8))
+                        .getBytes(StandardCharsets.UTF_8);
+            }
             if (!Files.exists(file) || !Arrays.equals(original, Files.readAllBytes(file)))
                 Files.write(file, original);
         }
@@ -162,7 +194,7 @@ public final class BuiltInLibrary {
     }
 
     private void validate(Pack pack) {
-        if (!PACKS.contains(pack) && !LEARNING_LABS.equals(pack)) throw new IllegalArgumentException("Unknown library pack");
+        if (!PACKS.contains(pack) && !STUDY_PACKS.contains(pack) && !LEARNING_LABS.equals(pack)) throw new IllegalArgumentException("Unknown library pack");
     }
 
     private static List<String> readLabCatalog() throws IOException {
