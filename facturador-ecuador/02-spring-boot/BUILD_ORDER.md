@@ -17,3 +17,14 @@ Maven usa Spring Boot 4 como base de dependencias, pero el cálculo puro no depe
 12. 06-pruebas/api-preview.py: comprueba una petición HTTP real.
 
 Prepara antes una base desechable con los SQL de 01-postgresql. Ejecuta mvn spring-boot:run. El servidor solo escucha en localhost; esta etapa es de lectura y cálculo, sin autenticación, emisión ni escrituras. Flyway se incorporará cuando se establezca la estrategia de migraciones; los SQL actuales son la única fuente del esquema.
+
+## Borradores persistentes
+13. Cliente.java y ClienteRepository.java: consulta de compradores.
+14. LineaResuelta.java: referencia de producto y tarifa junto al cálculo.
+15. BorradorSolicitud.java y Borrador.java: contratos de escritura y lectura.
+16. BorradorRepository.java: cabecera, detalles e impuestos agrupados.
+17. BorradorService.java: transacción y control de versión.
+18. BorradorController.java: POST, GET y PUT.
+19. 06-pruebas/api-borradores.py: comprobar conflicto concurrente y consistencia.
+
+Aplica también 05_version_borrador.sql. La edición de un borrador recalcula precios actuales y tarifa de su fecha; no reserva secuenciales. Se conservarán precios definitivamente al emitir. No se permite facturar todavía.

@@ -41,7 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           container="${{ job.services.postgres.id }}"
-          for script in 01_schema.sql 02_seed.sql 03_consultas.sql 04_pruebas.sql; do
+          for script in 01_schema.sql 02_seed.sql 03_consultas.sql 04_pruebas.sql 05_version_borrador.sql; do
             docker exec -i "$container" psql -U demo -d facturador_test -v ON_ERROR_STOP=1 < "$script"
           done
           test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE'")" = 16
@@ -59,7 +59,15 @@ jobs:
           FACTURADOR_DB_PASSWORD: demo-ci-only
         run: |
           set -euo pipefail
-          mvn -f 02-spring-boot/pom.xml --batch-mode --no-transfer-progress package
+          for attempt in 1 2 3; do
+            if mvn -f 02-spring-boot/pom.xml --batch-mode --no-transfer-progress package > maven-package.log 2>&1; then
+              cat maven-package.log
+              break
+            fi
+            cat maven-package.log
+            if [ "$attempt" = 3 ] || ! grep -Eq 'HTTP Status: 429|status code: 429' maven-package.log; then exit 1; fi
+            sleep 20
+          done
           java -jar 02-spring-boot/target/facturador-ecuador-0.1.0-SNAPSHOT.jar > backend.log 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true; cat backend.log' EXIT
@@ -70,3 +78,6 @@ jobs:
           python3 06-pruebas/api-preview.py
           container="${{ job.services.postgres.id }}"
           test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from factura')" = 0
+          python3 06-pruebas/api-borradores.py
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from factura where estado='BORRADOR' and secuencial is null")" = 1
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from documento_electronico')" = 0
