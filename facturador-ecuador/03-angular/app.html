@@ -5,11 +5,20 @@
 <div class="shell">
   <aside class="lateral">
     <p class="ceja">ESPACIO DE TRABAJO</p>
-    <strong class="activo">Nueva factura / borrador</strong>
+    <strong class="activo">Facturación y catálogos</strong>
     <p>Primera entrega del proyecto integral CodeTrace.</p>
-    <div class="limite">Emisión y SRI aún no disponibles.</div>
+    <div class="limite">Emisión tributaria y SRI aún no disponibles.</div>
   </aside>
   <main>
+    <nav class="navegacion" aria-label="Módulos del facturador">
+      <button [attr.aria-pressed]="vista() === 'factura'" [disabled]="ocupado()" (click)="navegar('factura')">Nueva factura</button>
+      <button [attr.aria-pressed]="vista() === 'clientes'" [disabled]="ocupado()" (click)="navegar('clientes')">Clientes</button>
+      <button [attr.aria-pressed]="vista() === 'productos'" [disabled]="ocupado()" (click)="navegar('productos')">Productos y servicios</button>
+    </nav>
+    @switch (vista()) {
+      @case ('clientes') { <app-clientes></app-clientes> }
+      @case ('productos') { <app-productos></app-productos> }
+      @case ('factura') {
     <div class="encabezado">
       <div><p class="ceja">FACTURACIÓN</p><h1>Preparar factura</h1>
         <p>{{ id() === null ? 'Nuevo borrador' : 'Borrador #' + id() + ' · versión ' + version() }}</p></div>
@@ -81,6 +90,8 @@
           </div>
         </fieldset>
       </form>
+    }
+      }
     }
     <footer>Delta Informática es una empresa ficticia. Tarifas de simulación, no normativa tributaria vigente.</footer>
   </main>

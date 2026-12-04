@@ -15,3 +15,5 @@ Tanda 5: contrato HTTP decimal exacto mediante cadenas para catálogo, vista pre
 Tanda 6: emisión local con bloqueo de factura, serie transaccional, instantáneas, forma de pago ficticia, auditoría y tarea persistente. Prueba concurrente escrita. CI anterior 47437321084 aprobó ambos trabajos, incluidos contrato decimal y carga local. Esta tanda aún no probada; no hay trabajador SRI, firma, autenticación ni pantalla de emisión.
 
 Tanda 7: administración local de clientes y productos, altas, edición, baja lógica y validaciones. Prueba de cambio de precio exige volver a guardar antes de emitir y conserva la factura histórica. API sin autenticación y solo loopback, no desplegar. Pantallas de catálogos pendientes.
+
+Tanda 8: dos pantallas Angular de administración, navegación entre tres módulos, búsquedas, editor, alta y baja lógica. Pruebas Chromium contra PostgreSQL y nuevas capturas completas escritas; pendiente ejecución. La emisión sigue en API local y todavía no se ofrece desde la interfaz. El control de acceso y los roles siguen pendientes.

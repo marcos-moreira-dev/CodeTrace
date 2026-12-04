@@ -2,15 +2,18 @@ import { Component, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { forkJoin } from 'rxjs';
+import { ClientesPanel } from './clientes-panel';
+import { ProductosPanel } from './productos-panel';
 import { FacturacionService } from './facturacion.service';
 import { Borrador, Cliente, decimalValido, Producto, Solicitud, Totales, usd } from './modelos';
 
 @Component({
-  selector: 'app-root', standalone: true, imports: [ReactiveFormsModule],
+  selector: 'app-root', standalone: true, imports: [ReactiveFormsModule, ClientesPanel, ProductosPanel],
   templateUrl: './app.html', styleUrl: './app.css',
 })
 export class App {
   private readonly api = inject(FacturacionService);
+  readonly vista = signal<'factura' | 'clientes' | 'productos'>('factura');
   readonly productos = signal<Producto[]>([]);
   readonly clientes = signal<Cliente[]>([]);
   readonly ocupado = signal(false);
@@ -55,13 +58,26 @@ export class App {
       next: ({ productos, clientes }) => {
         this.productos.set(productos);
         this.clientes.set(clientes);
-        this.formulario.controls.clienteId.setValue(clientes[0]?.id ?? 0);
-        this.detalles.at(0).controls.productoId.setValue(productos[0]?.id ?? 0);
+        if (!this.listo()) {
+          this.formulario.controls.clienteId.setValue(clientes[0]?.id ?? 0);
+          this.detalles.at(0).controls.productoId.setValue(productos[0]?.id ?? 0);
+        }
         this.listo.set(true);
         this.ocupado.set(false);
       },
       error: e => this.fallar(e),
     });
+  }
+
+  navegar(vista: 'factura' | 'clientes' | 'productos'): void {
+    if (this.ocupado() || vista === this.vista()) return;
+    this.vista.set(vista);
+    if (vista === 'factura') {
+      // Los maestros pudieron cambiar: conservar entradas, invalidar importes y recargar opciones.
+      this.totales.set(null);
+      this.mensaje.set('');
+      this.cargarCatalogos();
+    }
   }
 
   agregar(): void {

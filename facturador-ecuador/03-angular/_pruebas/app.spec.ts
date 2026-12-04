@@ -48,3 +48,44 @@ test('Angular utiliza el backend real y conserva borradores', async ({ page }) =
   await capturar(page, 'capturas/movil.png');
   expect(errors).toEqual([]);
 });
+
+test('pantallas de datos maestros con altas y bajas lógicas reales', async ({ page }) => {
+  await mkdir('capturas', { recursive: true });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Clientes', exact: true }).click();
+  await expect(page.getByText('CLIENTE-A', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Nuevo cliente' }).click();
+  await page.getByLabel('Identificación ficticia').fill('CLIENTE-UI');
+  await page.getByLabel('Nombre ficticio').fill('Cliente de interfaz');
+  await page.getByRole('button', { name: 'Guardar cliente' }).click();
+  await expect(page.getByText('CLIENTE-UI', { exact: true })).toBeVisible();
+  await capturar(page, 'capturas/clientes-escritorio.png');
+  await page.getByRole('button', { name: 'Editar CLIENTE-UI' }).click();
+  await page.getByLabel('Cliente activo').uncheck();
+  await page.getByRole('button', { name: 'Guardar cliente' }).click();
+  await expect(page.locator('tr').filter({ hasText: 'CLIENTE-UI' })).toContainText('Inactivo');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await capturar(page, 'capturas/clientes-movil.png');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.getByRole('button', { name: 'Productos y servicios', exact: true }).click();
+  await page.getByRole('button', { name: 'Nuevo producto' }).click();
+  await page.getByLabel('Código', { exact: true }).fill('UI-CABLE');
+  await page.getByLabel('Descripción', { exact: true }).fill('Cable de interfaz');
+  await page.getByLabel('Precio unitario ($)').fill('3.000001');
+  await page.getByRole('button', { name: 'Guardar producto' }).click();
+  await expect(page.locator('tr').filter({ hasText: 'UI-CABLE' })).toContainText('$3.000001');
+  await capturar(page, 'capturas/productos-escritorio.png');
+  await page.getByRole('button', { name: 'Editar UI-CABLE' }).click();
+  await page.getByLabel('Producto activo').uncheck();
+  await page.getByRole('button', { name: 'Guardar producto' }).click();
+  await expect(page.locator('tr').filter({ hasText: 'UI-CABLE' })).toContainText('Inactivo');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await capturar(page, 'capturas/productos-movil.png');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.getByRole('button', { name: 'Nueva factura', exact: true }).click();
+  await expect(page.getByLabel('Concepto 1')).toBeVisible();
+  await expect(page.getByRole('option', { name: /Cable de interfaz/ })).toHaveCount(0);
+});

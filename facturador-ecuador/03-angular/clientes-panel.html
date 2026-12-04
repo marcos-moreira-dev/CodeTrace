@@ -1,0 +1,44 @@
+<p class="ceja">DATOS MAESTROS</p>
+<div class="barra">
+  <div><h1>Clientes</h1><p>Compradores ficticios y disponibilidad comercial.</p></div>
+  <button class="primary" (click)="abrir()" [disabled]="ocupado()">Nuevo cliente</button>
+</div>
+@if (mensaje()) { <p class="mensaje" role="status">{{ mensaje() }}</p> }
+@if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+<div class="workspace" [class.edicion]="abierto()">
+  <section class="panel">
+    <div class="barra">
+      <label>Buscar cliente<input #q [value]="filtro()" (input)="filtro.set(q.value)"></label>
+      <button (click)="cargar()" [disabled]="ocupado()">Actualizar</button>
+    </div>
+    <div class="tabla" tabindex="0" role="region" aria-label="Clientes">
+      <table>
+        <thead><tr><th scope="col">Identificación</th><th scope="col">Nombre</th><th scope="col">Estado</th><th scope="col">Acción</th></tr></thead>
+        <tbody>
+          @for (c of visibles(); track c.id) {
+            <tr>
+              <td>{{ c.identificacion }}</td><td>{{ c.nombre }}</td>
+              <td>{{ c.activo ? 'Activo' : 'Inactivo' }}</td>
+              <td><button (click)="abrir(c)" [disabled]="ocupado()" [attr.aria-label]="'Editar ' + c.identificacion">Editar</button></td>
+            </tr>
+          } @empty { <tr><td colspan="4">Sin clientes para este filtro.</td></tr> }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  @if (abierto()) {
+    <section class="panel">
+      <h2>{{ editando() === null ? 'Nuevo cliente' : 'Editar cliente' }}</h2>
+      <form [formGroup]="form" (ngSubmit)="guardar()">
+        <fieldset [disabled]="ocupado()">
+          <!-- El identificador permanece visible, pero una edición no puede sustituirlo. -->
+          <label>Identificación ficticia<input formControlName="identificacion" [readOnly]="editando() !== null" placeholder="CLIENTE-EJEMPLO"></label>
+          <label>Nombre ficticio<input formControlName="nombre"></label>
+          <label class="check"><input type="checkbox" formControlName="activo"> Cliente activo</label>
+          <p><small>Una baja lógica lo retira de nuevas facturas; los comprobantes históricos se conservan.</small></p>
+          <div class="acciones"><button class="primary" type="submit">Guardar cliente</button><button type="button" (click)="abierto.set(false)">Cancelar</button></div>
+        </fieldset>
+      </form>
+    </section>
+  }
+</div>

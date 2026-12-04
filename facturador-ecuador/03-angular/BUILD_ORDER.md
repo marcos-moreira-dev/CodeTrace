@@ -14,3 +14,12 @@ Este es el orden recomendado para escribir archivos, no su orden de ejecución.
 Arrancar PostgreSQL con los cinco SQL, backend en 8080 y npm install seguido de npm start en esta carpeta. El proxy reenvía /api a localhost:8080. No se requieren servicios externos. El ejercicio no es un facturador fiscal: solo borradores en simulación, sin autenticación todavía.
 
 Reto: añade un selector de borradores existentes sin duplicar el motor de cálculo.
+
+## Pantallas de catálogos
+9. catalogos.service.ts: contratos de datos maestros y HTTP.
+10. clientes-panel.ts y clientes-panel.html: registro de compradores ficticios.
+11. productos-panel.ts y productos-panel.html: código, precio decimal y estado activo.
+12. catalogos.css: composición compartida de tabla y editor.
+13. app.ts y app.html: navegación por módulos; se preservan entradas de factura y se invalidan importes al volver.
+
+Las bajas lógicas conservan referencias. Las pantallas se limitan a datos ficticios y no tienen seguridad de roles todavía. No desplegar fuera del equipo local.
