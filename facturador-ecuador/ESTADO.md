@@ -33,3 +33,5 @@ Tanda 14: CI 47443220988 aprobó seguridad, historial móvil y simulador por API
 Tanda 15: monitor de facturación con agregados SQL y fecha de documento; panel de cobros integrado en historial, registro parcial, saldo y estado. Prueba UI de facturador y cuatro capturas nuevas. No es un informe contable, no hay reembolsos. CI 47443382896 aprobó simulador desde Angular. Nueva revisión pendiente.
 
 Tanda 16: corrección total exclusivamente local de factura autorizada sin pagos, con serie independiente, UUID, auditoría, detalle referenciado y bloqueo compartido con cobros. Panel Angular y prueba API escrita. No implementa XML/recepción de nota de crédito oficial. Pendiente verificación.
+
+CI 47444005563: compilación Angular detectó NG8009 en track del panel de cobros. Se calcula la clave en la expresión iterable y se usa solo la variable local de iteración. No se altera el comportamiento de recarga de saldo.
