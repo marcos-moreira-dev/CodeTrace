@@ -1,0 +1,6 @@
+.ficha { padding: 24px; background: white; border: 1px solid #cbdde3; border-radius: 8px; }
+.barra { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+h2 { font-size: 28px; margin: 8px 0; }
+dl { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 12px; margin-block: 24px; }
+dt { color: #536875; } dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.estados { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "projects": {
+    "maestro-detalle": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": ".",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "main.ts",
+            "index": "index.html",
+            "tsConfig": "tsconfig.json",
+            "styles": [
+              "styles.css"
+            ],
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "recursos",
+                "output": "recursos"
+              }
+            ],
+            "outputPath": "dist/maestro-detalle",
+            "optimization": {
+              "fonts": false,
+              "scripts": true,
+              "styles": true
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "maestro-detalle:build"
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": false
+  }
+}

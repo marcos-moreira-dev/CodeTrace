@@ -1,0 +1,64 @@
+<header class="cabecera">
+  <div class="contenedor barra">
+    <strong>ROBLE / FERRETERÍA</strong>
+    <span>Herramientas para cada proyecto</span>
+  </div>
+</header>
+<main class="contenedor">
+  <p class="ceja">CATÁLOGO FICTICIO</p>
+  <h1>Encuentra tu herramienta.</h1>
+  <p>Explora las categorías y consulta disponibilidad de demostración.</p>
+  <div class="composicion">
+    <aside class="filtros" aria-label="Filtros de catálogo">
+      <h2>Filtros</h2>
+      <label for="buscar">Buscar producto</label>
+      <!-- Event binding lleva el texto del navegador al signal de búsqueda. -->
+      <input id="buscar" #buscador [value]="texto()" (input)="texto.set(buscador.value); seleccionado.set(null)">
+      <label for="categoria">Categoría</label>
+      <select id="categoria" #cat [value]="categoria()" (change)="categoria.set(cat.value); seleccionado.set(null)">
+        @for (opcion of ['Todas', 'Eléctricas', 'Manuales', 'Medición']; track opcion) {
+          <option [value]="opcion">{{ opcion }}</option>
+        }
+      </select>
+      <label class="check">
+        <input type="checkbox" #stock [checked]="disponibles()" (change)="disponibles.set(stock.checked); seleccionado.set(null)">
+        Solo disponibles
+      </label>
+      <button (click)="limpiar()">Limpiar filtros</button>
+    </aside>
+    <section>
+      <div class="barra resultados">
+        <strong aria-live="polite">{{ visibles().length }} productos</strong>
+        <div class="acciones">
+          <button [attr.aria-pressed]="!listado()" (click)="listado.set(false)">Cuadrícula</button>
+          <button [attr.aria-pressed]="listado()" (click)="listado.set(true)">Listado</button>
+        </div>
+      </div>
+      <div class="productos" [class.listado]="listado()">
+        <!-- track mantiene la identidad de cada producto al cambiar los filtros. -->
+        @for (p of visibles(); track p.id) {
+          <article class="producto">
+            <img [src]="p.imagen" [alt]="p.nombre">
+            <div class="ficha">
+              <small>{{ p.categoria }} · {{ p.id }}</small>
+              <h3>{{ p.nombre }}</h3>
+              <p [class.agotado]="!p.stock">{{ p.stock ? p.stock + ' disponibles' : 'Agotado' }}</p>
+              <strong>${{ p.precio.toFixed(2) }}</strong>
+              <button (click)="seleccionado.set(p)">Ver {{ p.nombre }}</button>
+            </div>
+          </article>
+        } @empty {
+          <p class="vacio">No se encontraron productos. Prueba otros filtros.</p>
+        }
+      </div>
+      @if (seleccionado(); as p) {
+        <article class="detalle" aria-live="polite">
+          <h2>{{ p.nombre }}</h2>
+          <p>Referencia {{ p.id }} · {{ p.stock }} unidades ficticias.</p>
+          <button (click)="seleccionado.set(null)">Cerrar ficha</button>
+        </article>
+      }
+    </section>
+  </div>
+</main>
+<footer class="contenedor pie">Roble · Datos y precios ficticios · CodeTrace</footer>

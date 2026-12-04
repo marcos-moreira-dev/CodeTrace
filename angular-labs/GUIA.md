@@ -12,7 +12,15 @@ Colección en desarrollo para CodeTrace 0.5.0. Cada proyecto es independiente: f
 
 [16 — Configuración Nexo](16-configuracion/BUILD_ORDER.md): preferencias y persistencia local.
 
-Quedan doce arquetipos. Las pruebas y capturas nuevas se verifican por proyecto. No confundir código implementado con código validado ni capturas pendientes con capturas reales. La integración en el selector de CodeTrace se hará tras comprobar el piloto.
+[03 — Catálogo Roble](03-catalogo/BUILD_ORDER.md): filtros, tarjetas y ficha.
+
+[04 — Dashboard Horizonte](04-dashboard/BUILD_ORDER.md): rutas y panel operativo.
+
+[11 — Maestro-detalle](11-maestro-detalle/BUILD_ORDER.md): comunicación padre-hijo.
+
+[13 — Reportes Delta](13-reportes/BUILD_ORDER.md): filtros, gráfico y CSV.
+
+Quedan ocho arquetipos. Las pruebas y capturas nuevas se verifican por proyecto. No confundir código implementado con código validado ni capturas pendientes con capturas reales. La integración en el selector de CodeTrace se hará tras comprobar el piloto.
 
 ## Criterio editorial
 

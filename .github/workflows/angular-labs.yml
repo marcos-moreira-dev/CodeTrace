@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [01-landing, 02-login, 15-portafolio, 16-configuracion]
+        project: [01-landing, 02-login, 03-catalogo, 04-dashboard, 11-maestro-detalle, 13-reportes, 15-portafolio, 16-configuracion]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:

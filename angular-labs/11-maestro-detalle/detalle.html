@@ -1,0 +1,18 @@
+<article class="ficha">
+  <div class="barra">
+    <div><small>ORDEN DE LABORATORIO</small><h2>{{ orden().id }}</h2></div>
+    <button (click)="cerrar.emit()">Cerrar detalle</button>
+  </div>
+  <dl>
+    <dt>Cliente</dt><dd>{{ orden().cliente }}</dd>
+    <dt>Servicio</dt><dd>{{ orden().servicio }}</dd>
+    <dt>Fecha</dt><dd>{{ orden().fecha }}</dd>
+  </dl>
+  <h3>Estado de trabajo</h3>
+  <div class="estados">
+    @for (estado of estados; track estado) {
+      <!-- El hijo emite el cambio; no modifica la referencia recibida. -->
+      <button [attr.aria-pressed]="orden().estado === estado" (click)="cambiarEstado.emit(estado)">{{ estado }}</button>
+    }
+  </div>
+</article>

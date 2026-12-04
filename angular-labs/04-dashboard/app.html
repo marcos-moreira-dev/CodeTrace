@@ -1,0 +1,18 @@
+<div class="shell">
+  <aside class="lateral">
+    <strong>HORIZONTE <small>ÓPTICA</small></strong>
+    <nav aria-label="Panel administrativo">
+      <!-- RouterLink navega sin recargar el documento; RouterLinkActive marca la ruta actual. -->
+      <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">Resumen</a>
+      <a routerLink="/operaciones" routerLinkActive="activo" ariaCurrentWhenActive="page">Operaciones</a>
+    </nav>
+    <span class="demo">Datos ficticios</span>
+  </aside>
+  <div class="zona">
+    <header>Panel de administración <span>Operador demo</span></header>
+    <main>
+      <!-- RouterOutlet inserta el componente asociado a la dirección actual. -->
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

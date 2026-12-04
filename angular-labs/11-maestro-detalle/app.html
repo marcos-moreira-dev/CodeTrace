@@ -1,0 +1,26 @@
+<header>HORIZONTE / LABORATORIO <span>Operación ficticia</span></header>
+<main class="contenedor">
+  <h1>Órdenes de laboratorio</h1>
+  <p>Selecciona una orden y consulta su estado.</p>
+  <div class="variantes">
+    <button [attr.aria-pressed]="!pantallaDetalle()" (click)="pantallaDetalle.set(false)">Paneles</button>
+    <button [attr.aria-pressed]="pantallaDetalle()" (click)="pantallaDetalle.set(true)">Pantalla de detalle</button>
+  </div>
+  <div class="shell" [class.solo-detalle]="pantallaDetalle() && seleccionada()">
+    <section class="lista" aria-label="Órdenes">
+      @for (orden of registros(); track orden.id) {
+        <button class="orden" [attr.aria-pressed]="id() === orden.id" (click)="id.set(orden.id)">
+          <strong>{{ orden.id }}</strong><span>{{ orden.servicio }}</span><small>{{ orden.estado }}</small>
+        </button>
+      }
+    </section>
+    <section class="zona">
+      @if (seleccionada(); as orden) {
+        <!-- Property binding entrega los datos; event binding recibe cambios del hijo. -->
+        <app-detalle [orden]="orden" (cambiarEstado)="cambiar($event)" (cerrar)="cerrar()"></app-detalle>
+      } @else {
+        <p class="vacio">Selecciona una orden para ver sus detalles.</p>
+      }
+    </section>
+  </div>
+</main>

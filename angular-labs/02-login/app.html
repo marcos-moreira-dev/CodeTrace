@@ -14,8 +14,8 @@
         }
         @case('recuperar'){
           <h1>Recuperar acceso</h1><p>Usa un correo ficticio.</p>
-          <form (ngSubmit)="solicitar()">
-            <label for="recuperacion">Correo electrónico</label><input id="recuperacion" type="email" [formControl]="recuperacion">
+          <form [formGroup]="recuperarForm" (ngSubmit)="solicitar()">
+            <label for="recuperacion">Correo electrónico</label><input id="recuperacion" type="email" formControlName="correo">
             @if(recuperacion.touched && recuperacion.invalid){<p class="error">Introduce un correo válido.</p>}
             <button class="primary" type="submit">Solicitar recuperación</button>
           </form><button class="enlace" (click)="cambiar('acceso')">Volver al acceso</button>

@@ -9,7 +9,10 @@ export class App {
     correo:new FormControl('',{nonNullable:true,validators:[Validators.required,Validators.email]}),
     clave:new FormControl('',{nonNullable:true,validators:[Validators.required,Validators.minLength(8)]})
   });
-  readonly recuperacion = new FormControl('',{nonNullable:true,validators:[Validators.required,Validators.email]});
+  readonly recuperarForm = new FormGroup({
+    correo: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
+  });
+  readonly recuperacion = this.recuperarForm.controls.correo;
   readonly visible=signal(false);
   readonly centrado=signal(false);
   readonly modo=signal<'acceso'|'recuperar'|'sesion'>('acceso');

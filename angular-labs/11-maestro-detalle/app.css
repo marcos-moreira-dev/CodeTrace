@@ -1,0 +1,18 @@
+header { background: #254b5c; color: white; padding: 18px 28px; font-weight: 700; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+header span { font-size: 13px; font-weight: 400; }
+.contenedor { width: min(100% - 48px, 1120px); margin: 36px auto; }
+h1 { font-size: clamp(28px, 3vw, 42px); margin-bottom: 8px; }
+.variantes { display: flex; gap: 8px; flex-wrap: wrap; margin-block: 20px; }
+/* El maestro conserva una anchura legible y la ficha ocupa el resto. */
+.shell { display: grid; grid-template-columns: minmax(240px, 32%) minmax(0, 1fr); gap: 20px; align-items: start; }
+.lista { display: grid; gap: 10px; }
+.orden { text-align: left; padding: 18px; display: grid; gap: 6px; }
+.orden[aria-pressed="true"] small { color: #e3f2f6; }
+.orden span { font-size: 15px; }
+.vacio { background: white; padding: 24px; border: 1px solid #cbdde3; border-radius: 8px; }
+.solo-detalle { grid-template-columns: 1fr; }
+.solo-detalle .lista { display: none; }
+@media (max-width: 750px) {
+  .contenedor { width: calc(100% - 32px); margin-block: 24px; }
+  .shell { grid-template-columns: 1fr; }
+}

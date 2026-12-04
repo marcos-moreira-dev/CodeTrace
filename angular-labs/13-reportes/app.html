@@ -1,0 +1,51 @@
+<header>DELTA / DISTRIBUCIÓN <span>Centro de análisis ficticio</span></header>
+<main class="contenedor">
+  <p class="ceja">INFORMES DE OPERACIÓN</p>
+  <h1>Reporte de ventas</h1>
+  <p>Consulta movimientos de noviembre de 2026. Datos de ejemplo.</p>
+  <section class="filtros" aria-label="Filtros de informe">
+    <label>Sucursal<select #s [value]="sucursal()" (change)="sucursal.set(s.value)"><option>Todas</option><option>Norte</option><option>Sur</option></select></label>
+    <label>Desde<input #d type="date" [value]="desde()" (change)="desde.set(d.value)"></label>
+    <label>Hasta<input #h type="date" [value]="hasta()" (change)="hasta.set(h.value)"></label>
+    <button class="primary" [disabled]="invalido() || !filas().length" (click)="descargar()">Exportar CSV</button>
+  </section>
+  @if (invalido()) {
+    <p class="error" role="alert">La fecha inicial debe ser anterior o igual a la final.</p>
+  }
+  <section class="resumen" aria-live="polite">
+    <div><small>Movimientos</small><strong>{{ filas().length }}</strong></div>
+    <div><small>Importe total</small><strong>${{ total().toFixed(2) }}</strong></div>
+  </section>
+  <div class="barra">
+    <h2>Resultados</h2>
+    <div>
+      <button [attr.aria-pressed]="!grafico()" (click)="grafico.set(false)">Tabla</button>
+      <button [attr.aria-pressed]="grafico()" (click)="grafico.set(true)">Gráfico</button>
+    </div>
+  </div>
+  @if (!filas().length) {
+    <p class="panel">Sin movimientos para estos filtros.</p>
+  } @else if (grafico()) {
+    <section class="panel">
+      <!-- El mismo conjunto filtrado alimenta la visualización alternativa. -->
+      @for (v of filas(); track v.fecha + v.sucursal) {
+        <div class="fila-grafico">
+          <span>{{ v.sucursal }}<small>{{ v.fecha }}</small></span>
+          <div class="pista"><div class="relleno" [style.width.%]="v.importe / 300 * 100"></div></div>
+          <strong>${{ v.importe }}</strong>
+        </div>
+      }
+    </section>
+  } @else {
+    <div class="tabla" tabindex="0" role="region" aria-label="Movimientos de venta">
+      <table>
+        <thead><tr><th scope="col">Fecha</th><th scope="col">Sucursal</th><th scope="col">Unidades</th><th scope="col">Importe</th></tr></thead>
+        <tbody>
+          @for (v of filas(); track v.fecha + v.sucursal) {
+            <tr><td>{{ v.fecha }}</td><td>{{ v.sucursal }}</td><td>{{ v.unidades }}</td><td>${{ v.importe.toFixed(2) }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</main>
