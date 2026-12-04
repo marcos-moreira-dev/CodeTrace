@@ -14,17 +14,20 @@ package codetrace.practica.algoritmos.burbuja;
 public final class BurbujaOptimizada {
     private BurbujaOptimizada() {}
     public static int ordenar(int[] a) {
-        int comparaciones=0, limite=a.length;
-        while(limite>1){
-            int ultimo=0;
-            for(int j=1;j<limite;j++){
+        int comparaciones = 0;
+        int limite = a.length;
+        while (limite > 1) {
+            int ultimo = 0;
+            for (int j = 1; j < limite; j++) {
                 comparaciones++;
-                if(a[j-1]>a[j]){
-                    int v=a[j-1];a[j-1]=a[j];a[j]=v;
-                    ultimo=j;
+                if (a[j - 1] > a[j]) {
+                    int temporal = a[j - 1];
+                    a[j - 1] = a[j];
+                    a[j] = temporal;
+                    ultimo = j;
                 }
             }
-            limite=ultimo;
+            limite = ultimo;
         }
         return comparaciones;
     }

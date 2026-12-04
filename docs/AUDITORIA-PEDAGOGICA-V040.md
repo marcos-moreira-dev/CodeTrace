@@ -12,3 +12,7 @@ Se reescribieron nueve fuentes de estas tres unidades para mostrar instrucciones
 ## Entrega 2 — estructuras de datos Java 21
 
 22 unidades / 47 fuentes inventariadas y revisadas por roles; guías de construcción para todas, nueve diagramas selectivos. Se mejora la legibilidad de ColaEnlazada y ListaDobleCircular. GrafoPonderado valida el destino antes de mutar; el cliente prueba un destino inválido. GrafoGenerico aclara el coste de copiar vecinos y HashAbierto aclara que ambos ejemplos usan sondeo lineal. Se conserva el catálogo de 244 fuentes. La auditoría acumulada de las dos categorías abarca 103 fuentes, sin implicar que todas se hayan reescrito. La compilación y regresión del motor de esta entrega permanecen pendientes.
+
+## Entrega 3 — algoritmos Java 21
+
+34 fuentes / 19 carpetas: guías para todas y ocho diagramas selectivos. Se aclara el contrato del Dijkstra básico (validación global y centinela entero), el contraejemplo de cambio voraz y la legibilidad de burbuja e inserción binaria. En una copia del ZIP anterior con los cinco parches se compilaron las 34 fuentes con JDK 21, se ejecutaron 18 clientes y se comprobó Euclides e Insercion con un cliente temporal. Pendiente comprobar la identidad de los blobs publicados y ejecutar la regresión integral del motor. Catálogo original conservado. Cobertura acumulada de categorías: 137/244 fuentes Java. Los casos extremos de desbordamiento y grafos masivos siguen fuera del alcance de estas referencias didácticas.

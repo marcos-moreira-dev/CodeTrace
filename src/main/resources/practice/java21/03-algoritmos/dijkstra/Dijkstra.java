@@ -10,6 +10,19 @@ public final class Dijkstra {
     public record Arista(int destino, int costo) { }
 
     public static int[] menoresDistancias(List<List<Arista>> grafo, int inicio) {
+        // Dijkstra exige pesos no negativos en todo el grafo.
+        for (List<Arista> vecinos : grafo) {
+            for (Arista arista : vecinos) {
+                if (arista.costo() < 0) {
+                    throw new IllegalArgumentException("Peso negativo");
+                }
+                if (arista.destino() < 0 || arista.destino() >= grafo.size()) {
+                    throw new IllegalArgumentException("Destino inválido");
+                }
+            }
+        }
+        // Integer.MAX_VALUE representa infinito; las rutas de costo igual
+        // o superior a ese límite no se representan en este ejemplo.
         int[] distancia = new int[grafo.size()];
         Arrays.fill(distancia, Integer.MAX_VALUE);
         distancia[inicio] = 0;
@@ -18,11 +31,10 @@ public final class Dijkstra {
         cola.add(new int[]{0, inicio});
         while (!cola.isEmpty()) {
             int[] actual = cola.remove();
-            int costo = actual[0], nodo = actual[1];
+            int costo = actual[0];
+            int nodo = actual[1];
             if (costo != distancia[nodo]) continue; // Entrada obsoleta.
             for (Arista arista : grafo.get(nodo)) {
-                if (arista.costo() < 0)
-                    throw new IllegalArgumentException("Peso negativo");
                 if (costo <= Integer.MAX_VALUE - arista.costo()
                         && costo + arista.costo() < distancia[arista.destino()]) {
                     int nuevo = costo + arista.costo();
@@ -40,6 +52,15 @@ public final class Dijkstra {
                 List.of(new Arista(2, 3)),
                 List.<Arista>of());
         System.out.println(Arrays.toString(menoresDistancias(grafo, 0)));
+
+        // Un arco negativo en otro componente también viola el contrato.
+        var negativo = List.of(List.<Arista>of(), List.of(new Arista(0, -1)));
+        try {
+            menoresDistancias(negativo, 0);
+            throw new AssertionError("Aceptó peso negativo");
+        } catch (IllegalArgumentException esperado) {
+            // Correcto: el grafo completo fue validado.
+        }
     }
 }
 

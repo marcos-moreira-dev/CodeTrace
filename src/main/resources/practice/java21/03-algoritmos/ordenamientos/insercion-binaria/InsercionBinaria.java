@@ -10,18 +10,27 @@ package codetrace.practica.algoritmos.insercionbinaria;
  * estabilidad. Comparaciones O(n log n), movimientos O(n²);
  * tiempo total sigue siendo O(n²) en el peor caso y auxiliar O(1).
  */
-public final class InsercionBinaria{
-    private InsercionBinaria(){}
-    public static void ordenar(int[] a){
-        for(int i=1;i<a.length;i++){
-            int clave=a[i],lo=0,hi=i;
-            while(lo<hi){
-                int medio=lo+(hi-lo)/2;
-                if(a[medio]<=clave)lo=medio+1;
-                else hi=medio;
+public final class InsercionBinaria {
+    private InsercionBinaria() {}
+
+    public static void ordenar(int[] a) {
+        for (int i = 1; i < a.length; i++) {
+            int clave = a[i];
+            int izquierda = 0;
+            int derecha = i;
+            while (izquierda < derecha) {
+                int medio = izquierda + (derecha - izquierda) / 2;
+                if (a[medio] <= clave) {
+                    izquierda = medio + 1;
+                } else {
+                    derecha = medio;
+                }
             }
-            for(int j=i;j>lo;j--)a[j]=a[j-1];
-            a[lo]=clave;
+            // Desplazar el prefijo abre espacio para la clave.
+            for (int j = i; j > izquierda; j--) {
+                a[j] = a[j - 1];
+            }
+            a[izquierda] = clave;
         }
     }
 }

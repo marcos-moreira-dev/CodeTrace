@@ -13,7 +13,10 @@ import java.util.Arrays;
 public final class Monedas {
     private Monedas() {}
 
-    /** Devuelve una cantidad factible, no necesariamente mínima; -1 si no hay solución. */
+    /** Devuelve una cantidad factible, no necesariamente mínima.
+     * -1 significa que la estrategia voraz no logró formar el monto.
+     * No demuestra que sea imposible con otra combinación.
+     */
     public static int voraz(int[] valores, int monto) {
         validar(valores, monto);
         int resto = monto, usados = 0;

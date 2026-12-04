@@ -23,6 +23,13 @@ public final class MainMonedas {
         int monto = 6;
         System.out.println("Voraz: " + Monedas.voraz(monedas, monto));
         System.out.println("Óptimo DP: " + Monedas.dinamica(monedas, monto));
+
+        // El voraz puede fallar incluso cuando existe una combinación.
+        int[] alternativas = {3, 4};
+        if (Monedas.voraz(alternativas, 6) != -1
+                || Monedas.dinamica(alternativas, 6) != 2) {
+            throw new AssertionError("Contraejemplo voraz");
+        }
     }
 }
 
