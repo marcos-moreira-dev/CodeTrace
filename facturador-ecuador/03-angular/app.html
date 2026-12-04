@@ -11,6 +11,7 @@
   </aside>
   <main>
     <nav class="navegacion" aria-label="Módulos del facturador">
+      <button [attr.aria-pressed]="vista() === 'monitor'" [disabled]="ocupado() || !!pendiente()" (click)="navegar('monitor')">Monitor</button>
       <button [attr.aria-pressed]="vista() === 'factura'" [disabled]="ocupado() || !!pendiente()" (click)="navegar('factura')">Nueva factura</button>
       @if (sesion.usuario()?.rol === 'ADMIN') {
       <button [attr.aria-pressed]="vista() === 'clientes'" [disabled]="ocupado() || !!pendiente()" (click)="navegar('clientes')">Clientes</button>
@@ -19,6 +20,7 @@
       <button [attr.aria-pressed]="vista() === 'historial'" [disabled]="ocupado() || !!pendiente()" (click)="navegar('historial')">Comprobantes</button>
     </nav>
     @switch (vista()) {
+      @case ('monitor') { <app-monitor></app-monitor> }
       @case ('clientes') { <app-clientes></app-clientes> }
       @case ('productos') { <app-productos></app-productos> }
       @case ('historial') { <app-historial></app-historial> }

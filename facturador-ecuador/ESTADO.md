@@ -29,3 +29,5 @@ Tanda 12: seguridad pasó acceso anónimo, roles, CSRF y logout, pero regresión
 Tanda 13: panel Angular de laboratorio en detalle histórico. Permite consultar estado de tarea, congelar escenario, procesar, recuperar respuesta y descargar XML local. Prueba navegador y dos capturas escritas. El escenario es de administrador, no existe en modo real. Pruebas pendientes.
 
 Tanda 14: CI 47443220988 aprobó seguridad, historial móvil y simulador por API. Se añade módulo de cobros con idempotencia y bloqueo de cabecera para impedir sobrepago concurrente; prueba real escrita. Limitado a facturas autorizadas en simulación. Sin devoluciones, anticipos ni notas de crédito aún.
+
+Tanda 15: monitor de facturación con agregados SQL y fecha de documento; panel de cobros integrado en historial, registro parcial, saldo y estado. Prueba UI de facturador y cuatro capturas nuevas. No es un informe contable, no hay reembolsos. CI 47443382896 aprobó simulador desde Angular. Nueva revisión pendiente.

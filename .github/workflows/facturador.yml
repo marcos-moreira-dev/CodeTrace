@@ -95,7 +95,7 @@ jobs:
           python3 06-pruebas/carga-local.py
           test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from factura where estado='BORRADOR' and secuencial is null")" = 1
           test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from documento_electronico')" = 0
-          (cd 03-angular && npm run test:browser -- --grep-invert 'emision-ui|simulador-ui')
+          (cd 03-angular && npm run test:browser -- --grep-invert 'emision-ui|simulador-ui|cobros-ui')
           test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from factura where estado='BORRADOR' and secuencial is null")" = 2
           test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from documento_electronico')" = 0
           python3 06-pruebas/api-emision.py
@@ -114,6 +114,8 @@ jobs:
           test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from recepcion_demo')" = 4
           python3 06-pruebas/api-cobros.py
           test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from pago')" = 2
+          (cd 03-angular && npm run test:browser -- --grep cobros-ui)
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from pago')" = 3
       - uses: actions/upload-artifact@v4
         with:
           name: facturador-first-vertical-slice

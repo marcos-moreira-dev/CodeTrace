@@ -45,3 +45,9 @@ Las contraseñas no se almacenan en Angular. El token CSRF se mantiene en memori
 23. simulador.spec.ts: pérdida de respuesta, recuperación y descarga de XML local.
 
 Solo ADMIN puede operar este laboratorio. La selección de escenario existe para enseñar el dominio y desaparecería de una integración real.
+
+## Cobros y monitor
+24. cobros-panel.ts, HTML y CSS: consultar saldo y registrar dinero ficticio; conservar UUID de reintento en memoria.
+25. monitor-panel.ts, HTML y CSS: agregados del servidor, filtro por fecha, barras proporcionales.
+26. cobros.spec.ts: comprobar cobro parcial y consulta de otra fecha con sesión FACTURADOR.
+Los indicadores se agrupan por fecha de la factura, no por fecha de recepción del pago. No equivalen a contabilidad.

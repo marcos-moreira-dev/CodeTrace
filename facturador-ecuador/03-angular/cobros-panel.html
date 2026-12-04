@@ -1,0 +1,31 @@
+<section class="cobros" aria-label="Cobros de la factura">
+  <h3>Cobros y saldo</h3>
+  <p>Registro de dinero ficticio recibido, independiente de la forma de pago declarada.</p>
+  @if (error()) { <p role="alert">{{ error() }}</p> }
+  @if (mensaje()) { <p role="status">{{ mensaje() }}</p> }
+  @if (datos(); as d) {
+    <dl class="importes">
+      <dt>Total de factura</dt><dd>{{ usd(d.total) }}</dd>
+      <dt>Recibido</dt><dd>{{ usd(d.recibido) }}</dd>
+      <dt>Saldo pendiente</dt><dd class="saldo">{{ usd(d.saldo) }}</dd>
+      <dt>Estado de cobro</dt><dd>{{ d.estado }}</dd>
+    </dl>
+    @if (d.pagos.length) {
+      <h4>Pagos registrados</h4>
+      @for (p of d.pagos; track p.id) {
+        <p>{{ usd(p.importe) }} · {{ p.medio }} · {{ p.fecha.slice(0,10) }}</p>
+      }
+    }
+    @if (d.admiteCobros || pendiente()) {
+      <fieldset [disabled]="ocupado() || !!pendiente()">
+        <label>Importe recibido ($)<input [formControl]="importe" inputmode="decimal"></label>
+        <label>Medio recibido<select [formControl]="medio">
+          <option value="DEMO_TRANSFERENCIA">Transferencia ficticia</option>
+          <option value="DEMO_EFECTIVO">Efectivo ficticio</option>
+        </select></label>
+      </fieldset>
+      <button class="primary" (click)="registrar()" [disabled]="ocupado()">{{ pendiente() ? 'Reintentar mismo cobro' : 'Registrar cobro' }}</button>
+    } @else { <p>No hay saldo cobrable o el documento todavía no está autorizado en simulación.</p> }
+  }
+  <button (click)="cargar()" [disabled]="ocupado()">Consultar saldo</button>
+</section>

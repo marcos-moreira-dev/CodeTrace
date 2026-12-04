@@ -1,0 +1,29 @@
+<p class="ceja">MONITOR OPERATIVO</p>
+<h1>Facturación del día</h1>
+<p>Indicadores de simulación por fecha de documento, no declaraciones tributarias ni flujo de caja diario.</p>
+<section class="filtro"><label>Fecha del documento<input type="date" [formControl]="fecha"></label>
+  <button (click)="cargar()" [disabled]="ocupado()">Consultar indicadores</button></section>
+@if (error()) { <p role="alert">{{ error() }}</p> }
+@if (datos(); as d) {
+  <p>Resultados para {{ d.fecha }}</p>
+  <div class="metricas">
+    <article><p>Emitidas</p><strong>{{ d.indicadores.emitidas }}</strong></article>
+    <article><p>Autorizadas (simuladas)</p><strong>{{ d.indicadores.autorizadas }}</strong></article>
+    <article><p>Pendientes o inciertas</p><strong>{{ d.indicadores.pendientes }}</strong></article>
+    <article><p>Requieren revisión</p><strong>{{ d.indicadores.revision }}</strong></article>
+  </div>
+  <div class="metricas monetarias">
+    <article><p>Total autorizado</p><strong>{{ usd(d.indicadores.totalAutorizado) }}</strong></article>
+    <article><p>Cobrado a la fecha de consulta</p><strong>{{ usd(d.indicadores.recibido) }}</strong></article>
+    <article><p>Saldo por cobrar</p><strong>{{ usd(d.indicadores.saldo) }}</strong></article>
+  </div>
+  <section class="grafico">
+    <h2>Estado de los comprobantes</h2>
+    @for (e of d.estados; track e.nombre) {
+      <div class="fila"><span>{{ e.nombre }}</span><strong>{{ e.cantidad }}</strong>
+        <div class="pista"><div class="barra" [style.width.%]="porcentaje(e.cantidad)"></div></div>
+      </div>
+    }
+    <p>Se excluyen borradores y documentos rectificados.</p>
+  </section>
+}
