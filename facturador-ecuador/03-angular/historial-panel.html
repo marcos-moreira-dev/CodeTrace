@@ -29,6 +29,7 @@
       <button (click)="documento.set(null)">Cerrar detalle</button>
     </div>
     <p>{{ d.emisor }} · {{ d.factura.fecha }}</p>
+    <p><a [href]="'/api/documentos/' + d.factura.id + '/pdf'" download>Descargar PDF de práctica</a></p>
     <p>Comprador: <strong>{{ d.factura.cliente }}</strong> · {{ d.identificacion }}</p>
     <p>Estado documental: {{ d.factura.estado }} · Estado tributario: {{ d.factura.estadoSri }}</p>
     <div class="tabla" tabindex="0" role="region" aria-label="Detalles históricos">

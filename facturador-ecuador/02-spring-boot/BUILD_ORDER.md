@@ -75,3 +75,11 @@ No se modifica el XML ni la forma de pago declarada. Una respuesta repetida devu
 42. MonitorController.java: agregados por fecha de documento, evitando multiplicar pagos.
 43. CorreccionService.java y CorreccionController.java: corrección total local, serie propia, bloqueo compartido con cobros, auditoría y conservación del original.
 44. api-correcciones.py: doble solicitud concurrente, permisos, factura pagada, saldo y estado rectificado.
+
+## Representación documental PDF
+45. PdfPractica.java: conversión de instantánea histórica a PDF paginado con Apache PDFBox 3.0.8. Genera desde cero, no interpreta archivos externos.
+46. PdfController.java: respuesta application/pdf, descarga y no-store.
+47. PdfPracticaTest.java: cien detalles, varias páginas, texto completo y marca de simulación en cada página.
+48. api-pdf.py: descarga desde una ejecución real y conserva evidencia.
+
+No es RIDE oficial; no contiene clave tributaria ni firma. La fuente estándar admite español y WinAnsi; se rechazan caracteres no representables en vez de alterar datos. Para un producto real debe incorporarse una fuente Unicode con licencia adecuada y revisarse el diseño contra la ficha SRI. Referencia: https://pdfbox.apache.org/3.0/getting-started.html

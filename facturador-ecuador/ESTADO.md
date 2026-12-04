@@ -35,3 +35,5 @@ Tanda 15: monitor de facturación con agregados SQL y fecha de documento; panel 
 Tanda 16: corrección total exclusivamente local de factura autorizada sin pagos, con serie independiente, UUID, auditoría, detalle referenciado y bloqueo compartido con cobros. Panel Angular y prueba API escrita. No implementa XML/recepción de nota de crédito oficial. Pendiente verificación.
 
 CI 47444005563: compilación Angular detectó NG8009 en track del panel de cobros. Se calcula la clave en la expresión iterable y se usa solo la variable local de iteración. No se altera el comportamiento de recarga de saldo.
+
+Tanda 17: PDF de práctica paginado desde datos históricos, Apache PDFBox 3.0.8, descarga en historial y prueba de 100 detalles. Marca SIN VALIDEZ TRIBUTARIA en cada página. No es RIDE oficial. Evidencia de PDF descargada por CI y revisión visual aún pendientes.
