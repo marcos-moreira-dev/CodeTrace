@@ -23,6 +23,7 @@ public final class FileTypeIcons {
         String name = path.getFileName() == null ? "" :
                 path.getFileName().toString().toLowerCase(Locale.ROOT);
         if (name.endsWith(".ctrace")) return sessionIcon();
+        if (name.endsWith(".sql")) return badge("SQL", "#346890");
         if (name.endsWith(".java")) return font("di-java", "#C75B38");
         if (name.endsWith(".kt") || name.endsWith(".kts"))
             return badge("Kt", "#8055B5");

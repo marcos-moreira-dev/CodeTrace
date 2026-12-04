@@ -63,6 +63,18 @@ class LanguageRegistryTest {
     }
 
     @Test
+    void highlightsPostgresqlWithoutColoringWordsInLiterals() {
+        var sql = LanguageRegistry.forFile("query.SQL");
+        assertEquals("SQL", sql.name());
+        String source = "-- SELECT\nselect 'FROM', 8, $WHERE$ from product";
+        var tokens = sql.highlight(source);
+        assertEquals(2, tokens.stream().filter(t -> t.kind() == LanguageSupport.Kind.KEYWORD).count());
+        assertEquals(2, tokens.stream().filter(t -> t.kind() == LanguageSupport.Kind.STRING).count());
+        assertEquals(1, tokens.stream().filter(t -> t.kind() == LanguageSupport.Kind.COMMENT).count());
+        assertTrue(com.mmdev.codetrace.reference.PracticeEligibility.supports("query.sql"));
+    }
+
+    @Test
     void recognizesMarkdownHeadings() {
         var markdown = LanguageRegistry.forFile("README.md");
         assertTrue(markdown.highlight("# Title\ntext").stream()

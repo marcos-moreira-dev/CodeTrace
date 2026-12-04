@@ -145,6 +145,320 @@ public final class CommentSpans {
                 cursor = to;
                 continue;
             }
+            if (kind == Kind.SQL && c == '
+                    && source.startsWith("/*", cursor)) {
+                boolean nested = (kind == Kind.SQL || extension.equals("kt") || extension.equals("kts")
+                        || extension.equals("rs") || extension.equals("swift"));
+                int to = blockEnd(source, cursor, nested);
+                add(spans, source, cursor, to);
+                cursor = to;
+                continue;
+            }
+            if (kind == Kind.C && source.startsWith("//", cursor)
+                    || kind == Kind.SQL && source.startsWith("--", cursor)) {
+                add(spans, source, cursor, end);
+                cursor = end < length ? end + 1 : end;
+                continue;
+            }
+            if ((kind == Kind.PYTHON || kind == Kind.RUBY
+                    || kind == Kind.POWERSHELL || kind == Kind.SHELL
+                    || kind == Kind.YAML || kind == Kind.PROPERTIES)
+                    && (c == '#' || kind == Kind.PROPERTIES && c == '!')) {
+                boolean directive = cursor == 0 && source.startsWith("#!", cursor)
+                        || kind == Kind.POWERSHELL && source.substring(startOfLine, end)
+                                .stripLeading().toLowerCase(Locale.ROOT).startsWith("#requires");
+                boolean boundary = kind != Kind.SHELL && kind != Kind.YAML
+                        || cursor == startOfLine || Character.isWhitespace(source.charAt(cursor - 1));
+                if (!directive && boundary) {
+                    add(spans, source, cursor, end);
+                    cursor = end < length ? end + 1 : end;
+                    continue;
+                }
+            }
+            if (kind == Kind.ASM && c == ';') {
+                add(spans, source, cursor, end);
+                cursor = end < length ? end + 1 : end;
+                continue;
+            }
+            if (kind == Kind.C && (extension.equals("js") || extension.equals("jsx")
+                    || extension.equals("ts") || extension.equals("tsx")) && c == '/'
+                    && looksLikeRegexStart(source, cursor)) {
+                cursor = regexEnd(source, cursor);
+                continue;
+            }
+            cursor++;
+        }
+        return List.copyOf(spans);
+    }
+
+    private static Kind kind(String ext) {
+        return switch (ext) {
+            case "java", "kt", "kts", "c", "h", "cpp", "cc", "hh", "hpp", "cxx",
+                    "cs", "csx", "go", "js", "jsx", "ts", "tsx",
+                    "rs", "swift", "dart", "scala", "groovy", "php", "jsonc" -> Kind.C;
+            case "py", "pyw" -> Kind.PYTHON;
+            case "rb", "rake" -> Kind.RUBY;
+            case "ps1", "psm1", "psd1" -> Kind.POWERSHELL;
+            case "sh", "bash", "zsh" -> Kind.SHELL;
+            case "bat", "cmd" -> Kind.CMD;
+            case "asm", "nasm" -> Kind.ASM;
+            case "css", "scss", "less", "sass" -> Kind.CSS;
+            case "html", "htm", "xml", "svg", "md", "markdown" -> Kind.XML;
+            case "yaml", "yml", "toml" -> Kind.YAML;
+            case "properties", "ini", "conf", "env" -> Kind.PROPERTIES;
+            case "sql" -> Kind.SQL;
+            default -> Kind.NONE;
+        };
+    }
+
+    private static int blockEnd(String s, int start, boolean nested) {
+        int depth = 1, i = start + 2;
+        while (i + 1 < s.length()) {
+            if (nested && s.startsWith("/*", i)) { depth++; i += 2; continue; }
+            if (s.startsWith("*/", i)) {
+                depth--; i += 2;
+                if (depth == 0) return i;
+                continue;
+            }
+            i++;
+        }
+        return s.length();
+    }
+
+    private static int skipQuote(String s, int start, char quote,
+                                 boolean triple, boolean verbatim) {
+        int i = start + (triple ? 3 : 1);
+        while (i < s.length()) {
+            if (triple && i + 2 < s.length() && s.charAt(i) == quote
+                    && s.charAt(i + 1) == quote && s.charAt(i + 2) == quote)
+                return i + 3;
+            if (!triple && s.charAt(i) == quote) {
+                if (verbatim && i + 1 < s.length() && s.charAt(i + 1) == quote) {
+                    i += 2;
+                    continue;
+                }
+                return i + 1;
+            }
+            if (!verbatim && s.charAt(i) == '\\' && i + 1 < s.length()) i += 2;
+            else i++;
+        }
+        return s.length();
+    }
+
+    private static boolean looksLikeRegexStart(String s, int slash) {
+        int prior = slash - 1;
+        while (prior >= 0 && Character.isWhitespace(s.charAt(prior))) prior--;
+        if (prior < 0) return true;
+        return "=([{,:;!?&|".indexOf(s.charAt(prior)) >= 0;
+    }
+
+    private static int regexEnd(String s, int start) {
+        boolean group = false;
+        for (int i = start + 1; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '\\') { i++; continue; }
+            if (c == '[') group = true;
+            else if (c == ']') group = false;
+            else if (c == '/' && !group) return i + 1;
+            else if (c == '\n') return i;
+        }
+        return s.length();
+    }
+
+    private static int lineEnd(String s, int from) {
+        int n = s.indexOf('\n', from);
+        return n < 0 ? s.length() : n;
+    }
+
+    private static int firstNonSpace(String s, int start, int end) {
+        while (start < end && (s.charAt(start) == ' ' || s.charAt(start) == '\t')) start++;
+        return start;
+    }
+
+    private static boolean wordBoundary(String s, int index) {
+        return index >= s.length() || Character.isWhitespace(s.charAt(index));
+    }
+
+    private static void add(List<Span> spans, String source, int first, int last) {
+        int row = source.lastIndexOf('\n', Math.max(0, first - 1)) + 1;
+        // Ignore indentation on comment-only rows so it cannot block typing.
+        boolean alone = source.substring(row, first).isBlank();
+        int start = alone ? row : first;
+        int end = last;
+        // Trailing comments also consume the structural newline, allowing
+        // continuous code-only typing into the next line without an Enter.
+        int lineEnd = lineEnd(source, end);
+        if (source.substring(end, lineEnd).isBlank())
+            end = lineEnd < source.length() ? lineEnd + 1 : lineEnd;
+        if (!spans.isEmpty() && spans.get(spans.size() - 1).end() >= start) {
+            Span previous = spans.remove(spans.size() - 1);
+            spans.add(new Span(previous.start(), Math.max(previous.end(), end)));
+        } else spans.add(new Span(start, end));
+    }
+}
+) {
+                int delimiterEnd = source.indexOf('
+                    && source.startsWith("/*", cursor)) {
+                boolean nested = (extension.equals("kt") || extension.equals("kts")
+                        || extension.equals("rs") || extension.equals("swift"));
+                int to = blockEnd(source, cursor, nested);
+                add(spans, source, cursor, to);
+                cursor = to;
+                continue;
+            }
+            if (kind == Kind.C && source.startsWith("//", cursor)
+                    || kind == Kind.SQL && source.startsWith("--", cursor)) {
+                add(spans, source, cursor, end);
+                cursor = end < length ? end + 1 : end;
+                continue;
+            }
+            if ((kind == Kind.PYTHON || kind == Kind.RUBY
+                    || kind == Kind.POWERSHELL || kind == Kind.SHELL
+                    || kind == Kind.YAML || kind == Kind.PROPERTIES)
+                    && (c == '#' || kind == Kind.PROPERTIES && c == '!')) {
+                boolean directive = cursor == 0 && source.startsWith("#!", cursor)
+                        || kind == Kind.POWERSHELL && source.substring(startOfLine, end)
+                                .stripLeading().toLowerCase(Locale.ROOT).startsWith("#requires");
+                boolean boundary = kind != Kind.SHELL && kind != Kind.YAML
+                        || cursor == startOfLine || Character.isWhitespace(source.charAt(cursor - 1));
+                if (!directive && boundary) {
+                    add(spans, source, cursor, end);
+                    cursor = end < length ? end + 1 : end;
+                    continue;
+                }
+            }
+            if (kind == Kind.ASM && c == ';') {
+                add(spans, source, cursor, end);
+                cursor = end < length ? end + 1 : end;
+                continue;
+            }
+            if (kind == Kind.C && (extension.equals("js") || extension.equals("jsx")
+                    || extension.equals("ts") || extension.equals("tsx")) && c == '/'
+                    && looksLikeRegexStart(source, cursor)) {
+                cursor = regexEnd(source, cursor);
+                continue;
+            }
+            cursor++;
+        }
+        return List.copyOf(spans);
+    }
+
+    private static Kind kind(String ext) {
+        return switch (ext) {
+            case "java", "kt", "kts", "c", "h", "cpp", "cc", "hh", "hpp", "cxx",
+                    "cs", "csx", "go", "js", "jsx", "ts", "tsx",
+                    "rs", "swift", "dart", "scala", "groovy", "php", "jsonc" -> Kind.C;
+            case "py", "pyw" -> Kind.PYTHON;
+            case "rb", "rake" -> Kind.RUBY;
+            case "ps1", "psm1", "psd1" -> Kind.POWERSHELL;
+            case "sh", "bash", "zsh" -> Kind.SHELL;
+            case "bat", "cmd" -> Kind.CMD;
+            case "asm", "nasm" -> Kind.ASM;
+            case "css", "scss", "less", "sass" -> Kind.CSS;
+            case "html", "htm", "xml", "svg", "md", "markdown" -> Kind.XML;
+            case "yaml", "yml", "toml" -> Kind.YAML;
+            case "properties", "ini", "conf", "env" -> Kind.PROPERTIES;
+            case "sql" -> Kind.SQL;
+            default -> Kind.NONE;
+        };
+    }
+
+    private static int blockEnd(String s, int start, boolean nested) {
+        int depth = 1, i = start + 2;
+        while (i + 1 < s.length()) {
+            if (nested && s.startsWith("/*", i)) { depth++; i += 2; continue; }
+            if (s.startsWith("*/", i)) {
+                depth--; i += 2;
+                if (depth == 0) return i;
+                continue;
+            }
+            i++;
+        }
+        return s.length();
+    }
+
+    private static int skipQuote(String s, int start, char quote,
+                                 boolean triple, boolean verbatim) {
+        int i = start + (triple ? 3 : 1);
+        while (i < s.length()) {
+            if (triple && i + 2 < s.length() && s.charAt(i) == quote
+                    && s.charAt(i + 1) == quote && s.charAt(i + 2) == quote)
+                return i + 3;
+            if (!triple && s.charAt(i) == quote) {
+                if (verbatim && i + 1 < s.length() && s.charAt(i + 1) == quote) {
+                    i += 2;
+                    continue;
+                }
+                return i + 1;
+            }
+            if (!verbatim && s.charAt(i) == '\\' && i + 1 < s.length()) i += 2;
+            else i++;
+        }
+        return s.length();
+    }
+
+    private static boolean looksLikeRegexStart(String s, int slash) {
+        int prior = slash - 1;
+        while (prior >= 0 && Character.isWhitespace(s.charAt(prior))) prior--;
+        if (prior < 0) return true;
+        return "=([{,:;!?&|".indexOf(s.charAt(prior)) >= 0;
+    }
+
+    private static int regexEnd(String s, int start) {
+        boolean group = false;
+        for (int i = start + 1; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '\\') { i++; continue; }
+            if (c == '[') group = true;
+            else if (c == ']') group = false;
+            else if (c == '/' && !group) return i + 1;
+            else if (c == '\n') return i;
+        }
+        return s.length();
+    }
+
+    private static int lineEnd(String s, int from) {
+        int n = s.indexOf('\n', from);
+        return n < 0 ? s.length() : n;
+    }
+
+    private static int firstNonSpace(String s, int start, int end) {
+        while (start < end && (s.charAt(start) == ' ' || s.charAt(start) == '\t')) start++;
+        return start;
+    }
+
+    private static boolean wordBoundary(String s, int index) {
+        return index >= s.length() || Character.isWhitespace(s.charAt(index));
+    }
+
+    private static void add(List<Span> spans, String source, int first, int last) {
+        int row = source.lastIndexOf('\n', Math.max(0, first - 1)) + 1;
+        // Ignore indentation on comment-only rows so it cannot block typing.
+        boolean alone = source.substring(row, first).isBlank();
+        int start = alone ? row : first;
+        int end = last;
+        // Trailing comments also consume the structural newline, allowing
+        // continuous code-only typing into the next line without an Enter.
+        int lineEnd = lineEnd(source, end);
+        if (source.substring(end, lineEnd).isBlank())
+            end = lineEnd < source.length() ? lineEnd + 1 : lineEnd;
+        if (!spans.isEmpty() && spans.get(spans.size() - 1).end() >= start) {
+            Span previous = spans.remove(spans.size() - 1);
+            spans.add(new Span(previous.start(), Math.max(previous.end(), end)));
+        } else spans.add(new Span(start, end));
+    }
+}
+, cursor + 1);
+                if (delimiterEnd >= 0) {
+                    String tag = source.substring(cursor + 1, delimiterEnd);
+                    if (tag.isEmpty() || tag.matches("[A-Za-z_][A-Za-z_0-9]*")) {
+                        String delimiter = source.substring(cursor, delimiterEnd + 1);
+                        int closing = source.indexOf(delimiter, delimiterEnd + 1);
+                        cursor = closing < 0 ? length : closing + delimiter.length();
+                        continue;
+                    }
+                }
+            }
             if ((kind == Kind.C || kind == Kind.CSS || kind == Kind.SQL)
                     && source.startsWith("/*", cursor)) {
                 boolean nested = (extension.equals("kt") || extension.equals("kts")

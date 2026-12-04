@@ -33,7 +33,7 @@ public final class PracticeLibraryDialog {
         dialog.getDialogPane().getButtonTypes().addAll(open, ButtonType.CANCEL);
 
         ListView<Pack> languages = new ListView<>(
-                FXCollections.observableArrayList(library.packs()));
+                FXCollections.observableArrayList(library.allPacks()));
         languages.getStyleClass().add("practice-library-list");
         languages.setPrefHeight(380);
         languages.setPrefWidth(460);
@@ -63,7 +63,7 @@ public final class PracticeLibraryDialog {
         Label title = new Label("Biblioteca de práctica");
         title.getStyleClass().add("prefs-section-heading");
         Label detail = new Label(
-                "Código incluido y disponible sin conexión. Un ejercicio puede contener varios archivos.");
+                "Código, laboratorios y documentación disponibles sin conexión.");
         detail.getStyleClass().add("prefs-feedback");
         detail.setWrapText(true);
 

@@ -36,6 +36,12 @@
         <filtering>true</filtering>
         <includes><include>codetrace-version.properties</include></includes>
       </resource>
+      <resource>
+        <directory>learning-labs</directory>
+        <targetPath>learning-labs</targetPath>
+        <filtering>false</filtering>
+        <excludes><exclude>**/target/**</exclude><exclude>**/.git/**</exclude></excludes>
+      </resource>
     </resources>
     <plugins>
     <plugin>

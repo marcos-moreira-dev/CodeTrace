@@ -52,6 +52,11 @@ public final class BuiltInLibrary {
             new Pack("nasm-x64", "Ensamblador NASM x86-64 (Intel)", ".asm")
     );
 
+    /** Independent content collection; the original language catalog stays stable. */
+    public static final Pack LEARNING_LABS =
+            new Pack("learning-labs", "Laboratorios · JavaFX / PostgreSQL / Spring Boot", ".md");
+    private final List<String> labEntries;
+
     private final Path cacheRoot;
     private final Map<String, List<String>> catalog;
 
@@ -64,18 +69,24 @@ public final class BuiltInLibrary {
     public BuiltInLibrary(Path cacheRoot) throws IOException {
         this.cacheRoot = Objects.requireNonNull(cacheRoot);
         this.catalog = readCatalog();
+        this.labEntries = readLabCatalog();
     }
 
     public List<Pack> packs() { return PACKS; }
 
+    public List<Pack> allPacks() {
+        var result = new ArrayList<>(PACKS);
+        result.add(LEARNING_LABS);
+        return List.copyOf(result);
+    }
+
     public int size(Pack pack) {
-        validate(pack);
-        return catalog.get(pack.id()).size();
+        return entries(pack).size();
     }
 
     public List<String> entries(Pack pack) {
         validate(pack);
-        return catalog.get(pack.id());
+        return LEARNING_LABS.equals(pack) ? labEntries : catalog.get(pack.id());
     }
 
     /**
@@ -85,12 +96,14 @@ public final class BuiltInLibrary {
      */
     public Path open(Pack pack) throws IOException {
         validate(pack);
-        Path folder = cacheRoot.resolve(pack.id()).toAbsolutePath().normalize();
+        Path folder = cacheRoot.resolve(LEARNING_LABS.equals(pack)
+                ? "learning-labs-v1" : pack.id()).toAbsolutePath().normalize();
         Files.createDirectories(folder);
         for (String name : entries(pack)) {
             Path file = folder.resolve(name).normalize();
             if (!file.startsWith(folder)) throw new IOException("Invalid bundled path: " + name);
-            String resource = "/practice/" + pack.id() + "/" + name;
+            String resource = LEARNING_LABS.equals(pack) ? "/learning-labs/" + name
+                    : "/practice/" + pack.id() + "/" + name;
             byte[] original;
             try (InputStream input = BuiltInLibrary.class.getResourceAsStream(resource)) {
                 if (input == null) throw new IOException("Bundled example missing: " + resource);
@@ -105,7 +118,29 @@ public final class BuiltInLibrary {
     }
 
     private void validate(Pack pack) {
-        if (!PACKS.contains(pack)) throw new IllegalArgumentException("Unknown library pack");
+        if (!PACKS.contains(pack) && !LEARNING_LABS.equals(pack)) throw new IllegalArgumentException("Unknown library pack");
+    }
+
+    private static List<String> readLabCatalog() throws IOException {
+        InputStream input = BuiltInLibrary.class.getResourceAsStream("/learning-labs/catalog.txt");
+        if (input == null) throw new IOException("Learning labs catalog missing");
+        var paths = new ArrayList<String>();
+        var unique = new HashSet<String>();
+        try (var reader = new BufferedReader(new InputStreamReader(input, StandardCharsets.UTF_8))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                if (line.isBlank() || line.startsWith("#")) continue;
+                if (line.startsWith("/") || line.contains("..") || line.contains("\\")
+                        || line.contains(":") || !unique.add(line)) {
+                    throw new IOException("Invalid lab path: " + line);
+                }
+                paths.add(line);
+            }
+        }
+        if (paths.isEmpty() || !paths.getFirst().equals("README.md")) {
+            throw new IOException("Learning labs catalog must begin with README.md");
+        }
+        return List.copyOf(paths);
     }
 
     private static Map<String, List<String>> readCatalog() throws IOException {

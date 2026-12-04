@@ -82,6 +82,7 @@ public final class LanguageRegistry {
                             + "source|echo|printf|cd|mkdir|grep|sed|awk")),
             new RegexSupport("Windows CMD", List.of(".bat", ".cmd"), cmdPattern()),
             new RegexSupport("NASM x86-64", List.of(".asm", ".nasm"), assemblyPattern()),
+            new RegexSupport("SQL", List.of(".sql"), sqlPattern()),
             new RegexSupport("Markdown", List.of(".md", ".markdown"), markdownPattern()),
             new RegexSupport("CSS", List.of(".css", ".scss", ".less"), cssPattern()),
             new RegexSupport("JSON", List.of(".json", ".jsonc"), jsonPattern()),
@@ -130,6 +131,19 @@ public final class LanguageRegistry {
                 + "|(?<member>(?<=\\.)[A-Za-z_$][A-Za-z0-9_$]*)"
                 + "|(?<number>\\b\\d+(?:\\.\\d+)?\\b)";
         return Pattern.compile(expression, Pattern.MULTILINE);
+    }
+
+    /** PostgreSQL lexical highlighting; not a parser or execution engine. */
+    private static Pattern sqlPattern() {
+        return Pattern.compile(
+                "(?<comment>--[^\\r\\n]*|/\\*[\\s\\S]*?\\*/)"
+                + "|(?<string>\\$(?<dollarTag>[A-Za-z_][A-Za-z_0-9]*|)\\$[\\s\\S]*?\\$\\k<dollarTag>\\$"
+                + "|'(?:''|[^'])*'|\"(?:\"\"|[^\"])*\")"
+                + "|(?<type>\\b(?:integer|bigint|smallint|numeric|decimal|text|varchar|boolean|date|timestamp|timestamptz|uuid|jsonb|serial)\\b)"
+                + "|(?<keyword>\\b(?:select|from|where|join|left|right|inner|outer|on|as|group|by|having|order|asc|desc|limit|offset|distinct|with|recursive|union|all|insert|into|values|update|set|delete|create|alter|drop|table|schema|view|index|primary|key|foreign|references|constraint|check|unique|default|not|null|true|false|and|or|in|exists|is|between|like|ilike|begin|commit|rollback|savepoint|transaction|returning|case|when|then|else|end|do|function|returns|language|grant|revoke)\\b)"
+                + "|(?<call>\\b[A-Za-z_][A-Za-z_0-9]*(?=\\s*\\())"
+                + "|(?<number>\\b\\d+(?:\\.\\d+)?\\b)",
+                Pattern.CASE_INSENSITIVE | Pattern.MULTILINE);
     }
 
     private static Pattern pythonPattern() {

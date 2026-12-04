@@ -1,6 +1,6 @@
 # Laboratorios independientes de CodeTrace
 
-Abrir cada carpeta como proyecto de referencia en CodeTrace. No modificar originales. Todavía no están incorporados al catálogo offline v15.
+Abrir cada carpeta como proyecto de referencia en CodeTrace. No modificar originales. La colección aparece por separado en la biblioteca offline de CodeTrace; los 14 paquetes anteriores conservan su catálogo v15. Los laboratorios se extraen con sus rutas relativas y recursos.
 
 - [JavaFX 21](javaFX21/README.md): ocho arquetipos pequeños de escritorio clásico, sin Spring ni SQL.
 - [PostgreSQL 18](postgresql18/BUILD_ORDER.md): SQL autónomo, datos ficticios y consultas verificables, sin Spring.
