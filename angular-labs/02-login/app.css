@@ -1,12 +1,129 @@
 /* La columna de marca ocupa un 44%; el resto pertenece al formulario. */
-.pantalla{min-height:100svh;display:grid;grid-template-columns:44% 1fr}
-.marca{background:#18364e;color:#f4f8fc;padding:clamp(32px,6vw,92px);display:flex;flex-direction:column;justify-content:space-between;gap:42px}
-.marca strong{letter-spacing:2px}.marca h2{font-size:clamp(36px,4vw,62px);line-height:1.08;max-width:10ch}.marca small,.marca p{color:#c7dce9}
-.zona{display:grid;place-items:center;padding:32px}
+.pantalla {
+  min-height:100svh;
+  display:grid;
+  grid-template-columns:44% 1fr
+}
+
+.marca {
+  background:#18364e;
+  color:#f4f8fc;
+  padding:clamp(32px,6vw,92px);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:42px
+}
+
+.marca strong {
+  letter-spacing:2px
+}
+
+.marca h2 {
+  font-size:clamp(36px,4vw,62px);
+  line-height:1.08;
+  max-width:10ch
+}
+
+.marca small,.marca p {
+  color:#c7dce9
+}
+
+.zona {
+  display:grid;
+  place-items:center;
+  padding:32px
+}
+
 /* El ancho máximo permite leer los campos sin recorrer líneas excesivas. */
-.tarjeta{width:min(100%,430px);padding:32px;background:white;border:1px solid #dce4ec;border-radius:12px}
-.ceja{font-size:12px;letter-spacing:1.8px;font-weight:700;color:#526e82}h1{font-size:30px;line-height:1.2}form{display:grid;gap:10px;margin-top:24px}.clave{display:flex;gap:6px}.clave button{padding-inline:9px}
-form .primary{margin-top:12px}.enlace{border:0;color:#264f79;padding-inline:0;text-decoration:underline;margin-block:12px}.demo{display:block;background:#eef4f8;padding:10px;overflow-wrap:anywhere}.mensaje{background:#e7eff8;padding:12px}
-.centrada{grid-template-columns:1fr}.centrada .marca{display:none}
-@media(max-width:800px){.pantalla{grid-template-columns:1fr;grid-template-rows:auto 1fr}.marca{padding:24px}.marca div,.marca small{display:none}.zona{padding:20px}.centrada{grid-template-rows:1fr}}
-@media(max-width:420px){.tarjeta{padding:20px}}
+.tarjeta {
+  width:min(100%,430px);
+  padding:32px;
+  background:white;
+  border:1px solid #dce4ec;
+  border-radius:12px
+}
+
+.ceja {
+  font-size:12px;
+  letter-spacing:1.8px;
+  font-weight:700;
+  color:#526e82
+}
+
+h1 {
+  font-size:30px;
+  line-height:1.2
+}
+
+form {
+  display:grid;
+  gap:10px;
+  margin-top:24px
+}
+
+.clave {
+  display:flex;
+  gap:6px
+}
+
+.clave button {
+  padding-inline:9px
+}
+
+form .primary {
+  margin-top:12px
+}
+
+.enlace {
+  border:0;
+  color:#264f79;
+  padding-inline:0;
+  text-decoration:underline;
+  margin-block:12px
+}
+
+.demo {
+  display:block;
+  background:#eef4f8;
+  padding:10px;
+  overflow-wrap:anywhere
+}
+
+.mensaje {
+  background:#e7eff8;
+  padding:12px
+}
+
+.centrada {
+  grid-template-columns:1fr
+}
+
+.centrada .marca {
+  display:none
+}
+
+@media(max-width:800px) {
+  .pantalla {
+    grid-template-columns:1fr;
+    grid-template-rows:auto 1fr
+  }
+  .marca {
+    padding:24px
+  }
+  .marca div,.marca small {
+    display:none
+  }
+  .zona {
+    padding:20px
+  }
+  .centrada {
+    grid-template-rows:1fr
+  }
+}
+
+@media(max-width:420px) {
+  .tarjeta {
+    padding:20px
+  }
+}

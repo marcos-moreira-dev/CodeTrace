@@ -1,7 +1,85 @@
 /* El ancho declarado incluye bordes y relleno. */
-*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#26384b;font:16px/1.55 system-ui,sans-serif}
-button,input,select{font:inherit}button{cursor:pointer;background:white;border:1px solid #aebdcd;border-radius:6px;padding:10px 15px;color:#26384b}
-button:disabled{opacity:.6;cursor:not-allowed}a{color:inherit} :focus-visible{outline:3px solid #2174ad;outline-offset:3px}
-h1,h2,h3,p{margin-top:0}label{display:block;font-weight:600}input:not([type=checkbox]),select{width:100%;min-width:0;padding:11px;border:1px solid #aebdcd;border-radius:6px;background:white}
-.primary{background:#264f79;color:white;border-color:#264f79;font-weight:600}.error{color:#a52c32;font-size:14px}small{color:#526478}
-button[aria-pressed=true]{background:#203b51;color:white}.variantes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:24px}
+* {
+  box-sizing:border-box
+}
+
+body {
+  margin:0;
+  background:#f3f6fa;
+  color:#26384b;
+  font:16px/1.55 system-ui,sans-serif
+}
+
+button,input,select {
+  font:inherit
+}
+
+button {
+  cursor:pointer;
+  background:white;
+  border:1px solid #aebdcd;
+  border-radius:6px;
+  padding:10px 15px;
+  color:#26384b
+}
+
+button:disabled {
+  opacity:.6;
+  cursor:not-allowed
+}
+
+a {
+  color:inherit
+}
+
+:focus-visible {
+  outline:3px solid #2174ad;
+  outline-offset:3px
+}
+
+h1,h2,h3,p {
+  margin-top:0
+}
+
+label {
+  display:block;
+  font-weight:600
+}
+
+input:not([type=checkbox]),select {
+  width:100%;
+  min-width:0;
+  padding:11px;
+  border:1px solid #aebdcd;
+  border-radius:6px;
+  background:white
+}
+
+.primary {
+  background:#264f79;
+  color:white;
+  border-color:#264f79;
+  font-weight:600
+}
+
+.error {
+  color:#a52c32;
+  font-size:14px
+}
+
+small {
+  color:#526478
+}
+
+button[aria-pressed=true] {
+  background:#203b51;
+  color:white
+}
+
+.variantes {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+  margin-top:24px
+}
