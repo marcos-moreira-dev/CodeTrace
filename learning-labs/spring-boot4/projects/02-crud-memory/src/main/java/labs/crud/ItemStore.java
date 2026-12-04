@@ -7,6 +7,7 @@ import java.util.Optional;
 import org.springframework.stereotype.Repository;
 
 /** One in-memory store; synchronized operations avoid concurrent map writes. */
+// Registra un bean de acceso a datos; Spring puede traducir excepciones de persistencia compatibles.
 @Repository
 public class ItemStore {
     private final Map<Long, Item> items = new LinkedHashMap<>();

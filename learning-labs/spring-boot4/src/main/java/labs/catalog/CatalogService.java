@@ -1,8 +1,11 @@
 package labs.catalog;
 import org.springframework.stereotype.Service;
 import java.util.*;
-@Service public final class CatalogService {
+// Estereotipo para registrar un bean de servicio en el contexto Spring.
+@Service
+public final class CatalogService {
     private final CatalogRepository repo;
+    // Spring resuelve las dependencias del único constructor sin requerir @Autowired.
     public CatalogService(CatalogRepository repo) {
         this.repo=repo;
     }

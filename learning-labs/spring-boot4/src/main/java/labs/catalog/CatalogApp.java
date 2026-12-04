@@ -1,8 +1,11 @@
 package labs.catalog;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-@SpringBootApplication public class CatalogApp {
+// Combina configuración, autoconfiguración y escaneo de componentes desde este paquete.
+@SpringBootApplication
+public class CatalogApp {
     public static void main(String[] args) {
+        // Crea el contexto Spring, configura los beans y arranca el servidor web.
         SpringApplication.run(CatalogApp.class,args);
     }
 }

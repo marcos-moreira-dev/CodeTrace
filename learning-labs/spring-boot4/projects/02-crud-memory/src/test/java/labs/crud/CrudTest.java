@@ -9,9 +9,12 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import static org.junit.jupiter.api.Assertions.*;
 
+// Carga el contexto completo; RANDOM_PORT inicia el servidor en un puerto libre.
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class CrudTest {
-    @LocalServerPort int port;
+    // Inyecta el puerto HTTP real asignado durante la prueba.
+    @LocalServerPort
+    int port;
     private final HttpClient client = HttpClient.newHttpClient();
 
     private HttpResponse<String> call(String method, String path, String json) throws Exception {
@@ -24,6 +27,7 @@ class CrudTest {
         return client.send(request.build(), HttpResponse.BodyHandlers.ofString());
     }
 
+    // JUnit ejecuta este método como prueba; el contexto Spring se reutiliza cuando corresponde.
     @Test
     void fullLifecycle() throws Exception {
         var created = call("POST", "/items", "{\"name\":\"Cable\",\"quantity\":3}");
