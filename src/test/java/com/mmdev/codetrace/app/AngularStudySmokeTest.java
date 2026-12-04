@@ -32,7 +32,8 @@ class AngularStudySmokeTest {
         Path root = library.open(BuiltInLibrary.ANGULAR);
         CountDownLatch finished = new CountDownLatch(1);
         AtomicReference<Throwable> failure = new AtomicReference<>();
-        Platform.startup(() -> {
+        Platform.startup(() -> Platform.setImplicitExit(false));
+        Platform.runLater(() -> {
             Stage stage = new Stage();
             try {
                 var app = new CodeTraceApp();
@@ -56,9 +57,17 @@ class AngularStudySmokeTest {
             } catch (Throwable error) {
                 failure.set(error);
             } finally {
+                // Finish startup before shutdown, cancel the app's background work,
+                // then let pending JavaFX tasks drain on the event loop.
+                stage.fireEvent(new javafx.stage.WindowEvent(stage,
+                        javafx.stage.WindowEvent.WINDOW_CLOSE_REQUEST));
                 stage.hide();
-                Platform.exit();
-                finished.countDown();
+                var drain = new javafx.animation.PauseTransition(javafx.util.Duration.millis(1000));
+                drain.setOnFinished(event -> {
+                    finished.countDown();
+                    Platform.exit();
+                });
+                drain.play();
             }
         });
         assertTrue(finished.await(30, TimeUnit.SECONDS), "Angular editor test timed out");
