@@ -21,3 +21,6 @@
 
 ## Cobros — política de estudio
 Se registra dinero únicamente sobre facturas autorizadas en simulación, no rectificadas. Es una restricción pedagógica, no una afirmación de que la ley prohíba anticipos. No se admiten anticipos, reembolsos ni monedas distintas de USD. Importe positivo, máximo dos decimales, nunca mayor al saldo. Cada intención tiene UUID; si se reutiliza con contenido distinto se rechaza. Todos los cobros bloquean la cabecera antes de calcular saldo. El estado de cobro se deriva de pagos y correcciones, no se edita manualmente.
+
+## Corrección local total
+Solo administrador, factura autorizada en simulación sin pagos. Serie independiente, misma fecha del ejercicio por simplicidad, motivo obligatorio, detalles referenciados e importe completo. Se marca RECTIFICADO exclusivamente dentro del dominio de simulación, no se altera el XML original ni el estado de recepción. No hay nota de crédito electrónica ni trámite de anulación oficial. Para facturas cobradas se requiere ampliar el dominio a devoluciones; no se finge un saldo cero sobre dinero recibido.

@@ -33,6 +33,7 @@ public class SeguridadConfig {
         // La autenticación por formulario utiliza la sesión HTTP de Spring Security.
         http.authorizeHttpRequests(auth -> auth
                 .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.ERROR).permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.POST,"/api/correcciones/**").hasRole("ADMIN")
                 .requestMatchers("/api/simulador/**").hasRole("ADMIN")
                 .requestMatchers("/api/sesion/csrf","/api/sesion/entrar").permitAll()
                 .requestMatchers("/api/catalogos/**").hasRole("ADMIN")

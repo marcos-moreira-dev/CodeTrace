@@ -31,3 +31,5 @@ Tanda 13: panel Angular de laboratorio en detalle histórico. Permite consultar 
 Tanda 14: CI 47443220988 aprobó seguridad, historial móvil y simulador por API. Se añade módulo de cobros con idempotencia y bloqueo de cabecera para impedir sobrepago concurrente; prueba real escrita. Limitado a facturas autorizadas en simulación. Sin devoluciones, anticipos ni notas de crédito aún.
 
 Tanda 15: monitor de facturación con agregados SQL y fecha de documento; panel de cobros integrado en historial, registro parcial, saldo y estado. Prueba UI de facturador y cuatro capturas nuevas. No es un informe contable, no hay reembolsos. CI 47443382896 aprobó simulador desde Angular. Nueva revisión pendiente.
+
+Tanda 16: corrección total exclusivamente local de factura autorizada sin pagos, con serie independiente, UUID, auditoría, detalle referenciado y bloqueo compartido con cobros. Panel Angular y prueba API escrita. No implementa XML/recepción de nota de crédito oficial. Pendiente verificación.

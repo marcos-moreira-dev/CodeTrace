@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { CorreccionPanel } from './correccion-panel';
 import { CobrosPanel } from './cobros-panel';
 import { SimuladorPanel } from './simulador-panel';
 import { SesionService } from './sesion.service';
@@ -6,7 +7,7 @@ import { FacturacionService } from './facturacion.service';
 import { Documento, HistorialFila, usd } from './modelos';
 
 @Component({
-  selector: 'app-historial', standalone: true, imports: [SimuladorPanel, CobrosPanel],
+  selector: 'app-historial', standalone: true, imports: [SimuladorPanel, CobrosPanel, CorreccionPanel],
   templateUrl: './historial-panel.html', styleUrl: './historial-panel.css',
 })
 export class HistorialPanel {

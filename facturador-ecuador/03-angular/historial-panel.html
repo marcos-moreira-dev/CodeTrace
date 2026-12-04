@@ -54,8 +54,11 @@
       <p>{{ p.codigo }} · {{ usd(p.importe) }} · Plazo: {{ p.plazoDias }} días</p>
     }
     <p>Una forma declarada no demuestra que se haya recibido el dinero.</p>
-    @for (factura of [d.factura.id]; track factura + ':' + d.factura.estadoSri) {
+    @for (factura of [d.factura.id]; track factura + ':' + d.factura.estadoSri + ':' + d.factura.estado) {
       <app-cobros [facturaId]="factura"></app-cobros>
+    }
+    @for (factura of [d.factura.id]; track factura) {
+      <app-correccion [facturaId]="factura" [estado]="d.factura.estado" [estadoSri]="d.factura.estadoSri" (actualizado)="refrescarDocumento()"></app-correccion>
     }
     @if (sesion.usuario()?.rol === 'ADMIN') {
       <app-simulador [facturaId]="d.factura.id" (actualizado)="refrescarDocumento()"></app-simulador>

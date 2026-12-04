@@ -71,3 +71,7 @@ No se llama a SRI, no se firma XML y no se generan claves tributarias para datos
 40. CobrosService.java: bloqueo de cabecera, suma de pagos, validación de saldo, idempotencia y auditoría del operador.
 41. CobrosController.java y api-cobros.py: consulta y registro, prueba de sobrepago concurrente.
 No se modifica el XML ni la forma de pago declarada. Una respuesta repetida devuelve el saldo actual, que puede incluir pagos posteriores.
+
+42. MonitorController.java: agregados por fecha de documento, evitando multiplicar pagos.
+43. CorreccionService.java y CorreccionController.java: corrección total local, serie propia, bloqueo compartido con cobros, auditoría y conservación del original.
+44. api-correcciones.py: doble solicitud concurrente, permisos, factura pagada, saldo y estado rectificado.

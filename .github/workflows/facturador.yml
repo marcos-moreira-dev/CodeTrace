@@ -41,7 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           container="${{ job.services.postgres.id }}"
-          for script in 01_schema.sql 02_seed.sql 03_consultas.sql 04_pruebas.sql 05_version_borrador.sql 06_simulador.sql; do
+          for script in 01_schema.sql 02_seed.sql 03_consultas.sql 04_pruebas.sql 05_version_borrador.sql 06_simulador.sql 07_nota_credito_local.sql; do
             docker exec -i "$container" psql -U demo -d facturador_test -v ON_ERROR_STOP=1 < "$script"
           done
           test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE'")" = 17
@@ -116,6 +116,9 @@ jobs:
           test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from pago')" = 2
           (cd 03-angular && npm run test:browser -- --grep cobros-ui)
           test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from pago')" = 3
+          python3 06-pruebas/api-correcciones.py
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from nota_credito')" = 1
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from factura where estado='RECTIFICADO'")" = 1
       - uses: actions/upload-artifact@v4
         with:
           name: facturador-first-vertical-slice

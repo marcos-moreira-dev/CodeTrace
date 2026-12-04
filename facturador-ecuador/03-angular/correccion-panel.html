@@ -1,0 +1,20 @@
+@if (estado() === 'RECTIFICADO' || (sesion.usuario()?.rol === 'ADMIN' && estadoSri() === 'AUTORIZADO')) {
+  <section class="cobros" aria-label="Corrección local">
+    <h3>Corrección total de práctica</h3>
+    <p>No es una nota de crédito electrónica autorizada. Solo se admite si no existen pagos registrados.</p>
+    @if (error()) { <p role="alert">{{ error() }}</p> }
+    @if (nota(); as n) {
+      <p><strong>Nota local {{ n.numero }}</strong> · {{ usd(n.total) }}</p>
+      <p>{{ n.motivo }}</p>
+      <p>El comprobante original conserva su historial e importes.</p>
+    } @else if (estado() === 'RECTIFICADO') {
+      <button (click)="consultar()">Consultar corrección</button>
+    } @else {
+      <fieldset [disabled]="ocupado() || !!pendiente()">
+        <label>Motivo de corrección<input [formControl]="motivo" maxlength="250"></label>
+        <label><input type="checkbox" [formControl]="confirmar" style="width:auto"> Confirmo corrección total local</label>
+      </fieldset>
+      <button (click)="corregir()" [disabled]="ocupado()">{{ pendiente() ? 'Reintentar corrección' : 'Registrar corrección local' }}</button>
+    }
+  </section>
+}
