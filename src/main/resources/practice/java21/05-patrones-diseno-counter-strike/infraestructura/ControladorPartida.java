@@ -59,37 +59,9 @@ public final class ControladorPartida {
     }
 
     public EstadoPartida simular() {
-        // BUILDER: cada llamada fija una opción y construir() valida el conjunto.
-        // cs_office es un mapa de rescate de Counter-Strike; no cargamos su arte.
-        ConfiguracionSala configuracion = new ConfiguradorSala()
-                .mapa("cs_office").rondas(3).rescateRehenes(true).construir();
-
-        // La sesión guarda en memoria el mapa seleccionado, las etiquetas
-        // del objetivo de rescate y el reloj inicial de cada ronda (115 s).
-        // Son datos de nuestro escenario, no coordenadas del mapa real.
-        MapaPartida mapa = new MapaPartida(
-                "cs_office", "Oficinas", "Salas interiores", "Zona de extracción", 115);
-        // Creamos cuatro personajes virtuales con 1600 créditos cada uno.
-        // List.of fija las alineaciones CT y T: durante la partida cambian
-        // sus atributos, pero no aparecen ni desaparecen nuevos jugadores.
-        Jugador guiaCt = new Jugador("Astra", Bando.CT, 1600);
-        Equipo ct = new Equipo(Bando.CT, List.of(
-                guiaCt, new Jugador("Nilo", Bando.CT, 1600)));
-        Equipo t = new Equipo(Bando.T, List.of(
-                new Jugador("Rook", Bando.T, 1600),
-                new Jugador("Vega", Bando.T, 1600)));
-
-        // En el modo rescate los objetivos son NPC, no jugadores de CT/T.
-        // Creamos sus fichas en memoria: Elena empieza en el archivo y Omar
-        // en la sala de juntas. Los dos poseen integridad y calma distintas.
-        Rehen elena = new Rehen("Elena", "Archivo de oficinas", 92, 38);
-        Rehen omar = new Rehen("Omar", "Sala de juntas", 86, 24);
-
-        // Registramos ambas referencias en la partida. El controlador y la
-        // vista consultarán esos mismos objetos, no copias de los rehenes.
-        // List.of fija los dos objetivos, pero sus estados sí pueden cambiar.
-        EstadoPartida partida = new EstadoPartida(
-                configuracion, mapa, ct, t, List.of(elena, omar));
+        EstadoPartida partida = prepararPartida();
+        ConfiguracionSala configuracion = partida.configuracion();
+        Jugador guiaCt = partida.ct().jugadores().getFirst();
         vista.presentar(partida, semilla);
 
         // ADAPTER: el servidor legado informa microsegundos; el HUD moderno
@@ -253,6 +225,41 @@ public final class ControladorPartida {
         vista.evento("REPORTE CSV",
                 new CreadorCsv().publicar(partida.puntosCt()));
         return partida;
+    }
+
+    /** Construye el estado inicial; todavía no ejecuta ninguna ronda. */
+    private EstadoPartida prepararPartida() {
+        // BUILDER: cada llamada fija una opción y construir() valida el conjunto.
+        // cs_office es un mapa de rescate de Counter-Strike; no cargamos su arte.
+        ConfiguracionSala configuracion = new ConfiguradorSala()
+                .mapa("cs_office").rondas(3).rescateRehenes(true).construir();
+
+        // La sesión guarda en memoria el mapa seleccionado, las etiquetas
+        // del objetivo de rescate y el reloj inicial de cada ronda (115 s).
+        // Son datos de nuestro escenario, no coordenadas del mapa real.
+        MapaPartida mapa = new MapaPartida(
+                "cs_office", "Oficinas", "Salas interiores", "Zona de extracción", 115);
+        // Creamos cuatro personajes virtuales con 1600 créditos cada uno.
+        // List.of fija las alineaciones CT y T: durante la partida cambian
+        // sus atributos, pero no aparecen ni desaparecen nuevos jugadores.
+        Jugador guiaCt = new Jugador("Astra", Bando.CT, 1600);
+        Equipo ct = new Equipo(Bando.CT, List.of(
+                guiaCt, new Jugador("Nilo", Bando.CT, 1600)));
+        Equipo t = new Equipo(Bando.T, List.of(
+                new Jugador("Rook", Bando.T, 1600),
+                new Jugador("Vega", Bando.T, 1600)));
+
+        // En el modo rescate los objetivos son NPC, no jugadores de CT/T.
+        // Creamos sus fichas en memoria: Elena empieza en el archivo y Omar
+        // en la sala de juntas. Los dos poseen integridad y calma distintas.
+        Rehen elena = new Rehen("Elena", "Archivo de oficinas", 92, 38);
+        Rehen omar = new Rehen("Omar", "Sala de juntas", 86, 24);
+
+        // Registramos ambas referencias en la partida. El controlador y la
+        // vista consultarán esos mismos objetos, no copias de los rehenes.
+        // List.of fija los dos objetivos, pero sus estados sí pueden cambiar.
+        return new EstadoPartida(
+                configuracion, mapa, ct, t, List.of(elena, omar));
     }
 }
 

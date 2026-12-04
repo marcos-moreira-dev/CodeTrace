@@ -60,6 +60,8 @@ public final class EstadoPartida {
     public void iniciarRonda(int numero) {
         if (numero != rondaActual + 1 || numero > configuracion.rondas())
             throw new IllegalArgumentException("Número de ronda incorrecto");
+        if (historial.size() != rondaActual)
+            throw new IllegalStateException("La ronda anterior no ha terminado");
         rondaActual = numero;
         segundosRestantes = mapa.duracionRondaSegundos();
 
