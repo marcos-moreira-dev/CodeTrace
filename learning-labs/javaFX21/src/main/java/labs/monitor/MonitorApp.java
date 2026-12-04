@@ -18,8 +18,8 @@ public final class MonitorApp extends Application {
     private long tick;
     private Timeline timer;
 
-    @Override
     // JavaFX invoca start en el hilo de aplicación; Stage representa la ventana.
+    @Override
     public void start(Stage stage) {
         // NumberAxis representa una escala numérica.
         var x = new NumberAxis();
@@ -71,8 +71,8 @@ public final class MonitorApp extends Application {
         status.setText(String.format("Simulated load: %.1f %%", sample.utilization()));
     }
 
-    @Override
     // stop es el método de ciclo de vida para liberar recursos al cerrar.
+    @Override
     public void stop() {
         if (timer != null) timer.stop();
     }

@@ -27,7 +27,6 @@ class CrudTest {
         return client.send(request.build(), HttpResponse.BodyHandlers.ofString());
     }
 
-    // JUnit ejecuta este método como prueba; el contexto Spring se reutiliza cuando corresponde.
     @Test
     void fullLifecycle() throws Exception {
         var created = call("POST", "/items", "{\"name\":\"Cable\",\"quantity\":3}");

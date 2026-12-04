@@ -13,8 +13,8 @@ public final class WorkspaceApp extends Application {
     private final TabPane tabs = new TabPane();
     private final Label status = new Label("Ready");
 
-    @Override
     // JavaFX invoca start en el hilo de aplicación; Stage representa la ventana.
+    @Override
     public void start(Stage stage) {
         ListView<Document> sidebar = new ListView<>();
         // ListView utiliza una lista observable para actualizar su contenido.

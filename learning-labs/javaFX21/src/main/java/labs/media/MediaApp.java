@@ -18,8 +18,8 @@ public final class MediaApp extends Application {
     private final Label status = new Label("Sample image");
     private MediaPlayer player;
 
-    @Override
     // JavaFX invoca start en el hilo de aplicación; Stage representa la ventana.
+    @Override
     public void start(Stage stage) {
         Button open = new Button("Open...");
         open.setOnAction(event -> {

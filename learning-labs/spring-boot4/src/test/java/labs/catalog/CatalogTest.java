@@ -10,7 +10,6 @@ import static org.junit.jupiter.api.Assertions.*;
     // Inyecta el puerto HTTP real asignado durante la prueba.
     @LocalServerPort
     int port;
-    // JUnit ejecuta este método como prueba; el contexto Spring se reutiliza cuando corresponde.
     @Test void search()throws Exception {
         var r=HttpClient.newHttpClient().send(HttpRequest.newBuilder(URI.create("http://localhost:"+port+"/products?q=mouse")).GET().build(),HttpResponse.BodyHandlers.ofString());
         assertEquals(200,r.statusCode());

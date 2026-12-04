@@ -16,8 +16,8 @@ public final class DrawingApp extends Application {
     private final ColorPicker color = new ColorPicker(Color.STEELBLUE);
     private final Label status = new Label("Ready");
 
-    @Override
     // JavaFX invoca start en el hilo de aplicación; Stage representa la ventana.
+    @Override
     public void start(Stage stage) {
         // GraphicsContext permite dibujar sobre el Canvas.
         GraphicsContext pen = canvas.getGraphicsContext2D();

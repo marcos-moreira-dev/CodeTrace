@@ -15,8 +15,8 @@ public final class RecordsApp extends Application {
     private final TextField stock = new TextField();
     private final Label status = new Label("Ready");
 
-    @Override
     // JavaFX invoca start en el hilo de aplicación; Stage representa la ventana.
+    @Override
     public void start(Stage stage) {
         // TableColumn define una columna y su tipo de valor.
         var names = new TableColumn<Product, String>("Name");

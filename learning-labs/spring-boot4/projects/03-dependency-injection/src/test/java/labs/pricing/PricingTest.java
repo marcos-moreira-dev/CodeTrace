@@ -27,7 +27,6 @@ class PricingTest {
         return client.send(request.build(), HttpResponse.BodyHandlers.ofString());
     }
 
-    // JUnit ejecuta este método como prueba; el contexto Spring se reutiliza cuando corresponde.
     @Test
     void springInjectsSelectedRule() throws Exception {
         var response = call("GET", "/quotes?cents=1000", null);

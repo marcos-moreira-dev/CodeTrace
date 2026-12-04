@@ -23,7 +23,7 @@ La prueba StudyGuideSmokeTest abre una guía empaquetada, espera WebView, verifi
 
 Anota SHA, sistema, resultado de cada paso y cualquier problema reproducible. Si necesitas enviar evidencia, no incluyas rutas personales ni capturas ajenas a CodeTrace. Para diagnóstico desde una copia del código existe scripts/test-v040.ps1; -NoApp omite la interfaz y -SkipDocker evita repetir SQL.
 
-La caché v17 no borra v15 ni v16. Una sesión antigua requiere que su ruta de referencia siga existiendo; no se garantiza portabilidad automática entre computadoras. No borres cachés ni sesiones personales durante la aceptación.
+La caché v18 no borra v15, v16 ni v17. Una sesión antigua requiere que su ruta de referencia siga existiendo; no se garantiza portabilidad automática entre computadoras. No borres cachés ni sesiones personales durante la aceptación.
 
 ## Publicación
 

@@ -18,8 +18,8 @@ public final class InspectorApp extends Application {
     private final Label status = new Label("Ready");
     private long revision;
 
-    @Override
     // JavaFX invoca start en el hilo de aplicación; Stage representa la ventana.
+    @Override
     public void start(Stage stage) {
         Button open = new Button("Open folder");
         // setOnAction registra un manejador del evento de acción del botón.

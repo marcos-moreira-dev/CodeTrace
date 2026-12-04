@@ -15,8 +15,8 @@ public final class ExplorerApp extends Application {
     private final Label status = new Label("Ready");
     private Path current;
 
-    @Override
     // JavaFX invoca start en el hilo de aplicación; Stage representa la ventana.
+    @Override
     public void start(Stage stage) {
         Button up = new Button("Up");
         // setOnAction conecta un control con su manejador de acción.

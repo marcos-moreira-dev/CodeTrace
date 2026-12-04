@@ -18,8 +18,8 @@ public final class SettingsApp extends Application {
     private final Spinner<Integer> size = new Spinner<>(10, 24, 12);
     private final Label status = new Label("Ready");
 
-    @Override
     // JavaFX invoca start en el hilo de aplicación; Stage representa la ventana.
+    @Override
     public void start(Stage stage) {
         theme.getItems().addAll("Classic", "Light", "Dark");
         theme.setValue("Classic");

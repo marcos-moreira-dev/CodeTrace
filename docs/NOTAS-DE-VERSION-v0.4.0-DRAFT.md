@@ -9,8 +9,9 @@
 - JavaFX 21: 8 aplicaciones, 8 PNG de ejecución en Windows conservados byte por byte.
 - PostgreSQL 18: 10 unidades con base ficticia, comprobaciones y reversión de cambios.
 - Spring Boot 4: 6 proyectos independientes, pruebas HTTP, sin persistencia ni servicios externos.
-- Caché v17, preservando v15 y v16; selector con 17 entradas independientes (14 lenguajes y tres tecnologías); documentación en solo lectura y contador de fuentes separado de guías.
+- Caché v18, preservando v15, v16 y v17; selector con 17 entradas independientes (14 lenguajes y tres tecnologías); documentación en solo lectura y contador de fuentes separado de guías.
 - 24 proyectos/unidades con acceso directo a las fuentes de estudio, POM autónomos para JavaFX y Spring Boot y explicaciones del propósito de BUILD_ORDER.md. Los dominios y el código originales se conservan.
+- Comentarios técnicos en español junto a conceptos de SQL, JavaFX y Spring Boot, con consultas SQL formateadas por cláusulas.
 - Política SVG permite flechas internas sin habilitar referencias externas; extracción rechaza symlinks en los paquetes.
 - QA combinada local y workflow de laboratorios con pruebas independientes.
 

@@ -11,3 +11,7 @@ Incluir un diagrama solo si reduce la dificultad de entender una estructura, col
 
 ## Alcance v0.4.0
 Guías particulares de construcción y diagramas selectivos para Java 21 y TypeScript; los otros doce lenguajes permanecen como material de consulta y práctica. Las colecciones de JavaFX, PostgreSQL y Spring Boot mantienen su alcance especializado.
+
+## Comentarios junto a la tecnología
+
+Los ejemplos SQL, JavaFX y Spring Boot explican en español los mecanismos propios de la tecnología junto a la cláusula, API o anotación correspondiente. No se comenta cada línea de Java ni se anticipan resultados de negocio en el código SQL. Los resultados, el itinerario y el dominio se explican en las guías. Las consultas SQL se distribuyen por cláusulas para evitar líneas monolíticas; los comentarios largos se colocan inmediatamente encima de la expresión cuando sea más legible. Las clases de datos o lógica Java que no usan el framework no necesitan comentarios artificiales. La cache v18 conserva las referencias anteriores.
