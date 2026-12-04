@@ -15,7 +15,7 @@ test('operaciones y capturas adaptables', async ({ page }) => {
   await page.screenshot({ path: 'capturas/escritorio.png', fullPage: true });
   await expect(page.locator('.total > strong')).toHaveText('$47.00');
   await page.getByRole('button', { name: 'Añadir concepto' }).click();
-  await page.getByLabel('Concepto 3').fill('Revisión');
+  await page.getByLabel('Concepto 3', { exact: true }).fill('Revisión');
   await page.getByLabel('Cantidad 3').fill('2');
   await page.getByLabel('Precio 3').fill('10');
   await expect(page.locator('.total > strong')).toHaveText('$67.00');
