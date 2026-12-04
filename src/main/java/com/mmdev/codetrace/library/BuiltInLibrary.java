@@ -114,17 +114,17 @@ public final class BuiltInLibrary {
                 Files.write(file, original);
             }
         }
-        if (pack.id().equals("java21")) {
-            installJavaGuides(folder);
+        if (pack.id().equals("java21") || pack.id().equals("typescript")) {
+            installGuides(pack.id(), folder);
         }
         return folder;
     }
 
     /** Supplementary teaching resources do not alter source counts. */
-    private static void installJavaGuides(Path folder) throws IOException {
-        String prefix = "/practice-guides/java21/";
+    private static void installGuides(String packId, Path folder) throws IOException {
+        String prefix = "/practice-guides/" + packId + "/";
         try (InputStream input = BuiltInLibrary.class.getResourceAsStream(prefix + "catalog.txt")) {
-            if (input == null) throw new IOException("Java guide catalog missing");
+            if (input == null) throw new IOException("Guide catalog missing: " + packId + "");
             try (var reader = new BufferedReader(new InputStreamReader(input, StandardCharsets.UTF_8))) {
                 String name;
                 while ((name = reader.readLine()) != null) {

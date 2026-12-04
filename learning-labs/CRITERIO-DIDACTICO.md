@@ -8,3 +8,6 @@ El inventario AUDITORIA-ORDEN.md clasifica rutas, no complejidad semántica. Ant
 
 ## Diagramas selectivos
 Incluir un diagrama solo si reduce la dificultad de entender una estructura, colaboración, flujo, transformación, estado o interfaz. UML es opcional; preferir la representación más clara. Usar SVG locales con nombres de clases y datos reales del ejercicio, indicar si es esquema conceptual y no presentarlo como captura. Las capturas auténticas ilustran el resultado visual, no sustituyen los diagramas explicativos. Evitar duplicar código trivial o adornar cada unidad. Revisar que las referencias relativas funcionen offline. Para la auditoría futura: priorizar punteros, estructuras enlazadas, árboles, grafos, recursión, algoritmos por etapas, patrones y casos de integración. No declarar diagramas revisados si el código correspondiente no se ha leído.
+
+## Alcance v0.4.0
+Guías particulares de construcción y diagramas selectivos para Java 21 y TypeScript; los otros doce lenguajes permanecen como material de consulta y práctica. Las colecciones de JavaFX, PostgreSQL y Spring Boot mantienen su alcance especializado.

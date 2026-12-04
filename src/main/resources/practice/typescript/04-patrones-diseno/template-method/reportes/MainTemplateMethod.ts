@@ -14,6 +14,7 @@ import { ProcesoReporte, ReporteTexto, ReporteCsv } from "./Reportes";
 const a:ProcesoReporte=new ReporteTexto(),b:ProcesoReporte=new ReporteCsv();
 if(!a.ejecutar("ventas",15).includes("Total: 15")||
    !b.ejecutar("ventas",15).includes("ventas,15"))throw Error("Reportes");
+if (b.ejecutar("inventario", 8) !== "titulo,total\ninventario,8\n") throw Error("Título CSV");
 console.log((a.ejecutar("ventas",15)+b.ejecutar("ventas",15)).trimEnd());
 
 /*

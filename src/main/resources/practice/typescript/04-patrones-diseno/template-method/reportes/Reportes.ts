@@ -11,20 +11,24 @@
  */
 export abstract class ProcesoReporte {
     ejecutar(titulo:string,total:number):string{
-        if(!titulo||total<0)throw Error("Reporte");
-        return this.encabezado(titulo)+this.detalle(total)+this.pie();
+        if (!titulo.trim() || !Number.isFinite(total) || total < 0) throw Error("Reporte");
+        return this.encabezado(titulo)+this.detalle(titulo,total)+this.pie();
     }
     protected abstract encabezado(titulo:string):string;
-    protected abstract detalle(total:number):string;
+    protected abstract detalle(titulo: string, total: number): string;
     protected pie():string{return "\n";}
 }
 export class ReporteTexto extends ProcesoReporte {
     protected encabezado(t:string):string{return "== "+t+" ==\n";}
-    protected detalle(n:number):string{return "Total: "+n;}
+    protected detalle(_titulo: string, n: number): string { return "Total: " + n; }
 }
 export class ReporteCsv extends ProcesoReporte {
     protected encabezado(_t:string):string{return "titulo,total\n";}
-    protected detalle(n:number):string{return "ventas,"+n;}
+    protected detalle(titulo: string, n: number): string {
+        // Este ejemplo solo admite títulos CSV simples.
+        if (/[",\r\n]/.test(titulo)) throw Error("Título CSV no simple");
+        return titulo + "," + n;
+    }
 }
 
 /*

@@ -2,8 +2,21 @@
 // Compilar: npx tsc --target ES2022 dijkstra.ts
 type Arista = { destino: number; costo: number };
 function dijkstra(grafo: Arista[][], inicio: number): number[] {
-    const distancia = Array(grafo.length).fill(Infinity);
-    const visitado = Array(grafo.length).fill(false);
+    if (!Number.isInteger(inicio) || inicio < 0 || inicio >= grafo.length) {
+        throw new Error("Origen inválido");
+    }
+    for (const vecinos of grafo) {
+        for (const arista of vecinos) {
+            if (!Number.isFinite(arista.costo) || arista.costo < 0) {
+                throw new Error("Peso inválido");
+            }
+            if (!Number.isInteger(arista.destino) || arista.destino < 0 || arista.destino >= grafo.length) {
+                throw new Error("Destino inválido");
+            }
+        }
+    }
+    const distancia = Array<number>(grafo.length).fill(Infinity);
+    const visitado = Array<boolean>(grafo.length).fill(false);
     distancia[inicio] = 0;
     for (let paso = 0; paso < grafo.length; paso++) {
         let mejor = -1;
@@ -15,7 +28,6 @@ function dijkstra(grafo: Arista[][], inicio: number): number[] {
         if (mejor === -1 || distancia[mejor] === Infinity) break;
         visitado[mejor] = true;
         for (const arista of grafo[mejor]) {
-            if (arista.costo < 0) throw new Error("Peso negativo");
             distancia[arista.destino] = Math.min(
                 distancia[arista.destino], distancia[mejor] + arista.costo);
         }
@@ -23,6 +35,13 @@ function dijkstra(grafo: Arista[][], inicio: number): number[] {
     return distancia;
 }
 console.log(dijkstra([[{ destino: 1, costo: 2 }], []], 0));
+let rechazado = false;
+try {
+    dijkstra([[], [{ destino: 0, costo: -1 }]], 0);
+} catch (error) {
+    rechazado = error instanceof Error && error.message === "Peso inválido";
+}
+if (!rechazado) throw new Error("No validó el componente aislado");
 
 /*
  * CodeTrace | EJEMPLO DE CONSOLA (practica)
