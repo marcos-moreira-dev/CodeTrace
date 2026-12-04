@@ -66,3 +66,8 @@ Configura ambas variables antes del primer arranque de una base de práctica. Lo
 39. SimuladorController.java y api-simulador.py: pasos explícitos del administrador.
 
 No se llama a SRI, no se firma XML y no se generan claves tributarias para datos ficticios. El simulador usa DEMO-id; AUTORIZADO solo describe una respuesta local. Una tarea PROCESANDO puede recuperarse al repetir el mismo escenario. El escenario RECHAZAR termina para análisis, sin mecanismo de corrección aún.
+
+## Cobros
+40. CobrosService.java: bloqueo de cabecera, suma de pagos, validación de saldo, idempotencia y auditoría del operador.
+41. CobrosController.java y api-cobros.py: consulta y registro, prueba de sobrepago concurrente.
+No se modifica el XML ni la forma de pago declarada. Una respuesta repetida devuelve el saldo actual, que puede incluir pagos posteriores.

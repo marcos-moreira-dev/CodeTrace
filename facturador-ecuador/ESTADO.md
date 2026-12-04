@@ -27,3 +27,5 @@ Tanda 11: la ejecución 47439206973 confirmó la emisión y la lectura históric
 Tanda 12: seguridad pasó acceso anónimo, roles, CSRF y logout, pero regresión 47439646396 falló en respuesta 404 de borrador inexistente. Se permite despacho ERROR (no acceso directo al endpoint) y se añade rol admin al simulador. Implementados clave de acceso aislada, XSD local, XML y adaptador con recepción persistente, consulta antes de retransmisión, rechazo y respuesta perdida. 17 tablas incluyendo recepción demo. CI pendiente. No firma ni certificación.
 
 Tanda 13: panel Angular de laboratorio en detalle histórico. Permite consultar estado de tarea, congelar escenario, procesar, recuperar respuesta y descargar XML local. Prueba navegador y dos capturas escritas. El escenario es de administrador, no existe en modo real. Pruebas pendientes.
+
+Tanda 14: CI 47443220988 aprobó seguridad, historial móvil y simulador por API. Se añade módulo de cobros con idempotencia y bloqueo de cabecera para impedir sobrepago concurrente; prueba real escrita. Limitado a facturas autorizadas en simulación. Sin devoluciones, anticipos ni notas de crédito aún.

@@ -18,3 +18,6 @@
 - Una UUID identifica la solicitud de emisión; repetirla sobre la misma factura recupera el resultado existente. Una clave usada por otra factura es un conflicto.
 - Estado EMITIDO / PENDIENTE en simulación solo significa registro local con tarea pendiente. No equivale a recepción ni autorización.
 - El formato de numeración visible se usa exclusivamente para demostrar series. No genera clave de acceso SRI.
+
+## Cobros — política de estudio
+Se registra dinero únicamente sobre facturas autorizadas en simulación, no rectificadas. Es una restricción pedagógica, no una afirmación de que la ley prohíba anticipos. No se admiten anticipos, reembolsos ni monedas distintas de USD. Importe positivo, máximo dos decimales, nunca mayor al saldo. Cada intención tiene UUID; si se reutiliza con contenido distinto se rechaza. Todos los cobros bloquean la cabecera antes de calcular saldo. El estado de cobro se deriva de pagos y correcciones, no se edita manualmente.
