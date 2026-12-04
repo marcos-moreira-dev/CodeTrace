@@ -52,6 +52,12 @@ class CommentSpansTest {
         assertEquals("hello # not code",left("x.txt","hello # not code"));
     }
 
+    @Test void postgresqlDollarQuotesAndNestedComments() {
+        String literal = "SELECT $tag$-- preserve /* text */$tag$;";
+        assertEquals(literal, left("x.sql", "-- note\n" + literal));
+        assertEquals("SELECT 1;", left("x.sql", "/* outer /* inner */ done */\nSELECT 1;"));
+    }
+
     @Test void tripleStringsAndHereDocumentsCannotBecomeComments() {
         assertEquals("s = '''# string'''\nprint(1)",left("sample.py",
                 "s = '''# string'''\n# comment\nprint(1)"));
