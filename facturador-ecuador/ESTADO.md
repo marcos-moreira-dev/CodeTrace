@@ -17,3 +17,5 @@ Tanda 6: emisión local con bloqueo de factura, serie transaccional, instantáne
 Tanda 7: administración local de clientes y productos, altas, edición, baja lógica y validaciones. Prueba de cambio de precio exige volver a guardar antes de emitir y conserva la factura histórica. API sin autenticación y solo loopback, no desplegar. Pantallas de catálogos pendientes.
 
 Tanda 8: dos pantallas Angular de administración, navegación entre tres módulos, búsquedas, editor, alta y baja lógica. Pruebas Chromium contra PostgreSQL y nuevas capturas completas escritas; pendiente ejecución. La emisión sigue en API local y todavía no se ofrece desde la interfaz. El control de acceso y los roles siguen pendientes.
+
+Tanda 9: historial de comprobantes con instantáneas históricas, detalle y forma declarada; Angular permite confirmación explícita, consulta y reintento con misma UUID mientras permanezca abierta la sesión de interfaz. Aún no se persiste la UUID en el navegador al recargar; se puede consultar historial. No existe autorización SRI ni autenticación. Pruebas anteriores 47438348584 aprobadas; nuevas pruebas pendientes.

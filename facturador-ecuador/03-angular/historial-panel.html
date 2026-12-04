@@ -1,0 +1,58 @@
+<p class="ceja">DOCUMENTOS REGISTRADOS</p>
+<h1>Historial de comprobantes</h1>
+<p>Últimos 100 documentos de simulación. No constituyen comprobantes tributarios.</p>
+@if (error()) { <p role="alert">{{ error() }}</p> }
+<section class="panel">
+  <div class="barra">
+    <label>Buscar comprobante<input #q [value]="filtro()" (input)="filtro.set(q.value)"></label>
+    <button (click)="cargar()" [disabled]="ocupado()">Actualizar historial</button>
+  </div>
+  <div class="tabla" tabindex="0" role="region" aria-label="Historial">
+    <table>
+      <thead><tr><th>Número</th><th>Cliente</th><th>Fecha</th><th>Estado tributario</th><th>Total</th><th>Acción</th></tr></thead>
+      <tbody>
+        @for (f of visibles(); track f.id) {
+          <tr>
+            <td>{{ f.numero }}</td><td>{{ f.cliente }}</td><td>{{ f.fecha }}</td>
+            <td>{{ f.estadoSri }} (simulado)</td><td>{{ usd(f.total) }}</td>
+            <td><button (click)="abrir(f.id)" [disabled]="ocupado()" [attr.aria-label]="'Consultar ' + f.numero">Ver</button></td>
+          </tr>
+        } @empty { <tr><td colspan="6">{{ ocupado() ? 'Cargando…' : 'Sin comprobantes para este filtro.' }}</td></tr> }
+      </tbody>
+    </table>
+  </div>
+</section>
+@if (documento(); as d) {
+  <article class="panel documento" aria-label="Detalle histórico">
+    <div class="barra">
+      <div><p class="ceja">SIN VALIDEZ TRIBUTARIA</p><h2>{{ d.factura.numero }}</h2></div>
+      <button (click)="documento.set(null)">Cerrar detalle</button>
+    </div>
+    <p>{{ d.emisor }} · {{ d.factura.fecha }}</p>
+    <p>Comprador: <strong>{{ d.factura.cliente }}</strong> · {{ d.identificacion }}</p>
+    <p>Estado documental: {{ d.factura.estado }} · Estado tributario: {{ d.factura.estadoSri }}</p>
+    <div class="tabla" tabindex="0" role="region" aria-label="Detalles históricos">
+      <table>
+        <thead><tr><th>Concepto</th><th>Cantidad</th><th>Precio</th><th>Descuento</th><th>Impuesto</th><th>Total</th></tr></thead>
+        <tbody>
+          @for (l of d.detalles; track $index) {
+            <tr><td>{{ l.descripcion }}</td><td>{{ l.cantidad }}</td><td>{{ usd(l.precio) }}</td>
+              <td>{{ usd(l.descuento) }}</td><td>{{ usd(l.impuesto) }}</td><td>{{ usd(l.total) }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <dl>
+      <dt>Bruto</dt><dd>{{ usd(d.bruto) }}</dd>
+      <dt>Descuento</dt><dd>{{ usd(d.descuento) }}</dd>
+      <dt>Base</dt><dd>{{ usd(d.base) }}</dd>
+      <dt>Impuesto simulado</dt><dd>{{ usd(d.impuesto) }}</dd>
+      <dt>Total</dt><dd><strong>{{ usd(d.factura.total) }}</strong></dd>
+    </dl>
+    <h3>Formas de pago declaradas</h3>
+    @for (p of d.formasPago; track $index) {
+      <p>{{ p.codigo }} · {{ usd(p.importe) }} · Plazo: {{ p.plazoDias }} días</p>
+    }
+    <p>Una forma declarada no demuestra que se haya recibido el dinero.</p>
+  </article>
+}

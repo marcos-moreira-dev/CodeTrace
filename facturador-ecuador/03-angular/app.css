@@ -58,3 +58,7 @@ footer { color: #536b7e; font-size: 13px; padding-block: 12px; }
   color: white;
   border-color: #315c7c;
 }
+
+.confirmacion { border-top: 4px solid #315c7c; }
+.check { display: flex; align-items: center; gap: 8px; margin-block: 18px; }
+.check input { width: auto; }

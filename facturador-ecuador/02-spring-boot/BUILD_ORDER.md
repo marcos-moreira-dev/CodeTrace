@@ -44,3 +44,7 @@ La emisión acepta únicamente facturas de simulación, total positivo y una for
 27. 06-pruebas/api-catalogos.py: duplicados, baja lógica, cambio de precio y conservación histórica.
 
 La baja modifica activo, no elimina registros relacionados. El código del producto y la identificación del cliente son inmutables en este ejercicio. Solo se aceptan identificadores ficticios y categorías de simulación. Esta API aún no tiene autenticación; es exclusiva del entorno local de aprendizaje. Los permisos de administrador se incorporarán antes de cualquier despliegue.
+
+## Historial
+28. HistorialService.java: lectura coherente de cabecera, detalles y formas de pago. Usa instantáneas, no precios actuales.
+29. HistorialController.java: consulta de los últimos cien documentos y detalle por identificador.

@@ -55,3 +55,35 @@ export function usd(importe: string): string {
   const fraccion = decimales.replace(/0+$/, '').padEnd(2, '0');
   return '$' + grupos + '.' + fraccion;
 }
+
+export interface FacturaEmitida {
+  id: number;
+  numero: string;
+  fecha: string;
+  ambiente: 'SIMULACION';
+  estado: string;
+  estadoSri: string;
+  total: string;
+  version: number;
+}
+export interface EmisionSolicitud {
+  version: number;
+  claveSolicitud: string;
+  formaPago: string;
+  plazoDias: number;
+}
+export interface HistorialFila {
+  id: number; numero: string; fecha: string; cliente: string;
+  estado: string; estadoSri: string; total: string;
+}
+export interface Documento {
+  factura: HistorialFila;
+  identificacion: string;
+  emisor: string;
+  bruto: string;
+  descuento: string;
+  base: string;
+  impuesto: string;
+  detalles: { descripcion: string; cantidad: string; precio: string; descuento: string; impuesto: string; total: string }[];
+  formasPago: { codigo: string; importe: string; plazoDias: number }[];
+}

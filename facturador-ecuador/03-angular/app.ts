@@ -2,18 +2,19 @@ import { Component, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { forkJoin } from 'rxjs';
+import { HistorialPanel } from './historial-panel';
 import { ClientesPanel } from './clientes-panel';
 import { ProductosPanel } from './productos-panel';
 import { FacturacionService } from './facturacion.service';
-import { Borrador, Cliente, decimalValido, Producto, Solicitud, Totales, usd } from './modelos';
+import { Borrador, Cliente, EmisionSolicitud, FacturaEmitida, decimalValido, Producto, Solicitud, Totales, usd } from './modelos';
 
 @Component({
-  selector: 'app-root', standalone: true, imports: [ReactiveFormsModule, ClientesPanel, ProductosPanel],
+  selector: 'app-root', standalone: true, imports: [ReactiveFormsModule, ClientesPanel, ProductosPanel, HistorialPanel],
   templateUrl: './app.html', styleUrl: './app.css',
 })
 export class App {
   private readonly api = inject(FacturacionService);
-  readonly vista = signal<'factura' | 'clientes' | 'productos'>('factura');
+  readonly vista = signal<'factura' | 'clientes' | 'productos' | 'historial'>('factura');
   readonly productos = signal<Producto[]>([]);
   readonly clientes = signal<Cliente[]>([]);
   readonly ocupado = signal(false);
@@ -24,6 +25,12 @@ export class App {
   readonly id = signal<number | null>(null);
   readonly version = signal<number | null>(null);
   readonly usd = usd;
+  readonly guardado = signal(false);
+  readonly confirmado = signal(false);
+  readonly emitida = signal<FacturaEmitida | null>(null);
+  readonly pendiente = signal<EmisionSolicitud | null>(null);
+  readonly formaPago = new FormControl('DEMO_TRANSFERENCIA', { nonNullable: true });
+  readonly plazoDias = new FormControl(0, { nonNullable: true });
   readonly consulta = new FormControl('', { nonNullable: true });
 
   crearLinea(productoId = 0, cantidad = '1', descuento = '0') {
@@ -46,6 +53,8 @@ export class App {
     this.formulario.valueChanges.subscribe(() => {
       // Una modificación invalida la vista previa: nunca mostramos un total obsoleto como definitivo.
       this.totales.set(null);
+      this.guardado.set(false);
+      this.confirmado.set(false);
       this.mensaje.set('');
     });
     this.cargarCatalogos();
@@ -69,8 +78,8 @@ export class App {
     });
   }
 
-  navegar(vista: 'factura' | 'clientes' | 'productos'): void {
-    if (this.ocupado() || vista === this.vista()) return;
+  navegar(vista: 'factura' | 'clientes' | 'productos' | 'historial'): void {
+    if (this.ocupado() || this.pendiente() || vista === this.vista()) return;
     this.vista.set(vista);
     if (vista === 'factura') {
       // Los maestros pudieron cambiar: conservar entradas, invalidar importes y recargar opciones.
@@ -101,7 +110,7 @@ export class App {
 
   calcular(): void {
     const solicitud = this.solicitud();
-    if (!solicitud || this.ocupado()) return;
+    if (!solicitud || this.ocupado() || this.pendiente() || this.emitida()) return;
     this.ocupado.set(true);
     this.api.calcular(solicitud).subscribe({
       next: resultado => {
@@ -115,7 +124,7 @@ export class App {
 
   guardar(): void {
     const solicitud = this.solicitud();
-    if (!solicitud || this.ocupado()) return;
+    if (!solicitud || this.ocupado() || this.pendiente() || this.emitida()) return;
     this.ocupado.set(true);
     // El backend vuelve a calcular todo en la transacción de guardado.
     this.api.guardar({ ...solicitud, clienteId: this.formulario.controls.clienteId.value,
@@ -140,6 +149,11 @@ export class App {
   }
 
   nuevo(): void {
+    if (this.ocupado() || this.pendiente()) return;
+    this.emitida.set(null);
+    this.guardado.set(false);
+    this.confirmado.set(false);
+    this.mensaje.set('');
     this.id.set(null);
     this.version.set(null);
     this.detalles.clear();
@@ -151,6 +165,7 @@ export class App {
   }
 
   private mostrar(borrador: Borrador): void {
+    this.emitida.set(null);
     this.id.set(borrador.id);
     this.version.set(borrador.version);
     this.consulta.setValue(String(borrador.id));
@@ -160,8 +175,67 @@ export class App {
       this.detalles.push(this.crearLinea(d.productoId, String(d.cantidad), String(d.descuento)));
     }
     this.totales.set(borrador);
+    this.guardado.set(true);
     this.mensaje.set('Borrador ' + borrador.id + ' guardado en PostgreSQL · versión ' + borrador.version);
     this.ocupado.set(false);
+  }
+
+  emitir(): void {
+    const id = this.id(), version = this.version();
+    if (id === null || version === null || this.ocupado() || this.emitida()) return;
+    let solicitud = this.pendiente();
+    if (!solicitud) {
+      if (!this.guardado() || !this.confirmado()) return;
+      const plazo = this.plazoDias.value;
+      if (!Number.isInteger(plazo) || plazo < 0 || plazo > 365) {
+        this.error.set('Plazo inválido: 0 a 365 días.');
+        return;
+      }
+      solicitud = { version, claveSolicitud: crypto.randomUUID(),
+        formaPago: this.formaPago.value, plazoDias: plazo };
+      this.pendiente.set(solicitud);
+    }
+    // Reutilizar la misma UUID si se perdió la respuesta. No crear otra factura.
+    this.ocupado.set(true);
+    this.error.set('');
+    this.api.emitir(id, solicitud).subscribe({
+      next: factura => this.mostrarEmitida(factura),
+      error: e => {
+        this.ocupado.set(false);
+        if (e.status === 400) {
+          this.pendiente.set(null);
+          this.error.set(e.error?.mensaje ?? 'Solicitud inválida.');
+        } else {
+          this.error.set('Resultado no confirmado. Consulta el comprobante o reintenta con la misma clave.');
+        }
+      },
+    });
+  }
+
+  consultarEmision(): void {
+    const id = this.id();
+    if (id === null || !this.pendiente() || this.ocupado()) return;
+    this.ocupado.set(true);
+    this.api.factura(id).subscribe({
+      next: factura => this.mostrarEmitida(factura),
+      error: e => {
+        this.ocupado.set(false);
+        if (e.status === 404) {
+          // El GET no confirma que una petición anterior haya terminado.
+          this.error.set('Aún no hay comprobante confirmado. Reintenta con la misma clave.');
+        } else this.error.set('Consulta sin resultado. Conserva la solicitud original.');
+      },
+    });
+  }
+
+  private mostrarEmitida(factura: FacturaEmitida): void {
+    this.emitida.set(factura);
+    this.pendiente.set(null);
+    this.guardado.set(false);
+    this.confirmado.set(false);
+    this.ocupado.set(false);
+    this.error.set('');
+    this.mensaje.set('Comprobante local registrado: ' + factura.numero);
   }
 
   private fallar(e: HttpErrorResponse): void {

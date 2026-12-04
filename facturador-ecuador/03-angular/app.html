@@ -11,22 +11,24 @@
   </aside>
   <main>
     <nav class="navegacion" aria-label="Módulos del facturador">
-      <button [attr.aria-pressed]="vista() === 'factura'" [disabled]="ocupado()" (click)="navegar('factura')">Nueva factura</button>
-      <button [attr.aria-pressed]="vista() === 'clientes'" [disabled]="ocupado()" (click)="navegar('clientes')">Clientes</button>
-      <button [attr.aria-pressed]="vista() === 'productos'" [disabled]="ocupado()" (click)="navegar('productos')">Productos y servicios</button>
+      <button [attr.aria-pressed]="vista() === 'factura'" [disabled]="ocupado() || !!pendiente()" (click)="navegar('factura')">Nueva factura</button>
+      <button [attr.aria-pressed]="vista() === 'clientes'" [disabled]="ocupado() || !!pendiente()" (click)="navegar('clientes')">Clientes</button>
+      <button [attr.aria-pressed]="vista() === 'productos'" [disabled]="ocupado() || !!pendiente()" (click)="navegar('productos')">Productos y servicios</button>
+      <button [attr.aria-pressed]="vista() === 'historial'" [disabled]="ocupado() || !!pendiente()" (click)="navegar('historial')">Comprobantes</button>
     </nav>
     @switch (vista()) {
       @case ('clientes') { <app-clientes></app-clientes> }
       @case ('productos') { <app-productos></app-productos> }
+      @case ('historial') { <app-historial></app-historial> }
       @case ('factura') {
     <div class="encabezado">
       <div><p class="ceja">FACTURACIÓN</p><h1>Preparar factura</h1>
         <p>{{ id() === null ? 'Nuevo borrador' : 'Borrador #' + id() + ' · versión ' + version() }}</p></div>
-      <button (click)="nuevo()" [disabled]="ocupado() || !listo()">Nuevo borrador</button>
+      <button (click)="nuevo()" [disabled]="ocupado() || !listo() || !!pendiente()">Nuevo borrador</button>
     </div>
     <section class="panel carga">
       <label for="consulta">Recuperar borrador por ID</label>
-      <div><input id="consulta" [formControl]="consulta" inputmode="numeric"><button (click)="cargar()" [disabled]="ocupado() || !listo()">Cargar</button></div>
+      <div><input id="consulta" [formControl]="consulta" inputmode="numeric"><button (click)="cargar()" [disabled]="ocupado() || !listo() || !!pendiente()">Cargar</button></div>
     </section>
     @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
     @if (mensaje()) { <p class="mensaje" role="status">{{ mensaje() }}</p> }
@@ -35,9 +37,17 @@
         <p>{{ ocupado() ? 'Cargando catálogo y clientes…' : 'No se pudieron cargar los datos.' }}</p>
         <button (click)="cargarCatalogos()" [disabled]="ocupado()">Reintentar conexión</button>
       </section>
+    } @else if (emitida(); as factura) {
+      <section class="panel">
+        <p class="ceja">EMISIÓN LOCAL · NO AUTORIZADA POR EL SRI</p>
+        <h2>{{ factura.numero }}</h2>
+        <p>Total: <strong>{{ usd(factura.total) }}</strong></p>
+        <p>Estado: {{ factura.estado }} · {{ factura.estadoSri }}</p>
+        <button (click)="navegar('historial')">Consultar historial</button>
+      </section>
     } @else {
       <form [formGroup]="formulario" (ngSubmit)="guardar()">
-        <fieldset [disabled]="ocupado()">
+        <fieldset [disabled]="ocupado() || !!pendiente()">
           <div class="panel datos">
             <h2>01 · Datos del comprador</h2>
             <div class="campos">
@@ -90,6 +100,28 @@
           </div>
         </fieldset>
       </form>
+      @if (guardado() && !emitida() && !pendiente()) {
+        <section class="panel confirmacion">
+          <h2>04 · Confirmar emisión simulada</h2>
+          <div class="campos">
+            <label>Forma de pago declarada<select [formControl]="formaPago">
+              <option value="DEMO_TRANSFERENCIA">Transferencia ficticia</option>
+              <option value="DEMO_EFECTIVO">Efectivo ficticio</option>
+            </select></label>
+            <label>Plazo en días<input type="number" min="0" max="365" [formControl]="plazoDias"></label>
+          </div>
+          <label class="check"><input type="checkbox" [checked]="confirmado()" (change)="confirmado.set(!confirmado())"> Revisé el borrador. Entiendo que no tiene validez tributaria.</label>
+          <button class="primary" [disabled]="!confirmado() || ocupado()" (click)="emitir()">Emitir en simulación</button>
+        </section>
+      }
+      @if (pendiente()) {
+        <section class="panel">
+          <h2>Recuperar resultado de emisión</h2>
+          <p>Conservamos la clave de esta operación. No inicies otro borrador hasta resolverla.</p>
+          <button (click)="consultarEmision()" [disabled]="ocupado()">Consultar resultado</button>
+          <button (click)="emitir()" [disabled]="ocupado()">Reintentar misma emisión</button>
+        </section>
+      }
     }
       }
     }

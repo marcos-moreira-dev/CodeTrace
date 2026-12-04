@@ -23,3 +23,11 @@ Reto: añade un selector de borradores existentes sin duplicar el motor de cálc
 13. app.ts y app.html: navegación por módulos; se preservan entradas de factura y se invalidan importes al volver.
 
 Las bajas lógicas conservan referencias. Las pantallas se limitan a datos ficticios y no tienen seguridad de roles todavía. No desplegar fuera del equipo local.
+
+## Emisión e historial
+14. modelos.ts y facturacion.service.ts: contrato de emisión y consulta.
+15. historial-panel.ts, HTML y CSS: consulta de datos históricos.
+16. app.ts y app.html: confirmar borrador guardado y tratar resultado incierto.
+17. _pruebas/emision.spec.ts: emisión y consulta real después de pruebas REST.
+
+La UUID se conserva en memoria mientras permanece abierta la interfaz. No confundir un comprobante local con autorización fiscal. El listado se limita a 100 documentos.

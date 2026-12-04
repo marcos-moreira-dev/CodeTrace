@@ -1,0 +1,24 @@
+import { test, expect } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
+
+test('emision-ui: confirma y consulta un comprobante persistido', async ({ page }) => {
+  await mkdir('capturas', { recursive: true });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page.getByLabel('Concepto 1')).toBeVisible();
+  await page.getByLabel('Concepto 1').selectOption({ label: 'Teclado USB · $25.00' });
+  await page.getByRole('button', { name: 'Guardar borrador' }).click();
+  await expect(page.getByRole('button', { name: 'Emitir en simulación' })).toBeDisabled();
+  await page.getByLabel('Revisé el borrador.', { exact: false }).check();
+  await page.getByRole('button', { name: 'Emitir en simulación' }).click();
+  await expect(page.getByRole('status')).toContainText('001-001-000000005');
+  await expect(page.getByText('EMISIÓN LOCAL · NO AUTORIZADA POR EL SRI')).toBeVisible();
+  await page.screenshot({ path: 'capturas/emision-escritorio.png', fullPage: true });
+  await page.getByRole('button', { name: 'Consultar historial' }).click();
+  await page.getByRole('button', { name: 'Consultar 001-001-000000005' }).click();
+  await expect(page.getByRole('article', { name: 'Detalle histórico' })).toContainText('$27.50');
+  await page.screenshot({ path: 'capturas/historial-escritorio.png', fullPage: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: 'capturas/historial-movil.png', fullPage: true });
+});
