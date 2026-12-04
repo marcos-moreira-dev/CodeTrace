@@ -17,3 +17,6 @@ Portal: https://www.sri.gob.ec/facturacion-electronica (Información técnica y 
 - Nota de crédito: versiones 1.0.0 y 1.1.0, paquete actualizado en febrero de 2022. URL: https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/dfc944cd-5f18-4433-a626-3cc64cfc4549/XML%20y%20XSD%20Nota%20de%20Cr%C3%A9dito.zip
 
 El portal lista estos paquetes; el acceso directo a sus bytes falló en el entorno de edición. descargar-esquemas.py y el flujo independiente sri-esquemas.yml intentan adquirir los originales y registrar SHA-256. No se declaran archivados, inspeccionados o validados hasta que exista evidencia verificable. Los originales no se distribuyen automáticamente dentro de CodeTrace.
+
+## Adquisición confirmada
+La ejecución 47445225203 adquirió ambos ZIP el 2026-12-04. Se descargó el artefacto 15899271705 y se recalcularon todos los SHA-256: coincidieron los dos ZIP y los doce archivos XML/XSD. HUELLAS_SRI.json congela los ZIP y los dos XSD elegidos. Los esquemas originales importan xmldsig-core-schema.xsd y no incluyen ese archivo; por tanto, no basta con abrir el ZIP. Se añade validación aislada con dependencia W3C (https://www.w3.org/TR/xmldsig-core1/, sección 9), sin alterar los XSD originales. El resultado de la nueva validación permanece pendiente. Los ejemplos oficiales contienen datos ilustrativos y no se deben transmitir.

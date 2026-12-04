@@ -1,0 +1,13 @@
+{
+  "fecha": "2026-12-04T23:15:34.213575+00:00",
+  "factura": {
+    "zip": "ba1ff0c4e329fe759c3f88dc75f2975780b315b6eb3d0069071b77c1f26fec03",
+    "xsd": "5f2c37bc1a58bb40e8bbbc366cabe05d5dc199598aeea1561137370f8bd4eace",
+    "ruta": "factura/XML y XSD Factura/factura_V2.1.0.xsd"
+  },
+  "nota_credito": {
+    "zip": "9b7e9c1a240ae39a858aa8fbaf91c41c761417e7bd763ccb20ffc0b81ad1bd43",
+    "xsd": "379e9f270d71ab4578f130a736c9abe5eb1d7969375ecdef55d2973583ec5ab0",
+    "ruta": "nota-credito/XML y XSD Nota de Crédito/NotaCredito_V1.1.0.xsd"
+  }
+}

@@ -8,3 +8,6 @@
 6. Solo tras completar los pasos anteriores, implementar un adaptador de certificación con endpoint fijo, timeouts y consulta antes de reintentar. No activar producción.
 
 El flujo de adquisición no es parte del arranque del facturador ni de la ejecución offline. Nunca utilizar los datos ficticios para transmitir al SRI.
+
+## Laboratorio estructural
+MuestraXmlSri.java escribe dos documentos ficticios, sin conexión con la base de datos. Utiliza la estructura observada en los XSD originales y ClaveAcceso. No los usa para emitir facturas. validar-esquemas.py verifica SHA-256, resuelve exclusivamente el XSD XMLDSig y comprueba casos positivos y negativos. La primera descarga de la dependencia W3C registra su SHA-256; antes de distribuirla se deberá congelar y revisar su licencia. La validez XSD no implica que las identificaciones, tasas, datos tributarios, firma o autorización sean válidos. Los ejemplos oficiales se informan por separado, no se alteran.

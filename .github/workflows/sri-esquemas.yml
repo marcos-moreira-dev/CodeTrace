@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [feat/facturador-ecuador-20261204]
-    paths: ['facturador-ecuador/04-normativa-sri/descargar-esquemas.py', '.github/workflows/sri-esquemas.yml']
+    paths: ['facturador-ecuador/04-normativa-sri/**', 'facturador-ecuador/02-spring-boot/src/main/java/com/mmdev/facturador/sri/MuestraXmlSri.java', '.github/workflows/sri-esquemas.yml']
 permissions:
   contents: read
 jobs:
@@ -18,5 +18,43 @@ jobs:
         with:
           name: sri-original-schemas
           path: facturador-ecuador/04-normativa-sri/originales/
+          if-no-files-found: error
+          retention-days: 14
+  validate:
+    needs: acquire
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: sri-original-schemas
+          path: facturador-ecuador/04-normativa-sri/originales
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate structural samples in Java
+        working-directory: facturador-ecuador
+        run: |
+          mkdir -p /tmp/sri-classes
+          javac -d /tmp/sri-classes 02-spring-boot/src/main/java/com/mmdev/facturador/sri/{ClaveAcceso,MuestraXmlSri}.java
+          java -cp /tmp/sri-classes com.mmdev.facturador.sri.MuestraXmlSri 04-normativa-sri/originales/muestras
+      - name: Validate against pinned original SRI schemas
+        working-directory: facturador-ecuador/04-normativa-sri
+        run: |
+          python -m pip install lxml==6.0.2
+          python validar-esquemas.py
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: sri-structural-validation
+          path: |
+            facturador-ecuador/04-normativa-sri/originales/VALIDACION.json
+            facturador-ecuador/04-normativa-sri/originales/xmldsig-core-schema.xsd
+            facturador-ecuador/04-normativa-sri/originales/muestras/
           if-no-files-found: error
           retention-days: 14
