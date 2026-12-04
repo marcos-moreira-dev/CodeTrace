@@ -34,8 +34,9 @@ export class App {
       this.visible.set(false);
     } else this.mensaje.set('Las credenciales ficticias no coinciden.');
   }
-  solicitar():void {
+  solicitar(evento: Event): void {
+    evento.preventDefault();
     this.recuperacion.markAsTouched();
-    if(this.recuperacion.valid) this.mensaje.set('Solicitud simulada. No se envió ningún correo.');
+    this.mensaje.set(this.recuperacion.valid ? 'Solicitud simulada. No se envió ningún correo.' : 'Introduce un correo válido.');
   }
 }

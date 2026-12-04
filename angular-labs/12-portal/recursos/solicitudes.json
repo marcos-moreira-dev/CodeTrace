@@ -1,0 +1,26 @@
+[
+  {
+    "id": "S-201",
+    "equipo": "Portátil",
+    "estado": "En reparación",
+    "fecha": "2026-11-28",
+    "historial": [
+      "Recepción registrada",
+      "Diagnóstico inicial",
+      "En reparación"
+    ],
+    "documento": "Constancia de recepción ficticia S-201"
+  },
+  {
+    "id": "S-202",
+    "equipo": "Impresora",
+    "estado": "Entregado",
+    "fecha": "2026-11-20",
+    "historial": [
+      "Recepción registrada",
+      "Mantenimiento",
+      "Entregado"
+    ],
+    "documento": "Constancia de entrega ficticia S-202"
+  }
+]

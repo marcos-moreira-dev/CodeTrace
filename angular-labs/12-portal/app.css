@@ -1,0 +1,8 @@
+header { background: #254758; color: white; padding-block: 20px; }
+.barra, .contenedor { width: min(100% - 48px, 1000px); margin-inline: auto; }
+.barra { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+nav { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 26px; border-bottom: 1px solid #cfdee4; }
+nav a { padding: 10px 14px; text-decoration: none; border-bottom: 3px solid transparent; }
+nav a.activo { border-color: #23576a; color: #23576a; font-weight: 700; }
+footer { margin-block: 32px; color: #536875; font-size: 13px; }
+@media (max-width: 500px) { .barra, .contenedor { width: calc(100% - 32px); } }

@@ -1,0 +1,23 @@
+header { background: #43382f; color: white; padding: 18px 28px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.contenedor { width: min(100% - 48px, 1240px); margin: 30px auto; }
+h1 { font-size: 36px; margin-bottom: 6px; }
+h2 { font-size: 22px; }
+.barra, .acciones { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.barra { justify-content: space-between; }
+.shell { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; align-items: start; }
+.panel { background: white; padding: 20px; border: 1px solid #ded5cb; border-radius: 8px; min-width: 0; }
+.categorias { margin-bottom: 18px; }
+/* Botones amplios para el modo de mostrador táctil. */
+.productos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 12px; }
+.producto { min-height: 144px; text-align: left; display: grid; align-content: center; gap: 9px; background: #f7efe5; border-color: #d9c6b5; }
+.producto strong { font-size: 19px; }
+.producto span { color: #72543f; font-weight: 700; }
+.compacto .producto { min-height: 84px; padding: 10px; gap: 3px; }
+.compacto .producto strong { font-size: 15px; }
+.linea { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid #e4ddd7; }
+.linea small { display: block; }
+.total { display: flex; justify-content: space-between; align-items: center; margin-block: 20px; }
+.total strong { font-size: 32px; color: #654a3e; }
+.cobrar, .limpiar { width: 100%; margin-top: 12px; }
+@media (max-width: 850px) { .shell { grid-template-columns: 1fr; } }
+@media (max-width: 500px) { .contenedor { width: calc(100% - 32px); } .panel { padding: 14px; } }

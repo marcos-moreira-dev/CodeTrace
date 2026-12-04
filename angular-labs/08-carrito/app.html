@@ -1,0 +1,47 @@
+<header><strong>ALMENDRA / PEDIDOS</strong><span>{{ carrito.unidades() }} unidades</span></header>
+<main class="contenedor">
+  <p class="ceja">OBRADOR ARTESANAL</p><h1>Prepara un pedido</h1>
+  <p>Selecciona productos y revisa las cantidades antes de confirmar. No se realiza ningún pago.</p>
+  <div class="variantes">
+    <button [attr.aria-pressed]="!resumen()" (click)="resumen.set(false)">Tienda y carrito</button>
+    <button [attr.aria-pressed]="resumen()" (click)="resumen.set(true)">Resumen del pedido</button>
+  </div>
+  @if (mensaje()) { <p class="aviso" role="status">{{ mensaje() }}</p> }
+  <div class="shell" [class.resumen]="resumen()">
+    @if (!resumen()) {
+      <section class="productos">
+        @for (p of productos; track p.id) {
+          <article>
+            <img [src]="'recursos/' + p.id + '.svg'" [alt]="p.nombre">
+            <div class="ficha"><h2>{{ p.nombre }}</h2><strong>{{ usd(p.centavos) }}</strong>
+              <button (click)="carrito.cambiar(p, 1); mensaje.set('')" [attr.aria-label]="'Añadir ' + p.nombre">Añadir</button>
+            </div>
+          </article>
+        }
+      </section>
+    }
+    <aside class="panel">
+      <h2>Tu pedido</h2>
+      <!-- El template lee signals del servicio; cantidad y total se mantienen sincronizados. -->
+      @for (l of carrito.lineas(); track l.producto.id) {
+        <div class="linea">
+          <strong>{{ l.producto.nombre }}</strong>
+          <div class="cantidad">
+            <button (click)="carrito.cambiar(l.producto, -1)" [attr.aria-label]="'Restar ' + l.producto.nombre">−</button>
+            <span>{{ l.cantidad }}</span>
+            <button (click)="carrito.cambiar(l.producto, 1)" [attr.aria-label]="'Sumar ' + l.producto.nombre">+</button>
+            <strong>{{ usd(l.cantidad * l.producto.centavos) }}</strong>
+          </div>
+        </div>
+      } @empty { <p>Tu carrito está vacío.</p> }
+      <p class="total">Total <strong>{{ usd(carrito.importe()) }}</strong></p>
+      <form [formGroup]="pedido" (ngSubmit)="confirmar()">
+        <label>Nombre ficticio<input formControlName="nombre"></label>
+        @if (pedido.controls.nombre.touched && pedido.controls.nombre.invalid) { <p class="error">Introduce un nombre.</p> }
+        <label>Modalidad<select formControlName="retiro"><option>Retiro en local</option><option>Entrega coordinada (simulada)</option></select></label>
+        <button class="primary" type="submit" [disabled]="!carrito.unidades()">Confirmar pedido</button>
+      </form>
+      <small>Datos de ejemplo, sin envío a servidor.</small>
+    </aside>
+  </div>
+</main>

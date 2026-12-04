@@ -1,0 +1,9 @@
+<header><div class="barra"><strong>MESA TÉCNICA / CLIENTES</strong><span>Portal de práctica</span></div></header>
+<main class="contenedor">
+  <nav aria-label="Portal de clientes">
+    <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Mis solicitudes</a>
+    <a routerLink="/historial" routerLinkActive="activo">Historial</a>
+  </nav>
+  <router-outlet></router-outlet>
+  <footer>Portal ficticio sin cuentas, permisos ni información real. Las solicitudes se leen de un JSON local.</footer>
+</main>

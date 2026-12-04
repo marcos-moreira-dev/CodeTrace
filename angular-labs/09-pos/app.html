@@ -1,0 +1,37 @@
+<header><strong>GRANO / CAJA</strong><span>Punto de venta ficticio · Turno demo</span></header>
+<main class="contenedor" [class.compacto]="compacto()">
+  <div class="barra"><div><h1>Venta de mostrador</h1><p>Pedido {{ numero() }} · Sin cobros reales</p></div>
+    <div class="acciones"><button [attr.aria-pressed]="!compacto()" (click)="compacto.set(false)">Táctil</button><button [attr.aria-pressed]="compacto()" (click)="compacto.set(true)">Compacto</button></div>
+  </div>
+  @if (mensaje()) { <p class="aviso" role="status">{{ mensaje() }}</p> }
+  <div class="shell">
+    <section class="panel">
+      <div class="acciones categorias">
+        @for (c of ['Todas', 'Bebidas', 'Comida']; track c) {
+          <button [attr.aria-pressed]="categoria() === c" (click)="categoria.set(c)">{{ c }}</button>
+        }
+      </div>
+      <div class="productos">
+        <!-- Cada botón agrega una unidad; no abre una ficha comercial. -->
+        @for (a of visibles(); track a.id) {
+          <button class="producto" (click)="sumar(a)" [attr.aria-label]="'Añadir ' + a.nombre">
+            <small>{{ a.categoria }}</small><strong>{{ a.nombre }}</strong><span>{{ usd(a.centavos) }}</span>
+          </button>
+        }
+      </div>
+    </section>
+    <section class="panel ticket">
+      <h2>Ticket actual</h2>
+      @for (l of lineas(); track l.articulo.id) {
+        <div class="linea"><div><strong>{{ l.articulo.nombre }}</strong><small>{{ l.cantidad }} × {{ usd(l.articulo.centavos) }}</small></div>
+          <button (click)="quitar(l.articulo.id)" [attr.aria-label]="'Quitar ' + l.articulo.nombre">−</button>
+        </div>
+      } @empty { <p>Selecciona un producto para empezar.</p> }
+      <p class="total">Total <strong>{{ usd(importe()) }}</strong></p>
+      <p>Modalidad de cobro simulada</p>
+      <div class="acciones"><button [attr.aria-pressed]="pago() === 'Efectivo'" (click)="pago.set('Efectivo')">Efectivo</button><button [attr.aria-pressed]="pago() === 'Tarjeta'" (click)="pago.set('Tarjeta')">Tarjeta</button></div>
+      <button class="primary cobrar" [disabled]="!lineas().length" (click)="cobrar()">Cerrar venta simulada</button>
+      <button class="limpiar" [disabled]="!lineas().length" (click)="lineas.set([])">Vaciar ticket</button>
+    </section>
+  </div>
+</main>

@@ -1,0 +1,25 @@
+<header>MESA TÉCNICA / SERVICIO <small>Órdenes ficticias</small></header>
+<main class="contenedor">
+  <div class="barra"><div><h1>Tablero de reparaciones</h1><p>Mueve una orden al cambiar su estado.</p></div>
+    <div class="acciones"><button [attr.aria-pressed]="!lista()" (click)="lista.set(false)">Tablero</button><button [attr.aria-pressed]="lista()" (click)="lista.set(true)">Listado agrupado</button></div>
+  </div>
+  @if (mensaje()) { <p class="aviso" role="status">{{ mensaje() }}</p> }
+  <div class="tablero" [class.agrupado]="lista()">
+    @for (columna of columnas(); track columna.estado) {
+      <!-- dragover permite recibir drop; Angular enlaza los eventos nativos. -->
+      <section class="columna" [attr.aria-label]="columna.estado" (dragover)="$event.preventDefault()" (drop)="soltar($event, columna.estado)">
+        <h2>{{ columna.estado }} <span>{{ columna.tarjetas.length }}</span></h2>
+        @for (t of columna.tarjetas; track t.id) {
+          <article class="tarjeta" [attr.data-id]="t.id" draggable="true" (dragstart)="iniciar($event, t.id)" (dragend)="arrastrado.set(null)" [class.arrastrando]="arrastrado() === t.id">
+            <small>{{ t.id }}</small><h3>{{ t.equipo }}</h3><p>{{ t.detalle }}</p>
+            <!-- Alternativa por botones para teclado, móvil o dispositivos sin arrastre. -->
+            <div class="acciones">
+              <button [disabled]="t.estado === 'Recibido'" (click)="anterior(t)" [attr.aria-label]="'Retroceder ' + t.id">← Anterior</button>
+              <button [disabled]="t.estado === 'Entregado'" (click)="siguiente(t)" [attr.aria-label]="'Avanzar ' + t.id">Siguiente →</button>
+            </div>
+          </article>
+        } @empty { <p class="vacio">Sin órdenes</p> }
+      </section>
+    }
+  </div>
+</main>

@@ -1,0 +1,14 @@
+<a routerLink="/">← Mis solicitudes</a>
+<h1>Detalle de solicitud</h1>
+@if (estado() === 'cargando') { <p role="status">Cargando detalle…</p> }
+@else if (estado() === 'error') { <p class="panel">No se pudo consultar la solicitud. Vuelve al listado para reintentar.</p> }
+@else if (solicitud(); as s) {
+  <div class="panel">
+    <small>{{ s.id }} · {{ s.fecha }}</small><h2>{{ s.equipo }}</h2><p>{{ s.estado }}</p>
+    <h3>Historial</h3>
+    <ol>
+      @for (evento of s.historial; track $index) { <li>{{ evento }}</li> }
+    </ol>
+    <button class="primary" (click)="descargar(s)">Descargar constancia de demostración</button>
+  </div>
+} @else { <p class="panel">No se encontró esa solicitud.</p> }

@@ -28,7 +28,15 @@ Colección en desarrollo para CodeTrace 0.5.0. Cada proyecto es independiente: f
 
 [14 — Configurador Vector](14-configurador/BUILD_ORDER.md): compatibilidad y estado derivado.
 
-Quedan cuatro arquetipos. Las pruebas y capturas nuevas se verifican por proyecto. No confundir código implementado con código validado ni capturas pendientes con capturas reales. La integración en el selector de CodeTrace se hará tras comprobar el piloto.
+[08 — Carrito Almendra](08-carrito/BUILD_ORDER.md): pedido y estado compartido.
+
+[09 — POS Grano](09-pos/BUILD_ORDER.md): venta de mostrador y ticket.
+
+[10 — Kanban Mesa Técnica](10-kanban/BUILD_ORDER.md): drag/drop y botones alternativos.
+
+[12 — Portal Mesa Técnica](12-portal/BUILD_ORDER.md): HTTP local, rutas y estados.
+
+Los 16 arquetipos tienen implementación inicial. Pendientes las verificaciones finales, lockfiles, capturas integradas y selector de CodeTrace. Las pruebas y capturas nuevas se verifican por proyecto. No confundir código implementado con código validado ni capturas pendientes con capturas reales. La integración en el selector de CodeTrace se hará tras comprobar el piloto.
 
 ## Criterio editorial
 

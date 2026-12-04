@@ -1,0 +1,5 @@
+.solicitudes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px; }
+.panel { background: white; border: 1px solid #cbdbe1; padding: 22px; border-radius: 8px; }
+h2 { font-size: 22px; margin-block: 8px; }
+.estado { color: #23576a; font-weight: 700; }
+a { color: #23576a; font-weight: 600; }

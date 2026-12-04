@@ -1,0 +1,16 @@
+<h1>Mis solicitudes</h1>
+<p>Consulta el avance de los equipos de demostración.</p>
+@switch (estado()) {
+  @case ('cargando') { <p class="panel" role="status">Cargando solicitudes…</p> }
+  @case ('error') {
+    <section class="panel"><h2>No se pudieron cargar las solicitudes</h2><button (click)="cargar()">Reintentar</button></section>
+  }
+  @case ('listo') {
+    <div class="solicitudes">
+      @for (s of registros(); track s.id) {
+        <article class="panel"><small>{{ s.id }} · {{ s.fecha }}</small><h2>{{ s.equipo }}</h2><p class="estado">{{ s.estado }}</p>
+          <a [routerLink]="['/solicitud', s.id]">Ver solicitud {{ s.id }}</a></article>
+      } @empty { <p class="panel">No hay solicitudes.</p> }
+    </div>
+  }
+}
