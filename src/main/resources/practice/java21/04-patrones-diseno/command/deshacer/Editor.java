@@ -13,11 +13,23 @@ package codetrace.practica.patrones.command;
  * El comando no posee la UI, sino que encapsula una petición.
  */
 public final class Editor {
-    private final StringBuilder contenido=new StringBuilder();
-    public int longitud(){return contenido.length();}
-    public void agregar(String texto){contenido.append(texto);}
-    public void borrarDesde(int inicio){contenido.setLength(inicio);}
-    public String texto(){return contenido.toString();}
+    private final StringBuilder contenido = new StringBuilder();
+
+    public int longitud() {
+        return contenido.length();
+    }
+
+    public void agregar(String texto) {
+        contenido.append(texto);
+    }
+
+    public void borrarDesde(int inicio) {
+        contenido.setLength(inicio);
+    }
+
+    public String texto() {
+        return contenido.toString();
+    }
 }
 
 /*

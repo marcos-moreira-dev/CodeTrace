@@ -2,7 +2,7 @@
 
 **Objetivo:** Compartir el orden de creación de un reporte con formatos diferentes.
 
-ProcesoReporte fija el algoritmo ejecutar: encabezado, detalle y pie. Las subclases implementan los pasos; pie es un hook. El CSV original usa la etiqueta ventas fija: se documenta esa limitación y no se presenta como exportador genérico.
+ProcesoReporte fija el algoritmo ejecutar: encabezado, detalle y pie. Las subclases implementan los pasos; pie es un hook. El título se transmite a detalle. El CSV acepta títulos simples sin comas, comillas ni saltos de línea; no es un escritor CSV general. El cliente comprueba también un título distinto de ventas.
 
 ## Bottom-up — recomendado para una primera reconstrucción
 

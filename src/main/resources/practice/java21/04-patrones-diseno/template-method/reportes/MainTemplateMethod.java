@@ -19,13 +19,19 @@ package codetrace.practica.patrones.templatemethod;
  */
 public final class MainTemplateMethod {
     public static void main(String[] args) {
-        ProcesoReporte texto=new ReporteTexto();
-        ProcesoReporte csv=new ReporteCsv();
-        String a=texto.ejecutar("ventas",15);
-        String b=csv.ejecutar("ventas",15);
-        if(!a.contains("Total: 15")||!b.contains("ventas,15"))
+        ProcesoReporte texto = new ReporteTexto();
+        ProcesoReporte csv = new ReporteCsv();
+
+        String reporteTexto = texto.ejecutar("ventas", 15);
+        String reporteCsv = csv.ejecutar("ventas", 15);
+
+        if (!reporteTexto.contains("Total: 15") || !reporteCsv.contains("ventas,15")) {
             throw new AssertionError("Template Method");
-        System.out.println(a+b);
+        }
+        if (!csv.ejecutar("inventario", 8).equals("titulo,total\ninventario,8\n")) {
+            throw new AssertionError("El CSV debe utilizar el título recibido");
+        }
+        System.out.println(reporteTexto + reporteCsv);
     }
 }
 

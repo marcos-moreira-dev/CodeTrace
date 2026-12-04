@@ -13,14 +13,19 @@ package codetrace.practica.patrones.templatemethod;
  * Las subclases no pueden alterar el orden de validación y formato.
  */
 public abstract class ProcesoReporte {
-    public final String ejecutar(String titulo,int total) {
-        if(titulo==null||titulo.isBlank()||total<0)
+    public final String ejecutar(String titulo, int total) {
+        if (titulo == null || titulo.isBlank() || total < 0) {
             throw new IllegalArgumentException("Reporte inválido");
-        return encabezado(titulo)+detalle(total)+pie();
+        }
+        return encabezado(titulo) + detalle(titulo, total) + pie();
     }
+
     protected abstract String encabezado(String titulo);
-    protected abstract String detalle(int total);
-    protected String pie(){return "\n";} // Hook opcional.
+    protected abstract String detalle(String titulo, int total);
+
+    protected String pie() {
+        return "\n";
+    }
 }
 
 /*

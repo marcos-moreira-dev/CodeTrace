@@ -14,19 +14,29 @@ package codetrace.practica.patrones.command;
 public final class AgregarTexto implements Comando {
     private final Editor receptor;
     private final String texto;
-    private int longitudAnterior=-1;
-    public AgregarTexto(Editor receptor,String texto){
-        this.receptor=receptor;this.texto=texto;
+    private int longitudAnterior = -1;
+
+    public AgregarTexto(Editor receptor, String texto) {
+        this.receptor = receptor;
+        this.texto = texto;
     }
-    public void ejecutar(){
-        if(longitudAnterior>=0)throw new IllegalStateException("Ya ejecutado");
-        longitudAnterior=receptor.longitud();
+
+    @Override
+    public void ejecutar() {
+        if (longitudAnterior >= 0) {
+            throw new IllegalStateException("Ya ejecutado");
+        }
+        longitudAnterior = receptor.longitud();
         receptor.agregar(texto);
     }
-    public void deshacer(){
-        if(longitudAnterior<0)throw new IllegalStateException("Sin ejecución");
+
+    @Override
+    public void deshacer() {
+        if (longitudAnterior < 0) {
+            throw new IllegalStateException("Sin ejecución");
+        }
         receptor.borrarDesde(longitudAnterior);
-        longitudAnterior=-1;
+        longitudAnterior = -1;
     }
 }
 

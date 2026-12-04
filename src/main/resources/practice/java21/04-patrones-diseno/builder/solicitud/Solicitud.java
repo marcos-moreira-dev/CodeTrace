@@ -17,21 +17,41 @@ import java.util.Objects;
  * Los campos se copian para que el resultado no cambie si se
  * reutiliza el constructor. El Builder valida antes de construir.
  */
-public record Solicitud(String ruta,String metodo,List<String> cabeceras) {
+public record Solicitud(String ruta, String metodo, List<String> cabeceras) {
     public Solicitud {
-        Objects.requireNonNull(ruta);Objects.requireNonNull(metodo);
-        cabeceras=List.copyOf(cabeceras);
+        Objects.requireNonNull(ruta);
+        Objects.requireNonNull(metodo);
+        cabeceras = List.copyOf(cabeceras);
     }
+
     public static final class Builder {
-        private String ruta,metodo="GET";
-        private final List<String> cabeceras=new ArrayList<>();
-        public Builder ruta(String ruta){this.ruta=ruta;return this;}
-        public Builder metodo(String metodo){this.metodo=metodo;return this;}
-        public Builder cabecera(String valor){cabeceras.add(valor);return this;}
-        public Solicitud construir(){
-            if(ruta==null||!ruta.startsWith("/")||metodo==null||metodo.isBlank())
+        private String ruta;
+        private String metodo = "GET";
+        private final List<String> cabeceras = new ArrayList<>();
+
+        public Builder ruta(String ruta) {
+            this.ruta = ruta;
+            return this;
+        }
+
+        public Builder metodo(String metodo) {
+            this.metodo = metodo;
+            return this;
+        }
+
+        public Builder cabecera(String valor) {
+            cabeceras.add(valor);
+            return this;
+        }
+
+        public Solicitud construir() {
+            if (ruta == null || !ruta.startsWith("/")) {
                 throw new IllegalStateException("Solicitud inválida");
-            return new Solicitud(ruta,metodo,cabeceras);
+            }
+            if (metodo == null || metodo.isBlank()) {
+                throw new IllegalStateException("Solicitud inválida");
+            }
+            return new Solicitud(ruta, metodo, cabeceras);
         }
     }
 }

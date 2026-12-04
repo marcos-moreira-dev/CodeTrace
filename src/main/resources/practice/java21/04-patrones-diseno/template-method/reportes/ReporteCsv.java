@@ -10,11 +10,19 @@ package codetrace.practica.patrones.templatemethod;
 
 /** Variante concreta: utiliza el mismo algoritmo en formato CSV. */
 public final class ReporteCsv extends ProcesoReporte {
-    @Override protected String encabezado(String titulo) {
+    @Override
+    protected String encabezado(String titulo) {
         return "titulo,total\n";
     }
-    @Override protected String detalle(int total) {
-        return "ventas," + total;
+
+    @Override
+    protected String detalle(String titulo, int total) {
+        // El ejemplo admite títulos simples; no pretende ser un escritor CSV general.
+        if (titulo.contains(",") || titulo.contains("\"") ||
+                titulo.contains("\n") || titulo.contains("\r")) {
+            throw new IllegalArgumentException("Título CSV no simple");
+        }
+        return titulo + "," + total;
     }
 }
 

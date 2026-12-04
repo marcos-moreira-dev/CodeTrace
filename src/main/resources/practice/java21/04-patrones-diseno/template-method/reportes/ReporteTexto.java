@@ -10,10 +10,13 @@ package codetrace.practica.patrones.templatemethod;
 
 /** Variante concreta: personaliza las fases del reporte de texto. */
 public final class ReporteTexto extends ProcesoReporte {
-    @Override protected String encabezado(String titulo) {
+    @Override
+    protected String encabezado(String titulo) {
         return "== " + titulo + " ==\n";
     }
-    @Override protected String detalle(int total) {
+
+    @Override
+    protected String detalle(String titulo, int total) {
         return "Total: " + total;
     }
 }

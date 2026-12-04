@@ -23,15 +23,25 @@ import java.util.ArrayDeque;
  */
 public final class MainCommand {
     public static void main(String[] args) {
-        var editor=new Editor();
-        var historial=new ArrayDeque<Comando>();
-        for(String texto:new String[]{"Hola"," mundo"}) {
-            Comando c=new AgregarTexto(editor,texto);
-            c.ejecutar();historial.push(c);
+        Editor editor = new Editor();
+        ArrayDeque<Comando> historial = new ArrayDeque<>();
+
+        for (String texto : new String[]{"Hola", " mundo"}) {
+            Comando comando = new AgregarTexto(editor, texto);
+            comando.ejecutar();
+            historial.push(comando);
         }
-        if(!editor.texto().equals("Hola mundo"))throw new AssertionError();
-        historial.pop().deshacer();
-        if(!editor.texto().equals("Hola"))throw new AssertionError("Undo");
+
+        if (!editor.texto().equals("Hola mundo")) {
+            throw new AssertionError();
+        }
+
+        Comando ultimo = historial.pop();
+        ultimo.deshacer();
+
+        if (!editor.texto().equals("Hola")) {
+            throw new AssertionError("Undo");
+        }
         System.out.println(editor.texto());
     }
 }

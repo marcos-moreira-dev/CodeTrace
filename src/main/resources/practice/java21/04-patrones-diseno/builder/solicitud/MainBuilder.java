@@ -19,11 +19,17 @@ package codetrace.practica.patrones.builder;
  */
 public final class MainBuilder {
     public static void main(String[] args) {
-        Solicitud s=new Solicitud.Builder().ruta("/facturas")
-            .metodo("POST").cabecera("Content-Type: application/json").construir();
-        if(!s.ruta().equals("/facturas")||s.cabeceras().size()!=1)
+        Solicitud solicitud = new Solicitud.Builder()
+                .ruta("/facturas")
+                .metodo("POST")
+                .cabecera("Content-Type: application/json")
+                .construir();
+
+        if (!solicitud.ruta().equals("/facturas") || solicitud.cabeceras().size() != 1) {
             throw new AssertionError("Builder");
-        System.out.println(s.metodo()+" "+s.ruta()+" ("+s.cabeceras().size()+" cabecera)");
+        }
+        System.out.println(solicitud.metodo() + " " + solicitud.ruta()
+                + " (" + solicitud.cabeceras().size() + " cabecera)");
     }
 }
 
