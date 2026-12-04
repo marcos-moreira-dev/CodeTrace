@@ -3,7 +3,6 @@ package com.mmdev.facturador.facturacion;
 import java.util.List;
 import java.util.Map;
 import com.mmdev.facturador.catalogo.CatalogoRepository;
-import com.mmdev.facturador.catalogo.Producto;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,9 +18,13 @@ public class FacturacionController {
     }
 
     @GetMapping("/productos")
-    public List<Producto> productos() {
-        return catalogo.listar();
+    public List<ProductoRespuesta> productos() {
+        return catalogo.listar().stream().map(p -> new ProductoRespuesta(p.id(), p.codigo(),
+                p.descripcion(), p.tipo(), p.precio().toPlainString(), p.categoriaTributaria())).toList();
     }
+
+    public record ProductoRespuesta(long id, String codigo, String descripcion, String tipo,
+                                    String precio, String categoriaTributaria) {}
 
     @PostMapping("/facturas/vista-previa")
     public VistaPrevia vistaPrevia(@RequestBody VistaPreviaSolicitud solicitud) {

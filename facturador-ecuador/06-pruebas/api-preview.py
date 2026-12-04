@@ -19,15 +19,15 @@ solicitud = {"fecha": "2026-12-04", "detalles": [
 ]}
 resultado = call("/facturas/vista-previa", solicitud)
 assert resultado["ambiente"] == "SIMULACION"
-assert resultado["totales"]["total"] == Decimal("99.50")
-assert resultado["totales"]["impuesto"] == Decimal("4.50")
-assert resultado["totales"]["base"] == Decimal("95.00")
+assert resultado["totales"]["total"] == "99.50"
+assert resultado["totales"]["impuesto"] == "4.50"
+assert resultado["totales"]["base"] == "95.00"
 # Campos ajenos al contrato no deben alterar el cálculo autoritativo.
 solicitud["detalles"][0]["precio"] = 0
 solicitud["detalles"][0]["porcentaje"] = 0
 try:
     manipulado = call("/facturas/vista-previa", solicitud)
-    assert manipulado["totales"]["total"] == Decimal("99.50")
+    assert manipulado["totales"]["total"] == "99.50"
 except HTTPError as error:
     assert error.code == 400
 solicitud["detalles"][0].pop("precio")
@@ -43,4 +43,10 @@ for invalida in [
         raise AssertionError("Solicitud inválida aceptada")
     except HTTPError as error:
         assert error.code == 400
+# Un importe por encima de la precisión entera de JavaScript en centavos.
+grande = call("/facturas/vista-previa", {"fecha":"2026-12-04","detalles":[
+    {"productoId":productos["TEC"]["id"],"cantidad":"999999999999.99","descuento":"0.01"}
+    for _ in range(10)]})
+assert grande["totales"]["total"] == "274999999999997.10", grande
+assert isinstance(productos["TEC"]["precio"], str)
 print("Vista previa real: catálogo, total, tarifa vigente, entradas inválidas y manipulación verificados.")

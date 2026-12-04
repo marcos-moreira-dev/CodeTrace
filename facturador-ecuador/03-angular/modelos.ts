@@ -2,7 +2,7 @@ export interface Producto {
   id: number;
   codigo: string;
   descripcion: string;
-  precio: number;
+  precio: string;
 }
 export interface Cliente {
   id: number;
@@ -23,11 +23,11 @@ export interface BorradorSolicitud extends Solicitud {
   version?: number;
 }
 export interface Totales {
-  bruto: number;
-  descuento: number;
-  base: number;
-  impuesto: number;
-  total: number;
+  bruto: string;
+  descuento: string;
+  base: string;
+  impuesto: string;
+  total: string;
 }
 export interface VistaPrevia {
   ambiente: 'SIMULACION';
@@ -39,13 +39,19 @@ export interface Borrador extends Totales {
   clienteId: number;
   fecha: string;
   version: number;
-  detalles: { productoId: number; cantidad: number; descuento: number; descripcion: string }[];
+  detalles: { productoId: number; cantidad: string; descuento: string; descripcion: string }[];
 }
 
 // El navegador conserva la entrada decimal como texto; no calcula los impuestos.
 export function decimalValido(texto: string, escala: number): boolean {
   return new RegExp('^\\d{1,8}(\\.\\d{1,' + escala + '})?$').test(texto);
 }
-export function usd(importe: number): string {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(importe);
+// No convertir a Number: hasta los importes mayores que 2^53 conservan sus centavos.
+export function usd(importe: string): string {
+  if (!/^\d+(\.\d+)?$/.test(importe)) return 'Importe inválido';
+  const [entero, decimales = ''] = importe.split('.');
+  const grupos = entero.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  // Precio unitario puede tener hasta seis decimales; los totales llegan con dos.
+  const fraccion = decimales.replace(/0+$/, '').padEnd(2, '0');
+  return '$' + grupos + '.' + fraccion;
 }

@@ -23,7 +23,7 @@ public class VistaPreviaService {
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public VistaPrevia calcular(VistaPreviaSolicitud solicitud) {
         var resueltas = resolver(solicitud);
-        return new VistaPrevia("SIMULACION", solicitud.fecha(),
+        return VistaPrevia.desde(solicitud.fecha(),
                 calculadora.calcular(resueltas.stream().map(LineaResuelta::linea).toList()));
     }
 

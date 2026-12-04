@@ -22,7 +22,7 @@ payload = {"clienteId":clientes[0]["id"],"fecha":"2026-12-04","detalles":[
     {"productoId":ids["TEC"],"cantidad":2,"descuento":5},
     {"productoId":ids["MANT"],"cantidad":1,"descuento":0}]}
 status, creado = call("/borradores",payload)
-assert status == 201 and creado["total"] == Decimal("99.50") and creado["version"] == 0
+assert status == 201 and creado["total"] == "99.50" and creado["version"] == 0
 path = "/borradores/" + str(creado["id"])
 assert call(path)[1] == creado
 payload["version"] = 0
@@ -31,7 +31,7 @@ with ThreadPoolExecutor(max_workers=2) as pool:
     resultados = list(pool.map(lambda _:call(path,payload,"PUT"), range(2)))
 assert sorted(s for s,_ in resultados) == [200,409], resultados
 actual = call(path)[1]
-assert actual["version"] == 1 and actual["total"] == Decimal("127.00"), actual
+assert actual["version"] == 1 and actual["total"] == "127.00", actual
 payload["version"] = 1
 payload["detalles"][0]["descuento"] = 999
 assert call(path,payload,"PUT")[0] == 400

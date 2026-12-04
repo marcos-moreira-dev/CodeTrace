@@ -72,16 +72,16 @@ public class BorradorRepository {
                 SELECT producto_id,descripcion,cantidad,precio,descuento,impuesto,total
                 FROM factura_detalle WHERE factura_id=:id ORDER BY id
                 """).param("id", id).query((rs, i) -> new Borrador.Detalle(
-                rs.getLong("producto_id"), rs.getString("descripcion"), rs.getBigDecimal("cantidad"),
-                rs.getBigDecimal("precio"), rs.getBigDecimal("descuento"), rs.getBigDecimal("impuesto"),
-                rs.getBigDecimal("total"))).list();
+                rs.getLong("producto_id"), rs.getString("descripcion"), rs.getBigDecimal("cantidad").toPlainString(),
+                rs.getBigDecimal("precio").toPlainString(), rs.getBigDecimal("descuento").toPlainString(), rs.getBigDecimal("impuesto").toPlainString(),
+                rs.getBigDecimal("total").toPlainString())).list();
         return jdbc.sql("""
                 SELECT id,cliente_id,fecha,version,bruto,descuento,base,impuesto,total
                 FROM factura WHERE id=:id AND estado='BORRADOR' AND ambiente='SIMULACION'
                 """).param("id", id).query((rs, i) -> new Borrador(
                 rs.getLong("id"), rs.getLong("cliente_id"), rs.getObject("fecha", LocalDate.class),
-                rs.getInt("version"), rs.getBigDecimal("bruto"), rs.getBigDecimal("descuento"),
-                rs.getBigDecimal("base"), rs.getBigDecimal("impuesto"), rs.getBigDecimal("total"),
+                rs.getInt("version"), rs.getBigDecimal("bruto").toPlainString(), rs.getBigDecimal("descuento").toPlainString(),
+                rs.getBigDecimal("base").toPlainString(), rs.getBigDecimal("impuesto").toPlainString(), rs.getBigDecimal("total").toPlainString(),
                 detalles)).optional();
     }
 }
