@@ -1,16 +1,17 @@
--- CodeTrace | PostgreSQL 18 | Vistas
--- Ejecutar después de 01_schema.sql y 02_seed.sql, en una base desechable.
-BEGIN;
+BEGIN; -- Abre la transacción.
 
-CREATE TEMP VIEW stock_by_product AS
+CREATE TEMP VIEW stock_by_product AS -- Vista temporal: almacena la consulta, no sus filas.
 SELECT p.id, p.name, COALESCE(sum(s.quantity), 0) AS units
 FROM product p
 LEFT JOIN stock s ON s.product_id = p.id
 GROUP BY p.id, p.name;
 
-SELECT * FROM stock_by_product ORDER BY id;
+SELECT * -- * proyecta todas las columnas de la vista.
+FROM stock_by_product
+ORDER BY id;
 
-UPDATE stock SET quantity = quantity + 2
+UPDATE stock
+SET quantity = quantity + 2 -- La vista ordinaria leerá los valores modificados.
 WHERE product_id = 1 AND branch_id = 1;
 
 DO $$
@@ -23,4 +24,4 @@ END $$;
 
 SELECT * FROM stock_by_product ORDER BY id;
 
-ROLLBACK;
+ROLLBACK; -- Revierte UPDATE y CREATE VIEW.

@@ -1,14 +1,15 @@
--- CodeTrace | PostgreSQL 18 | CRUD
--- Ejecutar después de 01_schema.sql y 02_seed.sql, en una base desechable.
-BEGIN;
+BEGIN; -- Inicia una transacción.
 
-INSERT INTO product (id, name, price)
+INSERT INTO product (id, name, price) -- Inserta una fila indicando las columnas.
 VALUES (4, 'Cable', 4.50)
-RETURNING id, name, price;
+RETURNING id, name, price; -- Devuelve columnas de las filas insertadas.
 
-SELECT name, price FROM product WHERE id = 4;
+SELECT name, price
+FROM product
+WHERE id = 4; -- Filtra las filas antes de devolverlas.
 
-UPDATE product SET price = 5.00
+UPDATE product
+SET price = 5.00 -- Asigna un nuevo valor.
 WHERE id = 4
 RETURNING id, price;
 
@@ -20,13 +21,15 @@ BEGIN
     END IF;
 END $$;
 
-DELETE FROM product WHERE id = 4 RETURNING id;
+DELETE FROM product -- Elimina filas, no la tabla.
+WHERE id = 4
+RETURNING id; -- Devuelve datos de las filas eliminadas.
 
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM product WHERE id = 4) THEN
+    IF EXISTS (SELECT 1 FROM product WHERE id = 4) THEN -- EXISTS es verdadero si hay alguna fila.
         RAISE EXCEPTION 'Delete failed';
     END IF;
 END $$;
 
-ROLLBACK;
+ROLLBACK; -- Deshace las modificaciones.
