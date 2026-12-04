@@ -15,4 +15,4 @@ Una base ficticia de inventario y sucursales (Mercado Delta) sirve como hilo con
 9. [Transacciones](09-transactions/BUILD_ORDER.md)
 10. [Índices](10-indexes/BUILD_ORDER.md)
 
-Abre primero BUILD_ORDER.md de la carpeta elegida: explica cómo reconstruir el programa desde una carpeta vacía. No necesitas copiar todos los proyectos a la vez. Los archivos de la biblioteca son referencias inmutables; practica sobre una copia o en el espacio virtual de CodeTrace.
+En el árbol de la izquierda, abre primero BUILD_ORDER.md de la carpeta elegida: explica cómo reconstruir el programa desde una carpeta vacía. Para ejecutar las consultas de las unidades 02 a 10, conserva la misma base de prueba inicializada con 01-modelo. Las instrucciones de instalación y conexión están en 01-modelo/BUILD_ORDER.md. CodeTrace no incorpora un servidor PostgreSQL. Los archivos de la biblioteca son referencias inmutables; practica sobre una copia o en el espacio virtual de CodeTrace.

@@ -54,3 +54,9 @@ Se publicaron los ocho PNG exactos de Windows: 116710 bytes, hashes de blobs com
 ## Protección de evidencia y QA
 
 Cada guía JavaFX enlaza a su PNG original. La captura de diagnóstico genera exclusivamente un ZIP nuevo, sin sobrescribir la evidencia canónica. Se corrige la propagación de exit codes del ejecutor combinado y se añade una prueba Windows aislada que verifica una ejecución fallida, el informe exitoso restante y la exclusión de ZIP antiguos. Se bloquean también instrucciones XML de procesamiento externas a la raíz SVG. Pendiente verificar este último commit en CI.
+
+## Entrega 11 — biblioteca centrada en el estudiante
+
+El selector presenta 14 lenguajes más JavaFX 21, PostgreSQL 18 y Spring Boot 4 como colecciones separadas. Los 24 proyectos/unidades tienen rutas cortas; la proyección conserva fuentes, paquetes de dominio, capturas y diagramas. Los POM de JavaFX y Spring Boot permiten compilar proyectos de forma autónoma. BUILD_ORDER.md explica la intención de reconstruir software, no el orden de ejecución. Caché v17, sin borrar v15 ni v16.
+
+Evidencia del commit 34bd03c29c1a003bd4d921ce0bf501b61e1b36f4: cuatro workflows completos aprobados, 17 trabajos exitosos. El trabajo flat-study-projects aprobó los ocho proyectos JavaFX compilados y los seis proyectos Spring Boot verificados desde las carpetas extraídas de la biblioteca. El primer intento Verify recibió HTTP 429 de Maven Central; su repetición aprobó. El portátil y el instalador se generaron. Se ajustan posteriormente instrucciones SQL independientes y protocolo de aceptación; esta modificación documental requiere su propia verificación antes de la publicación definitiva. No se cambia código de aplicación ni datos de referencia.

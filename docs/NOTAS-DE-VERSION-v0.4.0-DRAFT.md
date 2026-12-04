@@ -9,14 +9,15 @@
 - JavaFX 21: 8 aplicaciones, 8 PNG de ejecución en Windows conservados byte por byte.
 - PostgreSQL 18: 10 unidades con base ficticia, comprobaciones y reversión de cambios.
 - Spring Boot 4: 6 proyectos independientes, pruebas HTTP, sin persistencia ni servicios externos.
-- Caché v16; documentación en solo lectura; contador de fuentes separado de guías.
+- Caché v17, preservando v15 y v16; selector con 17 entradas independientes (14 lenguajes y tres tecnologías); documentación en solo lectura y contador de fuentes separado de guías.
+- 24 proyectos/unidades con acceso directo a las fuentes de estudio, POM autónomos para JavaFX y Spring Boot y explicaciones del propósito de BUILD_ORDER.md. Los dominios y el código originales se conservan.
 - Política SVG permite flechas internas sin habilitar referencias externas; extracción rechaza symlinks en los paquetes.
 - QA combinada local y workflow de laboratorios con pruebas independientes.
 
 ## Criterios para declarar estable
 
 1. Verify y empaquetado Windows aprobados para el commit candidato exacto.
-2. Workflow de laboratorios aprobado: TypeScript 5.9.3/Node 24, seis proyectos Spring, diez unidades PostgreSQL, JavaFX y recursos offline.
+2. Workflow de laboratorios aprobado: TypeScript 5.9.3/Node 24, seis proyectos Spring, diez unidades PostgreSQL, JavaFX, recursos offline y compilación/pruebas de los proyectos tal como se extraen en sus carpetas simplificadas.
 3. Revisar visualmente CodeTrace: abrir guías, diagramas, catálogo, SQL, imágenes y sesiones anteriores; no confundir guías con práctica.
 4. Verificar instalador, portable y SHA-256. Revisar licencia, Javadoc y documentación.
 5. Solo después cambiar 0.4.0-SNAPSHOT a 0.4.0, preparar release y merge revisado. El workflow de publicación requiere ejecución manual sobre main, versión estable y confirmación explícita. No elimina ramas.

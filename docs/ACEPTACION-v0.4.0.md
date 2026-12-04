@@ -14,7 +14,7 @@ La prueba StudyGuideSmokeTest abre una guía empaquetada, espera WebView, verifi
 2. Ejecuta CodeTrace.exe. Comprueba que Acerca de indica 0.4.0-SNAPSHOT.
 3. Abre la biblioteca Java: 244 fuentes y 86 guías. Abre una guía de AVL; debe verse su diagrama sin conexión. Fuente/Renderizado y zoom deben funcionar. No debe cambiar el progreso al leer la guía.
 4. Abre TypeScript: 125 fuentes y 69 guías. Abre un archivo de código y comprueba una práctica breve.
-5. Abre Laboratorios (141 recursos). Comprueba una guía JavaFX con su captura original, una consulta SQL y el proyecto Spring modular.
+5. Comprueba que el selector tenga 17 entradas (14 lenguajes y 3 tecnologías). Abre JavaFX 21 (8 proyectos), PostgreSQL 18 (10 unidades) y Spring Boot 4 (6 proyectos) por separado. Cada colección debe abrir GUIA.md en modo consulta. En JavaFX entra directamente a 01-inspector y abre BUILD_ORDER.md y resultado.png. Comprueba que la guía explique su orden de construcción. En PostgreSQL abre 06-joins/exercise.sql como práctica; en Spring Boot abre 06-modular-monolith y revisa inventory y orders. No deben aparecer las carpetas intermedias src/main/java en estos proyectos.
 6. Abre una **copia** de una sesión antigua cuyo proyecto original siga disponible. Comprueba el progreso, el árbol y el mapa guardado. No guardes encima de tu única sesión.
 7. Comprueba cerrar/reabrir pestañas, búsqueda, temporizador y restauración de sesión. Las operaciones automáticas no deben modificar referencias.
 8. Si el portable funciona, el instalador es una prueba adicional separada: evita reemplazar la instalación estable hasta aceptar la candidata. Verifica asociación .ctrace e icono de sesión.
@@ -23,7 +23,7 @@ La prueba StudyGuideSmokeTest abre una guía empaquetada, espera WebView, verifi
 
 Anota SHA, sistema, resultado de cada paso y cualquier problema reproducible. Si necesitas enviar evidencia, no incluyas rutas personales ni capturas ajenas a CodeTrace. Para diagnóstico desde una copia del código existe scripts/test-v040.ps1; -NoApp omite la interfaz y -SkipDocker evita repetir SQL.
 
-La caché v16 no borra v15. Una sesión antigua requiere que su ruta de referencia siga existiendo; no se garantiza portabilidad automática entre computadoras. No borres cachés ni sesiones personales durante la aceptación.
+La caché v17 no borra v15 ni v16. Una sesión antigua requiere que su ruta de referencia siga existiendo; no se garantiza portabilidad automática entre computadoras. No borres cachés ni sesiones personales durante la aceptación.
 
 ## Publicación
 

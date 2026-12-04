@@ -11,4 +11,4 @@ Seis proyectos independientes, cada uno con su propio POM y pruebas. No requiere
 5. [Cliente HTTP local](05-http-client/BUILD_ORDER.md)
 6. [Monolito modular](06-modular-monolith/BUILD_ORDER.md)
 
-Abre primero BUILD_ORDER.md de la carpeta elegida: explica cómo reconstruir el programa desde una carpeta vacía. No necesitas copiar todos los proyectos a la vez. Los archivos de la biblioteca son referencias inmutables; practica sobre una copia o en el espacio virtual de CodeTrace.
+En el árbol de la izquierda, abre primero BUILD_ORDER.md de la carpeta elegida: explica cómo reconstruir el programa desde una carpeta vacía. No necesitas copiar todos los proyectos a la vez. Los archivos de la biblioteca son referencias inmutables; practica sobre una copia o en el espacio virtual de CodeTrace.
