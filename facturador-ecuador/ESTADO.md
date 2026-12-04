@@ -13,3 +13,5 @@ Tanda 4: primera pantalla Angular conectada a PostgreSQL/Spring mediante proxy l
 Tanda 5: contrato HTTP decimal exacto mediante cadenas para catálogo, vista previa y borradores; el núcleo sigue usando BigDecimal. Se agrega prueba de importes grandes y carga local acotada de 40 peticiones con 5 trabajadores. CI de la tanda 3 aprobó Java, PostgreSQL, API y concurrencia; la tanda 4 y estas mejoras necesitan nueva validación.
 
 Tanda 6: emisión local con bloqueo de factura, serie transaccional, instantáneas, forma de pago ficticia, auditoría y tarea persistente. Prueba concurrente escrita. CI anterior 47437321084 aprobó ambos trabajos, incluidos contrato decimal y carga local. Esta tanda aún no probada; no hay trabajador SRI, firma, autenticación ni pantalla de emisión.
+
+Tanda 7: administración local de clientes y productos, altas, edición, baja lógica y validaciones. Prueba de cambio de precio exige volver a guardar antes de emitir y conserva la factura histórica. API sin autenticación y solo loopback, no desplegar. Pantallas de catálogos pendientes.

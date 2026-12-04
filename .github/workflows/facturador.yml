@@ -99,6 +99,9 @@ jobs:
           test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from factura where estado='EMITIDO' and estado_sri='PENDIENTE'")" = 3
           test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from documento_electronico')" = 3
           test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from pago')" = 0
+          python3 06-pruebas/api-catalogos.py
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from factura where estado='EMITIDO'")" = 4
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from factura f join factura_detalle d on d.factura_id=f.id join producto p on p.id=d.producto_id where p.codigo='DEMO-NUEVO' and f.total=4.40 and d.precio=4 and p.precio=99 and f.comprador_snapshot->>'nombre'='Cliente ficticio B'")" = 1
       - uses: actions/upload-artifact@v4
         with:
           name: facturador-first-vertical-slice

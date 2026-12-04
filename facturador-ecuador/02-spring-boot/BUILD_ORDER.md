@@ -37,3 +37,10 @@ Aplica también 05_version_borrador.sql. La edición de un borrador recalcula pr
 24. 06-pruebas/api-emision.py: doble clic, dos facturas simultáneas y reversión del secuencial cuando falla la unicidad de clave.
 
 La emisión acepta únicamente facturas de simulación, total positivo y una forma de pago ficticia. Si cambian precios o tarifas desde el último guardado, exige guardar y revisar otra vez. La comprobación corresponde a los datos observados durante la emisión; no es una autorización fiscal. No existe aún un trabajador que procese la tarea, ni XML, firma o autorización. El backend continúa restringido a loopback sin autenticación; no desplegar.
+
+## Administrar datos maestros
+25. AdministracionCatalogos.java: validaciones y escritura de clientes/productos mediante JdbcClient.
+26. AdministracionCatalogosController.java: API de alta, edición y consulta administrativa.
+27. 06-pruebas/api-catalogos.py: duplicados, baja lógica, cambio de precio y conservación histórica.
+
+La baja modifica activo, no elimina registros relacionados. El código del producto y la identificación del cliente son inmutables en este ejercicio. Solo se aceptan identificadores ficticios y categorías de simulación. Esta API aún no tiene autenticación; es exclusiva del entorno local de aprendizaje. Los permisos de administrador se incorporarán antes de cualquier despliegue.
