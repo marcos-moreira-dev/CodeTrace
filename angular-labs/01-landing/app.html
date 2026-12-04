@@ -1,0 +1,84 @@
+<a class="salto" href="#contenido">Ir al contenido</a>
+<header class="cabecera">
+  <div class="contenedor barra">
+    <a href="#inicio" class="marca">almendra<span>.</span><small>OBRADOR ARTESANAL</small></a>
+    <!-- Binding de atributos: aria-expanded refleja el estado del menú móvil. -->
+    <button class="menu" type="button" (click)="menuAbierto.set(!menuAbierto())"
+      [attr.aria-expanded]="menuAbierto()" aria-controls="navegacion">Menú</button>
+    <nav id="navegacion" aria-label="Navegación principal" [class.abierto]="menuAbierto()">
+      <a href="#especialidades" (click)="menuAbierto.set(false)">Especialidades</a>
+      <a href="#servicios" (click)="menuAbierto.set(false)">Servicios</a>
+      <a href="#contacto" (click)="menuAbierto.set(false)">Contacto</a>
+    </nav>
+    <a class="boton contacto-header" href="#contacto">Planifica tu pedido</a>
+  </div>
+</header>
+
+<main id="contenido">
+  <!-- Class binding modifica el layout sin duplicar el componente. -->
+  <section id="inicio" class="hero" [class.centrada]="variante() === 'centrada'"
+    [class.enfoque-servicios]="variante() === 'servicios'">
+    <div class="contenedor hero-grid">
+      <div class="hero-texto">
+        <p class="ceja">HECHO CON CALMA · GUAYAQUIL</p>
+        <!-- @if selecciona contenido según el estado del componente. -->
+        @if (variante() === 'servicios') {
+          <h1>Tu celebración, nuestro oficio.</h1>
+          <p>Diseñamos mesas dulces y tartas para reuniones especiales.</p>
+          <a class="boton" href="#servicios">Explorar servicios</a>
+        } @else {
+          <h1>Los pequeños momentos merecen algo dulce.</h1>
+          <p>Pastelería de elaboración artesanal, ingredientes sencillos y sabores que invitan a compartir.</p>
+          <a class="boton" href="#especialidades">Ver especialidades</a>
+        }
+        <span class="detalle">Elaboración bajo pedido · Recetas de temporada</span>
+      </div>
+      <img class="hero-imagen" src="recursos/tarta.svg"
+        alt="Ilustración original de una tarta de frutos rojos sobre un plato">
+    </div>
+  </section>
+
+  <section id="especialidades" class="contenedor seccion">
+    <p class="ceja">DEL OBRADOR A TU MESA</p>
+    <h2>Nuestras especialidades</h2>
+    <p class="introduccion">Tres ideas para disfrutar o regalar.</p>
+    <div class="productos">
+      <!-- @for genera una tarjeta por producto; track conserva su identidad. -->
+      @for (producto of especialidades; track producto.nombre) {
+        <article class="tarjeta">
+          <img [src]="producto.imagen" [alt]="producto.nombre">
+          <div class="tarjeta-texto">
+            <h3>{{ producto.nombre }}</h3>
+            <p>{{ producto.descripcion }}</p>
+            <strong>Desde {{ precioUSD(producto.precio) }}</strong>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="servicios" class="servicios">
+    <div class="contenedor servicios-grid">
+      <div><p class="ceja">PARA COMPARTIR</p><h2>Celebraciones a tu medida</h2></div>
+      <div><h3>Tartas personalizadas</h3><p>Formatos y sabores para ocasiones especiales.</p></div>
+      <div><h3>Mesas dulces</h3><p>Selección de bocados y presentación para eventos.</p></div>
+    </div>
+  </section>
+  <section id="contacto" class="contenedor seccion contacto">
+    <h2>Empecemos por tu idea.</h2>
+    <p>Define el número de invitados, la fecha y tus sabores favoritos.</p>
+    <p class="nota">Negocio ficticio de aprendizaje. No se envían pedidos ni se recogen datos personales.</p>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor barra"><strong>almendra.</strong><span>Ejemplo didáctico · CodeTrace</span></div>
+</footer>
+
+<!-- Control de variantes exclusivo del laboratorio; no forma parte de la landing comercial. -->
+<aside class="contenedor laboratorio" aria-label="Variantes de diseño">
+  <span>Laboratorio de composición:</span>
+  <button type="button" (click)="cambiarVariante('dividida')" [attr.aria-pressed]="variante() === 'dividida'">Dividida</button>
+  <button type="button" (click)="cambiarVariante('centrada')" [attr.aria-pressed]="variante() === 'centrada'">Centrada</button>
+  <button type="button" (click)="cambiarVariante('servicios')" [attr.aria-pressed]="variante() === 'servicios'">Servicios</button>
+</aside>

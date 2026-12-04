@@ -1,0 +1,69 @@
+/* El ancho máximo evita estirar el contenido en monitores grandes. */
+.contenedor { width: min(100% - 48px, 1160px); margin-inline: auto; }
+.cabecera { background: #fcf9f3; border-bottom: 1px solid #e8ddce; }
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 18px; }
+.marca { font: bold 32px/1 Georgia, serif; text-decoration: none; }
+.marca span { color: #985e43; }
+.marca small { display: block; font: 10px/2 system-ui, sans-serif; letter-spacing: 2px; }
+nav { display: flex; gap: 24px; }
+nav a { text-decoration: none; font-size: 14px; }
+nav a:hover { text-decoration: underline; }
+.boton {
+  display: inline-block; background: #7d4935; color: #fff;
+  padding: 12px 22px; border-radius: 6px; text-decoration: none; font-weight: 600;
+}
+.boton:hover { background: #643b2b; }
+.menu { display: none; }
+.salto { position: absolute; left: 16px; top: -100px; z-index: 10; background: white; padding: 12px; }
+.salto:focus { top: 8px; }
+.hero { background: #f0e5d5; padding-block: 56px; }
+/* Dos columnas flexibles: el texto recibe algo más de espacio que la imagen. */
+.hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 52px; align-items: center; }
+.hero-texto { max-width: 590px; }
+.ceja { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #78503d; margin-bottom: 12px; }
+/* clamp acota el tamaño fluido del titular entre móvil y escritorio. */
+h1 { font: 500 clamp(36px, 4.5vw, 62px)/1.08 Georgia, serif; margin-bottom: 24px; }
+h2 { font: 500 clamp(27px, 3vw, 39px)/1.15 Georgia, serif; margin-bottom: 14px; }
+h3 { font-size: 18px; margin-bottom: 9px; }
+.hero-texto > p:not(.ceja) { max-width: 49ch; font-size: 18px; }
+.detalle { display: block; margin-top: 22px; font-size: 13px; color: #684e40; }
+.hero-imagen { width: 100%; aspect-ratio: 5/4; object-fit: cover; border-radius: 14px; }
+/* La variante centrada modifica el grid, no los datos ni los componentes. */
+.centrada .hero-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 30px; }
+.centrada .hero-texto > p { margin-inline: auto; }
+.centrada .hero-imagen { max-width: 560px; aspect-ratio: 2/1; }
+.enfoque-servicios { background: #ead8c6; }
+.seccion { padding-block: 56px; }
+.introduccion { color: #725e50; }
+/* auto-fit genera columnas según el espacio real, sin desbordar en móvil. */
+.productos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 24px; }
+.tarjeta { background: #fffdf9; border: 1px solid #e6d9cb; border-radius: 10px; overflow: hidden; }
+.tarjeta img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.tarjeta-texto { padding: 20px; }
+.tarjeta p { color: #725e50; }
+.tarjeta strong { color: #784a35; }
+.servicios { background: #e9dfd0; padding-block: 36px; }
+.servicios-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 32px; align-items: start; }
+.contacto { text-align: center; }
+.nota { color: #6d5749; font-size: 13px; }
+.pie { background: #44342c; color: #fff8ed; }
+.pie span { font-size: 13px; }
+.laboratorio { padding-block: 24px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.laboratorio button, .menu { background: transparent; border: 1px solid #927965; color: #49352c; border-radius: 5px; padding: 6px 12px; }
+.laboratorio button[aria-pressed="true"] { background: #44342c; color: white; }
+/* En tablet y móvil las regiones dejan de competir por ancho. */
+@media (max-width: 800px) {
+  .hero-grid, .servicios-grid { grid-template-columns: 1fr; gap: 24px; }
+  .hero { padding-block: 32px; }
+  .contacto-header { display: none; }
+  .menu { display: block; }
+  .barra { flex-wrap: wrap; }
+  nav { display: none; flex-basis: 100%; flex-direction: column; gap: 12px; }
+  nav.abierto { display: flex; }
+  .hero-imagen { max-width: 520px; }
+}
+@media (max-width: 480px) {
+  .contenedor { width: calc(100% - 32px); }
+  .seccion { padding-block: 36px; }
+  .hero-texto > p:not(.ceja) { font-size: 16px; }
+}

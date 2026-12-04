@@ -1,0 +1,42 @@
+name: Angular learning archetypes
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/angular-archetypes-20261204]
+    paths: ['angular-labs/**', '.github/workflows/angular-labs.yml']
+  pull_request:
+    paths: ['angular-labs/**', '.github/workflows/angular-labs.yml']
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: angular-labs/01-landing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+      - name: Install pinned direct dependencies
+        run: npm install --no-audit --no-fund
+      - name: Production build and unit tests
+        run: |
+          npm run build
+          npm test
+      - name: Real browser and responsive captures
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: angular-landing-evidence
+          path: |
+            angular-labs/01-landing/capturas/*.png
+            angular-labs/01-landing/package-lock.json
+            angular-labs/01-landing/test-results/
+          if-no-files-found: warn
+          retention-days: 14
