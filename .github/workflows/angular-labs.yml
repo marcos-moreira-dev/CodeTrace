@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [feat/angular-archetypes-20261204]
-    paths: ['angular-labs/**', '.github/workflows/angular-labs.yml', 'scripts/collect-angular-evidence.py']
+    paths: ['angular-labs/**', '.github/workflows/angular-labs.yml', 'scripts/collect-angular-evidence.py', 'scripts/verificar-paquete.ps1', 'src/**', 'pom.xml']
   pull_request:
     paths: ['angular-labs/**', '.github/workflows/angular-labs.yml']
 permissions:
@@ -70,5 +70,52 @@ jobs:
           name: angular-verified-offline-collection
           path: angular-labs/
           include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+  windows-candidate:
+    needs: verified-evidence
+    if: github.event_name != 'pull_request'
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/download-artifact@v4
+        with:
+          name: angular-verified-offline-collection
+          path: angular-labs
+      - name: Build portable with the actual tested collection
+        shell: pwsh
+        run: ./scripts/package-windows.ps1 -Installer
+      - name: Verify every bundled Angular reference and capture hash
+        shell: pwsh
+        run: ./scripts/verificar-paquete.ps1 -RequireAngularEvidence
+      - name: Hash native installer
+        shell: pwsh
+        run: |
+          $installers = @(Get-ChildItem -Path dist -Filter "CodeTrace-*.exe" -File)
+          if ($installers.Count -ne 1) { throw "Expected exactly one Windows installer" }
+          $installer = $installers[0]
+          $hash = (Get-FileHash -LiteralPath $installer.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          [IO.File]::WriteAllText("$($installer.FullName).sha256", "$hash  $($installer.Name)" + [Environment]::NewLine)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CodeTrace-0.5.0-angular-portable
+          path: |
+            dist/CodeTrace-Windows-portable.zip
+            dist/CodeTrace-Windows-portable.zip.sha256
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CodeTrace-0.5.0-angular-installer
+          path: |
+            dist/CodeTrace-*.exe
+            dist/CodeTrace-*.exe.sha256
           if-no-files-found: error
           retention-days: 14

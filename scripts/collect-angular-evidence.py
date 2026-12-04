@@ -57,4 +57,10 @@ for project in projects:
 (root / "CAPTURAS-SHA256.txt").write_text("\n".join(hashes) + "\n", encoding="utf-8")
 paths.add("CAPTURAS-SHA256.txt")
 (root / "catalog.txt").write_text("GUIA.md\n" + "\n".join(sorted(paths - {"GUIA.md"})) + "\n", encoding="utf-8")
+guide = root / "GUIA.md"
+guide.write_text(
+    guide.read_text(encoding="utf-8").replace(
+        "Pendientes las verificaciones finales y la incorporación de lockfiles y capturas a la distribución.",
+        f"Los 16 proyectos aprobaron en la ejecución {run}; esta colección incorpora {len(hashes)} capturas originales y 16 lockfiles. Abre capturas/README.md dentro de cada proyecto para consultarlas."
+    ).replace("npm install", "npm ci"), encoding="utf-8")
 print(f"Imported {len(hashes)} original PNGs and {len(projects)} lockfiles")

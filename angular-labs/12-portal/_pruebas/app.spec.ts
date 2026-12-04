@@ -12,8 +12,8 @@ test('flujo principal y capturas adaptables', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await expect(page.locator('h1')).toBeVisible();
-  await page.screenshot({ path: 'capturas/escritorio.png', fullPage: true });
   await expect(page.locator('.solicitudes article')).toHaveCount(2);
+  await page.screenshot({ path: 'capturas/escritorio.png', fullPage: true });
   await page.getByRole('link', { name: 'Ver solicitud S-201' }).click();
   await expect(page).toHaveURL(/solicitud\/S-201$/);
   await expect(page.locator('ol li')).toHaveCount(3);
