@@ -19,6 +19,8 @@
 2. Workflow de laboratorios aprobado: TypeScript 5.9.3/Node 24, seis proyectos Spring, diez unidades PostgreSQL, JavaFX y recursos offline.
 3. Revisar visualmente CodeTrace: abrir guías, diagramas, catálogo, SQL, imágenes y sesiones anteriores; no confundir guías con práctica.
 4. Verificar instalador, portable y SHA-256. Revisar licencia, Javadoc y documentación.
-5. Solo después cambiar 0.4.0-SNAPSHOT a 0.4.0, preparar release y merge revisado. No reutilizar el workflow de publicación 0.3.5 sin adaptarlo.
+5. Solo después cambiar 0.4.0-SNAPSHOT a 0.4.0, preparar release y merge revisado. El workflow de publicación requiere ejecución manual sobre main, versión estable y confirmación explícita. No elimina ramas.
 
 Las pruebas anteriores no acreditan cambios posteriores. La evidencia de los PNG corresponde a la ejecución original del commit 4bcb2e0; los arquetipos no han cambiado su interfaz desde esa prueba.
+
+La caché anterior se conserva si ya existe. Una sesión trasladada a otro equipo sigue necesitando acceso a su proyecto de referencia. El instalador se verifica estructuralmente, pero la instalación y uso interactivo deben comprobarse en Windows real.

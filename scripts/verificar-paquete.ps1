@@ -28,7 +28,7 @@ foreach ($required in @($executable, $runtime, $app, $zip)) {
     }
 }
 $jar = @(Get-ChildItem -LiteralPath $app -Filter "codetrace-*.jar" -File)
-if ($jar.Count -lt 1) { throw "El paquete no contiene el JAR de CodeTrace." }
+if ($jar.Count -ne 1) { throw "Se esperaba exactamente un JAR de CodeTrace." }
 if (-not (Test-Path -LiteralPath (Join-Path $app "json-20260814.jar"))) {
     throw "Falta JSON-java actualizado (20260814) en la distribución."
 }
@@ -46,6 +46,39 @@ if ($zipInfo.Length -lt 1048576) {
 }
 
 Add-Type -AssemblyName System.IO.Compression.FileSystem
+# Verify the actual packaged JAR, not only the checkout.
+$jarArchive = [IO.Compression.ZipFile]::OpenRead($jar[0].FullName)
+try {
+    foreach ($asset in @(
+        'practice/catalog.tsv',
+        'practice-guides/java21/catalog.txt',
+        'practice-guides/typescript/catalog.txt',
+        'learning-labs/catalog.txt',
+        'learning-labs/javaFX21/screenshots/SHA256SUMS.txt',
+        'learning-labs/postgresql18/units/10-indexes/exercise.sql',
+        'learning-labs/spring-boot4/projects/06-modular-monolith/pom.xml'
+    )) {
+        $entry = $jarArchive.GetEntry($asset)
+        if ($null -eq $entry -or $entry.Length -eq 0) { throw "Missing packaged resource: $asset" }
+    }
+    $sumsEntry = $jarArchive.GetEntry('learning-labs/javaFX21/screenshots/SHA256SUMS.txt')
+    $reader = New-Object IO.StreamReader($sumsEntry.Open())
+    try { $sums = @($reader.ReadToEnd() -split '\r?\n' | Where-Object { $_.Trim() }) }
+    finally { $reader.Dispose() }
+    if ($sums.Count -ne 8) { throw 'Expected eight original PNG checksums' }
+    foreach ($line in $sums) {
+        $parts = $line -split '\s+', 2
+        $entry = $jarArchive.GetEntry("learning-labs/javaFX21/screenshots/$($parts[1])")
+        if ($null -eq $entry) { throw "Missing packaged PNG: $($parts[1])" }
+        $stream = $entry.Open()
+        $sha = [Security.Cryptography.SHA256]::Create()
+        try {
+            $actual = [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-','').ToLowerInvariant()
+            if ($actual -ne $parts[0]) { throw "PNG hash mismatch: $($parts[1])" }
+        } finally { $stream.Dispose(); $sha.Dispose() }
+    }
+} finally { $jarArchive.Dispose() }
+Write-Host "Packaged offline study resources and eight original PNG hashes verified."
 $archive = [IO.Compression.ZipFile]::OpenRead($zip)
 try {
     $entries = @($archive.Entries | ForEach-Object {

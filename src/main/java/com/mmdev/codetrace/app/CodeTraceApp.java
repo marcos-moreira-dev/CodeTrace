@@ -847,6 +847,13 @@ public final class CodeTraceApp extends Application {
             return;
         }
         String relative = relative(file);
+        // Study guides are intentionally explanatory, so opening one does
+        // not require a recurring warning or create a typing session.
+        if (com.mmdev.codetrace.reference.PracticeEligibility.studyGuide(
+                file.getFileName().toString())) {
+            openTextReference(file, relative);
+            return;
+        }
         if (!com.mmdev.codetrace.reference.PracticeEligibility.supports(file)) {
             // Multimedia has its own read-only playback controls; the notice
             // belongs to non-media consultation documents, NOT to media.
@@ -1258,7 +1265,8 @@ public final class CodeTraceApp extends Application {
     private String selectedTextFile() {
         Tab selected = tabs.getSelectionModel().getSelectedItem();
         if (selected == null || (editorIn(selected) == null
-                && !(selected.getContent() instanceof ReferenceTextPane)))
+                && !(selected.getContent() instanceof ReferenceTextPane)
+                && !(selected.getContent() instanceof ReadOnlyMarkdownPane)))
             return null;
         return documents.pathOf(selected);
     }
@@ -1282,6 +1290,8 @@ public final class CodeTraceApp extends Application {
             TypingEditor editor = editorIn(selected);
             if (editor != null) editor.showSearchMatch(location);
             else if (selected.getContent() instanceof ReferenceTextPane viewer)
+                viewer.showSearchMatch(location);
+            else if (selected.getContent() instanceof ReadOnlyMarkdownPane viewer)
                 viewer.showSearchMatch(location);
         });
     }
@@ -1989,6 +1999,8 @@ public final class CodeTraceApp extends Application {
                 markdown.editor().setFontSettings(settings.fontFamily(), size);
             } else if (tab.getContent() instanceof ReferenceTextPane referenceText) {
                 referenceText.setFontSettings(settings.fontFamily(), size);
+            } else if (tab.getContent() instanceof ReadOnlyMarkdownPane reader) {
+                reader.setFontSettings(settings.fontFamily(), size);
             }
         }
     }
@@ -2019,6 +2031,8 @@ public final class CodeTraceApp extends Application {
                 pane.editor().setTurboMode(next.turboMode());
             } else if (tab.getContent() instanceof ReferenceTextPane referenceText) {
                 referenceText.setFontSettings(next.fontFamily(), next.fontSize());
+            } else if (tab.getContent() instanceof ReadOnlyMarkdownPane reader) {
+                reader.setFontSettings(next.fontFamily(), next.fontSize());
             } else if (tab.getContent() instanceof DependencyGraphPane graph
                     && previousGraphMode != next.graphLayoutMode()) {
                 graph.setLayoutMode(next.graphLayoutMode());

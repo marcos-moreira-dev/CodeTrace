@@ -2,6 +2,7 @@ package com.mmdev.codetrace.ui;
 
 import com.mmdev.codetrace.markdown.MarkdownPreviewEncoding;
 import com.mmdev.codetrace.markdown.MarkdownRenderer;
+import com.mmdev.codetrace.reference.SourceRange;
 import javafx.concurrent.Task;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
@@ -31,7 +32,7 @@ public final class ReadOnlyMarkdownPane extends BorderPane {
         this.markdownFile = markdownFile;
         this.folder = folder;
         source = new ReferenceTextPane(markdown, markdownFile.getFileName().toString());
-        source.setFontSettings(fontFamily, fontSize);
+        setFontSettings(fontFamily, fontSize);
         preview.setContextMenuEnabled(false);
         preview.getEngine().setJavaScriptEnabled(false);
         HBox controls = new HBox(toggle);
@@ -39,17 +40,38 @@ public final class ReadOnlyMarkdownPane extends BorderPane {
         controls.getStyleClass().add("markdown-controls");
         setTop(controls);
         toggle.setOnAction(event -> {
-            rendering = !rendering;
-            toggle.setText(rendering ? "Fuente" : "Renderizado");
-            toggle.setGraphic(ToolbarIcons.graphic(
-                    rendering ? ToolbarIcons.Icon.SOURCE : ToolbarIcons.Icon.PREVIEW));
-            if (rendering) render();
+            if (rendering) showSource();
             else {
-                if (pending != null) pending.cancel();
-                setCenter(source);
+                rendering = true;
+                updateToggle();
+                render();
             }
         });
         render();
+    }
+
+    public void setFontSettings(String family, int size) {
+        source.setFontSettings(family, size);
+        preview.setZoom(Math.max(10, Math.min(36, size)) / 14.0);
+    }
+
+    public void showSearchMatch(SourceRange range) {
+        showSource();
+        source.showSearchMatch(range);
+    }
+
+    private void showSource() {
+        if (disposed) return;
+        rendering = false;
+        updateToggle();
+        if (pending != null) pending.cancel();
+        setCenter(source);
+    }
+
+    private void updateToggle() {
+        toggle.setText(rendering ? "Fuente" : "Renderizado");
+        toggle.setGraphic(ToolbarIcons.graphic(
+                rendering ? ToolbarIcons.Icon.SOURCE : ToolbarIcons.Icon.PREVIEW));
     }
 
     private void render() {

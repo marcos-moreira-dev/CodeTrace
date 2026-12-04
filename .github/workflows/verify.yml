@@ -41,6 +41,8 @@ jobs:
         run: mvn --batch-mode --no-transfer-progress verify
       - name: JavaFX graphical startup smoke test
         run: xvfb-run -a mvn --batch-mode --no-transfer-progress -Dtest=CodeTraceAppSmokeTest -Dcodetrace.guiSmoke=true test
+      - name: Actual offline study guide and SQL integration
+        run: xvfb-run -a mvn --batch-mode --no-transfer-progress -Dtest=StudyGuideSmokeTest -Dcodetrace.guideSmoke=true test
       - name: Build Java 21 Javadoc
         run: mvn --batch-mode --no-transfer-progress javadoc:javadoc
       - name: Check generated API documentation

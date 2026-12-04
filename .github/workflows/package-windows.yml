@@ -3,18 +3,13 @@ name: Windows portable package
 on:
   workflow_dispatch:
   push:
-    paths:
-      - "src/**"
-      - "pom.xml"
-      - "scripts/package-windows.ps1"
-      - "scripts/verificar-paquete.ps1"
-      - ".github/workflows/package-windows.yml"
+    branches: [main, feat/learning-archetypes-20261203]
   pull_request:
     paths:
       - "src/**"
+      - "learning-labs/**"
       - "pom.xml"
-      - "scripts/package-windows.ps1"
-      - "scripts/verificar-paquete.ps1"
+      - "scripts/**"
       - ".github/workflows/package-windows.yml"
 
 concurrency:

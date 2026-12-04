@@ -27,6 +27,19 @@ class StudyResourceIsolationTest {
     }
 
     @Test
+    void openingNewCatalogueDoesNotRewriteLegacyReferences() throws Exception {
+        Path base = temp.resolve("practice-library");
+        Path legacy = base.resolve("v15/java21/01-fundamentos/sintaxis/Tipos.java");
+        Files.createDirectories(legacy.getParent());
+        Files.writeString(legacy, "legacy reference with existing session fingerprint");
+        var library = new BuiltInLibrary(base.resolve(BuiltInLibrary.CATALOG_VERSION));
+        Path current = library.open(library.packs().getFirst());
+        assertTrue(current.startsWith(base.resolve("v16")));
+        assertEquals("legacy reference with existing session fingerprint", Files.readString(legacy));
+        assertTrue(Files.isRegularFile(current.resolve("01-fundamentos/sintaxis/Tipos.java")));
+    }
+
+    @Test
     void refusesSymlinkInExtractionInsteadOfWritingOutside() throws Exception {
         var library = new BuiltInLibrary(temp.resolve("cache"));
         var pack = library.packs().getFirst();
