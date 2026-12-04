@@ -16,3 +16,9 @@ Imagen de prueba; abrir imágenes; abrir audio/vídeo; reproducción y liberaci�
 `mvn "-Dmain.class=labs.media.MediaApp" javafx:run`
 
 Escribe el código a mano, prueba cada cambio y compara con la captura real cuando se haya generado. No memorices el orden; dedúcelo de las responsabilidades.
+
+## Resultado visual de la aplicación real
+
+![Captura Windows de media](../../../../../screenshots/06-media.png)
+
+PNG original de la ejecución validada, no una maqueta. [Galería completa](../../../../../screenshots/README.md).

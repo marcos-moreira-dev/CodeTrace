@@ -22,3 +22,9 @@ Escribe el código a mano, prueba cada cambio y compara con la captura real cuan
 ![Flujo del inspector](../../../../../../diagramas/inspector-flujo.svg)
 
 Distingue la lectura de archivos en segundo plano de la selección visual y sus propiedades.
+
+## Resultado visual de la aplicación real
+
+![Captura Windows de inspector](../../../../../screenshots/01-inspector.png)
+
+PNG original de la ejecución validada, no una maqueta. [Galería completa](../../../../../screenshots/README.md).

@@ -12,6 +12,8 @@ on:
       - 'src/main/java/com/mmdev/codetrace/library/**'
       - 'scripts/test-learning-labs.ps1'
       - 'scripts/test-v040.ps1'
+      - 'scripts/test-feedback-orchestration.ps1'
+      - 'scripts/capture-javafx-archetypes.ps1'
       - 'scripts/verify-study-assets.py'
       - '.github/workflows/learning-labs.yml'
   pull_request:
@@ -30,6 +32,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  windows-feedback:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify PowerShell 5.1 scripts and combined report isolation
+        shell: powershell
+        run: |
+          foreach ($file in @('scripts/test-v040.ps1','scripts/test-learning-labs.ps1','scripts/capture-javafx-archetypes.ps1','scripts/test-feedback-orchestration.ps1')) {
+            $tokens=$null
+            $errors=$null
+            [void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $file),[ref]$tokens,[ref]$errors)
+            if ($errors.Count) { throw "Invalid script ${file}: $errors" }
+          }
+          & ./scripts/test-feedback-orchestration.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
   assets-and-typescript:
     runs-on: ubuntu-latest
     timeout-minutes: 15

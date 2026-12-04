@@ -16,3 +16,9 @@ Listado fijo; listado real; doble clic; subir y errores.
 `mvn "-Dmain.class=labs.explorer.ExplorerApp" javafx:run`
 
 Escribe el código a mano, prueba cada cambio y compara con la captura real cuando se haya generado. No memorices el orden; dedúcelo de las responsabilidades.
+
+## Resultado visual de la aplicación real
+
+![Captura Windows de explorer](../../../../../screenshots/03-explorer.png)
+
+PNG original de la ejecución validada, no una maqueta. [Galería completa](../../../../../screenshots/README.md).

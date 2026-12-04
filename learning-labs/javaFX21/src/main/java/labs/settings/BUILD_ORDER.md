@@ -16,3 +16,9 @@ Formulario; modelo; valores por defecto; exportar propiedades.
 `mvn "-Dmain.class=labs.settings.SettingsApp" javafx:run`
 
 Escribe el código a mano, prueba cada cambio y compara con la captura real cuando se haya generado. No memorices el orden; dedúcelo de las responsabilidades.
+
+## Resultado visual de la aplicación real
+
+![Captura Windows de settings](../../../../../screenshots/08-settings.png)
+
+PNG original de la ejecución validada, no una maqueta. [Galería completa](../../../../../screenshots/README.md).

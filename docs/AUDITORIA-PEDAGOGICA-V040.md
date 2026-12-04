@@ -50,3 +50,7 @@ Siete diagramas selectivos adicionales: JOIN y SAVEPOINT en PostgreSQL; CRUD, DI
 ## Entrega 10 — capturas originales y QA de la candidata
 
 Se publicaron los ocho PNG exactos de Windows: 116710 bytes, hashes de blobs comprobados contra el ZIP del usuario. Se añadió la galería y SHA256SUMS al catálogo. Se incorporaron pruebas de integridad de recursos y renderizado de imágenes del propio motor, verificación estática Python, workflow independiente para laboratorios y script de un solo ZIP de QA en Windows. El POM identifica una versión de desarrollo 0.4.0-SNAPSHOT; no se crea tag ni release. Verify y empaquetado Windows del commit 229f10b terminaron con éxito según GitHub Actions, pero las pruebas de la candidata final deben verificarse por separado.
+
+## Protección de evidencia y QA
+
+Cada guía JavaFX enlaza a su PNG original. La captura de diagnóstico genera exclusivamente un ZIP nuevo, sin sobrescribir la evidencia canónica. Se corrige la propagación de exit codes del ejecutor combinado y se añade una prueba Windows aislada que verifica una ejecución fallida, el informe exitoso restante y la exclusión de ZIP antiguos. Se bloquean también instrucciones XML de procesamiento externas a la raíz SVG. Pendiente verificar este último commit en CI.

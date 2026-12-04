@@ -16,3 +16,9 @@ Tabla fija; alta; modificación; eliminación; validación.
 `mvn "-Dmain.class=labs.records.RecordsApp" javafx:run`
 
 Escribe el código a mano, prueba cada cambio y compara con la captura real cuando se haya generado. No memorices el orden; dedúcelo de las responsabilidades.
+
+## Resultado visual de la aplicación real
+
+![Captura Windows de records](../../../../../screenshots/05-records.png)
+
+PNG original de la ejecución validada, no una maqueta. [Galería completa](../../../../../screenshots/README.md).

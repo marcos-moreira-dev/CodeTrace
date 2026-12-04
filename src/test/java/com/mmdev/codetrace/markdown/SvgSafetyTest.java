@@ -33,6 +33,13 @@ class SvgSafetyTest {
     }
 
     @Test
+    void rejectsStylesheetProcessingInstructionOutsideRoot() {
+        assertFalse(SvgSafety.accepts(("<?xml-stylesheet type=\"text/css\" href=\"remote.css\"?>"
+                + "<svg xmlns=\"http://www.w3.org/2000/svg\"/>")
+                .getBytes(StandardCharsets.UTF_8)));
+    }
+
+    @Test
     void rejectsDocumentType() {
         assertFalse(SvgSafety.accepts(("<!DOCTYPE svg [<!ENTITY a 'unsafe'>]>"
                 + "<svg xmlns=\"http://www.w3.org/2000/svg\">&a;</svg>")

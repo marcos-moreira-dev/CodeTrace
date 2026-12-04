@@ -13,7 +13,7 @@ Abrir cada carpeta como proyecto de referencia en CodeTrace. No modificar origin
 
 Desde la raíz: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-learning-labs.ps1`. Docker solo se necesita para el SQL; el contenedor y su volumen anónimo se eliminan al finalizar. Se conserva la imagen descargada. No se ejecuta prune.
 
-Para abrir, capturar y cerrar automáticamente las ocho ventanas: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/capture-javafx-archetypes.ps1`. Este segundo script no usa Docker. Genera los PNG reales y un ZIP con la galería y los logs. Las ocho capturas originales de Windows ya están [incluidas](javaFX21/screenshots/README.md) y verificadas por SHA-256. No se regeneran para cada prueba.
+Para abrir, capturar y cerrar automáticamente las ocho ventanas: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/capture-javafx-archetypes.ps1`. Este segundo script no usa Docker. Genera los PNG reales y un ZIP con la galería y los logs, sin modificar los originales incorporados a la biblioteca. Las ocho capturas originales de Windows ya están [incluidas](javaFX21/screenshots/README.md) y verificadas por SHA-256. No se regeneran para cada prueba.
 
 La auditoría del catálogo es estructural y no certifica órdenes inferidos ni la complejidad semántica de todos los ejercicios.
 

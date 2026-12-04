@@ -22,3 +22,9 @@ Escribe el código a mano, prueba cada cambio y compara con la captura real cuan
 ![Anatomía del workspace](../../../../../../diagramas/workspace-anatomia.svg)
 
 El diagrama explica la composición de contenedores, no sustituye la captura real.
+
+## Resultado visual de la aplicación real
+
+![Captura Windows de workspace](../../../../../screenshots/02-workspace.png)
+
+PNG original de la ejecución validada, no una maqueta. [Galería completa](../../../../../screenshots/README.md).

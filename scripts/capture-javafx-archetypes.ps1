@@ -69,9 +69,8 @@ try {
       "Capture missing: $name" | Add-Content -LiteralPath $gallery -Encoding UTF8
     }
   }
-  Get-ChildItem -LiteralPath $images -File | ForEach-Object {
-    Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $lab 'screenshots') -Force
-  }
+  # Keep canonical Windows reference PNGs and their hashes untouched.
+  # New screenshots belong exclusively to this diagnostic ZIP.
 } catch {
   $failed = $true
   "$_" | Add-Content (Join-Path $logs 'result.txt')

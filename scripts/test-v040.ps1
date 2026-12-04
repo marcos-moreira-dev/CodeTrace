@@ -21,7 +21,9 @@ Get-ChildItem -LiteralPath $reports -File -Filter '*.zip' | ForEach-Object {
 function Invoke-Step([string]$label,[string]$file,[string[]]$options) {
     try {
         Write-Host ("=== "+$label+" ===")
-        & $ps -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot $file) @options
+        # Keep native stdout visible without leaking strings into this function's
+        # Boolean return value (PowerShell functions return all pipeline output).
+        & $ps -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot $file) @options | Out-Host
         $code=$LASTEXITCODE
         if($code -ne 0){throw "Exit code $code"}
         "$label PASS" | Add-Content -LiteralPath $summary

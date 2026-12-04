@@ -16,3 +16,9 @@ Lienzo y figuras; trazado; selector de color; limpiar.
 `mvn "-Dmain.class=labs.drawing.DrawingApp" javafx:run`
 
 Escribe el código a mano, prueba cada cambio y compara con la captura real cuando se haya generado. No memorices el orden; dedúcelo de las responsabilidades.
+
+## Resultado visual de la aplicación real
+
+![Captura Windows de drawing](../../../../../screenshots/07-drawing.png)
+
+PNG original de la ejecución validada, no una maqueta. [Galería completa](../../../../../screenshots/README.md).

@@ -31,9 +31,10 @@ final class SvgSafety {
             factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
             factory.setXIncludeAware(false);
             factory.setExpandEntityReferences(false);
-            var root = factory.newDocumentBuilder()
-                    .parse(new ByteArrayInputStream(payload)).getDocumentElement();
-            return "svg".equals(root.getLocalName()) && acceptsTree(root, 0);
+            var document = factory.newDocumentBuilder()
+                    .parse(new ByteArrayInputStream(payload));
+            var root = document.getDocumentElement();
+            return "svg".equals(root.getLocalName()) && acceptsTree(document, 0);
         } catch (Exception problem) {
             return false;
         }

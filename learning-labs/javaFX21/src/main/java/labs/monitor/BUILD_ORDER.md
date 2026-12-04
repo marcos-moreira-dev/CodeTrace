@@ -16,3 +16,9 @@ Gráfico vacío; muestras fijas; temporizador; pausa y cierre.
 `mvn "-Dmain.class=labs.monitor.MonitorApp" javafx:run`
 
 Escribe el código a mano, prueba cada cambio y compara con la captura real cuando se haya generado. No memorices el orden; dedúcelo de las responsabilidades.
+
+## Resultado visual de la aplicación real
+
+![Captura Windows de monitor](../../../../../screenshots/04-monitor.png)
+
+PNG original de la ejecución validada, no una maqueta. [Galería completa](../../../../../screenshots/README.md).
