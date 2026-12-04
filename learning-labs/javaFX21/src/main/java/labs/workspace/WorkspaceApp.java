@@ -1,61 +1,75 @@
 package labs.workspace;
+
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
+import labs.support.PreviewCapture;
+
 public final class WorkspaceApp extends Application {
-    private final WorkspaceModel model=new WorkspaceModel();
-    private final TabPane tabs=new TabPane();
-    private final Label status=new Label("Ready");
-    @Override public void start(Stage stage) {
-        var list=new ListView<Document>();
-        list.getItems().addAll(model.examples());
-        list.setCellFactory(v->new ListCell<>() {
-            @Override protected void updateItem(Document d,boolean empty) {
-                super.updateItem(d,empty);
-                setText(empty||d==null?null:d.title());
+    private final WorkspaceModel model = new WorkspaceModel();
+    private final TabPane tabs = new TabPane();
+    private final Label status = new Label("Ready");
+
+    @Override
+    public void start(Stage stage) {
+        ListView<Document> sidebar = new ListView<>();
+        sidebar.getItems().addAll(model.examples());
+        sidebar.setCellFactory(view -> new ListCell<>() {
+            @Override
+            protected void updateItem(Document document, boolean empty) {
+                super.updateItem(document, empty);
+                setText(empty || document == null ? null : document.title());
             }
         });
-        list.setOnMouseClicked(e-> {
-            var d=list.getSelectionModel().getSelectedItem();
-            if(d!=null&&e.getClickCount()==2)open(d);
+
+        Button open = new Button("Open");
+        open.setOnAction(event -> {
+            Document selected = sidebar.getSelectionModel().getSelectedItem();
+            if (selected != null) open(selected);
         });
-        var open=new Button("Open");
-        open.setOnAction(e-> {
-            var d=list.getSelectionModel().getSelectedItem();
-            if(d!=null)open(d);
+        sidebar.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) open.fire();
         });
-        var close=new Button("Close all");
-        close.setOnAction(e->tabs.getTabs().clear());
-        var file=new Menu("File");
-        var closeItem=new MenuItem("Close all");
-        closeItem.setOnAction(e->close.fire());
-        file.getItems().add(closeItem);
-        var side=new VBox(new Label("Documents"),list);
-        VBox.setVgrow(list,Priority.ALWAYS);
-        var split=new SplitPane(side,tabs);
-        split.setDividerPositions(.25);
+
+        MenuItem closeAll = new MenuItem("Close all");
+        closeAll.setOnAction(event -> tabs.getTabs().clear());
+        Menu file = new Menu("File", null, closeAll);
+        var toolbar = new ToolBar(open);
+        var side = new VBox(new Label("Documents"), sidebar);
+        VBox.setVgrow(sidebar, Priority.ALWAYS);
+        var split = new SplitPane(side, tabs);
+        split.setDividerPositions(0.25);
         status.getStyleClass().add("status");
-        tabs.getSelectionModel().selectedItemProperty().addListener((o,a,b)->status.setText(b==null?"Ready":b.getText()));
-        var root=new BorderPane(split,new VBox(new MenuBar(file),new ToolBar(open,close)),null,status,null);
-        var scene=new Scene(root,900,530);
+        tabs.getSelectionModel().selectedItemProperty().addListener((obs, old, tab) ->
+                status.setText(tab == null ? "Ready" : tab.getText()));
+
+        var root = new BorderPane(split, new VBox(new MenuBar(file), toolbar), null, status, null);
+        var scene = new Scene(root, 900, 530);
         scene.getStylesheets().add(getClass().getResource("/classic.css").toExternalForm());
         stage.setTitle("Technical Workspace");
         stage.setScene(scene);
+        sidebar.getSelectionModel().selectFirst();
+        open.fire();
         stage.show();
+        PreviewCapture.afterShow(stage, "02-workspace");
     }
-    private void open(Document d) {
-        for(var t:tabs.getTabs())if(t.getText().equals(d.title())) {
-            tabs.getSelectionModel().select(t);
-            return;
+
+    private void open(Document document) {
+        for (Tab tab : tabs.getTabs()) {
+            if (tab.getText().equals(document.title())) {
+                tabs.getSelectionModel().select(tab);
+                return;
+            }
         }
-        var editor=new TextArea(d.content());
+        TextArea editor = new TextArea(document.content());
         editor.setEditable(false);
-        var tab=new Tab(d.title(),editor);
+        Tab tab = new Tab(document.title(), editor);
         tabs.getTabs().add(tab);
         tabs.getSelectionModel().select(tab);
     }
+
     public static void main(String[] args) {
         launch(args);
     }

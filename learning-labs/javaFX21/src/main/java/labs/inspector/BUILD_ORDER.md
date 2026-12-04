@@ -1,5 +1,18 @@
-# Inspector de archivos
-Top-down: InspectorApp → FileRepository (contrato de lectura) → FileInfo → completar repositorio y App.
-Bottom-up: FileInfo → FileRepository → InspectorApp.
-Híbrido: Ventana vacía → FileInfo → lectura en Task → árbol y propiedades → errores.
-Preparación común: revisar pom.xml y classic.css. Comprobar desde javaFX21: `mvn test`. Abrir con `mvn "-Dmain.class=labs.inspector.InspectorApp" javafx:run`. Cierra la ventana al finalizar. Revisa que los controles reaccionen; la prueba unitaria no certifica la apariencia.
+# Inspector de objetos
+**Arquetipo:** Examinar propiedades de una selección. El ejemplo lee archivos.
+
+Archivos de estudio: FileInfo.java, FileRepository.java, InspectorApp.java. El CSS y el pom.xml son compartidos. PreviewCapture.java es una utilidad de pruebas, no es necesario escribirla para practicar el arquetipo.
+
+## Top-down
+InspectorApp.java: bosquejar la ventana; FileInfo.java; FileRepository.java; completar InspectorApp.java.
+
+## Bottom-up
+FileInfo.java; FileRepository.java; InspectorApp.java.
+
+## Híbrido
+Árbol vacío; modelo; listado local; selección y propiedades; lectura Task.
+
+## Ejecutar (desde javaFX21)
+`mvn "-Dmain.class=labs.inspector.InspectorApp" javafx:run`
+
+Escribe el código a mano, prueba cada cambio y compara con la captura real cuando se haya generado. No memorices el orden; dedúcelo de las responsabilidades.

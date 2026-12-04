@@ -1,5 +1,18 @@
 # Workspace técnico
-Top-down: WorkspaceApp → WorkspaceModel → Document → completar App.
-Bottom-up: Document → WorkspaceModel → WorkspaceApp.
-Híbrido: Shell → documentos ficticios → pestañas → impedir duplicados → estado.
-Preparación común: revisar pom.xml y classic.css. Comprobar desde javaFX21: `mvn test`. Abrir con `mvn "-Dmain.class=labs.workspace.WorkspaceApp" javafx:run`. Cierra la ventana al finalizar. Revisa que los controles reaccionen; la prueba unitaria no certifica la apariencia.
+**Arquetipo:** Coordinar documentos abiertos y navegación.
+
+Archivos de estudio: Document.java, WorkspaceModel.java, WorkspaceApp.java. El CSS y el pom.xml son compartidos. PreviewCapture.java es una utilidad de pruebas, no es necesario escribirla para practicar el arquetipo.
+
+## Top-down
+WorkspaceApp.java: bosquejar sidebar y pestañas; Document.java; WorkspaceModel.java; completar App.
+
+## Bottom-up
+Document.java; WorkspaceModel.java; WorkspaceApp.java.
+
+## Híbrido
+Ventana vacía; documentos de ejemplo; abrir pestañas; evitar duplicados.
+
+## Ejecutar (desde javaFX21)
+`mvn "-Dmain.class=labs.workspace.WorkspaceApp" javafx:run`
+
+Escribe el código a mano, prueba cada cambio y compara con la captura real cuando se haya generado. No memorices el orden; dedúcelo de las responsabilidades.

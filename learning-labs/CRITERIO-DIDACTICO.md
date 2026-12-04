@@ -1,0 +1,7 @@
+# Criterio editorial: programar sin IA
+
+Un arquetipo es un tipo de producto reconocible, no una colección infinita de funcionalidades.
+Los ejercicios deben ser reconstruibles a mano: nombres claros, una responsabilidad por archivo cuando sea útil, flujo visible, ejemplos pequeños y ejecutables. Preferir bucles y condiciones legibles, evitar cadenas innecesarias y abstracciones sin propósito. Usar comentarios para explicar decisiones, no para repetir cada instrucción. No obligar a separar tipos privados triviales. Evitar convertir ejemplos en proyectos de producción: no imponer ORM, interfaces, DTO, factories o frameworks si no enseñan el concepto. Un objetivo de 20–100 líneas por clase sirve como señal orientativa, no como regla rígida; la claridad manda. Separar código de aprendizaje de herramientas de prueba.
+
+## Auditoría de complejidad
+El inventario AUDITORIA-ORDEN.md clasifica rutas, no complejidad semántica. Antes de simplificar cada unidad existente: leer código, identificar el concepto, conservar pruebas/salidas, eliminar ruido, contrastar con convenciones del lenguaje. No reescribir automáticamente 1037 referencias. Para cada unidad multiarchivo documentar recorridos razonables de construcción; para una sola fuente, explicar los pasos dentro de ella. Mantener código de referencia y soluciones ejecutables.
