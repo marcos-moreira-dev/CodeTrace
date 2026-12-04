@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [feat/facturador-ecuador-20261204]
-    paths: ['facturador-ecuador/04-normativa-sri/**', 'facturador-ecuador/02-spring-boot/src/main/java/com/mmdev/facturador/sri/MuestraXmlSri.java', '.github/workflows/sri-esquemas.yml']
+    paths: ['facturador-ecuador/04-normativa-sri/**', 'facturador-ecuador/02-spring-boot/src/main/java/com/mmdev/facturador/sri/**', '.github/workflows/sri-esquemas.yml']
 permissions:
   contents: read
 jobs:
@@ -41,8 +41,17 @@ jobs:
         working-directory: facturador-ecuador
         run: |
           mkdir -p /tmp/sri-classes
-          javac -d /tmp/sri-classes 02-spring-boot/src/main/java/com/mmdev/facturador/sri/{ClaveAcceso,MuestraXmlSri}.java
+          javac -d /tmp/sri-classes 02-spring-boot/src/main/java/com/mmdev/facturador/sri/{ClaveAcceso,MuestraXmlSri,FirmaLaboratorio,PruebaFirmaLaboratorio}.java
           java -cp /tmp/sri-classes com.mmdev.facturador.sri.MuestraXmlSri 04-normativa-sri/originales/muestras
+      - name: Sign isolated samples with temporary self-signed certificate
+        working-directory: facturador-ecuador
+        run: |
+          set -euo pipefail
+          dir="$(mktemp -d)"
+          trap 'rm -rf "$dir"' EXIT
+          export FIRMA_LAB_PASSWORD="$(python -c 'import secrets; print(secrets.token_hex(24))')"
+          keytool -genkeypair -alias laboratorio -keyalg RSA -keysize 2048 -sigalg SHA256withRSA -validity 2 -dname 'CN=CodeTrace LAB NO VALIDO' -storetype PKCS12 -keystore "$dir/lab.p12" -storepass:env FIRMA_LAB_PASSWORD -noprompt
+          java -cp /tmp/sri-classes com.mmdev.facturador.sri.PruebaFirmaLaboratorio "$dir/lab.p12" 04-normativa-sri/originales/muestras
       - name: Validate against pinned original SRI schemas
         working-directory: facturador-ecuador/04-normativa-sri
         run: |

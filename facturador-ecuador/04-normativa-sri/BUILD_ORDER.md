@@ -11,3 +11,6 @@ El flujo de adquisición no es parte del arranque del facturador ni de la ejecuc
 
 ## Laboratorio estructural
 MuestraXmlSri.java escribe dos documentos ficticios, sin conexión con la base de datos. Utiliza la estructura observada en los XSD originales y ClaveAcceso. No los usa para emitir facturas. validar-esquemas.py verifica SHA-256, resuelve exclusivamente el XSD XMLDSig y comprueba casos positivos y negativos. La primera descarga de la dependencia W3C registra su SHA-256; antes de distribuirla se deberá congelar y revisar su licencia. La validez XSD no implica que las identificaciones, tasas, datos tributarios, firma o autorización sean válidos. Los ejemplos oficiales se informan por separado, no se alteran.
+
+## Firma de estudio
+Consulta FIRMA_LAB.md. Las muestras firmadas utilizan las tres referencias del perfil estudiado y SHA-256; no son un certificado de interoperabilidad SRI.

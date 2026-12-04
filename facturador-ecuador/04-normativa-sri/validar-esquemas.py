@@ -47,6 +47,8 @@ def parser(firma):
 
 def main():
     firma=obtener_dependencia()
+    if sha256(firma).hexdigest()!="d102ad3df7664c307e0c2c776ba4a90513b1969974d8a940bae1a77f9f21e15d":
+        raise ValueError("Dependencia XMLDSig distinta de la huella congelada")
     informe={"dependencia":{"url":URL,"sha256":sha256(firma).hexdigest()},"resultados":[]}
     for tipo,zipnombre,muestra in [
         ("factura","factura.zip","factura-estructural-no-valida.xml"),
@@ -59,6 +61,9 @@ def main():
         esquema=etree.XMLSchema(etree.fromstring(xsd.read_bytes(),parser(firma)))
         documento=etree.fromstring((ORIGINALES/"muestras"/muestra).read_bytes(),parser(firma))
         esquema.assertValid(documento)
+        firmado=ORIGINALES/"muestras"/("factura-firmada-laboratorio.xml" if tipo=="factura" else "nota-firmada-laboratorio.xml")
+        if firmado.exists():
+            esquema.assertValid(etree.fromstring(firmado.read_bytes(),parser(firma)))
         # Una alteración estructural debe rechazarse.
         documento.find("infoTributaria/claveAcceso").text="0"
         assert not esquema.validate(documento)
@@ -67,7 +72,7 @@ def main():
         # Los XML publicados son ilustrativos; no asumimos que los valores sean válidos.
         ejemplo_valido=esquema.validate(ejemplo)
         informe["resultados"].append({"tipo":tipo,"muestra_estructural_valida":True,
-            "alteracion_rechazada":True,"ejemplo_oficial_valida_xsd":ejemplo_valido})
+            "alteracion_rechazada":True,"muestra_firmada_valida_xsd":firmado.exists(),"ejemplo_oficial_valida_xsd":ejemplo_valido})
     (ORIGINALES/"VALIDACION.json").write_text(json.dumps(informe,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(informe,indent=2))
 
