@@ -29,6 +29,8 @@ jobs:
           POSTGRES_USER: demo
           POSTGRES_PASSWORD: demo-ci-only
           POSTGRES_DB: facturador_test
+        ports:
+          - 5432/tcp
         options: >-
           --health-cmd "pg_isready -U demo -d facturador_test"
           --health-interval 5s --health-timeout 5s --health-retries 12
@@ -43,3 +45,28 @@ jobs:
             docker exec -i "$container" psql -U demo -d facturador_test -v ON_ERROR_STOP=1 < "$script"
           done
           test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE'")" = 16
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: facturador-ecuador/02-spring-boot/pom.xml
+      - name: Run actual backend against PostgreSQL and test REST
+        working-directory: facturador-ecuador
+        env:
+          FACTURADOR_DB_URL: jdbc:postgresql://127.0.0.1:${{ job.services.postgres.ports[5432] }}/facturador_test
+          FACTURADOR_DB_USER: demo
+          FACTURADOR_DB_PASSWORD: demo-ci-only
+        run: |
+          set -euo pipefail
+          mvn -f 02-spring-boot/pom.xml --batch-mode --no-transfer-progress package
+          java -jar 02-spring-boot/target/facturador-ecuador-0.1.0-SNAPSHOT.jar > backend.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat backend.log' EXIT
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8080/api/productos > /dev/null; then break; fi
+            sleep 1
+          done
+          python3 06-pruebas/api-preview.py
+          container="${{ job.services.postgres.id }}"
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from factura')" = 0

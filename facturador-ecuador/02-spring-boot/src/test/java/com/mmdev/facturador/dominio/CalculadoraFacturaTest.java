@@ -57,6 +57,13 @@ class CalculadoraFacturaTest {
     }
 
     @Test
+    void compruebaBrutoAgregadoAunqueElTotalSeaCero() {
+        Linea grande = linea("90000000", "100000000", "9000000000000000", "0");
+        assertThrows(IllegalArgumentException.class, () ->
+                calculadora.calcular(List.of(grande, grande)));
+    }
+
+    @Test
     void permiteDescuentoCompleto() {
         assertEquals(d("0.00"), calculadora.calcular(List.of(linea("1","25","25","10"))).total());
     }

@@ -27,6 +27,10 @@ public final class CalculadoraFactura {
             total = total.add(resultado.total());
         }
         // NUMERIC(18,2) admite como máximo dieciséis dígitos enteros.
+        comprobarImporte(bruto);
+        comprobarImporte(descuento);
+        comprobarImporte(base);
+        comprobarImporte(impuesto);
         comprobarImporte(total);
         return new Totales(detalles, bruto, dinero(descuento), base, impuesto, total);
     }
