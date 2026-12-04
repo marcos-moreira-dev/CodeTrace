@@ -21,3 +21,5 @@ Node 24.15+ de la serie 24. Desde esta carpeta: npm install, npm run build, npm 
 
 ## Reto
 Añade un indicador de longitud sin almacenar credenciales.
+
+La recuperación tiene un solo campo y usa la validación HTML nativa a través de una referencia de plantilla; el login conserva su FormGroup. Compara ambas estrategias. No se envían correos.

@@ -54,6 +54,10 @@ try {
         'practice-guides/java21/catalog.txt',
         'practice-guides/typescript/catalog.txt',
         'learning-labs/catalog.txt',
+        'angular-labs/catalog.txt',
+        'angular-labs/.codetrace-angular-study',
+        'angular-labs/01-landing/app.html',
+        'angular-labs/16-configuracion/DISENO.md',
         'learning-labs/javaFX21/screenshots/SHA256SUMS.txt',
         'learning-labs/postgresql18/units/10-indexes/exercise.sql',
         'learning-labs/spring-boot4/projects/06-modular-monolith/pom.xml'

@@ -2,6 +2,8 @@ package com.mmdev.codetrace.reference;
 
 import com.mmdev.codetrace.languages.LanguageRegistry;
 import java.nio.file.Path;
+import java.nio.file.Files;
+import java.nio.file.LinkOption;
 import java.util.Locale;
 import java.util.Set;
 
@@ -12,7 +14,7 @@ public final class PracticeEligibility {
     // Ordinary README.md and Markdown practice files remain eligible.
     private static final Set<String> STUDY_GUIDES = Set.of(
             "BUILD_ORDER.MD", "COMO_CONSTRUIR_SOFTWARE.MD",
-            "CRITERIO-DIDACTICO.MD", "AUDITORIA-ORDEN.MD", "EXPECTED.MD", "GUIA.MD", "GUIA.MARKDOWN");
+            "CRITERIO-DIDACTICO.MD", "AUDITORIA-ORDEN.MD", "EXPECTED.MD", "GUIA.MD", "GUIA.MARKDOWN", "DISENO.MD", "DISENO.MARKDOWN", "ORIGEN.MD");
 
     private PracticeEligibility() {}
 
@@ -29,7 +31,17 @@ public final class PracticeEligibility {
     }
 
     public static boolean supports(Path file) {
-        return file != null && file.getFileName() != null
-                && supports(file.getFileName().toString());
+        if (file == null || file.getFileName() == null) return false;
+        String name = file.getFileName().toString().toLowerCase(Locale.ROOT);
+        if (name.endsWith(".html") || name.endsWith(".htm") || name.endsWith(".css")) {
+            // Only the Angular study collection opts into markup/style transcription.
+            // The marker travels with a copied collection; no global settings change.
+            for (Path parent = file.toAbsolutePath().normalize().getParent();
+                    parent != null; parent = parent.getParent()) {
+                if (Files.isRegularFile(parent.resolve(".codetrace-angular-study"), LinkOption.NOFOLLOW_LINKS))
+                    return true;
+            }
+        }
+        return supports(file.getFileName().toString());
     }
 }

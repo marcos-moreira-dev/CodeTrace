@@ -25,8 +25,8 @@ import java.util.Set;
   * <p><strong>Engineering rationale.</strong> Practice packs are bundled, offline teaching content distinct from the user's selected reference folder. Extraction must use controlled destinations and paths, and loading a lesson should still enter the usual read-only reference and transcription workflow instead of creating a second editor.</p>
 */
 public final class BuiltInLibrary {
-    /** v18 adds inline study explanations without changing older reference fingerprints. */
-    public static final String CATALOG_VERSION = "v18";
+    /** v19 adds the Angular collection without rewriting earlier references. */
+    public static final String CATALOG_VERSION = "v19";
 
     public record Pack(String id, String name, String extension) {
         public Pack {
@@ -58,7 +58,9 @@ public final class BuiltInLibrary {
     public static final Pack JAVAFX = new Pack("javafx21", "JavaFX 21", ".java");
     public static final Pack POSTGRESQL = new Pack("postgresql18", "PostgreSQL 18", ".sql");
     public static final Pack SPRING_BOOT = new Pack("spring-boot4", "Spring Boot 4", ".java");
-    private static final List<Pack> STUDY_PACKS = List.of(JAVAFX, POSTGRESQL, SPRING_BOOT);
+    public static final Pack ANGULAR = new Pack("angular22", "Angular 22", ".ts");
+    private static final List<Pack> STUDY_PACKS = List.of(JAVAFX, POSTGRESQL, SPRING_BOOT, ANGULAR);
+    private final List<String> angularEntries;
     private final Map<String, List<StudyLayout.Resource>> studyLayouts;
     private final List<String> labEntries;
     private final Map<String, List<String>> guides;
@@ -76,6 +78,9 @@ public final class BuiltInLibrary {
         this.cacheRoot = Objects.requireNonNull(cacheRoot);
         this.catalog = readCatalog();
         this.labEntries = readLabCatalog();
+        this.angularEntries = readResourcePaths("/angular-labs/catalog.txt");
+        if (angularEntries.isEmpty() || !angularEntries.getFirst().equals("GUIA.md"))
+            throw new IOException("Angular collection must begin with GUIA.md");
         this.studyLayouts = Map.of(
                 JAVAFX.id(), StudyLayout.read(JAVAFX.id()),
                 POSTGRESQL.id(), StudyLayout.read(POSTGRESQL.id()),
@@ -99,6 +104,7 @@ public final class BuiltInLibrary {
 
     public List<String> entries(Pack pack) {
         validate(pack);
+        if (ANGULAR.equals(pack)) return angularEntries;
         if (STUDY_PACKS.contains(pack))
             return studyLayouts.get(pack.id()).stream().map(StudyLayout.Resource::destination).toList();
         return LEARNING_LABS.equals(pack) ? labEntries : catalog.get(pack.id());
@@ -135,7 +141,9 @@ public final class BuiltInLibrary {
         ensureDirectory(folder);
         String prefix = LEARNING_LABS.equals(pack) ? "/learning-labs/"
                 : "/practice/" + pack.id() + "/";
-        if (studyPack(pack)) {
+        if (ANGULAR.equals(pack)) {
+            for (String name : entries(pack)) materialize(folder, "/angular-labs/" + name, name, null);
+        } else if (studyPack(pack)) {
             for (var resource : studyLayouts.get(pack.id())) {
                 materialize(folder, "/learning-labs/" + resource.source(),
                         resource.destination(), pack.id());

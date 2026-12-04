@@ -23,6 +23,8 @@ test('interacciones y capturas adaptables', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText('Bienvenido al panel');
   await page.getByRole('button',{name:'Cerrar sesión'}).click();
   await page.getByRole('button',{name:'Olvidé mi contraseña'}).click();
+  await page.getByRole('button',{name:'Solicitar recuperación'}).click();
+  await expect(page.getByRole('status')).toHaveText('Introduce un correo válido.');
   await page.getByLabel('Correo electrónico').fill('demo@nexo.test');
   await page.getByRole('button',{name:'Solicitar recuperación'}).click();
   await expect(page.getByRole('status')).toContainText('No se envió');

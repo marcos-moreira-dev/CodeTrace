@@ -316,3 +316,4 @@ GUIA.md
 16-configuracion/styles.css
 16-configuracion/tsconfig.json
 16-configuracion/vitest.config.ts
+.codetrace-angular-study

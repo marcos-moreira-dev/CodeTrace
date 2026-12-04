@@ -9,10 +9,6 @@ export class App {
     correo:new FormControl('',{nonNullable:true,validators:[Validators.required,Validators.email]}),
     clave:new FormControl('',{nonNullable:true,validators:[Validators.required,Validators.minLength(8)]})
   });
-  readonly recuperarForm = new FormGroup({
-    correo: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
-  });
-  readonly recuperacion = this.recuperarForm.controls.correo;
   readonly visible=signal(false);
   readonly centrado=signal(false);
   readonly modo=signal<'acceso'|'recuperar'|'sesion'>('acceso');
@@ -34,9 +30,11 @@ export class App {
       this.visible.set(false);
     } else this.mensaje.set('Las credenciales ficticias no coinciden.');
   }
-  solicitar(evento: Event): void {
+  solicitar(evento: Event, correo: HTMLInputElement): void {
+    // El formulario de recuperación solo tiene un campo: la validación HTML basta.
     evento.preventDefault();
-    this.recuperacion.markAsTouched();
-    this.mensaje.set(this.recuperacion.valid ? 'Solicitud simulada. No se envió ningún correo.' : 'Introduce un correo válido.');
+    this.mensaje.set(correo.validity.valid
+      ? 'Solicitud simulada. No se envió ningún correo.'
+      : 'Introduce un correo válido.');
   }
 }
