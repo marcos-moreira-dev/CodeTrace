@@ -1,5 +1,26 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
+
+// Wait for layout and paint after responsive changes, not an arbitrary delay.
+async function capturar(page: Page, path: string): Promise<void> {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    const frame = () => new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    await frame();
+    await frame();
+    // Let Chromium paint content below the initial viewport as well.
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+    await frame();
+    await frame();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    await frame();
+    await frame();
+  });
+  const expected = await page.evaluate(() => Math.max(innerHeight, document.documentElement.scrollHeight));
+  const png = await page.screenshot({ path, fullPage: true, animations: 'disabled' });
+  // PNG IHDR stores width and height as big-endian integers.
+  expect(png.readUInt32BE(20)).toBeGreaterThanOrEqual(expected);
+}
 
 test('landing, variantes y capturas reales adaptables', async ({ page }) => {
   const errors: string[] = [];
@@ -18,11 +39,11 @@ test('landing, variantes y capturas reales adaptables', async ({ page }) => {
   for (const image of await page.locator('img').all()) {
     await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
   }
-  await page.screenshot({ path: 'capturas/escritorio.png', fullPage: true, animations: 'disabled' });
+  await capturar(page, 'capturas/escritorio.png');
   await page.getByRole('button', { name: 'Centrada' }).click();
   await expect(page.locator('.hero')).toHaveClass(/centrada/);
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-  await page.screenshot({ path: 'capturas/variante-centrada.png', fullPage: true, animations: 'disabled' });
+  await capturar(page, 'capturas/variante-centrada.png');
   await page.getByRole('button', { name: 'Servicios', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('celebración');
   await page.getByRole('button', { name: 'Dividida' }).click();
@@ -36,7 +57,7 @@ test('landing, variantes y capturas reales adaptables', async ({ page }) => {
   await page.getByRole('navigation').getByText('Especialidades').click();
   await expect(page.getByRole('navigation')).toBeHidden();
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-  await page.screenshot({ path: 'capturas/movil.png', fullPage: true, animations: 'disabled' });
+  await capturar(page, 'capturas/movil.png');
   expect(errors).toEqual([]);
   expect(external).toEqual([]);
 });
