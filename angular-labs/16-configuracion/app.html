@@ -1,0 +1,36 @@
+<header class="cabecera"><strong>NEXO / ADMINISTRACIÓN</strong><span>Preferencias locales · Demo</span></header>
+<main class="contenedor"><p class="ceja">ESPACIO DE TRABAJO</p><h1>Configuración</h1><p>Personaliza la interfaz ficticia.</p>
+  <div class="shell" [class.horizontal]="!lateral()">
+    <nav aria-label="Secciones de configuración">
+      <!-- aria-current se vincula a la sección visible. -->
+      <button [attr.aria-current]="seccion()==='Perfil'?'page':null" (click)="seccion.set('Perfil')">Perfil</button>
+      <button [attr.aria-current]="seccion()==='Notificaciones'?'page':null" (click)="seccion.set('Notificaciones')">Notificaciones</button>
+      <button [attr.aria-current]="seccion()==='Apariencia'?'page':null" (click)="seccion.set('Apariencia')">Apariencia</button>
+    </nav>
+    <form class="panel" [formGroup]="form" (ngSubmit)="guardar()">
+      @switch(seccion()){
+        @case('Perfil'){
+          <h2>Perfil</h2><p>Datos ficticios del operador.</p>
+          <label for="nombre">Nombre visible</label><input id="nombre" formControlName="nombre">
+          @if(form.controls.nombre.touched && form.controls.nombre.invalid){<p class="error">Introduce un nombre.</p>}
+          <label for="correo">Correo</label><input id="correo" type="email" formControlName="correo">
+          @if(form.controls.correo.touched && form.controls.correo.invalid){<p class="error">Introduce un correo válido.</p>}
+        }
+        @case('Notificaciones'){
+          <h2>Notificaciones</h2><p>Opciones de demostración, sin envío de mensajes.</p>
+          <label class="opcion"><span>Avisos operativos</span><input type="checkbox" formControlName="avisos"></label>
+          <label class="opcion"><span>Resumen semanal</span><input type="checkbox" formControlName="resumen"></label>
+        }
+        @case('Apariencia'){
+          <h2>Apariencia</h2><p>Compara la densidad del listado.</p><label for="densidad">Densidad</label><select id="densidad" formControlName="densidad"><option value="normal">Normal</option><option value="compacta">Compacta</option></select>
+          <!-- Class binding aplica la preferencia visual antes de guardarla. -->
+          <div class="muestra" [class.compacta]="form.controls.densidad.value==='compacta'"><div>Orden de laboratorio</div><div>Inventario</div><div>Clientes</div></div>
+        }
+      }
+      <div class="acciones"><button class="primary" type="submit">Guardar cambios</button><button type="button" (click)="restaurar()">Restaurar valores</button></div>
+      @if(mensaje()){<p class="mensaje" role="status">{{mensaje()}}</p>}
+    </form>
+  </div>
+  <aside class="variantes"><small>Composición:</small><button [attr.aria-pressed]="lateral()" (click)="lateral.set(true)">Lateral</button><button [attr.aria-pressed]="!lateral()" (click)="lateral.set(false)">Pestañas</button></aside>
+  <p><small>Almacenamiento local de demostración. No uses datos personales reales.</small></p>
+</main>

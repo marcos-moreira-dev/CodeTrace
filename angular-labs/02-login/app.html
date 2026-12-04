@@ -1,0 +1,40 @@
+<main class="pantalla" [class.centrada]="centrado()">
+  <section class="marca" aria-label="Presentación de Nexo">
+    <strong>NEXO / OPERACIONES</strong>
+    <div><p class="ceja">ESPACIO DE TRABAJO</p><h2>Tu negocio, en orden.</h2><p>Una entrada sencilla al panel de operaciones.</p></div>
+    <small>Laboratorio Angular · Empresa ficticia</small>
+  </section>
+  <section class="zona">
+    <div class="tarjeta">
+      <!-- @switch presenta el estado de acceso sin duplicar el formulario. -->
+      @switch(modo()){
+        @case('sesion'){
+          <h1>Bienvenido al panel</h1><p>Acceso simulado, sin sesión en servidor.</p>
+          <button class="primary" (click)="cambiar('acceso')">Cerrar sesión</button>
+        }
+        @case('recuperar'){
+          <h1>Recuperar acceso</h1><p>Usa un correo ficticio.</p>
+          <form (ngSubmit)="solicitar()">
+            <label for="recuperacion">Correo electrónico</label><input id="recuperacion" type="email" [formControl]="recuperacion">
+            @if(recuperacion.touched && recuperacion.invalid){<p class="error">Introduce un correo válido.</p>}
+            <button class="primary" type="submit">Solicitar recuperación</button>
+          </form><button class="enlace" (click)="cambiar('acceso')">Volver al acceso</button>
+        }
+        @default{
+          <p class="ceja">PORTAL EMPRESARIAL</p><h1>Inicia sesión</h1><p>Accede al espacio de trabajo de Nexo.</p>
+          <!-- formGroup enlaza los controles HTML con el modelo reactivo. -->
+          <form [formGroup]="acceso" (ngSubmit)="entrar()">
+            <label for="correo">Correo electrónico</label><input id="correo" type="email" formControlName="correo" autocomplete="username">
+            @if(acceso.controls.correo.touched && acceso.controls.correo.invalid){<p class="error">Introduce un correo válido.</p>}
+            <label for="clave">Contraseña</label><div class="clave"><input id="clave" [type]="visible()?'text':'password'" formControlName="clave" autocomplete="current-password"><button type="button" (click)="visible.set(!visible())" [attr.aria-pressed]="visible()">{{visible()?'Ocultar':'Mostrar'}}</button></div>
+            @if(acceso.controls.clave.touched && acceso.controls.clave.invalid){<p class="error">Usa al menos ocho caracteres.</p>}
+            <button class="primary" type="submit">Entrar</button>
+          </form><button class="enlace" (click)="cambiar('recuperar')">Olvidé mi contraseña</button>
+          <small class="demo">Credenciales ficticias: demo&#64;nexo.test · Demo2026!</small>
+        }
+      }
+      @if(mensaje()){<p class="mensaje" role="status">{{mensaje()}}</p>}
+      <div class="variantes"><small>Composición:</small><button [attr.aria-pressed]="!centrado()" (click)="centrado.set(false)">Dividida</button><button [attr.aria-pressed]="centrado()" (click)="centrado.set(true)">Centrada</button></div>
+    </div>
+  </section>
+</main>

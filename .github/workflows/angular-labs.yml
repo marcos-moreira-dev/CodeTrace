@@ -9,12 +9,16 @@ on:
 permissions:
   contents: read
 jobs:
-  pilot:
+  archetype:
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [01-landing, 02-login, 15-portafolio, 16-configuracion]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:
       run:
-        working-directory: angular-labs/01-landing
+        working-directory: angular-labs/${{ matrix.project }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,10 +37,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: angular-landing-evidence
+          name: angular-${{ matrix.project }}-evidence
           path: |
-            angular-labs/01-landing/capturas/*.png
-            angular-labs/01-landing/package-lock.json
-            angular-labs/01-landing/test-results/
+            angular-labs/${{ matrix.project }}/capturas/*.png
+            angular-labs/${{ matrix.project }}/package-lock.json
+            angular-labs/${{ matrix.project }}/test-results/
           if-no-files-found: warn
           retention-days: 14

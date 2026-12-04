@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "projects": {
+    "configuracion": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": ".",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "main.ts",
+            "index": "index.html",
+            "tsConfig": "tsconfig.json",
+            "styles": [
+              "styles.css"
+            ],
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "recursos",
+                "output": "recursos"
+              }
+            ],
+            "outputPath": "dist/configuracion",
+            "optimization": {
+              "fonts": false,
+              "scripts": true,
+              "styles": true
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "configuracion:build"
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": false
+  }
+}

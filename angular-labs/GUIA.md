@@ -6,7 +6,13 @@ Colección en desarrollo para CodeTrace 0.5.0. Cada proyecto es independiente: f
 
 [01 — Landing Almendra](01-landing/BUILD_ORDER.md): hero dividido, centrado y de servicios. CSS nativo, menú móvil, señales y control de flujo.
 
-El resto de los 16 arquetipos se incorporará por tandas. No confundir código implementado con código validado ni capturas pendientes con capturas reales. La integración en el selector de CodeTrace se hará tras comprobar el piloto.
+[02 — Login Nexo](02-login/BUILD_ORDER.md): acceso simulado y formularios reactivos.
+
+[15 — Portafolio Meridiano](15-portafolio/BUILD_ORDER.md): galería filtrable y variante editorial.
+
+[16 — Configuración Nexo](16-configuracion/BUILD_ORDER.md): preferencias y persistencia local.
+
+Quedan doce arquetipos. Las pruebas y capturas nuevas se verifican por proyecto. No confundir código implementado con código validado ni capturas pendientes con capturas reales. La integración en el selector de CodeTrace se hará tras comprobar el piloto.
 
 ## Criterio editorial
 

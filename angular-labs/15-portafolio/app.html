@@ -1,0 +1,19 @@
+<header class="contenedor barra"><a href="#inicio" class="marca">meridiano / ingeniería</a><nav aria-label="Navegación"><a href="#proyectos">Proyectos</a><a href="#servicios">Servicios</a></nav></header>
+<main id="inicio" class="contenedor">
+  <section class="hero"><p class="ceja">ESTUDIO DE SOFTWARE · DEMOSTRACIÓN</p><h1>Ingeniería para problemas reales.</h1><p>Aplicaciones administrativas, sitios comerciales y herramientas de trabajo diseñadas alrededor de sus usuarios.</p><a class="accion primary" href="#proyectos">Explorar proyectos</a></section>
+  <section id="proyectos"><div class="encabezado"><div><p class="ceja">TRABAJO CONCEPTUAL</p><h2>Proyectos seleccionados</h2></div><div class="filtros">
+    @for(filtro of ['Todos','Web','Sistemas'];track filtro){<button (click)="elegir(filtro)" [attr.aria-pressed]="categoria()===filtro">{{filtro}}</button>}
+  </div></div>
+  <!-- El class binding cambia el diseño sin duplicar la galería. -->
+  <div class="galeria" [class.editorial]="editorial()">
+    @for(proyecto of visibles();track proyecto.id){
+      <article class="proyecto"><div class="ilustracion" [class]="proyecto.color"><div class="mini" aria-hidden="true"><span></span><span></span><span></span></div><strong>{{proyecto.titulo}}</strong><small>ESQUEMA CONCEPTUAL</small></div>
+      <div class="texto"><small>{{proyecto.categoria}}</small><h3>{{proyecto.titulo}}</h3><p>{{proyecto.descripcion}}</p><button (click)="seleccionado.set(proyecto)">Leer caso: {{proyecto.titulo}}</button></div></article>
+    } @empty {<p>No hay proyectos en esta categoría.</p>}
+  </div>
+  <!-- @if presenta el caso seleccionado sin añadir un servicio innecesario. -->
+  @if(seleccionado();as caso){<section class="detalle" aria-live="polite"><div><p class="ceja">CASO FICTICIO</p><h2>{{caso.titulo}}</h2><p>{{caso.detalle}}</p></div><button (click)="seleccionado.set(null)">Cerrar detalle</button></section>}
+  </section>
+  <section id="servicios" class="servicios"><h2>Servicios</h2><div><h3>Presencia digital</h3><p>Landings, catálogos y comunicación clara.</p></div><div><h3>Software de operaciones</h3><p>Procesos y herramientas mantenibles.</p></div></section>
+  <aside class="variantes"><small>Composición:</small><button [attr.aria-pressed]="!editorial()" (click)="editorial.set(false)">Galería</button><button [attr.aria-pressed]="editorial()" (click)="editorial.set(true)">Editorial</button></aside>
+</main><footer class="contenedor pie">Meridiano · Empresa y casos ficticios para CodeTrace</footer>
