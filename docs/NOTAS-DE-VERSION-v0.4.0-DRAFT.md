@@ -24,3 +24,5 @@
 Las pruebas anteriores no acreditan cambios posteriores. La evidencia de los PNG corresponde a la ejecución original del commit 4bcb2e0; los arquetipos no han cambiado su interfaz desde esa prueba.
 
 La caché anterior se conserva si ya existe. Una sesión trasladada a otro equipo sigue necesitando acceso a su proyecto de referencia. El instalador se verifica estructuralmente, pero la instalación y uso interactivo deben comprobarse en Windows real.
+
+[Protocolo de aceptación final](ACEPTACION-v0.4.0.md).

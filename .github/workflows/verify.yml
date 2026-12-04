@@ -43,6 +43,13 @@ jobs:
         run: xvfb-run -a mvn --batch-mode --no-transfer-progress -Dtest=CodeTraceAppSmokeTest -Dcodetrace.guiSmoke=true test
       - name: Actual offline study guide and SQL integration
         run: xvfb-run -a mvn --batch-mode --no-transfer-progress -Dtest=StudyGuideSmokeTest -Dcodetrace.guideSmoke=true test
+      - name: Upload study-guide and SQL scene evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: codetrace-study-ui
+          path: target/qa-study/*.png
+          retention-days: 7
+          if-no-files-found: error
       - name: Build Java 21 Javadoc
         run: mvn --batch-mode --no-transfer-progress javadoc:javadoc
       - name: Check generated API documentation

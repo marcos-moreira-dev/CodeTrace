@@ -7,6 +7,9 @@ import com.mmdev.codetrace.ui.TypingEditor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.nio.file.Path;
+import java.nio.file.Files;
+import java.awt.image.BufferedImage;
+import javax.imageio.ImageIO;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -68,10 +71,14 @@ class StudyGuideSmokeTest {
                         assertTrue(images.getLength() > 0, "Actual WebView contains the diagram");
                         var image = (org.w3c.dom.Element) images.item(0);
                         assertTrue(image.getAttribute("src").startsWith("data:image/svg+xml"));
+                        capture(stage, "01-guide.png");
+                        reader.showSearchMatch(new com.mmdev.codetrace.reference.SourceRange(0, 1));
+                        assertInstanceOf(com.mmdev.codetrace.ui.ReferenceTextPane.class, reader.getCenter());
                         open.invoke(app, sql);
                         assertInstanceOf(TypingEditor.class,
                                 tabs.getSelectionModel().getSelectedItem().getContent());
                         assertEquals(1, sessions.size(), "Only the SQL source is practiced");
+                        capture(stage, "02-sql.png");
                         ((DocumentTabs) field("documents").get(app)).closeAll();
                     } catch (Throwable error) {
                         failure.set(error);
@@ -101,6 +108,23 @@ class StudyGuideSmokeTest {
         });
         assertTrue(finished.await(30, TimeUnit.SECONDS), "GUI test timed out");
         if (failure.get() != null) fail("Study guide integration", failure.get());
+    }
+
+    /** Evidence from a synthetic CI project only; never captures the host desktop. */
+    private static void capture(Stage stage, String name) throws Exception {
+        var scene = stage.getScene();
+        scene.getRoot().applyCss();
+        scene.getRoot().layout();
+        var image = scene.snapshot(null);
+        int width = (int) image.getWidth();
+        int height = (int) image.getHeight();
+        var png = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
+        int[] pixels = new int[width * height];
+        image.getPixelReader().getPixels(0, 0, width, height,
+                javafx.scene.image.PixelFormat.getIntArgbInstance(), pixels, 0, width);
+        png.setRGB(0, 0, width, height, pixels, 0, width);
+        Path folder = Files.createDirectories(Path.of("target", "qa-study"));
+        assertTrue(ImageIO.write(png, "png", folder.resolve(name).toFile()));
     }
 
     private static Field field(String name) throws Exception {

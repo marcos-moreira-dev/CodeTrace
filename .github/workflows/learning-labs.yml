@@ -4,18 +4,6 @@ on:
   workflow_dispatch:
   push:
     branches: [feat/learning-archetypes-20261203, main]
-    paths:
-      - 'learning-labs/**'
-      - 'src/main/resources/practice-guides/**'
-      - 'src/main/resources/practice/java21/**'
-      - 'src/main/resources/practice/typescript/**'
-      - 'src/main/java/com/mmdev/codetrace/library/**'
-      - 'scripts/test-learning-labs.ps1'
-      - 'scripts/test-v040.ps1'
-      - 'scripts/test-feedback-orchestration.ps1'
-      - 'scripts/capture-javafx-archetypes.ps1'
-      - 'scripts/verify-study-assets.py'
-      - '.github/workflows/learning-labs.yml'
   pull_request:
     paths:
       - 'learning-labs/**'

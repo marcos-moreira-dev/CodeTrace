@@ -57,7 +57,11 @@ jobs:
         run: |
           $installers = @(Get-ChildItem -Path dist -Filter "CodeTrace-*.exe" -File)
           if ($installers.Count -eq 0) { throw "Missing Windows installer EXE" }
-          Write-Host "Installer:" ($installers.Name -join ", ")
+          if ($installers.Count -ne 1) { throw "Expected exactly one Windows installer EXE" }
+          $installer = $installers[0]
+          $hash = (Get-FileHash -LiteralPath $installer.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          [IO.File]::WriteAllText("$($installer.FullName).sha256", "$hash  $($installer.Name)" + [Environment]::NewLine, [Text.Encoding]::ASCII)
+          Write-Host "Installer:" $installer.Name
       - name: Validate session ICO and native file association
         shell: pwsh
         run: |
@@ -83,6 +87,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: CodeTrace-Windows-installer
-          path: dist/CodeTrace-*.exe
+          path: |
+            dist/CodeTrace-*.exe
+            dist/CodeTrace-*.exe.sha256
           if-no-files-found: error
           retention-days: 7

@@ -92,9 +92,15 @@ try {
     if (-not @($entries | Where-Object { $_ -like "*/runtime/*" }).Count) {
         throw "El ZIP no contiene el runtime Java de CodeTrace."
     }
-    if (-not @($entries | Where-Object { $_ -like "*/app/codetrace-*.jar" }).Count) {
-        throw "El ZIP no contiene el artefacto compilado."
-    }
+    $zipJars = @($archive.Entries | Where-Object { $_.FullName.Replace('\', '/') -like "*/app/codetrace-*.jar" })
+    if ($zipJars.Count -ne 1) { throw "El ZIP debe contener exactamente un JAR de CodeTrace." }
+    $stream = $zipJars[0].Open()
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try {
+        $innerHash = [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-','')
+        $diskHash = (Get-FileHash -LiteralPath $jar[0].FullName -Algorithm SHA256).Hash
+        if ($innerHash -ne $diskHash) { throw 'JAR del ZIP diferente al JAR verificado.' }
+    } finally { $stream.Dispose(); $sha.Dispose() }
     foreach ($legal in @("CodeTrace-MIT.txt", "LICENSING.md", "THIRD-PARTY-NOTICES.md", "IBM-Plex-OFL.txt", "Twemoji-CC-BY-4.0.txt", "OpenJFX-GPLv2-Classpath.txt", "EmojiJava-MIT.txt", "Devicons-MIT.txt", "Feather-MIT.txt", "CommonMark-BSD-2-Clause.txt", "Ikonli-Apache-2.0.txt", "JSONJava-Public-Domain.txt")) {
         if (-not @($entries | Where-Object { $_.EndsWith("/app/licenses/$legal") }).Count) {
             throw "El ZIP no contiene el aviso legal requerido: $legal"

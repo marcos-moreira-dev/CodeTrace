@@ -32,11 +32,30 @@ class StudyResourceIsolationTest {
         Path legacy = base.resolve("v15/java21/01-fundamentos/sintaxis/Tipos.java");
         Files.createDirectories(legacy.getParent());
         Files.writeString(legacy, "legacy reference with existing session fingerprint");
+        var typing = new com.mmdev.codetrace.practice.TypingSession(Files.readString(legacy));
+        typing.type("legacy");
+        var virtual = new com.mmdev.codetrace.workspace.VirtualWorkspace();
+        String relative = "01-fundamentos/sintaxis/Tipos.java";
+        virtual.ensureFile(relative);
+        virtual.setText(relative, typing.enteredText());
+        Path legacyRoot = base.resolve("v15/java21");
+        String fingerprint = com.mmdev.codetrace.reference.ReferenceFingerprint.sha256(legacy);
+        Path archive = temp.resolve("previous.ctrace");
+        com.mmdev.codetrace.progress.SessionArchive.save(archive,
+                new com.mmdev.codetrace.progress.SessionArchive.State(
+                        legacyRoot, virtual, java.util.Map.of(relative, typing),
+                        java.util.Map.of(relative, fingerprint)));
         var library = new BuiltInLibrary(base.resolve(BuiltInLibrary.CATALOG_VERSION));
         Path current = library.open(library.packs().getFirst());
         assertTrue(current.startsWith(base.resolve("v16")));
         assertEquals("legacy reference with existing session fingerprint", Files.readString(legacy));
         assertTrue(Files.isRegularFile(current.resolve("01-fundamentos/sintaxis/Tipos.java")));
+        var restored = com.mmdev.codetrace.progress.SessionArchive.load(archive);
+        assertEquals(legacyRoot, restored.referenceRoot());
+        assertEquals(fingerprint, restored.referenceHashes().get(relative));
+        assertEquals(6, restored.sessions().get(relative).correctCount());
+        assertEquals("legacy", restored.workspace().text(relative));
+        assertEquals(fingerprint, com.mmdev.codetrace.reference.ReferenceFingerprint.sha256(legacy));
     }
 
     @Test

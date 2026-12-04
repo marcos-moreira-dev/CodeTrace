@@ -57,3 +57,7 @@ de distribuirlo.
 `NOTICE` de los artefactos efectivamente empaquetados, incluidos
 componentes transitivos y recursos, y acompañarlos con todos los
 textos y obligaciones de distribución exigidos.
+
+## Laboratorios de estudio de v0.4.0
+
+Los POM de los laboratorios JavaFX y Spring Boot y los scripts SQL se distribuyen como referencias de código. El paquete de CodeTrace no incorpora por esos POM las dependencias de Spring Boot ni un servidor PostgreSQL, ni instala Docker. Las dependencias que Maven resuelve al ejecutar cada laboratorio y las imágenes Docker utilizadas para pruebas pertenecen a sus respectivos proyectos y licencias; no se incluyen binarios de esos servicios en el instalador. Esta distinción no sustituye una auditoría de licencias transitivas de los binarios realmente redistribuidos.
