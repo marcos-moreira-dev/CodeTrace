@@ -92,6 +92,18 @@ class MarkdownRendererTest {
     }
 
     @Test
+    void realTeachingDiagramsWithArrowMarkersRenderOffline() throws Exception {
+        Path root = Files.createDirectory(temp.resolve("teaching-diagrams"));
+        Path doc = Files.writeString(root.resolve("BUILD_ORDER.md"), "# Guide");
+        Files.writeString(root.resolve("flow.svg"), "<svg xmlns=\"http://www.w3.org/2000/svg\">"
+                + "<defs><marker id=\"arrow\"><path d=\"M0 0L8 4L0 8Z\"/></marker></defs>"
+                + "<path d=\"M0 0L50 0\" marker-end=\"url(#arrow)\"/></svg>");
+        var result = MarkdownRenderer.render("![Flow](flow.svg)", doc, root, false);
+        assertEquals(1, result.localImages());
+        assertEquals(0, result.unavailableImages());
+    }
+
+    @Test
     void remoteImagesRequireExplicitActivation() throws Exception {
         Path root = Files.createDirectory(temp.resolve("source"));
         Path doc = Files.writeString(root.resolve("README.md"), "# Demo");

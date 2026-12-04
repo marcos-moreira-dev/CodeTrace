@@ -36,7 +36,7 @@ public final class PracticeLibraryDialog {
                 FXCollections.observableArrayList(library.allPacks()));
         languages.getStyleClass().add("practice-library-list");
         languages.setPrefHeight(380);
-        languages.setPrefWidth(460);
+        languages.setPrefWidth(580);
         languages.setCellFactory(view -> new ListCell<>() {
             @Override
             protected void updateItem(Pack pack, boolean empty) {
@@ -48,7 +48,12 @@ public final class PracticeLibraryDialog {
                 }
                 Label title = new Label(pack.name());
                 title.getStyleClass().add("library-pack-title");
-                Label count = new Label(library.size(pack) + " archivos");
+                title.setWrapText(true);
+                String countText = library.size(pack)
+                        + (BuiltInLibrary.LEARNING_LABS.equals(pack) ? " recursos" : " fuentes");
+                int guides = library.guideCount(pack);
+                if (guides > 0) countText += " · " + guides + " guías";
+                Label count = new Label(countText);
                 count.getStyleClass().add("library-pack-count");
                 javafx.scene.layout.Region fill = new javafx.scene.layout.Region();
                 HBox.setHgrow(fill, Priority.ALWAYS);
@@ -63,7 +68,7 @@ public final class PracticeLibraryDialog {
         Label title = new Label("Biblioteca de práctica");
         title.getStyleClass().add("prefs-section-heading");
         Label detail = new Label(
-                "Código, laboratorios y documentación disponibles sin conexión.");
+                "Fuentes y guías se cuentan por separado. Los laboratorios incluyen código y recursos. Disponible sin conexión.");
         detail.getStyleClass().add("prefs-feedback");
         detail.setWrapText(true);
 

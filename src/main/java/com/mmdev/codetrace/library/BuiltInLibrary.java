@@ -6,10 +6,10 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -25,8 +25,8 @@ import java.util.Set;
   * <p><strong>Engineering rationale.</strong> Practice packs are bundled, offline teaching content distinct from the user's selected reference folder. Extraction must use controlled destinations and paths, and loading a lesson should still enter the usual read-only reference and transcription workflow instead of creating a second editor.</p>
 */
 public final class BuiltInLibrary {
-    /** v4 relocates study files; v2-v8 cached copies are left untouched for prior sessions. */
-    public static final String CATALOG_VERSION = "v15";
+    /** v16 preserves older cached references while adding study guides and revised sources. */
+    public static final String CATALOG_VERSION = "v16";
 
     public record Pack(String id, String name, String extension) {
         public Pack {
@@ -56,6 +56,7 @@ public final class BuiltInLibrary {
     public static final Pack LEARNING_LABS =
             new Pack("learning-labs", "Laboratorios · JavaFX / PostgreSQL / Spring Boot", ".md");
     private final List<String> labEntries;
+    private final Map<String, List<String>> guides;
 
     private final Path cacheRoot;
     private final Map<String, List<String>> catalog;
@@ -70,6 +71,9 @@ public final class BuiltInLibrary {
         this.cacheRoot = Objects.requireNonNull(cacheRoot);
         this.catalog = readCatalog();
         this.labEntries = readLabCatalog();
+        this.guides = Map.of(
+                "java21", readGuides("java21"),
+                "typescript", readGuides("typescript"));
     }
 
     public List<Pack> packs() { return PACKS; }
@@ -89,63 +93,72 @@ public final class BuiltInLibrary {
         return LEARNING_LABS.equals(pack) ? labEntries : catalog.get(pack.id());
     }
 
+    /** Supplemental assets are deliberately counted separately from source files. */
+    public List<String> guideEntries(Pack pack) {
+        validate(pack);
+        return guides.getOrDefault(pack.id(), List.of());
+    }
+
+    public int guideCount(Pack pack) {
+        return (int) guideEntries(pack).stream().filter(p -> p.endsWith(".md")).count();
+    }
+
     /**
      * Prepares a complete reference pack offline. Files are intentionally
-     * restored if changed: the bundled original must remain deterministic.
-     * Typed progress is kept separately in the .ctrace session.
+     * restored if changed; typed progress is kept separately in the session.
      */
     public Path open(Pack pack) throws IOException {
         validate(pack);
         Path folder = cacheRoot.resolve(LEARNING_LABS.equals(pack)
-                ? "learning-labs-v1" : pack.id()).toAbsolutePath().normalize();
-        Files.createDirectories(folder);
-        for (String name : entries(pack)) {
-            Path file = folder.resolve(name).normalize();
-            if (!file.startsWith(folder)) throw new IOException("Invalid bundled path: " + name);
-            String resource = LEARNING_LABS.equals(pack) ? "/learning-labs/" + name
-                    : "/practice/" + pack.id() + "/" + name;
-            byte[] original;
-            try (InputStream input = BuiltInLibrary.class.getResourceAsStream(resource)) {
-                if (input == null) throw new IOException("Bundled example missing: " + resource);
-                original = input.readAllBytes();
-            }
-            Files.createDirectories(file.getParent());
-            if (!Files.exists(file) || !Arrays.equals(original, Files.readAllBytes(file))) {
-                Files.write(file, original);
-            }
-        }
-        if (pack.id().equals("java21") || pack.id().equals("typescript")) {
-            installGuides(pack.id(), folder);
-        }
+                ? "learning-labs-v2" : pack.id()).toAbsolutePath().normalize();
+        Files.createDirectories(folder.getParent());
+        ensureDirectory(folder);
+        String prefix = LEARNING_LABS.equals(pack) ? "/learning-labs/"
+                : "/practice/" + pack.id() + "/";
+        for (String name : entries(pack)) materialize(folder, prefix, name);
+        for (String name : guideEntries(pack))
+            materialize(folder, "/practice-guides/" + pack.id() + "/", name);
         return folder;
     }
 
-    /** Supplementary teaching resources do not alter source counts. */
-    private static void installGuides(String packId, Path folder) throws IOException {
-        String prefix = "/practice-guides/" + packId + "/";
-        try (InputStream input = BuiltInLibrary.class.getResourceAsStream(prefix + "catalog.txt")) {
-            if (input == null) throw new IOException("Guide catalog missing: " + packId + "");
-            try (var reader = new BufferedReader(new InputStreamReader(input, StandardCharsets.UTF_8))) {
-                String name;
-                while ((name = reader.readLine()) != null) {
-                    if (name.isBlank()) continue;
-                    if (name.startsWith("/") || name.contains("..") || name.contains("\\")
-                            || name.contains(":") || !(name.endsWith(".md") || name.endsWith(".svg"))) {
-                        throw new IOException("Invalid guide path: " + name);
-                    }
-                    Path file = folder.resolve(name).normalize();
-                    if (!file.startsWith(folder)) throw new IOException("Guide outside pack");
-                    try (InputStream resource = BuiltInLibrary.class.getResourceAsStream(prefix + name)) {
-                        if (resource == null) throw new IOException("Guide missing: " + name);
-                        byte[] original = resource.readAllBytes();
-                        Files.createDirectories(file.getParent());
-                        if (!Files.exists(file) || !Arrays.equals(original, Files.readAllBytes(file))) {
-                            Files.write(file, original);
-                        }
-                    }
-                }
-            }
+    /** Refuse symbolic links in an extracted pack rather than following them. */
+    private static void ensureDirectory(Path directory) throws IOException {
+        if (!Files.exists(directory, LinkOption.NOFOLLOW_LINKS)) {
+            Files.createDirectory(directory);
         }
+        if (!Files.isDirectory(directory, LinkOption.NOFOLLOW_LINKS)
+                || Files.isSymbolicLink(directory)) {
+            throw new IOException("Unsafe library directory: " + directory);
+        }
+    }
+
+    private static void materialize(Path folder, String prefix, String name) throws IOException {
+        Path file = folder.resolve(name).normalize();
+        if (!file.startsWith(folder) || file.equals(folder))
+            throw new IOException("Invalid bundled path: " + name);
+        Path parent = folder;
+        for (Path part : folder.relativize(file.getParent())) {
+            parent = parent.resolve(part);
+            ensureDirectory(parent);
+        }
+        if (Files.exists(file, LinkOption.NOFOLLOW_LINKS)
+                && !Files.isRegularFile(file, LinkOption.NOFOLLOW_LINKS)) {
+            throw new IOException("Unsafe library file: " + file);
+        }
+        try (InputStream input = BuiltInLibrary.class.getResourceAsStream(prefix + name)) {
+            if (input == null) throw new IOException("Bundled resource missing: " + prefix + name);
+            byte[] original = input.readAllBytes();
+            if (!Files.exists(file) || !Arrays.equals(original, Files.readAllBytes(file)))
+                Files.write(file, original);
+        }
+    }
+
+    private static List<String> readGuides(String packId) throws IOException {
+        List<String> paths = readResourcePaths("/practice-guides/" + packId + "/catalog.txt");
+        if (paths.isEmpty() || paths.stream().anyMatch(
+                p -> !(p.endsWith(".md") || p.endsWith(".svg"))))
+            throw new IOException("Invalid guide catalog: " + packId);
+        return paths;
     }
 
     private void validate(Pack pack) {
@@ -153,8 +166,15 @@ public final class BuiltInLibrary {
     }
 
     private static List<String> readLabCatalog() throws IOException {
-        InputStream input = BuiltInLibrary.class.getResourceAsStream("/learning-labs/catalog.txt");
-        if (input == null) throw new IOException("Learning labs catalog missing");
+        List<String> paths = readResourcePaths("/learning-labs/catalog.txt");
+        if (paths.isEmpty() || !paths.getFirst().equals("README.md"))
+            throw new IOException("Learning labs catalog must begin with README.md");
+        return paths;
+    }
+
+    private static List<String> readResourcePaths(String resource) throws IOException {
+        InputStream input = BuiltInLibrary.class.getResourceAsStream(resource);
+        if (input == null) throw new IOException("Catalog missing: " + resource);
         var paths = new ArrayList<String>();
         var unique = new HashSet<String>();
         try (var reader = new BufferedReader(new InputStreamReader(input, StandardCharsets.UTF_8))) {
@@ -163,13 +183,10 @@ public final class BuiltInLibrary {
                 if (line.isBlank() || line.startsWith("#")) continue;
                 if (line.startsWith("/") || line.contains("..") || line.contains("\\")
                         || line.contains(":") || !unique.add(line)) {
-                    throw new IOException("Invalid lab path: " + line);
+                    throw new IOException("Invalid resource path: " + line);
                 }
                 paths.add(line);
             }
-        }
-        if (paths.isEmpty() || !paths.getFirst().equals("README.md")) {
-            throw new IOException("Learning labs catalog must begin with README.md");
         }
         return List.copyOf(paths);
     }

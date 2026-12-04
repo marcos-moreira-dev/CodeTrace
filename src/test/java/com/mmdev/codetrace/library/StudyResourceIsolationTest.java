@@ -1,0 +1,45 @@
+package com.mmdev.codetrace.library;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
+
+class StudyResourceIsolationTest {
+    @TempDir Path temp;
+
+    @Test
+    void sourceCountsAndGuideCountsAreIndependent() throws Exception {
+        var library = new BuiltInLibrary(temp);
+        var javaPack = library.packs().stream().filter(p -> p.id().equals("java21")).findFirst().orElseThrow();
+        var tsPack = library.packs().stream().filter(p -> p.id().equals("typescript")).findFirst().orElseThrow();
+        assertEquals(244, library.size(javaPack));
+        assertEquals(86, library.guideCount(javaPack));
+        assertEquals(125, library.size(tsPack));
+        assertEquals(69, library.guideCount(tsPack));
+        for (var pack : library.packs()) {
+            if (!pack.equals(javaPack) && !pack.equals(tsPack)) {
+                assertTrue(library.guideEntries(pack).isEmpty());
+            }
+        }
+    }
+
+    @Test
+    void refusesSymlinkInExtractionInsteadOfWritingOutside() throws Exception {
+        var library = new BuiltInLibrary(temp.resolve("cache"));
+        var pack = library.packs().getFirst();
+        Path folder = library.open(pack);
+        Path target = folder.resolve(library.entries(pack).getFirst());
+        Path outside = Files.writeString(temp.resolve("outside.txt"), "keep me");
+        Files.delete(target);
+        try {
+            Files.createSymbolicLink(target, outside);
+        } catch (UnsupportedOperationException | java.io.IOException | SecurityException ex) {
+            assumeTrue(false, "Symbolic links unavailable in this environment");
+        }
+        assertThrows(java.io.IOException.class, () -> library.open(pack));
+        assertEquals("keep me", Files.readString(outside));
+    }
+}

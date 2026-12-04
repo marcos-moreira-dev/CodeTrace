@@ -1113,10 +1113,18 @@ public final class CodeTraceApp extends Application {
                 setStatus(text.reason());
                 return;
             }
-            ReferenceTextPane viewer = new ReferenceTextPane(
-                    text.content(), file.getFileName().toString());
-            viewer.setFontSettings(settings.fontFamily(), settings.fontSize());
-            Tab tab = new Tab(file.getFileName().toString(), viewer);
+            String name = file.getFileName().toString();
+            javafx.scene.Node viewer;
+            if (name.toLowerCase(java.util.Locale.ROOT).endsWith(".md")
+                    || name.toLowerCase(java.util.Locale.ROOT).endsWith(".markdown")) {
+                viewer = new ReadOnlyMarkdownPane(
+                        text.content(), file, reference, settings.fontFamily(), settings.fontSize());
+            } else {
+                ReferenceTextPane plain = new ReferenceTextPane(text.content(), name);
+                plain.setFontSettings(settings.fontFamily(), settings.fontSize());
+                viewer = plain;
+            }
+            Tab tab = new Tab(name, viewer);
             tab.setGraphic(FileTypeIcons.forPath(file, false));
             installTabContextMenu(tab);
             documents.open(relative, tab);

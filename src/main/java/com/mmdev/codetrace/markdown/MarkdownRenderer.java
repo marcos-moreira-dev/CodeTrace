@@ -1,7 +1,6 @@
 package com.mmdev.codetrace.markdown;
 
 import com.vdurmont.emoji.EmojiParser;
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.net.URLDecoder;
 import java.net.URI;
@@ -18,7 +17,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicLong;
-import javax.xml.parsers.DocumentBuilderFactory;
 import org.commonmark.Extension;
 import org.commonmark.ext.gfm.tables.TablesExtension;
 import org.commonmark.node.AbstractVisitor;
@@ -26,8 +24,6 @@ import org.commonmark.node.Image;
 import org.commonmark.node.Text;
 import org.commonmark.parser.Parser;
 import org.commonmark.renderer.html.HtmlRenderer;
-import org.w3c.dom.NamedNodeMap;
-import org.w3c.dom.Node;
 
 /**
  * Offline, read-only Markdown preview of untrusted reference projects.
@@ -223,7 +219,7 @@ public final class MarkdownRenderer {
                     || used.get() + length > MAX_PAGE_IMAGE_BYTES) return null;
             byte[] payload = Files.readAllBytes(image);
             if (payload.length > MAX_IMAGE_BYTES
-                    || (mime.equals("image/svg+xml") && !safeSvg(payload))) return null;
+                    || (mime.equals("image/svg+xml") && !SvgSafety.accepts(payload))) return null;
             used.addAndGet(payload.length);
             return "data:" + mime + ";base64," + Base64.getEncoder().encodeToString(payload);
         } catch (IOException | RuntimeException problem) {
@@ -241,48 +237,4 @@ public final class MarkdownRenderer {
         return null;
     }
 
-    /** Reject active SVG features and external references before embedding. */
-    private static boolean safeSvg(byte[] payload) {
-        try {
-            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
-            factory.setNamespaceAware(true);
-            factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-            factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
-            factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
-            factory.setXIncludeAware(false);
-            factory.setExpandEntityReferences(false);
-            Node root = factory.newDocumentBuilder().parse(new ByteArrayInputStream(payload))
-                    .getDocumentElement();
-            return "svg".equals(root.getLocalName()) && safeSvgNode(root);
-        } catch (Exception problem) {
-            return false;
-        }
-    }
-
-    private static boolean safeSvgNode(Node node) {
-        if (node.getNodeType() == Node.ELEMENT_NODE) {
-            String name = node.getLocalName();
-            if (name == null) return false;
-            if (List.of("script", "foreignObject", "iframe", "object", "embed",
-                    "image", "use", "audio", "video", "a", "style").contains(name)) return false;
-            NamedNodeMap attrs = node.getAttributes();
-            for (int i = 0; i < attrs.getLength(); i++) {
-                Node attribute = attrs.item(i);
-                String attrName = attribute.getNodeName().toLowerCase(Locale.ROOT);
-                // Namespace declarations identify the SVG vocabulary; they are
-                // not resource fetches (their values are ordinarily HTTP URIs).
-                if (attrName.equals("xmlns") || attrName.startsWith("xmlns:")) continue;
-                String value = attribute.getNodeValue().toLowerCase(Locale.ROOT);
-                if (attrName.startsWith("on") || attrName.endsWith(":href")
-                        || attrName.equals("href") || value.contains("url(")
-                        || value.contains("@import") || value.contains("javascript:")
-                        || value.contains("https:") || value.contains("http:")
-                        || value.contains("file:")) return false;
-            }
-        }
-        for (Node child = node.getFirstChild(); child != null; child = child.getNextSibling()) {
-            if (!safeSvgNode(child)) return false;
-        }
-        return true;
-    }
 }
