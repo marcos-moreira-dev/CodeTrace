@@ -20,10 +20,13 @@ public final class MainRecursosYSuppressed {
     public static void main(String[] args) {
         try (RecursoDemostrativo recurso = new RecursoDemostrativo("demostración")) {
             recurso.procesar();
+            throw new AssertionError("Se esperaba un fallo del proceso");
         } catch (IllegalStateException ex) {
             System.out.println("Principal: " + ex.getMessage());
             System.out.println("Suprimidas: " + ex.getSuppressed().length);
-            if (ex.getSuppressed().length != 1)
+            if (!ex.getMessage().equals("Error del proceso demostración")
+                    || ex.getSuppressed().length != 1
+                    || !ex.getSuppressed()[0].getMessage().equals("Error al cerrar demostración"))
                 throw new AssertionError("Se perdió el fallo de cierre");
         }
     }

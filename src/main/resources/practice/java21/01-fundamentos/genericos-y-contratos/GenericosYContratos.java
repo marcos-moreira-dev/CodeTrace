@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * Cliente de genéricos, límites y comodines.
  *
- * <p>T limita los valores aceptados y elimina conversiones innecesarias.
+ * <p>Los comodines limitan los tipos aceptados y evitan conversiones innecesarias.
  * Un productor puede exponerse como List<? extends Number> para lectura;
  * un receptor List<? super Integer> admite insertar Integer. Esto
  * ejemplifica PECS (Producer Extends, Consumer Super), sin desarrollar

@@ -23,6 +23,17 @@ public class RecordsYEnums {
             new Pedido("P-002", 20, Estado.ENTREGADO)
         );
         pedidos.forEach(System.out::println);
+        comprobarPedidoInvalido(Double.NaN, Estado.RECIBIDO);
+        comprobarPedidoInvalido(10, null);
+    }
+
+    private static void comprobarPedidoInvalido(double total, Estado estado) {
+        try {
+            new Pedido("P-003", total, estado);
+            throw new AssertionError("Se aceptó un pedido inválido");
+        } catch (IllegalArgumentException esperado) {
+            // El constructor rechazó los datos.
+        }
     }
 }
 

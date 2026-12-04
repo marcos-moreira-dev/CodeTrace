@@ -8,7 +8,7 @@ import java.util.Optional;
 /**
  * Cliente de Optional: expresar explícitamente una búsqueda sin resultado.
  *
- * <p>Un método que devuelve Optional<String> obliga al llamador a tratar
+ * <p>Un método que devuelve Optional<String> hace explícita para el llamador
  * la ausencia. map transforma únicamente el valor presente y orElseGet
  * calcula una alternativa si hace falta. Optional no sustituye a todas
  * las referencias ni debe introducirse mecánicamente en cada campo.

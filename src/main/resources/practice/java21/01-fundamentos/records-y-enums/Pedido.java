@@ -5,7 +5,8 @@
 /** Valor inmutable superficialmente; los componentes son String, double y Estado. */
 public record Pedido(String codigo, double total, Estado estado) {
     public Pedido {
-        if (codigo == null || codigo.isBlank() || total < 0)
+        if (codigo == null || codigo.isBlank() || !Double.isFinite(total)
+                || total < 0 || estado == null)
             throw new IllegalArgumentException("Pedido inválido");
     }
 }
