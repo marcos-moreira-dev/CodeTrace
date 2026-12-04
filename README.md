@@ -137,3 +137,12 @@ Desarrollado por Marcos Moreira.
 La pista `05-patrones-diseno-counter-strike/` ahora también existe en C# 12/.NET 8, Python 3.12 y C++20. Cada una ofrece trece demostraciones de patrones o variantes y una partida automática con Facade y MVC. Conserva los ejercicios generales `04` y toda la pista Java. [Guía comparativa y comandos](docs/COUNTER-STRIKE-MULTILENGUAJE.md).
 
 TypeScript 5.9 se incorpora a la pista 05 con 13 clientes independientes, fachada y MVC. C++20 separa las operaciones principales de cada patrón en cabeceras `.hpp` y fuentes `.cpp`. Kotlin y el resto de pistas generales permanecen sin cambios.
+
+## Desarrollo 0.4.0 (rama experimental)
+
+La versión publicada 0.3.5 sigue siendo la estable hasta validar la candidata. El catálogo de fuentes conserva **1.037 archivos / 14 lenguajes**. Java 21 (244) y TypeScript (125) incluyen 155 guías de construcción y 31 diagramas particulares. La caché v16 mantiene las referencias antiguas v15. Los otros doce lenguajes no se amplían pedagógicamente en este ciclo.
+
+- [Laboratorios offline](learning-labs/README.md): ocho aplicaciones JavaFX, diez unidades PostgreSQL 18 y seis proyectos Spring Boot 4.
+- [Capturas originales JavaFX](learning-labs/javaFX21/screenshots/README.md): ocho PNG reales con SHA-256.
+- [Auditoría pedagógica](docs/AUDITORIA-PEDAGOGICA-V040.md) y [notas de la candidata](docs/NOTAS-DE-VERSION-v0.4.0-DRAFT.md).
+- QA local en Windows: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-v040.ps1`. Docker solo para SQL; se genera un ZIP combinado. Las capturas ya están incluidas y no se regeneran salvo que se use -CaptureJavaFX. `-NoApp` omite la ejecución interactiva del motor; `-SkipDocker` omite SQL.

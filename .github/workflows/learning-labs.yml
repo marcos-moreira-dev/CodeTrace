@@ -1,0 +1,154 @@
+name: Learning labs and study assets
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/learning-archetypes-20261203, main]
+    paths:
+      - 'learning-labs/**'
+      - 'src/main/resources/practice-guides/**'
+      - 'src/main/resources/practice/java21/**'
+      - 'src/main/resources/practice/typescript/**'
+      - 'src/main/java/com/mmdev/codetrace/library/**'
+      - 'scripts/test-learning-labs.ps1'
+      - 'scripts/test-v040.ps1'
+      - 'scripts/verify-study-assets.py'
+      - '.github/workflows/learning-labs.yml'
+  pull_request:
+    paths:
+      - 'learning-labs/**'
+      - 'src/main/resources/practice-guides/**'
+      - 'src/main/resources/practice/java21/**'
+      - 'src/main/resources/practice/typescript/**'
+      - '.github/workflows/learning-labs.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: learning-labs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  assets-and-typescript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Offline manifests and original image hashes
+        run: python3 scripts/verify-study-assets.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Compile and execute TypeScript 5.9 reference modules
+        shell: bash
+        run: |
+          npm install --global typescript@5.9.3
+          tsc --version
+          node --version
+          mapfile -d '' sources < <(find src/main/resources/practice/typescript -name '*.ts' -print0 | sort -z)
+          test "${#sources[@]}" -eq 125
+          tsc --strict --target ES2022 --module commonjs --moduleDetection force --outDir "$RUNNER_TEMP/ct-ts" "${sources[@]}"
+          while IFS= read -r -d '' module; do
+            timeout 20s node --unhandled-rejections=strict "$module"
+          done < <(find "$RUNNER_TEMP/ct-ts" -name '*.js' -print0 | sort -z)
+
+  spring:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - catalog
+          - 02-crud-memory
+          - 03-dependency-injection
+          - 04-validation-errors
+          - 05-http-client
+          - 06-modular-monolith
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Compile and verify independent Spring project
+        shell: bash
+        run: |
+          project='${{ matrix.project }}'
+          root=learning-labs/spring-boot4
+          if [ "$project" != catalog ]; then root="$root/projects/$project"; fi
+          mvn -B -ntp -f "$root/pom.xml" verify
+      - name: Preserve JUnit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spring-${{ matrix.project }}
+          path: learning-labs/spring-boot4/**/target/surefire-reports/*.xml
+          if-no-files-found: warn
+          retention-days: 7
+
+  postgresql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Execute all ten SQL units in a disposable PostgreSQL 18 container
+        shell: bash
+        run: |
+          name="ct-postgres-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          docker run -d --name "$name" -e POSTGRES_PASSWORD=learning-only -e POSTGRES_DB=practice postgres:18
+          trap 'docker rm -f -v "$name" >/dev/null' EXIT
+          ready=0
+          for attempt in $(seq 1 60); do
+            if docker exec "$name" pg_isready -h 127.0.0.1 -U postgres -d practice; then ready=1; break; fi
+            sleep 1
+          done
+          test "$ready" -eq 1
+          mkdir -p "$RUNNER_TEMP/ct-sql"
+          root=learning-labs/postgresql18
+          for script in "$root"/0[1-4]_*.sql "$root"/units/*/exercise.sql; do
+            label="$(basename "$(dirname "$script")")-$(basename "$script")"
+            echo "Running $script"
+            docker exec -i "$name" psql -X -v ON_ERROR_STOP=1 -U postgres -d practice < "$script" | tee "$RUNNER_TEMP/ct-sql/$label.log"
+          done
+      - name: Preserve SQL logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: postgresql18-logs
+          path: ${{ runner.temp }}/ct-sql
+          if-no-files-found: warn
+          retention-days: 7
+
+  javafx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Verify JavaFX archetypes and capture real Linux scenes
+        shell: bash
+        run: |
+          cd learning-labs/javaFX21
+          mvn -B -ntp test
+          export CODETRACE_CAPTURE_DIR="$RUNNER_TEMP/ct-fx"
+          mkdir -p "$CODETRACE_CAPTURE_DIR"
+          for app in InspectorApp WorkspaceApp ExplorerApp MonitorApp RecordsApp MediaApp DrawingApp SettingsApp; do
+            package="$(echo "$app" | sed 's/App$//' | tr '[:upper:]' '[:lower:]')"
+            timeout 120s xvfb-run -a mvn -B -ntp "-Dmain.class=labs.$package.$app" compile javafx:run
+          done
+          test "$(find "$CODETRACE_CAPTURE_DIR" -name '*.png' | wc -l)" -eq 8
+      - name: Preserve Linux scenes for comparison, not replacing original Windows captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: javafx-linux-scenes
+          path: ${{ runner.temp }}/ct-fx
+          if-no-files-found: warn
+          retention-days: 7
