@@ -28,3 +28,12 @@ Prepara antes una base desechable con los SQL de 01-postgresql. Ejecuta mvn spri
 19. 06-pruebas/api-borradores.py: comprobar conflicto concurrente y consistencia.
 
 Aplica también 05_version_borrador.sql. La edición de un borrador recalcula precios actuales y tarifa de su fecha; no reserva secuenciales. Se conservarán precios definitivamente al emitir. No se permite facturar todavía.
+
+## Emisión local: no es autorización SRI
+20. EmisionSolicitud.java y FacturaEmitida.java: contrato de confirmación y resultado.
+21. EmisionRepository.java: FOR UPDATE, UPDATE RETURNING, comprobación de agregados, instantáneas JSONB y tarea persistente.
+22. EmisionService.java: bloqueo, control de versión, idempotencia y transacción.
+23. EmisionController.java: POST /api/facturas/{id}/emitir y GET /api/facturas/{id}.
+24. 06-pruebas/api-emision.py: doble clic, dos facturas simultáneas y reversión del secuencial cuando falla la unicidad de clave.
+
+La emisión acepta únicamente facturas de simulación, total positivo y una forma de pago ficticia. Si cambian precios o tarifas desde el último guardado, exige guardar y revisar otra vez. La comprobación corresponde a los datos observados durante la emisión; no es una autorización fiscal. No existe aún un trabajador que procese la tarea, ni XML, firma o autorización. El backend continúa restringido a loopback sin autenticación; no desplegar.

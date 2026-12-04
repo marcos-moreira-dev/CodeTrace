@@ -11,3 +11,10 @@
 - Monolito Spring Boot 4, Java 21, JDBC, PostgreSQL 18, Angular 22. Sin microservicios.
 - No permitir producción. Simulación primero. Certificación condicionada a verificación de normativa y credenciales adecuadas; no incluir secretos.
 - Las 16 tablas de esta etapa son un esquema inicial, no una declaración de cumplimiento tributario. Invariantes entre filas se implementarán en servicios transaccionales y pruebas de concurrencia.
+
+## Emisión local, revisión 1
+- Total positivo para emitir (los borradores pueden sumar cero); una forma de pago ficticia, plazo 0 a 365 días.
+- La versión guardada es la confirmada. Si el catálogo observado al emitir no coincide, devolver conflicto y exigir nueva revisión.
+- Una UUID identifica la solicitud de emisión; repetirla sobre la misma factura recupera el resultado existente. Una clave usada por otra factura es un conflicto.
+- Estado EMITIDO / PENDIENTE en simulación solo significa registro local con tarea pendiente. No equivale a recepción ni autorización.
+- El formato de numeración visible se usa exclusivamente para demostrar series. No genera clave de acceso SRI.
