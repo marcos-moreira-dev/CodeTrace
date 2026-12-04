@@ -1,13 +1,16 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { SimuladorPanel } from './simulador-panel';
+import { SesionService } from './sesion.service';
 import { FacturacionService } from './facturacion.service';
 import { Documento, HistorialFila, usd } from './modelos';
 
 @Component({
-  selector: 'app-historial', standalone: true,
+  selector: 'app-historial', standalone: true, imports: [SimuladorPanel],
   templateUrl: './historial-panel.html', styleUrl: './historial-panel.css',
 })
 export class HistorialPanel {
   private readonly api = inject(FacturacionService);
+  readonly sesion = inject(SesionService);
   readonly filas = signal<HistorialFila[]>([]);
   readonly documento = signal<Documento | null>(null);
   readonly filtro = signal('');
@@ -33,6 +36,18 @@ export class HistorialPanel {
     this.error.set('');
     this.api.documento(id).subscribe({
       next: documento => { this.documento.set(documento); this.ocupado.set(false); },
+      error: () => this.fallar(),
+    });
+  }
+  refrescarDocumento(): void {
+    const id = this.documento()?.factura.id;
+    if (id === undefined) return;
+    this.api.documento(id).subscribe({
+      next: documento => {
+        if (this.documento()?.factura.id !== id) return;
+        this.documento.set(documento);
+        this.filas.update(filas => filas.map(f => f.id === id ? documento.factura : f));
+      },
       error: () => this.fallar(),
     });
   }

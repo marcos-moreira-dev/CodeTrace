@@ -54,5 +54,8 @@
       <p>{{ p.codigo }} · {{ usd(p.importe) }} · Plazo: {{ p.plazoDias }} días</p>
     }
     <p>Una forma declarada no demuestra que se haya recibido el dinero.</p>
+    @if (sesion.usuario()?.rol === 'ADMIN') {
+      <app-simulador [facturaId]="d.factura.id" (actualizado)="refrescarDocumento()"></app-simulador>
+    }
   </article>
 }

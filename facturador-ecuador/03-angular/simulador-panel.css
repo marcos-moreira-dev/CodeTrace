@@ -1,0 +1,6 @@
+:host { display: block; min-width: 0; }
+.laboratorio { margin-block: 24px 12px; padding: 18px; background: #edf3f7; border: 1px solid #c9d7e1; border-radius: 8px; }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-block: 16px; }
+label { max-width: 500px; }
+a { color: #315c7c; text-underline-offset: 3px; }
+small { display: block; color: #536b7e; }

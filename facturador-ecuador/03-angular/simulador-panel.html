@@ -1,0 +1,37 @@
+<section class="laboratorio" aria-label="Laboratorio tributario">
+  <h3>Laboratorio tributario local</h3>
+  <p>Selecciona una respuesta ficticia. No se realiza ninguna petición al SRI.</p>
+  @if (error()) { <p role="alert">{{ error() }}</p> }
+  @if (situacion(); as s) {
+    <p><strong>Resultado simulado:</strong> {{ s.estadoSri }}</p>
+    <p>Estado de tarea: {{ s.estadoTarea }}</p>
+    @if (!s.escenario) {
+      <label>Escenario de prueba
+        <select [formControl]="escenario" [attr.disabled]="ocupado() ? '' : null">
+          <option value="ACEPTAR">Recepción y autorización simuladas</option>
+          <option value="RECHAZAR">Rechazo de comprobante</option>
+          <option value="RESPUESTA_PERDIDA">Recepción registrada, respuesta perdida</option>
+        </select>
+      </label>
+    } @else {
+      <p>Escenario fijado: {{ s.escenario }}</p>
+    }
+    @if (s.estadoSri === 'INCIERTO') {
+      <p>El resultado local aún no se conoce. La siguiente operación consulta la recepción existente.</p>
+    }
+    <div class="acciones">
+      @if (s.estadoTarea !== 'FINALIZADA' && s.estadoTarea !== 'REVISAR') {
+        <button class="primary" [disabled]="ocupado()" (click)="procesar()">
+          {{ s.escenario ? 'Recuperar respuesta simulada' : 'Procesar simulación' }}
+        </button>
+      }
+      <button [disabled]="ocupado()" (click)="cargar()">Consultar tarea</button>
+      @if (s.xmlDisponible) {
+        <a [href]="'/api/simulador/' + facturaId() + '/xml'" download>Descargar XML de práctica</a>
+      }
+    </div>
+    <small>El XML emplea un XSD propio; no contiene firma electrónica ni autorización tributaria.</small>
+  } @else {
+    <button [disabled]="ocupado()" (click)="cargar()">Consultar tarea</button>
+  }
+</section>

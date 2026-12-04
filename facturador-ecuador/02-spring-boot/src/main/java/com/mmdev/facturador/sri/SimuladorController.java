@@ -17,6 +17,11 @@ public class SimuladorController {
         return documentos.procesar(id,solicitud.escenario());
     }
 
+    @GetMapping("/{id}/estado")
+    public DocumentosDemo.Situacion estado(@PathVariable long id) {
+        return documentos.situacion(id);
+    }
+
     @GetMapping(value="/{id}/xml",produces="application/xml")
     public ResponseEntity<byte[]> xml(@PathVariable long id) {
         return ResponseEntity.ok().header(HttpHeaders.CONTENT_DISPOSITION,

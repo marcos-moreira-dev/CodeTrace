@@ -38,3 +38,10 @@ La UUID se conserva en memoria mientras permanece abierta la interfaz. No confun
 20. main.ts: registro del interceptor. El servidor decide permisos; ocultar botones no sustituye autorización.
 
 Las contraseñas no se almacenan en Angular. El token CSRF se mantiene en memoria y se solicita otra vez tras login. No habilitar producción.
+
+## Laboratorio tributario
+21. simulador-panel.ts, HTML y CSS: consulta de tarea, escenario y procesamiento explícito. El servidor impide cambiar el escenario después del primer paso.
+22. historial-panel.ts: refresca el documento tras procesar sin sustituir el resto de la vista.
+23. simulador.spec.ts: pérdida de respuesta, recuperación y descarga de XML local.
+
+Solo ADMIN puede operar este laboratorio. La selección de escenario existe para enseñar el dominio y desaparecería de una integración real.

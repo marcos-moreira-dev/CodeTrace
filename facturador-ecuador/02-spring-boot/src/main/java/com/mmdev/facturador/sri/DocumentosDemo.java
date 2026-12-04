@@ -92,6 +92,18 @@ public class DocumentosDemo {
         return new Resultado(factura,"DEMO-"+id,estado,"SIMULACION");
     }
 
+    public record Situacion(String escenario,String estadoTarea,String estadoSri,boolean xmlDisponible) {}
+
+    public Situacion situacion(long factura) {
+        return jdbc.sql("""
+                SELECT d.escenario_demo,d.estado_tarea,f.estado_sri,d.xml_generado IS NOT NULL AS disponible
+                FROM documento_electronico d JOIN factura f ON f.id=d.factura_id
+                WHERE f.id=:id AND d.ambiente='SIMULACION'
+                """).param("id",factura).query((rs,i)->new Situacion(rs.getString("escenario_demo"),
+                rs.getString("estado_tarea"),rs.getString("estado_sri"),rs.getBoolean("disponible")))
+                .optional().orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Tarea no encontrada"));
+    }
+
     public byte[] xml(long factura) {
         return jdbc.sql("""
                 SELECT xml_generado FROM documento_electronico
