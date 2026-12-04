@@ -18,12 +18,13 @@ function Invoke-Checked([string]$exe,[string[]]$arguments,[string]$log){
   if($LASTEXITCODE -ne 0){throw "$exe failed ($LASTEXITCODE); see $log"}
 }
 try {
-  foreach($lab in @('javaFX21','spring-boot4')){
+  foreach($lab in @('javaFX21','spring-boot4','spring-boot4\projects\02-crud-memory','spring-boot4\projects\03-dependency-injection','spring-boot4\projects\04-validation-errors','spring-boot4\projects\05-http-client','spring-boot4\projects\06-modular-monolith')){
+    $label=$lab -replace '[\\/]','-'
     try{
-      $copy=Join-Path $temp $lab
+      $copy=Join-Path $temp $label
       Copy-Item -LiteralPath (Join-Path $root "learning-labs\$lab") -Destination $copy -Recurse
       Push-Location $copy
-      try{Invoke-Checked 'mvn.cmd' @('-B','test') "$lab.log"; "$lab PASS" | Add-Content (Join-Path $logs 'result.txt')}finally{if(Test-Path 'target/surefire-reports'){Copy-Item 'target/surefire-reports' (Join-Path $logs "$lab-junit") -Recurse};Pop-Location}
+      try{Invoke-Checked 'mvn.cmd' @('-B','test') "$label.log"; "$lab PASS" | Add-Content (Join-Path $logs 'result.txt')}finally{if(Test-Path 'target/surefire-reports'){Copy-Item 'target/surefire-reports' (Join-Path $logs "$label-junit") -Recurse};Pop-Location}
     }catch{$failed=$true; "$lab FAILED: $_" | Add-Content (Join-Path $logs 'result.txt')}
   }
   if($SkipDocker){'PostgreSQL SKIPPED by request' | Add-Content (Join-Path $logs 'result.txt')}

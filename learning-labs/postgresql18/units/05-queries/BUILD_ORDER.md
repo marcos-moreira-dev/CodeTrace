@@ -15,7 +15,7 @@ Usa la base desechable del laboratorio, con [esquema](../../01_schema.sql) y [da
 
 ## Resultado esperado
 
-Mouse y Keyboard en el filtro de precios; Mouse y Monitor contienen o; la segunda fila por precio descendente es Keyboard.
+Mouse y Keyboard en el filtro de precios; Keyboard, Mouse y Monitor contienen o; la segunda fila por precio descendente es Keyboard.
 
 ## Reto
 

@@ -34,3 +34,7 @@ TypeScript: 125 fuentes, 69 carpetas, guías para todas y cuatro diagramas. Se r
 ## Entrega 7 — PostgreSQL 18
 
 Se incorporan nueve unidades adicionales al modelo integrado ya validado: tablas, restricciones, CRUD, consultas, JOIN, agregados, vistas, transacciones e índices. Todas usan los datos ficticios existentes; cada práctica con cambios se revierte. El ejecutor de Docker incluye nueve logs separados y conserva el aislamiento anterior. Se revisó la coherencia de consultas y resultados por inspección; no se dispone de PostgreSQL ni Docker en el entorno actual, así que las nueve unidades nuevas quedan pendientes de ejecución. No se amplía el catálogo original de 1037 fuentes; las unidades pertenecen a la colección de laboratorios.
+
+## Entrega 8 — Spring Boot 4
+
+Cinco nuevos proyectos independientes junto al catálogo ya validado: CRUD en memoria, selección de estrategia por DI, validación y errores, cliente HTTP local y monolito modular de dos dominios. Cada proyecto incluye POM Spring Boot 4.0.0, código Java 21, cliente de prueba HTTP con puerto aleatorio y guía de construcción. El script incorpora los cinco proyectos y sus informes. No se dispone de Maven ni dependencias Spring en el entorno actual; la compilación, ejecución y regresión de los proyectos nuevos están pendientes. Se mantiene el carácter didáctico: no son sistemas de producción, no hay persistencia ni ERP y no se agrega Spring al laboratorio SQL.

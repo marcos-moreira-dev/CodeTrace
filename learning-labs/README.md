@@ -4,7 +4,7 @@ Abrir cada carpeta como proyecto de referencia en CodeTrace. No modificar origin
 
 - [JavaFX 21](javaFX21/README.md): ocho arquetipos pequeños de escritorio clásico, sin Spring ni SQL.
 - [PostgreSQL 18](postgresql18/BUILD_ORDER.md): diez unidades de SQL autónomo, datos ficticios y comprobaciones, sin Spring.
-- [Spring Boot 4](spring-boot4/BUILD_ORDER.md): API independiente con datos en memoria.
+- [Spring Boot 4](spring-boot4/BUILD_ORDER.md): seis proyectos backend independientes, sin base de datos ni frameworks frontend.
 - [Criterio editorial: programar sin IA](CRITERIO-DIDACTICO.md).
 - [Cómo construir software](COMO_CONSTRUIR_SOFTWARE.md).
 - [Auditoría estructural del catálogo](AUDITORIA-ORDEN.md).
