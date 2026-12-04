@@ -32,6 +32,8 @@ public class SeguridadConfig {
         // Se conserva CSRF por defecto: token de sesión y cabecera X-CSRF-TOKEN.
         // La autenticación por formulario utiliza la sesión HTTP de Spring Security.
         http.authorizeHttpRequests(auth -> auth
+                .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.ERROR).permitAll()
+                .requestMatchers("/api/simulador/**").hasRole("ADMIN")
                 .requestMatchers("/api/sesion/csrf","/api/sesion/entrar").permitAll()
                 .requestMatchers("/api/catalogos/**").hasRole("ADMIN")
                 .requestMatchers("/api/**").hasAnyRole("ADMIN","FACTURADOR")

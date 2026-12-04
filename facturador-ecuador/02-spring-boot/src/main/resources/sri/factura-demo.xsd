@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Esquema didáctico propio. No es un XSD del SRI. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="facturaDemo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="numero" type="xs:string"/>
+        <xs:element name="fecha" type="xs:date"/>
+        <xs:element name="emisor" type="xs:string"/>
+        <xs:element name="comprador" type="xs:string"/>
+        <xs:element name="identificacion" type="xs:string"/>
+        <xs:element name="detalles">
+          <xs:complexType><xs:sequence>
+            <xs:element name="detalle" maxOccurs="100">
+              <xs:complexType><xs:sequence>
+                <xs:element name="descripcion" type="xs:string"/>
+                <xs:element name="cantidad" type="xs:decimal"/>
+                <xs:element name="precio" type="xs:decimal"/>
+                <xs:element name="descuento" type="xs:decimal"/>
+                <xs:element name="impuesto" type="xs:decimal"/>
+                <xs:element name="total" type="xs:decimal"/>
+              </xs:sequence></xs:complexType>
+            </xs:element>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+        <xs:element name="base" type="xs:decimal"/>
+        <xs:element name="impuesto" type="xs:decimal"/>
+        <xs:element name="total" type="xs:decimal"/>
+        <xs:element name="formasPago">
+          <xs:complexType><xs:sequence>
+            <xs:element name="formaPago">
+              <xs:complexType><xs:sequence>
+                <xs:element name="codigo" type="xs:string"/>
+                <xs:element name="importe" type="xs:decimal"/>
+                <xs:element name="plazoDias" type="xs:nonNegativeInteger"/>
+              </xs:sequence></xs:complexType>
+            </xs:element>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="ambiente" use="required" fixed="SIMULACION"/>
+      <xs:attribute name="validezTributaria" use="required" fixed="NO"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

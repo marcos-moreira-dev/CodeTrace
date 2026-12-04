@@ -41,10 +41,10 @@ jobs:
         run: |
           set -euo pipefail
           container="${{ job.services.postgres.id }}"
-          for script in 01_schema.sql 02_seed.sql 03_consultas.sql 04_pruebas.sql 05_version_borrador.sql; do
+          for script in 01_schema.sql 02_seed.sql 03_consultas.sql 04_pruebas.sql 05_version_borrador.sql 06_simulador.sql; do
             docker exec -i "$container" psql -U demo -d facturador_test -v ON_ERROR_STOP=1 < "$script"
           done
-          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE'")" = 16
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE'")" = 17
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -107,6 +107,9 @@ jobs:
           test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from factura f join factura_detalle d on d.factura_id=f.id join producto p on p.id=d.producto_id where p.codigo='DEMO-NUEVO' and f.total=4.40 and d.precio=4 and p.precio=99 and f.comprador_snapshot->>'nombre'='Cliente ficticio B'")" = 1
           (cd 03-angular && npm run test:browser -- --grep emision-ui)
           test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from factura where estado='EMITIDO'")" = 5
+          python3 06-pruebas/api-simulador.py
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from recepcion_demo')" = 3
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from evento_sri where operacion='CONSULTA' and resultado='AUTORIZADO'")" = 1
       - uses: actions/upload-artifact@v4
         with:
           name: facturador-first-vertical-slice

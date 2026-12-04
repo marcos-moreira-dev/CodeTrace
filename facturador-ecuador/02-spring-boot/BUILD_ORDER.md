@@ -56,3 +56,13 @@ La baja modifica activo, no elimina registros relacionados. El código del produ
 33. api-seguridad.py y sesion_http.py: comprobar anónimo, roles, CSRF y logout.
 
 Configura ambas variables antes del primer arranque de una base de práctica. Los scripts usan esas mismas variables. No se sobrescriben hashes existentes. Solo loopback. Referencia: https://docs.spring.io/spring-security/reference/7.0/servlet/exploits/csrf.html
+
+## Laboratorio tributario local
+34. ClaveAcceso.java y prueba: módulo 11 de la ficha técnica, aislado de la simulación.
+35. factura-demo.xsd y XmlDemo.java: generación StAX, escape, validación sin resolución externa.
+36. 06_simulador.sql: recepción independiente e inmutable.
+37. SimuladorSri.java: adaptador persistente y SHA-256.
+38. DocumentosDemo.java: preparación, consulta antes de recibir y confirmación en transacciones separadas.
+39. SimuladorController.java y api-simulador.py: pasos explícitos del administrador.
+
+No se llama a SRI, no se firma XML y no se generan claves tributarias para datos ficticios. El simulador usa DEMO-id; AUTORIZADO solo describe una respuesta local. Una tarea PROCESANDO puede recuperarse al repetir el mismo escenario. El escenario RECHAZAR termina para análisis, sin mecanismo de corrección aún.
