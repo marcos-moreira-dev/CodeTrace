@@ -51,3 +51,6 @@ Solo ADMIN puede operar este laboratorio. La selección de escenario existe para
 25. monitor-panel.ts, HTML y CSS: agregados del servidor, filtro por fecha, barras proporcionales.
 26. cobros.spec.ts: comprobar cobro parcial y consulta de otra fecha con sesión FACTURADOR.
 Los indicadores se agrupan por fecha de la factura, no por fecha de recepción del pago. No equivalen a contabilidad.
+
+27. configuracion-panel.ts, HTML y CSS: formulario de emisor ficticio, series y vigencias de solo lectura, ambiente bloqueado.
+28. configuracion.spec.ts: edición y capturas completas.

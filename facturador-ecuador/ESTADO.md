@@ -37,3 +37,5 @@ Tanda 16: corrección total exclusivamente local de factura autorizada sin pagos
 CI 47444005563: compilación Angular detectó NG8009 en track del panel de cobros. Se calcula la clave en la expresión iterable y se usa solo la variable local de iteración. No se altera el comportamiento de recarga de saldo.
 
 Tanda 17: PDF de práctica paginado desde datos históricos, Apache PDFBox 3.0.8, descarga en historial y prueba de 100 detalles. Marca SIN VALIDEZ TRIBUTARIA en cada página. No es RIDE oficial. Evidencia de PDF descargada por CI y revisión visual aún pendientes.
+
+Tanda 18: CI 47444330467 aprobó cobros, monitor y corrección local. CI del PDF aprobó unidad, integración aún en curso al iniciar esta tanda. Se incorpora pantalla y API de configuración de emisor ficticio, series y tarifas de solo lectura, acceso ADMIN y prueba de preservación de instantáneas. Guía principal actualizada.

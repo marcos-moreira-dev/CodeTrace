@@ -36,6 +36,7 @@ public class SeguridadConfig {
                 .requestMatchers(org.springframework.http.HttpMethod.POST,"/api/correcciones/**").hasRole("ADMIN")
                 .requestMatchers("/api/simulador/**").hasRole("ADMIN")
                 .requestMatchers("/api/sesion/csrf","/api/sesion/entrar").permitAll()
+                .requestMatchers("/api/configuracion/**").hasRole("ADMIN")
                 .requestMatchers("/api/catalogos/**").hasRole("ADMIN")
                 .requestMatchers("/api/**").hasAnyRole("ADMIN","FACTURADOR")
                 .anyRequest().denyAll())

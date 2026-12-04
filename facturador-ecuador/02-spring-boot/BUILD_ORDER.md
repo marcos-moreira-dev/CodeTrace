@@ -83,3 +83,6 @@ No se modifica el XML ni la forma de pago declarada. Una respuesta repetida devu
 48. api-pdf.py: descarga desde una ejecución real y conserva evidencia.
 
 No es RIDE oficial; no contiene clave tributaria ni firma. La fuente estándar admite español y WinAnsi; se rechazan caracteres no representables en vez de alterar datos. Para un producto real debe incorporarse una fuente Unicode con licencia adecuada y revisarse el diseño contra la ficha SRI. Referencia: https://pdfbox.apache.org/3.0/getting-started.html
+
+49. ConfiguracionController.java: lectura consistente de emisor, series, vigencias y ambiente; edición restringida de nombre y dirección ficticios. ADMIN exclusivamente. No se modifica el secuencial ni la identidad.
+50. api-configuracion.py: permisos, validación, invariancia de series y comprobante histórico.

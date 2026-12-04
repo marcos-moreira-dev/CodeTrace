@@ -3,6 +3,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { forkJoin } from 'rxjs';
 import { SesionService } from './sesion.service';
+import { ConfiguracionPanel } from './configuracion-panel';
 import { MonitorPanel } from './monitor-panel';
 import { HistorialPanel } from './historial-panel';
 import { ClientesPanel } from './clientes-panel';
@@ -11,13 +12,13 @@ import { FacturacionService } from './facturacion.service';
 import { Borrador, Cliente, EmisionSolicitud, FacturaEmitida, decimalValido, Producto, Solicitud, Totales, usd } from './modelos';
 
 @Component({
-  selector: 'app-trabajo', standalone: true, imports: [ReactiveFormsModule, ClientesPanel, ProductosPanel, HistorialPanel, MonitorPanel],
+  selector: 'app-trabajo', standalone: true, imports: [ReactiveFormsModule, ClientesPanel, ProductosPanel, HistorialPanel, MonitorPanel, ConfiguracionPanel],
   templateUrl: './app.html', styleUrl: './app.css',
 })
 export class App {
   private readonly api = inject(FacturacionService);
   readonly sesion = inject(SesionService);
-  readonly vista = signal<'factura' | 'clientes' | 'productos' | 'historial' | 'monitor'>('factura');
+  readonly vista = signal<'factura' | 'clientes' | 'productos' | 'historial' | 'monitor' | 'configuracion'>('factura');
   readonly productos = signal<Producto[]>([]);
   readonly clientes = signal<Cliente[]>([]);
   readonly ocupado = signal(false);
@@ -81,9 +82,9 @@ export class App {
     });
   }
 
-  navegar(vista: 'factura' | 'clientes' | 'productos' | 'historial' | 'monitor'): void {
+  navegar(vista: 'factura' | 'clientes' | 'productos' | 'historial' | 'monitor' | 'configuracion'): void {
     if (this.ocupado() || this.pendiente() || vista === this.vista()) return;
-    if ((vista === 'clientes' || vista === 'productos') && this.sesion.usuario()?.rol !== 'ADMIN') return;
+    if ((vista === 'clientes' || vista === 'productos' || vista === 'configuracion') && this.sesion.usuario()?.rol !== 'ADMIN') return;
     this.vista.set(vista);
     if (vista === 'factura') {
       // Los maestros pudieron cambiar: conservar entradas, invalidar importes y recargar opciones.

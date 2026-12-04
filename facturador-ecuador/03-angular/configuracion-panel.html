@@ -1,0 +1,47 @@
+<p class="ceja">ADMINISTRACIÓN · ENTORNO DE ESTUDIO</p>
+<h1>Configuración tributaria</h1>
+<p>Una empresa, un establecimiento y un punto de emisión. Todos los datos son ficticios.</p>
+@if (error()) { <p role="alert">{{ error() }}</p> }
+@if (mensaje()) { <p role="status">{{ mensaje() }}</p> }
+@if (datos(); as d) {
+  <section class="panel">
+    <h2>Emisor de práctica</h2>
+    <p>Identificación fija: <strong>{{ d.emisor.identificacion }}</strong></p>
+    <form [formGroup]="form" (ngSubmit)="guardar()">
+      <fieldset [disabled]="ocupado()">
+        <label>Razón social ficticia<input formControlName="razonSocial"></label>
+        <label>Dirección ficticia<input formControlName="direccion"></label>
+        <button type="submit" class="primary" [disabled]="form.invalid">Guardar configuración</button>
+      </fieldset>
+    </form>
+    <p>Los documentos emitidos conservan la identidad histórica, aunque cambie esta configuración.</p>
+  </section>
+  <section class="panel">
+    <h2>Series y numeración</h2>
+    <div class="tabla" tabindex="0" role="region" aria-label="Series">
+      <table><thead><tr><th>Tipo</th><th>Establecimiento</th><th>Punto</th><th>Siguiente</th></tr></thead>
+      <tbody>@for(s of d.series; track s.tipo) {
+        <tr><td>{{ s.tipo }}</td><td>{{ s.establecimiento }}</td><td>{{ s.punto }}</td><td>{{ s.siguiente }}</td></tr>
+      }</tbody></table>
+    </div>
+    <p>Los números se reservan en una transacción; no son un contador editable.</p>
+  </section>
+  <section class="panel">
+    <h2>Tarifas ficticias y vigencias</h2>
+    <div class="tabla" tabindex="0" role="region" aria-label="Tarifas">
+      <table><thead><tr><th>Categoría</th><th>Código</th><th>Porcentaje</th><th>Desde</th><th>Hasta (excluida)</th></tr></thead>
+      <tbody>@for(t of d.tarifas; track t.categoria + t.desde) {
+        <tr><td>{{ t.categoria }}</td><td>{{ t.codigo }}</td><td>{{ t.porcentaje }}%</td><td>{{ t.desde }}</td><td>{{ t.hasta ?? 'Abierta' }}</td></tr>
+      }</tbody></table>
+    </div>
+    <p>Estas tasas no representan legislación vigente. No se editan en este ejercicio.</p>
+  </section>
+  <section class="panel">
+    <h2>Ambiente y normativa</h2>
+    <p>Ambiente: {{ d.emisor.ambiente }}</p>
+    <p>Ficha técnica de referencia: {{ d.fichaReferencia }}</p>
+    <p>Transmisión real: {{ d.transmisionRealHabilitada ? 'Habilitada' : 'Bloqueada' }}</p>
+    <p>No se solicitan certificados ni RUC reales. El XML de práctica no usa aún el esquema oficial.</p>
+  </section>
+}
+<button (click)="cargar()" [disabled]="ocupado()">Actualizar configuración</button>

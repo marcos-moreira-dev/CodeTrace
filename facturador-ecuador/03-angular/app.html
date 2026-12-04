@@ -16,10 +16,12 @@
       @if (sesion.usuario()?.rol === 'ADMIN') {
       <button [attr.aria-pressed]="vista() === 'clientes'" [disabled]="ocupado() || !!pendiente()" (click)="navegar('clientes')">Clientes</button>
       <button [attr.aria-pressed]="vista() === 'productos'" [disabled]="ocupado() || !!pendiente()" (click)="navegar('productos')">Productos y servicios</button>
+      <button [attr.aria-pressed]="vista() === 'configuracion'" [disabled]="ocupado() || !!pendiente()" (click)="navegar('configuracion')">Configuración</button>
       }
       <button [attr.aria-pressed]="vista() === 'historial'" [disabled]="ocupado() || !!pendiente()" (click)="navegar('historial')">Comprobantes</button>
     </nav>
     @switch (vista()) {
+      @case ('configuracion') { <app-configuracion></app-configuracion> }
       @case ('monitor') { <app-monitor></app-monitor> }
       @case ('clientes') { <app-clientes></app-clientes> }
       @case ('productos') { <app-productos></app-productos> }
