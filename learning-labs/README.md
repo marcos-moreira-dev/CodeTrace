@@ -3,7 +3,7 @@
 Abrir cada carpeta como proyecto de referencia en CodeTrace. No modificar originales. La colección aparece por separado en la biblioteca offline de CodeTrace; los 14 paquetes anteriores conservan su catálogo v15. Los laboratorios se extraen con sus rutas relativas y recursos.
 
 - [JavaFX 21](javaFX21/README.md): ocho arquetipos pequeños de escritorio clásico, sin Spring ni SQL.
-- [PostgreSQL 18](postgresql18/BUILD_ORDER.md): SQL autónomo, datos ficticios y consultas verificables, sin Spring.
+- [PostgreSQL 18](postgresql18/BUILD_ORDER.md): diez unidades de SQL autónomo, datos ficticios y comprobaciones, sin Spring.
 - [Spring Boot 4](spring-boot4/BUILD_ORDER.md): API independiente con datos en memoria.
 - [Criterio editorial: programar sin IA](CRITERIO-DIDACTICO.md).
 - [Cómo construir software](COMO_CONSTRUIR_SOFTWARE.md).

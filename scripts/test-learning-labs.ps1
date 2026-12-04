@@ -39,6 +39,14 @@ try {
         Invoke-Checked 'docker' @('cp',(Join-Path $root "learning-labs\postgresql18\$file"),"${name}:/tmp/$file") 'docker.log'
         Invoke-Checked 'docker' @('exec',$name,'psql','-X','-v','ON_ERROR_STOP=1','-U','postgres','-d','practice','-f',"/tmp/$file") 'postgresql.log'
       }
+      # Execute each independent teaching unit against the same disposable database.
+      foreach($unit in @('02-tables','03-constraints','04-crud','05-queries','06-joins','07-aggregates','08-views','09-transactions','10-indexes')){
+        $exercise=Join-Path $root "learning-labs\postgresql18\units\$unit\exercise.sql"
+        $remote="/tmp/$unit.sql"
+        Invoke-Checked 'docker' @('cp',$exercise,"${name}:$remote") 'docker.log'
+        Invoke-Checked 'docker' @('exec',$name,'psql','-X','-v','ON_ERROR_STOP=1','-U','postgres','-d','practice','-f',$remote) "postgresql-$unit.log"
+        "PostgreSQL $unit PASS" | Add-Content (Join-Path $logs 'result.txt')
+      }
       'PostgreSQL PASS' | Add-Content (Join-Path $logs 'result.txt')
     }catch{$failed=$true;"PostgreSQL FAILED: $_" | Add-Content (Join-Path $logs 'result.txt')}
     finally{
