@@ -1,0 +1,7 @@
+# Auditoría pedagógica v0.4.0 — entrega 1
+
+Se revisó el código de las 14 unidades de patrones generales Java 21 (56 fuentes), tomando como base el código fuente b65b9bc y el catálogo sin cambios de 4bcb2e0. Se mantienen los 244 archivos Java y los 1037 archivos de código totales. Se incorporan 14 guías locales y 3 diagramas por separado. Las guías cubren top-down, bottom-up e híbrido.
+
+Hallazgos: la mayoría de las unidades ya son pequeñas; no se exige dividir record, Builder interno o lambda en más tipos. Se distingue fábrica simple de Factory Method. Se explicitan las limitaciones de Composite (sin ciclos indirectos), Command (deshacer LIFO), las tarifas double (no contabilidad real) y ReporteCsv (etiqueta fija ventas). No se cambia comportamiento sin una prueba específica. Próxima tanda: legibilidad de Command, Builder y otros ejemplos compactos; corrección del CSV general con prueba; estructuras de datos y algoritmos. Los demás lenguajes y los patrones Counter-Strike aún no están auditados semánticamente.
+
+Las imágenes reales de las ocho aplicaciones JavaFX existen en el ZIP de feedback validado, pero todavía no están versionadas; no sustituirlas por diagramas. El motor y laboratorios pasaron las pruebas del commit 4bcb2e0 en Windows; esta nueva entrega necesita regresión.

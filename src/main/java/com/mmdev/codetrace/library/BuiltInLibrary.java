@@ -114,7 +114,38 @@ public final class BuiltInLibrary {
                 Files.write(file, original);
             }
         }
+        if (pack.id().equals("java21")) {
+            installJavaGuides(folder);
+        }
         return folder;
+    }
+
+    /** Supplementary teaching resources do not alter source counts. */
+    private static void installJavaGuides(Path folder) throws IOException {
+        String prefix = "/practice-guides/java21/";
+        try (InputStream input = BuiltInLibrary.class.getResourceAsStream(prefix + "catalog.txt")) {
+            if (input == null) throw new IOException("Java guide catalog missing");
+            try (var reader = new BufferedReader(new InputStreamReader(input, StandardCharsets.UTF_8))) {
+                String name;
+                while ((name = reader.readLine()) != null) {
+                    if (name.isBlank()) continue;
+                    if (name.startsWith("/") || name.contains("..") || name.contains("\\")
+                            || name.contains(":") || !(name.endsWith(".md") || name.endsWith(".svg"))) {
+                        throw new IOException("Invalid guide path: " + name);
+                    }
+                    Path file = folder.resolve(name).normalize();
+                    if (!file.startsWith(folder)) throw new IOException("Guide outside pack");
+                    try (InputStream resource = BuiltInLibrary.class.getResourceAsStream(prefix + name)) {
+                        if (resource == null) throw new IOException("Guide missing: " + name);
+                        byte[] original = resource.readAllBytes();
+                        Files.createDirectories(file.getParent());
+                        if (!Files.exists(file) || !Arrays.equals(original, Files.readAllBytes(file))) {
+                            Files.write(file, original);
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private void validate(Pack pack) {
