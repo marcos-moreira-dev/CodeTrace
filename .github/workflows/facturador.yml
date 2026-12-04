@@ -1,0 +1,45 @@
+name: Facturador Ecuador
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/facturador-ecuador-20261204]
+    paths: ['facturador-ecuador/**', '.github/workflows/facturador.yml']
+permissions:
+  contents: read
+jobs:
+  monetary-core:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: facturador-ecuador/02-spring-boot/pom.xml
+      - name: Monetary domain tests
+        working-directory: facturador-ecuador/02-spring-boot
+        run: mvn --batch-mode --no-transfer-progress test
+  postgres:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: demo
+          POSTGRES_PASSWORD: demo-ci-only
+          POSTGRES_DB: facturador_test
+        options: >-
+          --health-cmd "pg_isready -U demo -d facturador_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply schema and check constraints in disposable database
+        working-directory: facturador-ecuador/01-postgresql
+        run: |
+          set -euo pipefail
+          container="${{ job.services.postgres.id }}"
+          for script in 01_schema.sql 02_seed.sql 03_consultas.sql 04_pruebas.sql; do
+            docker exec -i "$container" psql -U demo -d facturador_test -v ON_ERROR_STOP=1 < "$script"
+          done
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE'")" = 16

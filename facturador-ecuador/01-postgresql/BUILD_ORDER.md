@@ -1,0 +1,8 @@
+# Reconstrucción PostgreSQL
+
+1. 01_schema.sql: empieza por entidades independientes, luego claves foráneas y documentos.
+2. 02_seed.sql: inserta emisor y catálogo ficticios, con tarifas exclusivamente simuladas.
+3. 03_consultas.sql: examina joins, agrupación y saldo calculado.
+4. 04_pruebas.sql: ejecuta restricciones en una transacción que termina con ROLLBACK.
+
+Ejecutar con psql -v ON_ERROR_STOP=1 contra una base nueva. La sintaxis y las restricciones enseñan PostgreSQL; las reglas entre filas quedan documentadas para el servicio Java. No requiere extensiones ajenas a PostgreSQL; btree_gist es una extensión incluida en la distribución.

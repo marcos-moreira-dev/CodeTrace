@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310">
+<rect width="760" height="310" fill="#f3f6f8"/>
+<g fill="#ffffff" stroke="#7994a6" stroke-width="2"><rect x="24" y="35" width="180" height="80" rx="8"/><rect x="24" y="195" width="180" height="80" rx="8"/><rect x="270" y="90" width="220" height="130" rx="8"/><rect x="556" y="115" width="180" height="80" rx="8"/></g>
+<g fill="#29455d" font-family="sans-serif" font-size="17" text-anchor="middle"><text x="114" y="70">Operador / emisor</text><text x="114" y="93">Prepara y emite</text><text x="114" y="230">Comprador</text><text x="114" y="253">Recibe comprobante</text><text x="380" y="135" font-weight="bold">Facturador Delta</text><text x="380" y="163">Angular + Spring Boot</text><text x="380" y="189">PostgreSQL</text><text x="646" y="150">SRI / simulador</text><text x="646" y="173">Recepción y respuesta</text></g>
+<g fill="none" stroke="#53788d" stroke-width="2"><path d="M204 75H235V125H270m-9-5 9 5-9 5"/><path d="M270 185H235V235H204m9-5-9 5 9 5"/><path d="M490 145H556m-9-5 9 5-9 5M556 165H490m9-5-9 5 9 5"/></g>
+</svg>
