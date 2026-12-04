@@ -18,12 +18,16 @@ public final class PreviewCapture {
         if (folder == null || folder.isBlank()) return;
 
         // Let JavaFX render and lay out the actual scene before saving its pixels.
+        // PauseTransition programa una acción posterior sin bloquear el hilo gráfico.
         PauseTransition delay = new PauseTransition(Duration.seconds(2));
+        // El manejador se ejecuta al finalizar la transición.
         delay.setOnFinished(event -> {
             try {
                 Path output = Path.of(folder).resolve(name + ".png");
                 Files.createDirectories(output.getParent());
+                // snapshot captura los píxeles del grafo de escena.
                 var image = stage.getScene().snapshot(null);
+                // SwingFXUtils convierte una imagen JavaFX en BufferedImage.
                 if (!ImageIO.write(SwingFXUtils.fromFXImage(image, null), "png", output.toFile())) {
                     throw new IllegalStateException("PNG writer unavailable");
                 }
@@ -31,6 +35,7 @@ public final class PreviewCapture {
             } catch (Exception ex) {
                 ex.printStackTrace();
             } finally {
+                // Platform.exit solicita terminar el runtime de JavaFX.
                 Platform.exit();
             }
         });
