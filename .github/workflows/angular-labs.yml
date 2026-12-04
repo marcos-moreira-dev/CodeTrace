@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [feat/angular-archetypes-20261204]
-    paths: ['angular-labs/**', '.github/workflows/angular-labs.yml']
+    paths: ['angular-labs/**', '.github/workflows/angular-labs.yml', 'scripts/collect-angular-evidence.py']
   pull_request:
     paths: ['angular-labs/**', '.github/workflows/angular-labs.yml']
 permissions:
@@ -25,7 +25,12 @@ jobs:
         with:
           node-version: '24.15.0'
       - name: Install pinned direct dependencies
-        run: npm install --no-audit --no-fund
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
       - name: Production build and unit tests
         run: |
           npm run build
@@ -43,4 +48,27 @@ jobs:
             angular-labs/${{ matrix.project }}/package-lock.json
             angular-labs/${{ matrix.project }}/test-results/
           if-no-files-found: warn
+          retention-days: 14
+
+  verified-evidence:
+    needs: archetype
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: angular-*-evidence
+          path: target/angular-evidence
+      - name: Collect original browser evidence and lockfiles
+        run: python3 scripts/collect-angular-evidence.py target/angular-evidence "$GITHUB_SHA" "$GITHUB_RUN_ID"
+      - name: Upload consolidated offline collection for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: angular-verified-offline-collection
+          path: angular-labs/
+          include-hidden-files: true
+          if-no-files-found: error
           retention-days: 14

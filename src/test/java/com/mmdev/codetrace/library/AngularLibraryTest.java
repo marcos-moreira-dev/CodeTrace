@@ -34,6 +34,14 @@ class AngularLibraryTest {
             assertFalse(PracticeEligibility.supports(project.resolve("DISENO.md")));
             assertFalse(PracticeEligibility.supports(project.resolve("package.json")));
         }
+        var snapshot = ReferenceCatalogue.scan(root);
+        assertTrue(snapshot.files().get("01-landing/app.html").typeable());
+        assertTrue(snapshot.files().get("01-landing/app.css").typeable());
+        assertTrue(snapshot.files().get("01-landing/app.ts").typeable());
+        assertFalse(snapshot.files().get("01-landing/DISENO.md").typeable());
+        assertFalse(snapshot.files().get("01-landing/package.json").typeable());
+        assertTrue(snapshot.files().get("01-landing/app.css").typeableUnits()
+                > snapshot.files().get("01-landing/app.css").codeOnlyUnits());
         Path fx = library.open(BuiltInLibrary.JAVAFX);
         assertFalse(PracticeEligibility.supports(fx.resolve("01-inspector/classic.css")));
         assertFalse(PracticeEligibility.supports(temp.resolve("unrelated.html")));

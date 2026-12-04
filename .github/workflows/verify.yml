@@ -43,6 +43,8 @@ jobs:
         run: xvfb-run -a mvn --batch-mode --no-transfer-progress -Dtest=CodeTraceAppSmokeTest -Dcodetrace.guiSmoke=true test
       - name: Actual offline study guide and SQL integration
         run: xvfb-run -a mvn --batch-mode --no-transfer-progress -Dtest=StudyGuideSmokeTest -Dcodetrace.guideSmoke=true test
+      - name: Real Angular HTML CSS and TypeScript editor
+        run: xvfb-run -a mvn --batch-mode --no-transfer-progress -Dtest=AngularStudySmokeTest -Dcodetrace.angularSmoke=true test
       - name: Upload study-guide and SQL scene evidence
         uses: actions/upload-artifact@v4
         with:
