@@ -72,7 +72,7 @@ class StudyGuideSmokeTest {
                         var image = (org.w3c.dom.Element) images.item(0);
                         assertTrue(image.getAttribute("src").startsWith("data:image/svg+xml"));
                         capture(stage, "01-guide.png");
-                        reader.showSearchMatch(new com.mmdev.codetrace.reference.SourceRange(0, 1));
+                        reader.showSearchMatch(new com.mmdev.codetrace.reference.SourceRange(1, 1, 1));
                         assertInstanceOf(com.mmdev.codetrace.ui.ReferenceTextPane.class, reader.getCenter());
                         open.invoke(app, sql);
                         assertInstanceOf(TypingEditor.class,
