@@ -20,7 +20,15 @@ Colección en desarrollo para CodeTrace 0.5.0. Cada proyecto es independiente: f
 
 [13 — Reportes Delta](13-reportes/BUILD_ORDER.md): filtros, gráfico y CSV.
 
-Quedan ocho arquetipos. Las pruebas y capturas nuevas se verifican por proyecto. No confundir código implementado con código validado ni capturas pendientes con capturas reales. La integración en el selector de CodeTrace se hará tras comprobar el piloto.
+[05 — CRUD Roble](05-crud/BUILD_ORDER.md): servicio y formularios.
+
+[06 — Cotizador Motor Norte](06-cotizador/BUILD_ORDER.md): FormArray y totales.
+
+[07 — Agenda Clara](07-agenda/BUILD_ORDER.md): horarios, colisiones y reservas simuladas.
+
+[14 — Configurador Vector](14-configurador/BUILD_ORDER.md): compatibilidad y estado derivado.
+
+Quedan cuatro arquetipos. Las pruebas y capturas nuevas se verifican por proyecto. No confundir código implementado con código validado ni capturas pendientes con capturas reales. La integración en el selector de CodeTrace se hará tras comprobar el piloto.
 
 ## Criterio editorial
 

@@ -1,0 +1,57 @@
+<header>VECTOR / COMPUTACIÓN <small>Configurador didáctico</small></header>
+<main class="contenedor">
+  <p class="ceja">EQUIPO A MEDIDA</p><h1>Configura tu computadora</h1>
+  <p>Compara componentes ficticios y una regla simplificada de plataforma.</p>
+  <div class="variantes">
+    <button [attr.aria-pressed]="!etapas()" (click)="cambiarModo(false)">Una pantalla</button>
+    <button [attr.aria-pressed]="etapas()" (click)="cambiarModo(true)">Por etapas</button>
+    @if (etapas()) {
+      <button (click)="paso.set(paso() - 1)" [disabled]="paso() === 1">Anterior</button>
+      <strong>Paso {{ paso() }} de 3</strong>
+      <button (click)="paso.set(paso() + 1)" [disabled]="paso() === 3">Siguiente</button>
+    }
+  </div>
+  <div class="shell">
+    <div class="grupos">
+      @if (!etapas() || paso() === 1) {
+        <section class="panel"><h2>1. Procesador</h2>
+          <div class="opciones">
+            @for (o of procesadores; track o.id) {
+              <button [attr.aria-pressed]="cpu().id === o.id" (click)="elegir('cpu', o)"><strong>{{ o.nombre }}</strong><span>${{ o.precio }}</span></button>
+            }
+          </div>
+        </section>
+      }
+      @if (!etapas() || paso() === 2) {
+        <section class="panel"><h2>2. Placa principal</h2>
+          <div class="opciones">
+            @for (o of placas; track o.id) {
+              <button [attr.aria-pressed]="placa().id === o.id" (click)="elegir('placa', o)"><strong>{{ o.nombre }}</strong><span>${{ o.precio }}</span></button>
+            }
+          </div>
+        </section>
+      }
+      @if (!etapas() || paso() === 3) {
+        <section class="panel"><h2>3. Memoria</h2>
+          <div class="opciones">
+            @for (o of memorias; track o.id) {
+              <button [attr.aria-pressed]="memoria().id === o.id" (click)="elegir('memoria', o)"><strong>{{ o.nombre }}</strong><span>${{ o.precio }}</span></button>
+            }
+          </div>
+        </section>
+      }
+    </div>
+    <aside class="panel resumen">
+      <img src="recursos/equipo.svg" alt="Ilustración de una torre de computadora">
+      <h2>Tu selección</h2>
+      <p>{{ cpu().nombre }}<br>{{ placa().nombre }}<br>{{ memoria().nombre }}</p>
+      <!-- @if muestra el resultado de la regla de compatibilidad reactiva. -->
+      @if (valido()) { <p class="compatible">Plataforma compatible en esta demostración.</p> }
+      @else { <p class="error" role="alert">El procesador y la placa requieren la misma plataforma.</p> }
+      <strong class="precio">${{ total() }}</strong>
+      <button class="primary" [disabled]="!valido()" (click)="preparar()">Preparar configuración</button>
+      @if (mensaje()) { <p role="status" class="aviso">{{ mensaje() }}</p> }
+      <small>Ejercicio simplificado: no verifica BIOS, memoria, potencia, refrigeración ni dimensiones reales.</small>
+    </aside>
+  </div>
+</main>

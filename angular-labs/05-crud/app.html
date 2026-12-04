@@ -1,0 +1,64 @@
+<header>ROBLE / ADMINISTRACIÓN <small>Demostración local</small></header>
+<main class="contenedor">
+  <div class="barra">
+    <div><p class="ceja">REGISTRO COMERCIAL</p><h1>Clientes de la ferretería</h1></div>
+    <button class="primary" (click)="abrir()">Nuevo cliente</button>
+  </div>
+  <div class="barra">
+    <label>Buscar cliente<input #q [value]="busqueda()" (input)="busqueda.set(q.value)"></label>
+    <div class="acciones">
+      <button [attr.aria-pressed]="!dialogo()" (click)="dialogo.set(false)">Lateral</button>
+      <button [attr.aria-pressed]="dialogo()" (click)="dialogo.set(true)">Formulario centrado</button>
+    </div>
+  </div>
+  @if (mensaje()) { <p class="aviso" role="status">{{ mensaje() }}</p> }
+  <div class="shell" [class.edicion]="abierto() && !dialogo()">
+    <section class="panel">
+      <h2>{{ visibles().length }} clientes</h2>
+      <div class="tabla" role="region" aria-label="Clientes" tabindex="0">
+        <table>
+          <thead><tr><th>Cliente</th><th>Teléfono</th><th>Acciones</th></tr></thead>
+          <tbody>
+            @for (c of visibles(); track c.id) {
+              <tr>
+                <td><strong>{{ c.nombre }}</strong><small>{{ c.correo }}</small></td><td>{{ c.telefono }}</td>
+                <td><button (click)="abrir(c)" [attr.aria-label]="'Editar ' + c.nombre">Editar</button>
+                  <button (click)="confirmar.set(c)" [attr.aria-label]="'Eliminar ' + c.nombre">Eliminar</button></td>
+              </tr>
+            } @empty { <tr><td colspan="3">No hay clientes que coincidan.</td></tr> }
+          </tbody>
+        </table>
+      </div>
+    </section>
+    @if (abierto()) {
+      <!-- Se conserva el mismo FormGroup al cambiar la presentación del editor. -->
+      <section class="panel editor" [class.centrado]="dialogo()" aria-label="Editor de cliente">
+        <h2>{{ editando() === null ? 'Nuevo cliente' : 'Editar cliente' }}</h2>
+        <form [formGroup]="formulario" (ngSubmit)="guardar()">
+          <label>Nombre<input formControlName="nombre"></label>
+          @if (formulario.controls.nombre.touched && formulario.controls.nombre.invalid) {
+            <p class="error">Introduce el nombre.</p>
+          }
+          <label>Correo<input type="email" formControlName="correo"></label>
+          @if (formulario.controls.correo.touched && formulario.controls.correo.invalid) {
+            <p class="error">Introduce un correo válido.</p>
+          }
+          <label>Teléfono<input type="tel" formControlName="telefono"></label>
+          @if (formulario.controls.telefono.touched && formulario.controls.telefono.invalid) {
+            <p class="error">Introduce entre 7 y 15 dígitos.</p>
+          }
+          @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+          <div class="acciones"><button class="primary" type="submit">Guardar cliente</button><button type="button" (click)="abierto.set(false)">Cancelar</button></div>
+        </form>
+      </section>
+    }
+  </div>
+  @if (confirmar(); as c) {
+    <section class="panel confirmacion">
+      <h2>Eliminar cliente</h2><p>¿Eliminar el registro de {{ c.nombre }}?</p>
+      <button (click)="eliminar()">Confirmar eliminación</button>
+      <button (click)="confirmar.set(null)">Conservar cliente</button>
+    </section>
+  }
+  <p class="nota">Los cambios permanecen en memoria hasta recargar. No uses información real.</p>
+</main>

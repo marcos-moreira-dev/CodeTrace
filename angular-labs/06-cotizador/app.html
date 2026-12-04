@@ -1,0 +1,52 @@
+<header>MOTOR NORTE / SERVICIOS <small>Cotización de práctica</small></header>
+<main class="contenedor">
+  <h1>Preparar cotización</h1>
+  <p>Registra los servicios del vehículo y revisa el importe estimado.</p>
+  <div class="variantes">
+    <button [attr.aria-pressed]="!etapas()" (click)="cambiarEtapas(false)">Una pantalla</button>
+    <button [attr.aria-pressed]="etapas()" (click)="cambiarEtapas(true)">Por etapas</button>
+    @if (etapas()) { <strong>Paso {{ paso() }} de 2</strong> }
+  </div>
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <div class="shell">
+      <div class="principal">
+        @if (!etapas() || paso() === 1) {
+          <section class="panel">
+            <h2>Datos del servicio</h2>
+            <label>Cliente<input formControlName="cliente"></label>
+            <label>Vehículo<input formControlName="vehiculo"></label>
+            @if (form.controls.cliente.touched && form.controls.cliente.invalid) { <p class="error">Introduce un cliente.</p> }
+            @if (form.controls.vehiculo.touched && form.controls.vehiculo.invalid) { <p class="error">Introduce un vehículo.</p> }
+            @if (etapas()) { <button type="button" class="primary" (click)="siguiente()">Siguiente</button> }
+          </section>
+        }
+        @if (!etapas() || paso() === 2) {
+          <section class="panel" formArrayName="conceptos">
+            <h2>Servicios y repuestos</h2>
+            <!-- Cada fila del FormArray mantiene su propio grupo de controles. -->
+            @for (grupo of conceptos.controls; track grupo; let i = $index) {
+              <div class="concepto" [formGroupName]="i">
+                <label>Concepto {{ i + 1 }}<input formControlName="nombre"></label>
+                <label>Cantidad {{ i + 1 }}<input type="number" min="1" max="100" step="1" formControlName="cantidad"></label>
+                <label>Precio {{ i + 1 }}<input type="number" min="0" step=".01" formControlName="precio"></label>
+                <strong>{{ usd(subtotal(grupo.getRawValue())) }}</strong>
+                <button type="button" (click)="quitar(i)" [disabled]="conceptos.length === 1" [attr.aria-label]="'Quitar concepto ' + (i + 1)">Quitar</button>
+              </div>
+              @if (grupo.touched && grupo.invalid) { <p class="error">Revisa el concepto, cantidad y precio.</p> }
+            }
+            <button type="button" (click)="agregar()">Añadir concepto</button>
+            @if (etapas()) { <button type="button" (click)="paso.set(1)">Anterior</button> }
+          </section>
+        }
+      </div>
+      @if (!etapas() || paso() === 2) {
+        <aside class="panel total">
+          <h2>Resumen</h2><small>Importe estimado</small><strong>{{ usd(total()) }}</strong>
+          <p>No incluye impuestos ni genera documentos fiscales.</p>
+          <button class="primary" type="submit">Preparar cotización</button>
+          @if (mensaje()) { <p class="aviso" role="status">{{ mensaje() }}</p> }
+        </aside>
+      }
+    </div>
+  </form>
+</main>

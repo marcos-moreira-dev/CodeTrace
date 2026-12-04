@@ -1,0 +1,54 @@
+<header>CLARA / CONSULTORIO <small>Agenda ficticia</small></header>
+<main class="contenedor">
+  <div class="barra">
+    <div><h1>Agenda de citas</h1><p>Semana de demostración · 7 al 11 de diciembre de 2026</p></div>
+    <div class="variantes"><button [attr.aria-pressed]="!lista()" (click)="lista.set(false)">Semana</button><button [attr.aria-pressed]="lista()" (click)="lista.set(true)">Listado</button></div>
+  </div>
+  <div class="shell">
+    <section class="panel calendario">
+      <h2>{{ lista() ? 'Citas registradas' : 'Horarios de la semana' }}</h2>
+      @if (lista()) {
+        @for (c of ordenadas(); track c.id) {
+          <article class="fila">
+            <div><strong>{{ c.nombre }}</strong><p>{{ c.dia }} · {{ c.hora }}</p></div>
+            <button (click)="cancelar(c.id)" [attr.aria-label]="'Cancelar cita de ' + c.nombre">Cancelar</button>
+          </article>
+        } @empty { <p>No hay citas registradas.</p> }
+      } @else {
+        <!-- @for anidado representa una matriz de horas y días. -->
+        <div class="scroll" tabindex="0" role="region" aria-label="Calendario semanal">
+          <table>
+            <thead><tr><th>Hora</th>@for (dia of dias; track dia) { <th>{{ dia.slice(8) }}/12</th> }</tr></thead>
+            <tbody>
+              @for (hora of horas; track hora) {
+                <tr><th scope="row">{{ hora }}</th>
+                  @for (dia of dias; track dia) {
+                    <td>
+                      @if (ocupada(dia, hora); as c) {
+                        <span class="ocupada">{{ c.nombre }}</span>
+                      } @else {
+                        <button class="libre" (click)="elegir(dia, hora)" [attr.aria-label]="'Elegir ' + dia + ' ' + hora">Libre</button>
+                      }
+                    </td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+    <aside class="panel">
+      <h2>Nueva cita</h2>
+      <form [formGroup]="form" (ngSubmit)="reservar()">
+        <label>Fecha<select formControlName="dia">@for (dia of dias; track dia) { <option [value]="dia">{{ dia }}</option> }</select></label>
+        <label>Hora<select formControlName="hora">@for (hora of horas; track hora) { <option [value]="hora">{{ hora }}</option> }</select></label>
+        <label>Nombre ficticio<input formControlName="nombre"></label>
+        @if (form.controls.nombre.touched && form.controls.nombre.invalid) { <p class="error">Introduce un nombre ficticio.</p> }
+        <button class="primary" type="submit">Registrar cita</button>
+      </form>
+      @if (mensaje()) { <p role="status" class="aviso">{{ mensaje() }}</p> }
+      <p><small>Una cita por horario. Los datos no salen del navegador ni persisten al recargar.</small></p>
+    </aside>
+  </div>
+</main>

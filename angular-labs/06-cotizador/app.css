@@ -1,0 +1,23 @@
+header { background: #343d45; color: white; padding: 20px 28px; font-weight: 700; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+header small { color: #dce4eb; }
+.contenedor { width: min(100% - 48px, 1180px); margin: 32px auto; }
+h1 { font-size: 36px; margin-bottom: 8px; }
+h2 { font-size: 21px; }
+.variantes { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.shell { display: grid; grid-template-columns: minmax(0, 1fr) 285px; gap: 20px; align-items: start; }
+.principal { display: grid; gap: 16px; }
+.panel { background: white; border: 1px solid #d3dce0; padding: 22px; border-radius: 8px; }
+.panel > label { margin-bottom: 14px; }
+/* El nombre del servicio requiere más espacio que los campos numéricos. */
+.concepto { display: grid; grid-template-columns: 2fr 1fr 1fr auto auto; gap: 10px; align-items: end; margin-bottom: 16px; }
+.concepto strong { padding-block: 10px; }
+.total > strong { display: block; font-size: 40px; color: #23576a; margin-block: 8px 16px; }
+.total button { width: 100%; }
+.total p { font-size: 14px; }
+@media (max-width: 1000px) { .shell { grid-template-columns: 1fr; } }
+@media (max-width: 670px) {
+  .concepto { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 12px; border-bottom: 1px solid #dbe2e7; }
+  .concepto label:first-child { grid-column: 1 / -1; }
+  .contenedor { width: calc(100% - 32px); }
+  .panel { padding: 16px; }
+}
