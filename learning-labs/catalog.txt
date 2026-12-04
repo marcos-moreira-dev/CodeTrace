@@ -130,3 +130,12 @@ spring-boot4/projects/03-dependency-injection/inyeccion.svg
 spring-boot4/projects/04-validation-errors/validacion.svg
 spring-boot4/projects/05-http-client/http.svg
 spring-boot4/projects/06-modular-monolith/modulos.svg
+javaFX21/screenshots/01-inspector.png
+javaFX21/screenshots/02-workspace.png
+javaFX21/screenshots/03-explorer.png
+javaFX21/screenshots/04-monitor.png
+javaFX21/screenshots/05-records.png
+javaFX21/screenshots/06-media.png
+javaFX21/screenshots/07-drawing.png
+javaFX21/screenshots/08-settings.png
+javaFX21/screenshots/SHA256SUMS.txt
