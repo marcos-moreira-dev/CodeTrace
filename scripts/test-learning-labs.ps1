@@ -12,6 +12,8 @@ $name="ct-labs-"+$run
 $failed=$false
 $containerCreated=$false
 function Invoke-Checked([string]$exe,[string[]]$arguments,[string]$log){
+  if(-not (Get-Command $exe -ErrorAction SilentlyContinue)){throw "Missing command: $exe"}
+  $ErrorActionPreference='Continue' # Native stderr may contain normal Maven/Docker progress.
   & $exe @arguments 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath (Join-Path $logs $log) -Append | Out-Host
   if($LASTEXITCODE -ne 0){throw "$exe failed ($LASTEXITCODE); see $log"}
 }
@@ -21,7 +23,7 @@ try {
       $copy=Join-Path $temp $lab
       Copy-Item -LiteralPath (Join-Path $root "learning-labs\$lab") -Destination $copy -Recurse
       Push-Location $copy
-      try{Invoke-Checked 'mvn.cmd' @('-B','test') "$lab.log"}finally{Pop-Location}
+      try{Invoke-Checked 'mvn.cmd' @('-B','test') "$lab.log"; "$lab PASS" | Add-Content (Join-Path $logs 'result.txt')}finally{if(Test-Path 'target/surefire-reports'){Copy-Item 'target/surefire-reports' (Join-Path $logs "$lab-junit") -Recurse};Pop-Location}
     }catch{$failed=$true; "$lab FAILED: $_" | Add-Content (Join-Path $logs 'result.txt')}
   }
   if($SkipDocker){'PostgreSQL SKIPPED by request' | Add-Content (Join-Path $logs 'result.txt')}
@@ -31,7 +33,7 @@ try {
       Invoke-Checked 'docker' @('run','-d','--name',$name,'--label',"codetrace.learning.run=$run",'-e','POSTGRES_PASSWORD=learning-only','-e','POSTGRES_DB=practice','postgres:18') 'docker.log'
       $containerCreated=$true
       $ready=$false
-      for($i=0;$i -lt 60;$i++){& docker exec $name pg_isready -U postgres -d practice 2>$null | Out-Null;if($LASTEXITCODE -eq 0){$ready=$true;break};Start-Sleep -Seconds 1}
+      for($i=0;$i -lt 60;$i++){& docker exec $name pg_isready -h 127.0.0.1 -U postgres -d practice 2>$null | Out-Null;if($LASTEXITCODE -eq 0){$ready=$true;break};Start-Sleep -Seconds 1}
       if(-not $ready){throw 'PostgreSQL did not become ready'}
       foreach($file in @('01_schema.sql','02_seed.sql','03_queries.sql','04_checks.sql')){
         Invoke-Checked 'docker' @('cp',(Join-Path $root "learning-labs\postgresql18\$file"),"${name}:/tmp/$file") 'docker.log'

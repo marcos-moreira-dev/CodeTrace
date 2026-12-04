@@ -1,2 +1,3 @@
 package labs.monitor;
-public record Sample(long tick, double utilization) {}
+public record Sample(long tick, double utilization) {
+}
