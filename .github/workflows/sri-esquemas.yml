@@ -41,7 +41,7 @@ jobs:
         working-directory: facturador-ecuador
         run: |
           mkdir -p /tmp/sri-classes
-          javac -d /tmp/sri-classes 02-spring-boot/src/main/java/com/mmdev/facturador/sri/{ClaveAcceso,MuestraXmlSri,FirmaLaboratorio,PruebaFirmaLaboratorio}.java
+          javac -d /tmp/sri-classes 02-spring-boot/src/main/java/com/mmdev/facturador/sri/{ClaveAcceso,MuestraXmlSri,FirmaLaboratorio,PruebaFirmaLaboratorio,SoapSriLaboratorio,PruebaSoapLaboratorio}.java
           java -cp /tmp/sri-classes com.mmdev.facturador.sri.MuestraXmlSri 04-normativa-sri/originales/muestras
       - name: Sign isolated samples with temporary self-signed certificate
         working-directory: facturador-ecuador
@@ -52,6 +52,9 @@ jobs:
           export FIRMA_LAB_PASSWORD="$(python -c 'import secrets; print(secrets.token_hex(24))')"
           keytool -genkeypair -alias laboratorio -keyalg RSA -keysize 2048 -sigalg SHA256withRSA -validity 2 -dname 'CN=CodeTrace LAB NO VALIDO' -storetype PKCS12 -keystore "$dir/lab.p12" -storepass:env FIRMA_LAB_PASSWORD -noprompt
           java -cp /tmp/sri-classes com.mmdev.facturador.sri.PruebaFirmaLaboratorio "$dir/lab.p12" 04-normativa-sri/originales/muestras
+      - name: Exercise SOAP contract with local synthetic responses
+        working-directory: facturador-ecuador
+        run: java -cp /tmp/sri-classes com.mmdev.facturador.sri.PruebaSoapLaboratorio 04-normativa-sri/originales/muestras
       - name: Validate against pinned original SRI schemas
         working-directory: facturador-ecuador/04-normativa-sri
         run: |

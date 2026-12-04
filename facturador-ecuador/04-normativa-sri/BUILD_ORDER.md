@@ -14,3 +14,6 @@ MuestraXmlSri.java escribe dos documentos ficticios, sin conexión con la base d
 
 ## Firma de estudio
 Consulta FIRMA_LAB.md. Las muestras firmadas utilizan las tres referencias del perfil estudiado y SHA-256; no son un certificado de interoperabilidad SRI.
+
+## Contrato SOAP
+Consulta SOAP_LAB.md. Implementa y prueba primero el códec independiente, sin cliente de red. No unirlo al emisor local hasta validar interoperabilidad y política de firma.
