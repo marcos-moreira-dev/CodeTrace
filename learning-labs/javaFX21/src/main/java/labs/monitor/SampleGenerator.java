@@ -1,7 +1,9 @@
 package labs.monitor;
-/** Deterministic simulated load: not actual OS telemetry. */
+
+/** A predictable synthetic signal, not real operating-system telemetry. */
 public final class SampleGenerator {
     public Sample at(long tick) {
-        return new Sample(tick,50+35*Math.sin(tick/5.0));
+        double utilization = 50 + 35 * Math.sin(tick / 5.0);
+        return new Sample(tick, utilization);
     }
 }

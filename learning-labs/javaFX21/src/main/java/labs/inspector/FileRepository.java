@@ -1,18 +1,25 @@
 package labs.inspector;
+
 import java.io.IOException;
-import java.nio.file.*;
-import java.util.*;
-/** Read only; never follows symbolic links. */
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+
+/** Lists a single directory without changing its contents. */
 public final class FileRepository {
     public List<FileInfo> list(Path folder) throws IOException {
-        try(var paths=Files.list(folder)) {
-            var result=new ArrayList<FileInfo>();
-            for(Path p:paths.sorted().limit(500).toList()) {
-                if(Files.isSymbolicLink(p))continue;
-                boolean dir=Files.isDirectory(p);
-                result.add(new FileInfo(p,dir?0:Files.size(p),dir));
+        List<FileInfo> result = new ArrayList<>();
+
+        try (var paths = Files.list(folder)) {
+            for (Path path : paths.sorted().limit(500).toList()) {
+                if (Files.isSymbolicLink(path)) continue;
+                boolean directory = Files.isDirectory(path);
+                long size = directory ? 0 : Files.size(path);
+                result.add(new FileInfo(path, size, directory));
             }
-            return List.copyOf(result);
         }
+
+        return result;
     }
 }

@@ -54,8 +54,22 @@ try {
   } finally {
     Pop-Location
   }
-  # Publish only actual PNG files from this run into the local reference folder.
-  Get-ChildItem -LiteralPath $images -Filter '*.png' -File | ForEach-Object {
+  # Only real PNGs from the current run; include an illustrated Markdown gallery.
+  $gallery = Join-Path $images 'README.md'
+  @('# JavaFX 21 - Real execution screenshots','',
+    'Captured from the actual JavaFX scenes; native OS window borders are not included.','') |
+    Set-Content -LiteralPath $gallery -Encoding UTF8
+  foreach ($app in $apps) {
+    $name = $app[1]
+    $image = Join-Path $images "$name.png"
+    if (Test-Path -LiteralPath $image) {
+      @("## $name",'',"![$name]($name.png)",'') |
+        Add-Content -LiteralPath $gallery -Encoding UTF8
+    } else {
+      "Capture missing: $name" | Add-Content -LiteralPath $gallery -Encoding UTF8
+    }
+  }
+  Get-ChildItem -LiteralPath $images -File | ForEach-Object {
     Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $lab 'screenshots') -Force
   }
 } catch {

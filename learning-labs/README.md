@@ -1,8 +1,18 @@
 # Laboratorios independientes de CodeTrace
-Primera entrega experimental. Abrir cada carpeta como proyecto de referencia en CodeTrace, no modificar los originales. Todavía no están incorporados al catálogo offline v15.
-- javaFX21: inspector, workspace y monitor técnico; aplicaciones pequeñas con estética de escritorio clásica, Java 21, sin Spring ni SQL.
-- postgresql18: SQL autónomo, datos ficticios reproducibles, consultas y comprobaciones; no Spring.
-- spring-boot4: API independiente, almacenamiento en memoria; no es un backend empresarial terminado.
-- [Cómo construir software](COMO_CONSTRUIR_SOFTWARE.md)
-- [Auditoría del catálogo existente](AUDITORIA-ORDEN.md)
-Ejecutar desde una copia local: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-learning-labs.ps1` desde la raíz del repositorio. Docker solo para SQL; abrir Docker Desktop antes de las pruebas. El script conserva la imagen descargada para evitar descargas repetidas; elimina el contenedor y su volumen anónimo al finalizar. No usa prune. JavaFX se compila y se prueba su lógica sin GUI; abrir cada arquetipo manualmente con los comandos de su guía. Spring se comprueba con pruebas HTTP en memoria. La auditoría del catálogo es estructural, no certifica órdenes inferidos. Los cinco arquetipos adicionales (explorador, registros, multimedia, editor gráfico, configuración) quedan fuera de esta primera entrega.
+
+Abrir cada carpeta como proyecto de referencia en CodeTrace. No modificar originales. Todavía no están incorporados al catálogo offline v15.
+
+- [JavaFX 21](javaFX21/README.md): ocho arquetipos pequeños de escritorio clásico, sin Spring ni SQL.
+- [PostgreSQL 18](postgresql18/BUILD_ORDER.md): SQL autónomo, datos ficticios y consultas verificables, sin Spring.
+- [Spring Boot 4](spring-boot4/BUILD_ORDER.md): API independiente con datos en memoria.
+- [Criterio editorial: programar sin IA](CRITERIO-DIDACTICO.md).
+- [Cómo construir software](COMO_CONSTRUIR_SOFTWARE.md).
+- [Auditoría estructural del catálogo](AUDITORIA-ORDEN.md).
+
+## Verificación
+
+Desde la raíz: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-learning-labs.ps1`. Docker solo se necesita para el SQL; el contenedor y su volumen anónimo se eliminan al finalizar. Se conserva la imagen descargada. No se ejecuta prune.
+
+Para abrir, capturar y cerrar automáticamente las ocho ventanas: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/capture-javafx-archetypes.ps1`. Este segundo script no usa Docker. Genera los PNG reales y un ZIP con la galería y los logs. Las capturas y la compilación completa requieren validación en el equipo del usuario.
+
+La auditoría del catálogo es estructural y no certifica órdenes inferidos ni la complejidad semántica de todos los ejercicios.
