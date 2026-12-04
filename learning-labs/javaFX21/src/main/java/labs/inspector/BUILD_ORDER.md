@@ -16,3 +16,9 @@ FileInfo.java; FileRepository.java; InspectorApp.java.
 `mvn "-Dmain.class=labs.inspector.InspectorApp" javafx:run`
 
 Escribe el código a mano, prueba cada cambio y compara con la captura real cuando se haya generado. No memorices el orden; dedúcelo de las responsabilidades.
+
+## Flujo de información
+
+![Flujo del inspector](../../../../../diagramas/inspector-flujo.svg)
+
+Distingue la lectura de archivos en segundo plano de la selección visual y sus propiedades.

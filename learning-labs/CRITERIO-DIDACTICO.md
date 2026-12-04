@@ -5,3 +5,6 @@ Los ejercicios deben ser reconstruibles a mano: nombres claros, una responsabili
 
 ## Auditoría de complejidad
 El inventario AUDITORIA-ORDEN.md clasifica rutas, no complejidad semántica. Antes de simplificar cada unidad existente: leer código, identificar el concepto, conservar pruebas/salidas, eliminar ruido, contrastar con convenciones del lenguaje. No reescribir automáticamente 1037 referencias. Para cada unidad multiarchivo documentar recorridos razonables de construcción; para una sola fuente, explicar los pasos dentro de ella. Mantener código de referencia y soluciones ejecutables.
+
+## Diagramas selectivos
+Incluir un diagrama solo si reduce la dificultad de entender una estructura, colaboración, flujo, transformación, estado o interfaz. UML es opcional; preferir la representación más clara. Usar SVG locales con nombres de clases y datos reales del ejercicio, indicar si es esquema conceptual y no presentarlo como captura. Las capturas auténticas ilustran el resultado visual, no sustituyen los diagramas explicativos. Evitar duplicar código trivial o adornar cada unidad. Revisar que las referencias relativas funcionen offline. Para la auditoría futura: priorizar punteros, estructuras enlazadas, árboles, grafos, recursión, algoritmos por etapas, patrones y casos de integración. No declarar diagramas revisados si el código correspondiente no se ha leído.

@@ -16,3 +16,9 @@ Ventana vacía; documentos de ejemplo; abrir pestañas; evitar duplicados.
 `mvn "-Dmain.class=labs.workspace.WorkspaceApp" javafx:run`
 
 Escribe el código a mano, prueba cada cambio y compara con la captura real cuando se haya generado. No memorices el orden; dedúcelo de las responsabilidades.
+
+## Anatomía visual
+
+![Anatomía del workspace](../../../../../diagramas/workspace-anatomia.svg)
+
+El diagrama explica la composición de contenedores, no sustituye la captura real.
