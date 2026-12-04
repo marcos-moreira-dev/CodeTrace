@@ -9,8 +9,10 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import static org.junit.jupiter.api.Assertions.*;
 
+// Carga el contexto completo e inicia un servidor real con RANDOM_PORT.
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class BookingTest {
+    // Inyecta el puerto asignado al servidor durante la prueba.
     @LocalServerPort int port;
     private final HttpClient client = HttpClient.newHttpClient();
 

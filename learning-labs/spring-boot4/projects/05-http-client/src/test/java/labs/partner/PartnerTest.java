@@ -16,10 +16,12 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import static org.junit.jupiter.api.Assertions.*;
 
+// Carga el contexto completo e inicia un servidor real con RANDOM_PORT.
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class PartnerTest {
     private static final AtomicBoolean FAIL = new AtomicBoolean();
     private static final HttpServer stub = startStub();
+    // Inyecta el puerto asignado al servidor durante la prueba.
     @LocalServerPort int port;
     private final HttpClient client = HttpClient.newHttpClient();
 
@@ -53,8 +55,10 @@ class PartnerTest {
         }
     }
 
+    // Registra propiedades dinámicas antes de crear el contexto de pruebas.
     @DynamicPropertySource
     static void properties(DynamicPropertyRegistry registry) {
+        // Proporciona el valor de configuración desde un proveedor, no desde una constante fija.
         registry.add("partner.base-url", () -> "http://localhost:" + stub.getAddress().getPort());
     }
 

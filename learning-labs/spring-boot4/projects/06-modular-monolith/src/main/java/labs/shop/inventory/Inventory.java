@@ -5,6 +5,7 @@ import java.util.Map;
 import org.springframework.stereotype.Service;
 
 /** Public contract of the inventory module. */
+// Registra el servicio como bean; su alcance por defecto es singleton.
 @Service
 public class Inventory {
     private final Map<String, Integer> stock = new HashMap<>(Map.of("CABLE", 5));

@@ -2,6 +2,7 @@ package labs.booking;
 
 import org.springframework.stereotype.Service;
 
+// Registra el servicio como bean; su alcance por defecto es singleton.
 @Service
 public class BookingService {
     public Booking reserve(BookingInput input) {
