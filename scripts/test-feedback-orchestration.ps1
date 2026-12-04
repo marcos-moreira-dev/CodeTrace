@@ -48,3 +48,5 @@ exit 0
 }finally{
     Remove-Item -LiteralPath $temp -Recurse -Force
 }
+# The synthetic child deliberately exits 1; do not propagate that tested failure.
+exit 0
