@@ -1,6 +1,14 @@
 import { test, expect } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 
+test.beforeEach(async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Usuario', { exact: true }).fill('admin-demo');
+  await page.getByLabel('Contraseña', { exact: true }).fill(process.env['FACTURADOR_ADMIN_PASSWORD'] ?? '');
+  await page.getByRole('button', { name: 'Iniciar sesión' }).click();
+  await expect(page.getByRole('button', { name: 'Cerrar sesión' })).toBeVisible();
+});
+
 test('emision-ui: confirma y consulta un comprobante persistido', async ({ page }) => {
   await mkdir('capturas', { recursive: true });
   await page.setViewportSize({ width: 1440, height: 900 });

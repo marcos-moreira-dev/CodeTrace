@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { forkJoin } from 'rxjs';
+import { SesionService } from './sesion.service';
 import { HistorialPanel } from './historial-panel';
 import { ClientesPanel } from './clientes-panel';
 import { ProductosPanel } from './productos-panel';
@@ -9,11 +10,12 @@ import { FacturacionService } from './facturacion.service';
 import { Borrador, Cliente, EmisionSolicitud, FacturaEmitida, decimalValido, Producto, Solicitud, Totales, usd } from './modelos';
 
 @Component({
-  selector: 'app-root', standalone: true, imports: [ReactiveFormsModule, ClientesPanel, ProductosPanel, HistorialPanel],
+  selector: 'app-trabajo', standalone: true, imports: [ReactiveFormsModule, ClientesPanel, ProductosPanel, HistorialPanel],
   templateUrl: './app.html', styleUrl: './app.css',
 })
 export class App {
   private readonly api = inject(FacturacionService);
+  readonly sesion = inject(SesionService);
   readonly vista = signal<'factura' | 'clientes' | 'productos' | 'historial'>('factura');
   readonly productos = signal<Producto[]>([]);
   readonly clientes = signal<Cliente[]>([]);
@@ -80,10 +82,13 @@ export class App {
 
   navegar(vista: 'factura' | 'clientes' | 'productos' | 'historial'): void {
     if (this.ocupado() || this.pendiente() || vista === this.vista()) return;
+    if ((vista === 'clientes' || vista === 'productos') && this.sesion.usuario()?.rol !== 'ADMIN') return;
     this.vista.set(vista);
     if (vista === 'factura') {
       // Los maestros pudieron cambiar: conservar entradas, invalidar importes y recargar opciones.
       this.totales.set(null);
+      this.guardado.set(false);
+      this.confirmado.set(false);
       this.mensaje.set('');
       this.cargarCatalogos();
     }

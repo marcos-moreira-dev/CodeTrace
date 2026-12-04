@@ -2,7 +2,8 @@
 import json
 from decimal import Decimal
 from concurrent.futures import ThreadPoolExecutor
-from urllib.request import urlopen, Request
+from urllib.request import Request
+from sesion_http import urlopen
 from urllib.error import HTTPError
 
 BASE = "http://127.0.0.1:8080/api"

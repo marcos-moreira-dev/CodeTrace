@@ -48,3 +48,11 @@ La baja modifica activo, no elimina registros relacionados. El código del produ
 ## Historial
 28. HistorialService.java: lectura coherente de cabecera, detalles y formas de pago. Usa instantáneas, no precios actuales.
 29. HistorialController.java: consulta de los últimos cien documentos y detalle por identificador.
+
+## Seguridad
+30. SeguridadConfig.java: autenticación de sesión y permisos.
+31. UsuariosDemo.java: crea hashes BCrypt a partir de variables FACTURADOR_ADMIN_PASSWORD y FACTURADOR_OPERADOR_PASSWORD (mínimo 12 caracteres).
+32. SesionController.java: recuperar token CSRF e identidad.
+33. api-seguridad.py y sesion_http.py: comprobar anónimo, roles, CSRF y logout.
+
+Configura ambas variables antes del primer arranque de una base de práctica. Los scripts usan esas mismas variables. No se sobrescriben hashes existentes. Solo loopback. Referencia: https://docs.spring.io/spring-security/reference/7.0/servlet/exploits/csrf.html

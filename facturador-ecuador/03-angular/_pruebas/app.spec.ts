@@ -1,6 +1,14 @@
 import { test, expect, type Page } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 
+test.beforeEach(async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Usuario', { exact: true }).fill('admin-demo');
+  await page.getByLabel('Contraseña', { exact: true }).fill(process.env['FACTURADOR_ADMIN_PASSWORD'] ?? '');
+  await page.getByRole('button', { name: 'Iniciar sesión' }).click();
+  await expect(page.getByRole('button', { name: 'Cerrar sesión' })).toBeVisible();
+});
+
 async function capturar(page: Page, path: string) {
   await page.evaluate(async () => {
     await document.fonts.ready;

@@ -1,7 +1,8 @@
 """Prueba de caja negra sobre HTTP real y PostgreSQL real, solo datos demo."""
 import json
 from decimal import Decimal
-from urllib.request import urlopen, Request
+from urllib.request import Request
+from sesion_http import urlopen
 from urllib.error import HTTPError
 
 base = "http://127.0.0.1:8080/api"

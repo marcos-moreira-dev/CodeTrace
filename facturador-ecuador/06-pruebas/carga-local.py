@@ -5,7 +5,8 @@ No mide Render ni certificación SRI. No modifica datos. No exige un SLA arbitra
 import json
 import time
 from concurrent.futures import ThreadPoolExecutor
-from urllib.request import urlopen, Request
+from urllib.request import Request
+from sesion_http import urlopen
 
 BASE = "http://127.0.0.1:8080/api"
 with urlopen(BASE + "/productos", timeout=5) as r:

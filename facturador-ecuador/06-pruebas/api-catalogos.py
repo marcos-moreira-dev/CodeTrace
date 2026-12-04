@@ -1,7 +1,8 @@
 """CRUD local, baja lógica, precios históricos y revisión obligatoria."""
 import json
 import uuid
-from urllib.request import Request, urlopen
+from urllib.request import Request
+from sesion_http import urlopen
 from urllib.error import HTTPError
 BASE="http://127.0.0.1:8080/api"
 def call(path,data=None,method=None):

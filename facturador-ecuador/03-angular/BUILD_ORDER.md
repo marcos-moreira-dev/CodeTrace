@@ -31,3 +31,10 @@ Las bajas lógicas conservan referencias. Las pantallas se limitan a datos ficti
 17. _pruebas/emision.spec.ts: emisión y consulta real después de pruebas REST.
 
 La UUID se conserva en memoria mientras permanece abierta la interfaz. No confundir un comprobante local con autorización fiscal. El listado se limita a 100 documentos.
+
+## Acceso
+18. sesion.service.ts: sesión, token CSRF y interceptor.
+19. sesion-app.ts, HTML y CSS: formulario de acceso y composición del área de trabajo.
+20. main.ts: registro del interceptor. El servidor decide permisos; ocultar botones no sustituye autorización.
+
+Las contraseñas no se almacenan en Angular. El token CSRF se mantiene en memoria y se solicita otra vez tras login. No habilitar producción.

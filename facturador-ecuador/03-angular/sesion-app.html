@@ -1,0 +1,25 @@
+@if (sesion.usuario(); as usuario) {
+  <div class="sesion">
+    <span>{{ usuario.login }} · {{ usuario.rol }}</span>
+    <button (click)="salir()" [disabled]="ocupado()">Cerrar sesión</button>
+    @if (error()) { <span role="alert">{{ error() }}</span> }
+  </div>
+  <app-trabajo></app-trabajo>
+} @else {
+  <main class="acceso">
+    <section class="tarjeta">
+      <p class="ceja">DELTA INFORMÁTICA</p>
+      <h1>Acceso al facturador</h1>
+      <p>Entorno de simulación · Sin validez tributaria</p>
+      @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+      <form [formGroup]="form" (ngSubmit)="entrar()">
+        <fieldset [disabled]="ocupado()">
+          <label>Usuario<input autocomplete="username" formControlName="login"></label>
+          <label>Contraseña<input type="password" autocomplete="current-password" formControlName="clave"></label>
+          <button type="submit" class="primary" [disabled]="form.invalid">Iniciar sesión</button>
+        </fieldset>
+      </form>
+      <small>Utiliza las credenciales de práctica configuradas en el backend.</small>
+    </section>
+  </main>
+}

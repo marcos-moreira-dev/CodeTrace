@@ -67,6 +67,8 @@ jobs:
           FACTURADOR_DB_URL: jdbc:postgresql://127.0.0.1:${{ job.services.postgres.ports[5432] }}/facturador_test
           FACTURADOR_DB_USER: demo
           FACTURADOR_DB_PASSWORD: demo-ci-only
+          FACTURADOR_ADMIN_PASSWORD: demo-ci-admin-only-2026
+          FACTURADOR_OPERADOR_PASSWORD: demo-ci-operator-only-2026
         run: |
           set -euo pipefail
           for attempt in 1 2 3; do
@@ -82,9 +84,10 @@ jobs:
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true; cat backend.log' EXIT
           for attempt in $(seq 1 60); do
-            if curl --fail --silent http://127.0.0.1:8080/api/productos > /dev/null; then break; fi
+            if curl --fail --silent http://127.0.0.1:8080/api/sesion/csrf > /dev/null; then break; fi
             sleep 1
           done
+          python3 06-pruebas/api-seguridad.py
           python3 06-pruebas/api-preview.py
           container="${{ job.services.postgres.id }}"
           test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from factura')" = 0
