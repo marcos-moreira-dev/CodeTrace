@@ -12,7 +12,7 @@
 .ceja { font-size: 12px; letter-spacing: 1.6px; font-weight: 750; color: #527188; }
 .activo { display: block; padding: 12px; border-radius: 5px; background: #bfd2e0; font-size: 14px; }
 .limite { color: #536b7e; font-size: 13px; border-top: 1px solid #b9cbd9; padding-top: 16px; }
-main { width: min(100%, 1200px); padding: 30px; }
+main { width: min(100%, 1200px); min-width: 0; max-width: 100%; padding: 30px; }
 h1 { font-size: clamp(28px, 3vw, 42px); margin-bottom: 5px; line-height: 1.15; }
 h2 { font-size: 20px; margin-bottom: 12px; }
 .encabezado { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
@@ -34,7 +34,7 @@ dd { margin: 0; text-align: right; }
 .mensaje { color: #28546b; background: #dbeaf2; }
 footer { color: #536b7e; font-size: 13px; padding-block: 12px; }
 @media (max-width: 1000px) {
-  .shell { grid-template-columns: 1fr; }
+  .shell { grid-template-columns: minmax(0, 1fr); }
   .lateral { display: none; }
 }
 @media (max-width: 680px) {
@@ -62,3 +62,5 @@ footer { color: #536b7e; font-size: 13px; padding-block: 12px; }
 .confirmacion { border-top: 4px solid #315c7c; }
 .check { display: flex; align-items: center; gap: 8px; margin-block: 18px; }
 .check input { width: auto; }
+
+:host { display: block; min-width: 0; max-width: 100%; }
