@@ -51,6 +51,16 @@ jobs:
           java-version: '21'
           cache: maven
           cache-dependency-path: facturador-ecuador/02-spring-boot/pom.xml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build Angular and install Chromium
+        working-directory: facturador-ecuador/03-angular
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          npm test
+          npx playwright install --with-deps chromium
       - name: Run actual backend against PostgreSQL and test REST
         working-directory: facturador-ecuador
         env:
@@ -81,3 +91,14 @@ jobs:
           python3 06-pruebas/api-borradores.py
           test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from factura where estado='BORRADOR' and secuencial is null")" = 1
           test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from documento_electronico')" = 0
+          (cd 03-angular && npm run test:browser)
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from factura where estado='BORRADOR' and secuencial is null")" = 2
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from documento_electronico')" = 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: facturador-first-vertical-slice
+          path: |
+            facturador-ecuador/03-angular/capturas/
+            facturador-ecuador/03-angular/package-lock.json
+          if-no-files-found: error
+          retention-days: 14

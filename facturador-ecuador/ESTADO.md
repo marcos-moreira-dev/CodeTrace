@@ -7,3 +7,5 @@ El código aún no implementa la emisión, persistencia Java, autenticación, An
 Tanda 2: API REST de solo lectura y vista previa, JdbcClient, catálogo y tarifas vigentes de simulación, cálculo autoritativo en servidor. Nueva prueba de precisión agregada y prueba HTTP contra PostgreSQL. No hay todavía emisión, CRUD, seguridad o frontend. El backend escucha únicamente en loopback y nunca transmite a SRI.
 
 Tanda 3: borradores persistentes con cabecera, detalle e impuestos en una transacción. Control optimista de versión y prueba concurrente. Clientes disponibles en lectura. No se implementan emisión, autenticación ni CRUD completo. CI anterior: núcleo monetario aprobado, empaquetado bloqueado por HTTP 429 de Maven Central; se añade reintento limitado.
+
+Tanda 4: primera pantalla Angular conectada a PostgreSQL/Spring mediante proxy local. Borrador, vista previa, guardado, recuperación y control de versión. Prueba Chromium contra API real, capturas de página completa en escritorio y móvil. Quedan las demás pantallas, seguridad, emisión, firma y SRI. Los imports y salidas se validarán en CI; la presentación numérica extrema queda pendiente de contrato decimal exacto.

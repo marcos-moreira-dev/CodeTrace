@@ -1,0 +1,87 @@
+<header class="cabecera">
+  <strong>DELTA <span>/ FACTURADOR</span></strong>
+  <span class="ambiente">SIMULACIÓN · SIN VALIDEZ TRIBUTARIA</span>
+</header>
+<div class="shell">
+  <aside class="lateral">
+    <p class="ceja">ESPACIO DE TRABAJO</p>
+    <strong class="activo">Nueva factura / borrador</strong>
+    <p>Primera entrega del proyecto integral CodeTrace.</p>
+    <div class="limite">Emisión y SRI aún no disponibles.</div>
+  </aside>
+  <main>
+    <div class="encabezado">
+      <div><p class="ceja">FACTURACIÓN</p><h1>Preparar factura</h1>
+        <p>{{ id() === null ? 'Nuevo borrador' : 'Borrador #' + id() + ' · versión ' + version() }}</p></div>
+      <button (click)="nuevo()" [disabled]="ocupado() || !listo()">Nuevo borrador</button>
+    </div>
+    <section class="panel carga">
+      <label for="consulta">Recuperar borrador por ID</label>
+      <div><input id="consulta" [formControl]="consulta" inputmode="numeric"><button (click)="cargar()" [disabled]="ocupado() || !listo()">Cargar</button></div>
+    </section>
+    @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+    @if (mensaje()) { <p class="mensaje" role="status">{{ mensaje() }}</p> }
+    @if (!listo()) {
+      <section class="panel">
+        <p>{{ ocupado() ? 'Cargando catálogo y clientes…' : 'No se pudieron cargar los datos.' }}</p>
+        <button (click)="cargarCatalogos()" [disabled]="ocupado()">Reintentar conexión</button>
+      </section>
+    } @else {
+      <form [formGroup]="formulario" (ngSubmit)="guardar()">
+        <fieldset [disabled]="ocupado()">
+          <div class="panel datos">
+            <h2>01 · Datos del comprador</h2>
+            <div class="campos">
+              <label for="cliente">Cliente<select id="cliente" formControlName="clienteId">
+                <option [ngValue]="0">Selecciona cliente</option>
+                @for (c of clientes(); track c.id) { <option [ngValue]="c.id">{{ c.nombre }} · {{ c.identificacion }}</option> }
+              </select></label>
+              <label for="fecha">Fecha del ejercicio<input id="fecha" type="date" formControlName="fecha"></label>
+            </div>
+          </div>
+          <section class="panel" formArrayName="detalles">
+            <div class="encabezado"><h2>02 · Productos y servicios</h2><button type="button" (click)="agregar()" [disabled]="detalles.length >= 100">Añadir detalle</button></div>
+            <div class="lineas">
+              @for (grupo of detalles.controls; track grupo; let i = $index) {
+                <!-- formGroupName vincula cada fila al grupo de controles del FormArray. -->
+                <div class="linea" [formGroupName]="i">
+                  <label>Concepto {{ i + 1 }}<select formControlName="productoId">
+                    <option [ngValue]="0">Selecciona producto</option>
+                    @for (p of productos(); track p.id) {
+                      <option [ngValue]="p.id">{{ p.descripcion }} · {{ usd(p.precio) }}</option>
+                    }
+                  </select></label>
+                  <label>Cantidad {{ i + 1 }}<input formControlName="cantidad" inputmode="decimal"></label>
+                  <label>Descuento {{ i + 1 }} ($)<input formControlName="descuento" inputmode="decimal"></label>
+                  <button type="button" (click)="quitar(i)" [disabled]="detalles.length === 1" [attr.aria-label]="'Quitar detalle ' + (i + 1)">Quitar</button>
+                </div>
+              }
+            </div>
+          </section>
+          <div class="inferior">
+            <section class="panel">
+              <h2>03 · Revisión del documento</h2>
+              <p>Los precios e impuestos se obtienen de PostgreSQL. Angular no decide los importes.</p>
+              <p>El guardado no asigna secuencial, no firma XML y no transmite al SRI.</p>
+              <button type="button" (click)="calcular()">Calcular vista previa</button>
+            </section>
+            <section class="panel resumen">
+              <h2>Resumen monetario</h2>
+              @if (totales(); as t) {
+                <dl>
+                  <dt>Bruto</dt><dd>{{ usd(t.bruto) }}</dd>
+                  <dt>Descuentos</dt><dd>{{ usd(t.descuento) }}</dd>
+                  <dt>Base imponible</dt><dd>{{ usd(t.base) }}</dd>
+                  <dt>Impuesto simulado</dt><dd>{{ usd(t.impuesto) }}</dd>
+                  <dt class="total">Total</dt><dd class="total">{{ usd(t.total) }}</dd>
+                </dl>
+              } @else { <p>Calcula la vista previa para consultar los importes.</p> }
+              <button type="submit" class="primary">Guardar borrador</button>
+            </section>
+          </div>
+        </fieldset>
+      </form>
+    }
+    <footer>Delta Informática es una empresa ficticia. Tarifas de simulación, no normativa tributaria vigente.</footer>
+  </main>
+</div>

@@ -1,0 +1,156 @@
+import { Component, inject, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { forkJoin } from 'rxjs';
+import { FacturacionService } from './facturacion.service';
+import { Borrador, Cliente, decimalValido, Producto, Solicitud, Totales, usd } from './modelos';
+
+@Component({
+  selector: 'app-root', standalone: true, imports: [ReactiveFormsModule],
+  templateUrl: './app.html', styleUrl: './app.css',
+})
+export class App {
+  private readonly api = inject(FacturacionService);
+  readonly productos = signal<Producto[]>([]);
+  readonly clientes = signal<Cliente[]>([]);
+  readonly ocupado = signal(false);
+  readonly listo = signal(false);
+  readonly error = signal('');
+  readonly mensaje = signal('');
+  readonly totales = signal<Totales | null>(null);
+  readonly id = signal<number | null>(null);
+  readonly version = signal<number | null>(null);
+  readonly usd = usd;
+  readonly consulta = new FormControl('', { nonNullable: true });
+
+  crearLinea(productoId = 0, cantidad = '1', descuento = '0') {
+    return new FormGroup({
+      productoId: new FormControl(productoId, { nonNullable: true, validators: [Validators.min(1)] }),
+      cantidad: new FormControl(cantidad, { nonNullable: true }),
+      descuento: new FormControl(descuento, { nonNullable: true }),
+    });
+  }
+
+  // FormArray conserva un grupo por cada detalle que el operador añade.
+  readonly detalles = new FormArray([this.crearLinea()]);
+  readonly formulario = new FormGroup({
+    clienteId: new FormControl(0, { nonNullable: true, validators: [Validators.min(1)] }),
+    fecha: new FormControl('2026-12-04', { nonNullable: true, validators: [Validators.required] }),
+    detalles: this.detalles,
+  });
+
+  constructor() {
+    this.formulario.valueChanges.subscribe(() => {
+      // Una modificación invalida la vista previa: nunca mostramos un total obsoleto como definitivo.
+      this.totales.set(null);
+      this.mensaje.set('');
+    });
+    this.cargarCatalogos();
+  }
+
+  cargarCatalogos(): void {
+    this.ocupado.set(true);
+    this.error.set('');
+    forkJoin({ productos: this.api.productos(), clientes: this.api.clientes() }).subscribe({
+      next: ({ productos, clientes }) => {
+        this.productos.set(productos);
+        this.clientes.set(clientes);
+        this.formulario.controls.clienteId.setValue(clientes[0]?.id ?? 0);
+        this.detalles.at(0).controls.productoId.setValue(productos[0]?.id ?? 0);
+        this.listo.set(true);
+        this.ocupado.set(false);
+      },
+      error: e => this.fallar(e),
+    });
+  }
+
+  agregar(): void {
+    if (this.detalles.length < 100) this.detalles.push(this.crearLinea(this.productos()[0]?.id ?? 0));
+  }
+  quitar(i: number): void {
+    if (this.detalles.length > 1) this.detalles.removeAt(i);
+  }
+
+  private solicitud(): Solicitud | null {
+    this.error.set('');
+    this.formulario.markAllAsTouched();
+    const datos = this.formulario.getRawValue();
+    if (this.formulario.invalid || datos.detalles.some(d =>
+      !decimalValido(d.cantidad, 6) || Number(d.cantidad) <= 0 || !decimalValido(d.descuento, 2))) {
+      this.error.set('Selecciona cliente y productos; usa cantidades positivas y descuentos válidos.');
+      return null;
+    }
+    return { fecha: datos.fecha, detalles: datos.detalles };
+  }
+
+  calcular(): void {
+    const solicitud = this.solicitud();
+    if (!solicitud || this.ocupado()) return;
+    this.ocupado.set(true);
+    this.api.calcular(solicitud).subscribe({
+      next: resultado => {
+        this.totales.set(resultado.totales);
+        this.mensaje.set('Importes calculados por el servidor. No se emitió ningún documento.');
+        this.ocupado.set(false);
+      },
+      error: e => this.fallar(e),
+    });
+  }
+
+  guardar(): void {
+    const solicitud = this.solicitud();
+    if (!solicitud || this.ocupado()) return;
+    this.ocupado.set(true);
+    // El backend vuelve a calcular todo en la transacción de guardado.
+    this.api.guardar({ ...solicitud, clienteId: this.formulario.controls.clienteId.value,
+      version: this.version() ?? undefined }, this.id()).subscribe({
+      next: borrador => this.mostrar(borrador),
+      error: e => this.fallar(e),
+    });
+  }
+
+  cargar(): void {
+    const id = Number(this.consulta.value);
+    if (!Number.isSafeInteger(id) || id <= 0 || this.ocupado()) {
+      this.error.set('Introduce un identificador de borrador válido.');
+      return;
+    }
+    this.ocupado.set(true);
+    this.error.set('');
+    this.api.obtener(id).subscribe({
+      next: borrador => this.mostrar(borrador),
+      error: e => this.fallar(e),
+    });
+  }
+
+  nuevo(): void {
+    this.id.set(null);
+    this.version.set(null);
+    this.detalles.clear();
+    this.detalles.push(this.crearLinea(this.productos()[0]?.id ?? 0));
+    this.formulario.controls.clienteId.setValue(this.clientes()[0]?.id ?? 0);
+    this.formulario.controls.fecha.setValue('2026-12-04');
+    this.error.set('');
+    this.totales.set(null);
+  }
+
+  private mostrar(borrador: Borrador): void {
+    this.id.set(borrador.id);
+    this.version.set(borrador.version);
+    this.consulta.setValue(String(borrador.id));
+    this.formulario.patchValue({ clienteId: borrador.clienteId, fecha: borrador.fecha });
+    this.detalles.clear();
+    for (const d of borrador.detalles) {
+      this.detalles.push(this.crearLinea(d.productoId, String(d.cantidad), String(d.descuento)));
+    }
+    this.totales.set(borrador);
+    this.mensaje.set('Borrador ' + borrador.id + ' guardado en PostgreSQL · versión ' + borrador.version);
+    this.ocupado.set(false);
+  }
+
+  private fallar(e: HttpErrorResponse): void {
+    this.error.set(e.status === 409 ? 'Conflicto de versión. Carga el borrador antes de editar de nuevo.'
+      : e.error?.mensaje ?? 'No se pudo completar la operación. Comprueba el backend.');
+    this.ocupado.set(false);
+  }
+}
