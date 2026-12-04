@@ -39,3 +39,5 @@ CI 47444005563: compilación Angular detectó NG8009 en track del panel de cobro
 Tanda 17: PDF de práctica paginado desde datos históricos, Apache PDFBox 3.0.8, descarga en historial y prueba de 100 detalles. Marca SIN VALIDEZ TRIBUTARIA en cada página. No es RIDE oficial. Evidencia de PDF descargada por CI y revisión visual aún pendientes.
 
 Tanda 18: CI 47444330467 aprobó cobros, monitor y corrección local. CI del PDF aprobó unidad, integración aún en curso al iniciar esta tanda. Se incorpora pantalla y API de configuración de emisor ficticio, series y tarifas de solo lectura, acceso ADMIN y prueba de preservación de instantáneas. Guía principal actualizada.
+
+Tanda 19: CI 47444504231 aprobó PDF y regresión full stack. Se localizaron los enlaces oficiales a paquetes XSD/XML; descarga directa bloqueada en entorno de edición. Se agrega script de adquisición con límites de tamaño, inventario y SHA-256 y workflow independiente. No se han validado ni archivado todavía los bytes del SRI. No se habilita conexión tributaria.

@@ -1,0 +1,22 @@
+name: SRI schema acquisition
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/facturador-ecuador-20261204]
+    paths: ['facturador-ecuador/04-normativa-sri/descargar-esquemas.py', '.github/workflows/sri-esquemas.yml']
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download official public XSD packages
+        run: python3 facturador-ecuador/04-normativa-sri/descargar-esquemas.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sri-original-schemas
+          path: facturador-ecuador/04-normativa-sri/originales/
+          if-no-files-found: error
+          retention-days: 14
