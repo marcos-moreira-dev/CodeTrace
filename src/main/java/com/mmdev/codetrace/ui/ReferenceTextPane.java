@@ -1,5 +1,6 @@
 package com.mmdev.codetrace.ui;
 
+import com.mmdev.codetrace.app.EditorAppearance;
 import com.mmdev.codetrace.languages.LanguageRegistry;
 import com.mmdev.codetrace.languages.LanguageSupport;
 import com.mmdev.codetrace.practice.EmojiUnits;
@@ -34,6 +35,7 @@ public final class ReferenceTextPane extends BorderPane {
 
     private final ListView<SourceLine> lines = new ListView<>();
     private final String original;
+    private EditorAppearance.Theme theme = EditorAppearance.Theme.CLASSIC;
     private String fontFamily = "Consolas";
     private int fontSize = 12;
     private int selectedMatchLine = -1;
@@ -120,6 +122,13 @@ public final class ReferenceTextPane extends BorderPane {
         lines.refresh();
     }
 
+    public void setEditorTheme(EditorAppearance.Theme next) {
+        if (theme == next) return;
+        theme = java.util.Objects.requireNonNull(next);
+        SyntaxPalette.applyThemeClass(this, theme);
+        lines.refresh();
+    }
+
     public int fontSize() { return fontSize; }
     public String fontFamily() { return fontFamily; }
 
@@ -159,8 +168,8 @@ public final class ReferenceTextPane extends BorderPane {
                                boolean selected, boolean emoji) {
         Text text = new Text(content);
         text.setFont(Font.font(emoji ? "Segoe UI Emoji" : fontFamily, fontSize));
-        text.setFill(selected ? Color.web("#BE6423")
-                : kind == null ? Color.web("#273947") : SyntaxPalette.color(kind));
+        text.setFill(selected ? Color.web(theme == EditorAppearance.Theme.CLASSIC ? "#BE6423" : "#F4D477")
+                : kind == null ? (theme == EditorAppearance.Theme.CLASSIC ? Color.web("#273947") : SyntaxPalette.plain(theme)) : SyntaxPalette.color(kind, theme));
         if (selected) {
             text.setUnderline(true);
             text.setStyle("-fx-font-weight: bold;");
