@@ -37,6 +37,19 @@ class DelimiterIndexTest {
         assertNull(new DelimiterIndex("([)]", "test.java").at(1));
     }
 
+    @Test void cssMatchesActiveRuleAndNestedFunctionWithoutColoringItsBody() {
+        String source = ".root { color: red; /* } */ width: calc(100% - 2px); }";
+        var index = new DelimiterIndex(source, "classic.css");
+        var rule = index.at(source.indexOf("red") + 1);
+        assertEquals(source.indexOf('{'), rule.openStart());
+        assertEquals(source.lastIndexOf('}'), rule.closeStart());
+        assertFalse(rule.marks(source.indexOf("red")));
+        var function = index.at(source.indexOf("100%") + 1);
+        assertEquals(source.indexOf('('), function.openStart());
+        assertEquals(source.indexOf(')'), function.closeStart());
+        assertNull(index.adjacentAt(source.indexOf("red")));
+    }
+
     @Test void pythonSupportsExplicitDelimitersWithoutInventingClosingBlocks() {
         String source = "def f():\n    values = [1, 2]\n    return values\n";
         var index = new DelimiterIndex(source, "test.py");
