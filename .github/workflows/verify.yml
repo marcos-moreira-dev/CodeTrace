@@ -37,6 +37,8 @@ jobs:
           java-version: '21'
           mvn-toolchain-vendor: temurin
           cache: maven
+      - name: Audit teaching CSS formatting
+        run: python3 scripts/audit-study-css.py
       - name: Maven verify
         run: mvn --batch-mode --no-transfer-progress verify
       - name: JavaFX graphical startup smoke test
