@@ -1,3 +1,9 @@
 # Capturas auténticas
 
-Pendientes de la primera ejecución de Playwright. El comando npm run test:browser genera escritorio.png, movil.png y variante-centrada.png. No se incluyen maquetas como evidencia de funcionamiento.
+Chromium, ejecución GitHub Actions 47399745798, commit 81b0e2681f4c1da43e00df10e97fb5126500c6eb. Capturas de una aplicación ejecutada; no son maquetas.
+
+![escritorio](escritorio.png)
+
+![movil](movil.png)
+
+![variante-centrada](variante-centrada.png)

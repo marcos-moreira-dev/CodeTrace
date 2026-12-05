@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="UTF-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><sri:autorizacionComprobante xmlns:sri="http://ec.gob.sri.ws.autorizacion"><claveAccesoComprobante>0412202601000000000000110010010000000011234567813</claveAccesoComprobante></sri:autorizacionComprobante></soap:Body></soap:Envelope>

@@ -36,7 +36,7 @@ Colección en desarrollo para CodeTrace 0.5.0. Cada proyecto es independiente: f
 
 [12 — Portal Mesa Técnica](12-portal/BUILD_ORDER.md): HTTP local, rutas y estados.
 
-Los 16 arquetipos tienen implementación inicial. Pendientes las verificaciones finales y la incorporación de lockfiles y capturas a la distribución. Las pruebas y capturas nuevas se verifican por proyecto. No confundir código implementado con código validado ni capturas pendientes con capturas reales. La colección Angular aparece separada en el selector de CodeTrace 0.5.0. Los archivos HTML y CSS se pueden practicar en esta colección, igual que TypeScript. DISENO.md y BUILD_ORDER.md se consultan sin mecanografiarlos.
+Los 16 arquetipos tienen implementación inicial. Los 16 proyectos aprobaron en la ejecución 47399745798; esta colección incorpora 48 capturas originales y 16 lockfiles. Abre capturas/README.md dentro de cada proyecto para consultarlas. Las pruebas y capturas nuevas se verifican por proyecto. No confundir código implementado con código validado ni capturas pendientes con capturas reales. La colección Angular aparece separada en el selector de CodeTrace 0.5.0. Los archivos HTML y CSS se pueden practicar en esta colección, igual que TypeScript. DISENO.md y BUILD_ORDER.md se consultan sin mecanografiarlos.
 
 ## Criterio editorial
 

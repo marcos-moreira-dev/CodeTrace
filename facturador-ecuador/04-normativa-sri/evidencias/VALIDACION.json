@@ -1,0 +1,22 @@
+{
+  "dependencia": {
+    "url": "https://www.w3.org/TR/xmldsig-core/xmldsig-core-schema.xsd",
+    "sha256": "d102ad3df7664c307e0c2c776ba4a90513b1969974d8a940bae1a77f9f21e15d"
+  },
+  "resultados": [
+    {
+      "tipo": "factura",
+      "muestra_estructural_valida": true,
+      "alteracion_rechazada": true,
+      "muestra_firmada_valida_xsd": true,
+      "ejemplo_oficial_valida_xsd": true
+    },
+    {
+      "tipo": "nota_credito",
+      "muestra_estructural_valida": true,
+      "alteracion_rechazada": true,
+      "muestra_firmada_valida_xsd": true,
+      "ejemplo_oficial_valida_xsd": true
+    }
+  ]
+}
