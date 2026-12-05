@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [feat/facturador-ecuador-20261204]
-    paths: ['.github/workflows/facturador-candidate.yml', 'scripts/collect-facturador-evidence.py', 'scripts/verificar-paquete.ps1', 'scripts/verify-study-evidence.py']
+    paths: ['.github/workflows/facturador-candidate.yml', 'scripts/collect-facturador-evidence.py', 'scripts/verificar-paquete.ps1', 'scripts/verify-study-evidence.py', '.gitattributes', 'facturador-ecuador/**', 'angular-labs/**']
 permissions:
   contents: read
 jobs:
@@ -21,7 +21,7 @@ jobs:
           java-version: '21'
           mvn-toolchain-vendor: temurin
           cache: maven
-      - name: Verify library after importing both collections
+      - name: Verify library using committed references
         run: |
           mvn --batch-mode --no-transfer-progress verify
           xvfb-run -a mvn --batch-mode --no-transfer-progress -Dtest=FacturadorStudySmokeTest -Dcodetrace.facturadorSmoke=true test

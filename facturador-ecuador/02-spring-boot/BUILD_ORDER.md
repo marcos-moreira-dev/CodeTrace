@@ -1,4 +1,6 @@
-# Núcleo Java del futuro backend Spring Boot
+# Reconstrucción Spring Boot — del cálculo al sistema completo
+
+Los pasos numerados describen etapas históricas de reconstrucción. El código distribuido ya incorpora todas las etapas; para ejecutar el sistema completo consulta ../EJECUCION.md.
 
 1. Linea.java: entrada de cálculo con cantidad, precio, descuento y tarifa resuelta por el servidor.
 2. ResultadoLinea.java: instantánea de la operación.
@@ -6,7 +8,9 @@
 4. CalculadoraFactura.java: validaciones, redondeo y sumas.
 5. CalculadoraFacturaTest.java: reconstruye primero los casos esperados; prueba los límites.
 
-Maven usa Spring Boot 4 como base de dependencias, pero el cálculo puro no depende del framework. ## Conectar el cálculo con HTTP y PostgreSQL
+Maven usa Spring Boot 4 como base de dependencias, pero el cálculo puro no depende del framework.
+
+## Conectar el cálculo con HTTP y PostgreSQL
 
 6. Producto.java y Tarifa.java: registros devueltos por consultas.
 7. CatalogoRepository.java: JdbcClient y parámetros SQL.
@@ -16,7 +20,7 @@ Maven usa Spring Boot 4 como base de dependencias, pero el cálculo puro no depe
 11. FacturadorApplication.java y application.properties: arranque y conexión.
 12. 06-pruebas/api-preview.py: comprueba una petición HTTP real.
 
-Prepara antes una base desechable con los SQL de 01-postgresql. Ejecuta mvn spring-boot:run. El servidor solo escucha en localhost; esta etapa es de lectura y cálculo, sin autenticación, emisión ni escrituras. Flyway se incorporará cuando se establezca la estrategia de migraciones; los SQL actuales son la única fuente del esquema.
+Prepara antes una base desechable con los SQL de 01-postgresql. Ejecuta mvn spring-boot:run. El servidor solo escucha en localhost. En esta etapa conceptual se estudia lectura y cálculo; el proyecto final añade autenticación, emisión y escrituras en los pasos siguientes. Los siete SQL versionados son la única fuente del esquema; no se usa Flyway en este alcance.
 
 ## Borradores persistentes
 13. Cliente.java y ClienteRepository.java: consulta de compradores.
@@ -27,7 +31,7 @@ Prepara antes una base desechable con los SQL de 01-postgresql. Ejecuta mvn spri
 18. BorradorController.java: POST, GET y PUT.
 19. 06-pruebas/api-borradores.py: comprobar conflicto concurrente y consistencia.
 
-Aplica también 05_version_borrador.sql. La edición de un borrador recalcula precios actuales y tarifa de su fecha; no reserva secuenciales. Se conservarán precios definitivamente al emitir. No se permite facturar todavía.
+Aplica también 05_version_borrador.sql. La edición de un borrador recalcula precios actuales y tarifa de su fecha; no reserva secuenciales. Se conservarán precios definitivamente al emitir. En este corte todavía no se estudia la emisión; se incorpora en los pasos 20–24.
 
 ## Emisión local: no es autorización SRI
 20. EmisionSolicitud.java y FacturaEmitida.java: contrato de confirmación y resultado.
@@ -36,14 +40,14 @@ Aplica también 05_version_borrador.sql. La edición de un borrador recalcula pr
 23. EmisionController.java: POST /api/facturas/{id}/emitir y GET /api/facturas/{id}.
 24. 06-pruebas/api-emision.py: doble clic, dos facturas simultáneas y reversión del secuencial cuando falla la unicidad de clave.
 
-La emisión acepta únicamente facturas de simulación, total positivo y una forma de pago ficticia. Si cambian precios o tarifas desde el último guardado, exige guardar y revisar otra vez. La comprobación corresponde a los datos observados durante la emisión; no es una autorización fiscal. No existe aún un trabajador que procese la tarea, ni XML, firma o autorización. El backend continúa restringido a loopback sin autenticación; no desplegar.
+La emisión acepta únicamente facturas de simulación, total positivo y una forma de pago ficticia. Si cambian precios o tarifas desde el último guardado, exige guardar y revisar otra vez. La comprobación corresponde a los datos observados durante la emisión; no es una autorización fiscal. En este corte la tarea queda persistida. Los pasos posteriores incorporan sesión y simulador manual; la firma estructural aislada no forma parte del motor de emisión. No existe un trabajador automático ni transmisión real. No desplegar comercialmente.
 
 ## Administrar datos maestros
 25. AdministracionCatalogos.java: validaciones y escritura de clientes/productos mediante JdbcClient.
 26. AdministracionCatalogosController.java: API de alta, edición y consulta administrativa.
 27. 06-pruebas/api-catalogos.py: duplicados, baja lógica, cambio de precio y conservación histórica.
 
-La baja modifica activo, no elimina registros relacionados. El código del producto y la identificación del cliente son inmutables en este ejercicio. Solo se aceptan identificadores ficticios y categorías de simulación. Esta API aún no tiene autenticación; es exclusiva del entorno local de aprendizaje. Los permisos de administrador se incorporarán antes de cualquier despliegue.
+La baja modifica activo, no elimina registros relacionados. El código del producto y la identificación del cliente son inmutables en este ejercicio. Solo se aceptan identificadores ficticios y categorías de simulación. En el sistema final, Spring Security exige ADMIN para esta API. Es exclusiva del entorno local de aprendizaje.
 
 ## Historial
 28. HistorialService.java: lectura coherente de cabecera, detalles y formas de pago. Usa instantáneas, no precios actuales.
@@ -65,13 +69,14 @@ Configura ambas variables antes del primer arranque de una base de práctica. Lo
 38. DocumentosDemo.java: preparación, consulta antes de recibir y confirmación en transacciones separadas.
 39. SimuladorController.java y api-simulador.py: pasos explícitos del administrador.
 
-No se llama a SRI, no se firma XML y no se generan claves tributarias para datos ficticios. El simulador usa DEMO-id; AUTORIZADO solo describe una respuesta local. Una tarea PROCESANDO puede recuperarse al repetir el mismo escenario. El escenario RECHAZAR termina para análisis, sin mecanismo de corrección aún.
+No se llama a SRI, no se firma XML y no se generan claves tributarias para datos ficticios. El simulador usa DEMO-id; AUTORIZADO solo describe una respuesta local. Una tarea PROCESANDO puede recuperarse al repetir el mismo escenario. El escenario RECHAZAR termina para análisis; no se implementa corrección y reenvío tributarios. La corrección total local posterior es otra operación.
 
 ## Cobros
 40. CobrosService.java: bloqueo de cabecera, suma de pagos, validación de saldo, idempotencia y auditoría del operador.
 41. CobrosController.java y api-cobros.py: consulta y registro, prueba de sobrepago concurrente.
 No se modifica el XML ni la forma de pago declarada. Una respuesta repetida devuelve el saldo actual, que puede incluir pagos posteriores.
 
+## Monitor y corrección local
 42. MonitorController.java: agregados por fecha de documento, evitando multiplicar pagos.
 43. CorreccionService.java y CorreccionController.java: corrección total local, serie propia, bloqueo compartido con cobros, auditoría y conservación del original.
 44. api-correcciones.py: doble solicitud concurrente, permisos, factura pagada, saldo y estado rectificado.
@@ -84,5 +89,6 @@ No se modifica el XML ni la forma de pago declarada. Una respuesta repetida devu
 
 No es RIDE oficial; no contiene clave tributaria ni firma. La fuente estándar admite español y WinAnsi; se rechazan caracteres no representables en vez de alterar datos. Para un producto real debe incorporarse una fuente Unicode con licencia adecuada y revisarse el diseño contra la ficha SRI. Referencia: https://pdfbox.apache.org/3.0/getting-started.html
 
+## Configuración
 49. ConfiguracionController.java: lectura consistente de emisor, series, vigencias y ambiente; edición restringida de nombre y dirección ficticios. ADMIN exclusivamente. No se modifica el secuencial ni la identidad.
 50. api-configuracion.py: permisos, validación, invariancia de series y comprobante histórico.

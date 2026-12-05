@@ -1,4 +1,6 @@
-# Reconstrucción Angular — primer corte vertical
+# Reconstrucción Angular — cortes verticales
+
+La guía explica el orden didáctico. La aplicación distribuida contiene todas las etapas.
 
 Este es el orden recomendado para escribir archivos, no su orden de ejecución.
 
@@ -11,7 +13,7 @@ Este es el orden recomendado para escribir archivos, no su orden de ejecución.
 7. package.json, angular.json, tsconfig.json, proxy.conf.json: configuración reproducible.
 8. _pruebas: modelo de entrada y navegador contra backend real.
 
-Arrancar PostgreSQL con los cinco SQL, backend en 8080 y npm install seguido de npm start en esta carpeta. El proxy reenvía /api a localhost:8080. No se requieren servicios externos. El ejercicio no es un facturador fiscal: solo borradores en simulación, sin autenticación todavía.
+Para ejecutar el sistema completo, utiliza los siete SQL, inicia backend en 8080, configura usuarios demo y ejecuta npm ci seguido de npm start en esta carpeta. El proxy reenvía /api a localhost:8080. Consulta ../EJECUCION.md. En este primer corte conceptual se estudian borradores; la autenticación se añade en los pasos 18–20.
 
 Reto: añade un selector de borradores existentes sin duplicar el motor de cálculo.
 
@@ -22,7 +24,7 @@ Reto: añade un selector de borradores existentes sin duplicar el motor de cálc
 12. catalogos.css: composición compartida de tabla y editor.
 13. app.ts y app.html: navegación por módulos; se preservan entradas de factura y se invalidan importes al volver.
 
-Las bajas lógicas conservan referencias. Las pantallas se limitan a datos ficticios y no tienen seguridad de roles todavía. No desplegar fuera del equipo local.
+Las bajas lógicas conservan referencias. Las pantallas se limitan a datos ficticios; los permisos ADMIN del backend se incorporan en los pasos 18–20. No desplegar fuera del equipo local.
 
 ## Emisión e historial
 14. modelos.ts y facturacion.service.ts: contrato de emisión y consulta.
@@ -52,5 +54,11 @@ Solo ADMIN puede operar este laboratorio. La selección de escenario existe para
 26. cobros.spec.ts: comprobar cobro parcial y consulta de otra fecha con sesión FACTURADOR.
 Los indicadores se agrupan por fecha de la factura, no por fecha de recepción del pago. No equivalen a contabilidad.
 
+## Configuración
 27. configuracion-panel.ts, HTML y CSS: formulario de emisor ficticio, series y vigencias de solo lectura, ambiente bloqueado.
 28. configuracion.spec.ts: edición y capturas completas.
+
+## Corrección local y representación documental
+29. correccion-panel.ts y correccion-panel.html: confirmación explícita, motivo, UUID y referencia histórica. Solo ADMIN puede corregir, y el backend rechaza facturas con pagos.
+30. historial-panel.html: descarga PDF de práctica. No equivale a RIDE oficial.
+31. capturas/README.md: comparar la interfaz reconstruida con las 20 capturas reales. No escribir las imágenes como código.

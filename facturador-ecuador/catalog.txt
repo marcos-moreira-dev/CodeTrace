@@ -166,6 +166,7 @@ GUIA.md
 05-diagramas/README.md
 05-diagramas/contexto.svg
 06-pruebas/BUILD_ORDER.md
+06-pruebas/README.md
 06-pruebas/api-borradores.py
 06-pruebas/api-catalogos.py
 06-pruebas/api-cobros.py
@@ -179,5 +180,6 @@ GUIA.md
 06-pruebas/carga-local.py
 06-pruebas/sesion_http.py
 BUILD_ORDER.md
+EJECUCION.md
 ESTADO.md
 EVIDENCIAS-SHA256.txt

@@ -3,3 +3,11 @@
 *.md text eol=lf
 *.xml text eol=lf
 *.png binary
+
+# Hashes de evidencia: los checkouts deben conservar los mismos bytes en Linux y Windows.
+*.json text eol=lf
+*.pdf binary
+facturador-ecuador/03-angular/package-lock.json -text
+facturador-ecuador/03-angular/capturas/*.xml -text
+facturador-ecuador/04-normativa-sri/evidencias/*.xml -text
+facturador-ecuador/04-normativa-sri/evidencias/*.json -text

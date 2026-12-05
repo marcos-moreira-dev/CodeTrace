@@ -24,4 +24,6 @@ El último sistema administrativo y los laboratorios aprobados corresponden al c
 
 ## Ejecutar una copia
 
-Aplica los siete SQL de 01-postgresql por orden en una base de práctica vacía. Configura FACTURADOR_DB_URL, FACTURADOR_DB_USER, FACTURADOR_DB_PASSWORD y FACTURADOR_ADMIN_PASSWORD / FACTURADOR_OPERADOR_PASSWORD (claves ficticias de 12 caracteres o más). Ejecuta Maven en 02-spring-boot y npm ci (si existe lockfile) o npm install, seguido de npm start en 03-angular. El servidor escucha solo en loopback. No introduzcas datos ni certificados reales.
+Consulta [EJECUCION.md](EJECUCION.md) para la preparación en Windows y el recorrido manual; [06-pruebas/README.md](06-pruebas/README.md) explica qué demuestra la batería integral.
+
+Aplica los siete SQL de 01-postgresql por orden en una base de práctica vacía. Configura FACTURADOR_DB_URL, FACTURADOR_DB_USER, FACTURADOR_DB_PASSWORD y FACTURADOR_ADMIN_PASSWORD / FACTURADOR_OPERADOR_PASSWORD (claves ficticias de 12 caracteres o más). Ejecuta Maven en 02-spring-boot y npm ci (lockfile incluido), seguido de npm start en 03-angular. El servidor escucha solo en loopback. No introduzcas datos ni certificados reales.
