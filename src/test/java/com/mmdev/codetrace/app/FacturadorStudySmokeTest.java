@@ -46,34 +46,48 @@ class FacturadorStudySmokeTest {
                 var tabs = (TabPane) field("tabs").get(app);
                 var sessions = (Map<?, ?>) field("sessions").get(app);
                 var tree = (com.mmdev.codetrace.ui.ReferenceTree) field("tree").get(app);
+                var names = java.util.List.of("01-postgresql/01_schema.sql",
+                        "02-spring-boot/src/main/java/com/mmdev/facturador/dominio/CalculadoraFactura.java",
+                        "03-angular/app.html", "03-angular/app.css", "03-angular/app.ts");
+                // Separate opening from capture so JavaFX has a pulse to render the explorer.
+                var step = new java.util.concurrent.atomic.AtomicInteger(-2);
                 var poll = new javafx.animation.Timeline();
-                poll.getKeyFrames().add(new javafx.animation.KeyFrame(javafx.util.Duration.millis(100), event -> {
+                poll.getKeyFrames().add(new javafx.animation.KeyFrame(javafx.util.Duration.millis(150), event -> {
                     try {
-                        if (tree.isBusy() || tree.isIndexing() || field("referenceIndex").get(app) == null) return;
-                        poll.stop();
-                        assertEquals(root, tree.getRoot().getValue());
-                        assertFalse(tree.getRoot().getChildren().isEmpty());
-                        open.invoke(app, root.resolve("00-dominio/DOMINIO.md"));
-                        assertInstanceOf(ReadOnlyMarkdownPane.class, tabs.getSelectionModel().getSelectedItem().getContent());
-                        assertTrue(sessions.isEmpty());
-                        for (String name : java.util.List.of("01-postgresql/01_schema.sql",
-                                "02-spring-boot/src/main/java/com/mmdev/facturador/dominio/CalculadoraFactura.java",
-                                "03-angular/app.html", "03-angular/app.css", "03-angular/app.ts")) {
-                            open.invoke(app, root.resolve(name));
+                        if (tree.isBusy() || tree.isIndexing()
+                                || field("referenceIndex").get(app) == null
+                                || field("catalogue").get(app) == null) return;
+                        int i = step.get();
+                        if (i == -2) {
+                            assertEquals(root, tree.getRoot().getValue());
+                            assertFalse(tree.getRoot().getChildren().isEmpty());
+                            open.invoke(app, root.resolve("00-dominio/DOMINIO.md"));
+                            assertInstanceOf(ReadOnlyMarkdownPane.class, tabs.getSelectionModel().getSelectedItem().getContent());
+                            assertTrue(sessions.isEmpty());
+                        } else if (i == -1) {
+                            open.invoke(app, root.resolve(names.getFirst()));
+                        } else {
+                            String name = names.get(i);
                             assertInstanceOf(TypingEditor.class, tabs.getSelectionModel().getSelectedItem().getContent());
                             assertTrue(sessions.containsKey(name));
                             capture(stage, "facturador-" + name.substring(name.lastIndexOf('.') + 1) + ".png");
+                            if (i + 1 == names.size()) {
+                                poll.stop();
+                                assertEquals(5, sessions.size());
+                                ((DocumentTabs) field("documents").get(app)).closeAll();
+                                finish(stage, finished);
+                                return;
+                            }
+                            open.invoke(app, root.resolve(names.get(i+1)));
                         }
-                        assertEquals(5, sessions.size());
-                        ((DocumentTabs) field("documents").get(app)).closeAll();
-                        finish(stage, finished);
+                        step.incrementAndGet();
                     } catch (Throwable error) {
                         poll.stop();
                         failure.set(error);
                         finish(stage, finished);
                     }
                 }));
-                poll.setCycleCount(180);
+                poll.setCycleCount(120);
                 poll.setOnFinished(event -> {
                     failure.set(new AssertionError("Reference tree did not finish indexing"));
                     finish(stage, finished);

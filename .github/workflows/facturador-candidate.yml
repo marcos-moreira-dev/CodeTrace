@@ -3,10 +3,9 @@ on:
   workflow_dispatch:
   push:
     branches: [feat/facturador-ecuador-20261204]
-    paths: ['.github/workflows/facturador-candidate.yml', 'scripts/collect-facturador-evidence.py', 'scripts/verificar-paquete.ps1']
+    paths: ['.github/workflows/facturador-candidate.yml', 'scripts/collect-facturador-evidence.py', 'scripts/verificar-paquete.ps1', 'scripts/verify-study-evidence.py']
 permissions:
   contents: read
-  actions: read
 jobs:
   evidence:
     if: github.ref == 'refs/heads/feat/facturador-ecuador-20261204'
@@ -14,26 +13,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: facturador-first-vertical-slice
-          run-id: 47450615310
-          github-token: ${{ github.token }}
-          path: target/approved-ui
-      - uses: actions/download-artifact@v4
-        with:
-          name: sri-structural-validation
-          run-id: 47450615301
-          github-token: ${{ github.token }}
-          path: target/approved-sri
-      - name: Collect verified original evidence
-        run: python3 scripts/collect-facturador-evidence.py target/approved-ui target/approved-sri
-      - uses: actions/download-artifact@v4
-        with:
-          name: angular-verified-offline-collection
-          run-id: 47399745798
-          github-token: ${{ github.token }}
-          path: angular-labs
+      - name: Verify committed study evidence
+        run: python3 scripts/verify-study-evidence.py
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -68,16 +49,9 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - uses: actions/download-artifact@v4
-        with:
-          name: facturador-verified-offline
-          path: facturador-ecuador
-      - uses: actions/download-artifact@v4
-        with:
-          name: angular-verified-offline-collection
-          run-id: 47399745798
-          github-token: ${{ github.token }}
-          path: angular-labs
+      - name: Verify committed study evidence
+        shell: pwsh
+        run: python scripts/verify-study-evidence.py
       - name: Parse PowerShell verifier before packaging
         shell: pwsh
         run: |

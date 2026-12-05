@@ -9,3 +9,6 @@ El flujo facturador-candidate.yml toma los artefactos de las ejecuciones aprobad
 
 ## Conservación de referencias
 Flujo preserve-study-evidence: descarga artefactos aprobados concretos, verifica 31 y 48 hashes, contrasta dependencias directas de los 17 lockfiles con sus package.json, fusiona catálogos sin sobrescribir el código fuente y permite escribir únicamente en la rama de desarrollo si sigue en el SHA esperado. No modifica main ni crea releases. Se conserva el XML generado de laboratorio, no los esquemas oficiales de terceros ni certificados privados. Esta conservación no implica que el candidato Windows haya aprobado.
+
+## Evidencias versionadas
+Commit 853766fce5fcf0a81e662c63aabc9cd355fd7074: conservación confirmada por CI 47452247920. 183 entradas del facturador, 384 Angular, 68 PNG, 17 lockfiles. Desde esta versión el candidato se compila a partir de los recursos versionados, no de artefactos temporales. verify-study-evidence.py verifica catálogos, SHA-256 y locks sin red. El paquete no incluye esquemas oficiales de terceros ni claves privadas.
