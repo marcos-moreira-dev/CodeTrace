@@ -1,21 +1,123 @@
-header { background: #35445a; color: white; padding: 18px 28px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-weight: 700; }
-header small { color: #d4dfeb; }
-.contenedor { width: min(100% - 48px, 1220px); margin: 32px auto; }
-h1 { font-size: 36px; margin-bottom: 8px; }
-.barra, .acciones { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.barra { justify-content: space-between; margin-bottom: 18px; }
+header {
+    background: #35445a;
+    color: white;
+    padding: 18px 28px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-weight: 700;
+}
+
+header small {
+    color: #d4dfeb;
+}
+
+.contenedor {
+    width: min(100% - 48px, 1220px);
+    margin: 32px auto;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.barra, .acciones {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.barra {
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
 /* Las columnas tienen ancho flexible, pero no fuerzan el ancho del documento. */
-.tablero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
-.columna { min-width: 0; min-height: 330px; background: #e4ebf1; border-radius: 8px; padding: 14px; }
-.columna h2 { display: flex; justify-content: space-between; align-items: center; font-size: 18px; }
-.columna h2 span { border-radius: 12px; padding: 2px 10px; background: white; font-size: 14px; }
-.tarjeta { background: white; padding: 15px; border: 1px solid #cbd6e2; border-radius: 6px; margin-bottom: 12px; }
-.tarjeta h3 { margin: 5px 0; font-size: 18px; }
-.tarjeta p { font-size: 14px; }
-.tarjeta .acciones button { font-size: 13px; padding: 7px 9px; }
-.arrastrando { opacity: .5; }
-.vacio { color: #536875; font-size: 14px; padding: 18px; border: 1px dashed #aebed0; }
-.agrupado { grid-template-columns: 1fr; }
-.agrupado .columna { min-height: 0; }
-@media (max-width: 850px) { .tablero { grid-template-columns: 1fr; } .columna { min-height: 0; } }
-@media (max-width: 500px) { .contenedor { width: calc(100% - 32px); } }
+.tablero {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+.columna {
+    min-width: 0;
+    min-height: 330px;
+    background: #e4ebf1;
+    border-radius: 8px;
+    padding: 14px;
+}
+
+.columna h2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+}
+
+.columna h2 span {
+    border-radius: 12px;
+    padding: 2px 10px;
+    background: white;
+    font-size: 14px;
+}
+
+.tarjeta {
+    background: white;
+    padding: 15px;
+    border: 1px solid #cbd6e2;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.tarjeta h3 {
+    margin: 5px 0;
+    font-size: 18px;
+}
+
+.tarjeta p {
+    font-size: 14px;
+}
+
+.tarjeta .acciones button {
+    font-size: 13px;
+    padding: 7px 9px;
+}
+
+.arrastrando {
+    opacity: .5;
+}
+
+.vacio {
+    color: #536875;
+    font-size: 14px;
+    padding: 18px;
+    border: 1px dashed #aebed0;
+}
+
+.agrupado {
+    grid-template-columns: 1fr;
+}
+
+.agrupado .columna {
+    min-height: 0;
+}
+
+@media (max-width: 850px) {
+    .tablero {
+        grid-template-columns: 1fr;
+    }
+
+    .columna {
+        min-height: 0;
+    }
+}
+
+@media (max-width: 500px) {
+    .contenedor {
+        width: calc(100% - 32px);
+    }
+}
