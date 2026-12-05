@@ -21,7 +21,7 @@ public record ProgressScope(boolean source, boolean configuration,
             "ts", "tsx", "c", "h", "cc", "cpp", "cxx", "hpp", "hh",
             "cs", "csx", "go", "rs", "rb", "rake", "php", "swift", "dart", "sql",
             "asm", "nasm",
-            "html", "htm", "css", "scss", "sass", "sh", "bash", "zsh",
+            "html", "htm", "css", "scss", "sass", "less", "sh", "bash", "zsh",
             "ps1", "psm1", "psd1", "bat", "cmd");
     private static final Set<String> CONFIG_EXTENSIONS = Set.of(
             "xml", "json", "jsonc", "yaml", "yml", "toml",
