@@ -29,3 +29,7 @@ Usar primero el ZIP portable de la rama, en una carpeta nueva, sin reemplazar la
 8. Abrir las guías de JavaFX, Angular y facturador; visualizar las evidencias y localizar PDF/XML de práctica. Confirmar que las referencias siguen intactas.
 
 Registrar pasos, resultado esperado/obtenido, capturas y diagnóstico. No publicar release ni fusionar main antes de aceptación.
+
+## Retroalimentación de aceptación en Windows — 4 de diciembre de 2026
+
+El usuario confirmó que la apariencia general funciona bien, pero JavaFX / 01-inspector/classic.css se abre en modo de consulta. Causa: PracticeEligibility reservaba CSS y HTML exclusivamente a las colecciones Angular y facturador. La corrección habilita CSS (también SCSS/LESS reconocidos) y HTML en cualquier proyecto principal, independientemente de marcadores. XML, JSON, SVG, archivos binarios y guías reservadas conservan su tratamiento anterior; las carpetas de consulta continúan siendo solo lectura. El cálculo de avance puede aumentar su denominador al reconocer CSS/HTML; no se modifica el formato de sesión ni el código original. La regresión debe abrir classic.css en el editor, mecanografiar su primera regla, mostrar ambas llaves y preservar el original. No se declara aprobado hasta completar CI y la nueva prueba del usuario.
