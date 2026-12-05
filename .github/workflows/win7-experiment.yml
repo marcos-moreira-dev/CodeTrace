@@ -1,0 +1,99 @@
+name: Windows 7 portable experiment
+on:
+  workflow_dispatch:
+  push:
+    branches: [experiment/win7-portable-20261204]
+    paths: ['.github/workflows/win7-experiment.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  portable:
+    if: github.repository == 'marcos-moreira-dev/CodeTrace' && github.ref == 'refs/heads/experiment/win7-portable-20261204'
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: CodeTrace-0.6.0-css-fix-portable
+          run-id: 47475498249
+          github-token: ${{ github.token }}
+          path: input
+      - name: Verify source and add SDK app-local UCRT
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = Get-Item 'input/CodeTrace-Windows-portable.zip'
+          $expected = ((Get-Content "$($zip.FullName).sha256" -Raw) -split '\s+')[0]
+          if ((Get-FileHash $zip.FullName -Algorithm SHA256).Hash -ne $expected) { throw 'Original archive hash mismatch' }
+          Expand-Archive -LiteralPath $zip.FullName -DestinationPath experiment
+          $root = (Resolve-Path 'experiment/CodeTrace').Path
+          $bin = Join-Path $root 'runtime/bin'
+          if (!(Test-Path "$root/CodeTrace.exe") -or !(Test-Path "$bin/server/jvm.dll")) { throw 'Unexpected portable layout' }
+          $sdk = Join-Path (${env:ProgramFiles(x86)}) 'Windows Kits/10/Redist'
+          $ucrt = Get-ChildItem -LiteralPath $sdk -Filter ucrtbase.dll -File -Recurse |
+            Where-Object { $_.Directory.Name -eq 'x64' -and $_.Directory.FullName -match '[\\/]ucrt[\\/]DLLs[\\/]x64$' } |
+            Sort-Object { if ($_.FullName -match '10\.0\.19041\.0') { '0' + $_.FullName } else { '1' + $_.FullName } } |
+            Select-Object -First 1
+          if (!$ucrt) { throw 'No x64 SDK UCRT redist found. Do not use system DLLs.' }
+          $dlls = @(Get-ChildItem -LiteralPath $ucrt.Directory.FullName -Filter '*.dll' -File)
+          if (!($dlls.Name -contains 'api-ms-win-crt-runtime-l1-1-0.dll')) { throw 'Missing UCRT forwarder' }
+          $record = @('Experimental x64 Windows 7 test. No compatibility guarantee.', "Source portable run: 47475498249", "Source SHA256: $expected", "SDK redist: $($ucrt.Directory.FullName)", "UCRT version: $($ucrt.VersionInfo.FileVersion)", 'Microsoft documentation: https://learn.microsoft.com/en-us/cpp/windows/universal-crt-deployment')
+          foreach ($dll in $dlls) {
+            $record += "$($dll.Name) $((Get-FileHash $dll.FullName -Algorithm SHA256).Hash)"
+            Copy-Item -LiteralPath $dll.FullName -Destination $root -Force
+            Copy-Item -LiteralPath $dll.FullName -Destination $bin -Force
+          }
+          # Use the existing Java runtime's Visual C++ dependencies if present.
+          foreach ($dll in Get-ChildItem -LiteralPath $bin -File | Where-Object { $_.Name -match '^(vcruntime140(_1)?|msvcp140(_[12])?|concrt140)\.dll$' }) {
+            $target = Join-Path $root $dll.Name
+            if (!(Test-Path $target)) { Copy-Item -LiteralPath $dll.FullName -Destination $target }
+          }
+          $record | Set-Content -LiteralPath "$root/DEPENDENCIAS-EXPERIMENTO.txt" -Encoding UTF8
+          $cmd = @'
+          @echo off
+          setlocal
+          cd /d "%~dp0"
+          set "LOG=%~dp0diagnostico-win7.txt"
+          echo CodeTrace - experimental Windows 7 x64 > "%LOG%"
+          ver >> "%LOG%"
+          echo Architecture: %PROCESSOR_ARCHITECTURE% >> "%LOG%"
+          echo Testing bundled Java if present... 
+          if not exist "runtime\bin\java.exe" goto launcher
+          "runtime\bin\java.exe" -version >> "%LOG%" 2>&1
+          echo Java exit code: %ERRORLEVEL% >> "%LOG%"
+          :launcher
+          echo Starting CodeTrace...
+          start "" /wait "%~dp0CodeTrace.exe"
+          echo Launcher exit code: %ERRORLEVEL% >> "%LOG%"
+          type "%LOG%"
+          echo Send this log and a screenshot if startup fails.
+          pause
+          endlocal
+          '@
+          [IO.File]::WriteAllText("$root/Probar-Win7.cmd", ($cmd -replace "\r?\n", "\r\n"), [Text.Encoding]::ASCII)
+          @'
+          EXPERIMENTO - NO ES UNA VERSION OFICIAL
+          Windows 7 x64, preferiblemente SP1. RTM 7600 no tiene soporte garantizado.
+          Extrae todo el ZIP en una carpeta nueva. Ejecuta Probar-Win7.cmd.
+          Si abre, prueba un archivo de ejemplo. Si falla, cierra el error y envia
+          diagnostico-win7.txt y una captura. No copies DLL a System32 ni cambies
+          el registro. Usa una VM aislada de Internet con una instantanea previa.
+          El Java 21 y JavaFX originales no se han modificado.
+          UCRT: archivos app-local del directorio redistribuible del SDK de Microsoft.
+          No publicar ni tratar como distribucion soportada.
+          '@ | Set-Content "$root/LEEME-WIN7.txt" -Encoding ASCII
+          Compress-Archive -Path $root -DestinationPath CodeTrace-Legacy-Win7-x64.zip -CompressionLevel Optimal
+          $hash = (Get-FileHash 'CodeTrace-Legacy-Win7-x64.zip' -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  CodeTrace-Legacy-Win7-x64.zip" | Set-Content 'CodeTrace-Legacy-Win7-x64.zip.sha256' -Encoding ASCII
+          Write-Host "Original source SHA256 verified: $expected"
+          Write-Host "Experimental ZIP SHA256: $hash"
+          Write-Host "SDK UCRT: $($ucrt.VersionInfo.FileVersion)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CodeTrace-Legacy-Win7-experimental
+          path: |
+            CodeTrace-Legacy-Win7-x64.zip
+            CodeTrace-Legacy-Win7-x64.zip.sha256
+          if-no-files-found: error
+          retention-days: 7
