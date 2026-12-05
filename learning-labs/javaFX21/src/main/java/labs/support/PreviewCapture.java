@@ -40,7 +40,9 @@ public final class PreviewCapture {
                     int height = (int) Math.ceil(stage.getHeight());
                     if (width <= stage.getScene().getWidth() || height <= stage.getScene().getHeight())
                         throw new IllegalStateException("Window manager decoration unavailable");
-                    image = new java.awt.Robot().createScreenCapture(new java.awt.Rectangle(x, y, width, height));
+                    var robot = new javafx.scene.robot.Robot();
+                    image = SwingFXUtils.fromFXImage(
+                            robot.getScreenCapture(null, x, y, width, height, false), null);
                 } else {
                     // La captura de escena sigue disponible para diagnósticos sin gestor de ventanas.
                     image = SwingFXUtils.fromFXImage(stage.getScene().snapshot(null), null);

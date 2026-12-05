@@ -3,7 +3,8 @@ name: Learning labs and study assets
 on:
   workflow_dispatch:
   push:
-    branches: [feat/learning-archetypes-20261203, main]
+    branches: [feat/learning-archetypes-20261203, feat/facturador-ecuador-20261204, main]
+    paths: ['learning-labs/**', 'scripts/capture-javafx-archetypes.ps1', '.github/workflows/learning-labs.yml']
   pull_request:
     paths:
       - 'learning-labs/**'

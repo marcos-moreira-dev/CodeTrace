@@ -2,7 +2,7 @@ name: Angular learning archetypes
 on:
   workflow_dispatch:
   push:
-    branches: [feat/angular-archetypes-20261204]
+    branches: [feat/angular-archetypes-20261204, feat/facturador-ecuador-20261204]
     paths: ['angular-labs/**', '.github/workflows/angular-labs.yml', 'scripts/collect-angular-evidence.py', 'scripts/verificar-paquete.ps1', 'src/**', 'pom.xml']
   pull_request:
     paths: ['angular-labs/**', '.github/workflows/angular-labs.yml']
@@ -75,7 +75,7 @@ jobs:
 
   windows-candidate:
     needs: verified-evidence
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/feat/angular-archetypes-20261204'
     runs-on: windows-latest
     timeout-minutes: 35
     steps:
