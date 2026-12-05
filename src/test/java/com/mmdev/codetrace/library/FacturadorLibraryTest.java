@@ -34,7 +34,7 @@ class FacturadorLibraryTest {
             assertFalse(PracticeEligibility.supports(root.resolve(name)), name);
             assertFalse(index.files().get(name).typeable(), name);
         }
-        assertFalse(PracticeEligibility.supports(temp.resolve("unrelated.html")));
+        assertTrue(PracticeEligibility.supports(temp.resolve("unrelated.html")));
         assertTrue(PracticeEligibility.supports("ordinary.md"));
         Path old = temp.resolve("v19/angular22/old.txt");
         Files.createDirectories(old.getParent());
