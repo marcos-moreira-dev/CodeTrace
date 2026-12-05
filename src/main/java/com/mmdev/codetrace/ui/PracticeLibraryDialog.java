@@ -49,7 +49,8 @@ public final class PracticeLibraryDialog {
                 Label title = new Label(pack.name());
                 title.getStyleClass().add("library-pack-title");
                 title.setWrapText(true);
-                String countText = library.studyPack(pack)
+                String countText = pack.equals(BuiltInLibrary.FACTURADOR) ? "1 proyecto integral"
+                        : library.studyPack(pack)
                         ? library.projectCount(pack) + (pack.equals(BuiltInLibrary.POSTGRESQL) ? " unidades" : " proyectos")
                         : library.size(pack) + " fuentes";
                 int guides = library.guideCount(pack);

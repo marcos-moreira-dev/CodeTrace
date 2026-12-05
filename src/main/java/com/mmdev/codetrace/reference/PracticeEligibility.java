@@ -22,6 +22,23 @@ public final class PracticeEligibility {
         return filename != null && STUDY_GUIDES.contains(filename.toUpperCase(Locale.ROOT));
     }
 
+    /** In the integrated facturador, all Markdown is explanatory reference material. */
+    public static boolean studyGuide(Path file) {
+        if (file == null || file.getFileName() == null) return false;
+        String name = file.getFileName().toString();
+        return studyGuide(name) || ((name.toLowerCase(Locale.ROOT).endsWith(".md")
+                || name.toLowerCase(Locale.ROOT).endsWith(".markdown"))
+                && hasMarker(file, ".codetrace-facturador-study"));
+    }
+
+    private static boolean hasMarker(Path file, String marker) {
+        for (Path parent = file.toAbsolutePath().normalize().getParent();
+                parent != null; parent = parent.getParent()) {
+            if (Files.isRegularFile(parent.resolve(marker), LinkOption.NOFOLLOW_LINKS)) return true;
+        }
+        return false;
+    }
+
     public static boolean supports(String filename) {
         if (filename == null || filename.isBlank() || studyGuide(filename)) return false;
         return switch (LanguageRegistry.forFile(filename).name()) {
@@ -31,16 +48,13 @@ public final class PracticeEligibility {
     }
 
     public static boolean supports(Path file) {
-        if (file == null || file.getFileName() == null) return false;
+        if (file == null || file.getFileName() == null || studyGuide(file)) return false;
         String name = file.getFileName().toString().toLowerCase(Locale.ROOT);
         if (name.endsWith(".html") || name.endsWith(".htm") || name.endsWith(".css")) {
             // Only the Angular study collection opts into markup/style transcription.
             // The marker travels with a copied collection; no global settings change.
-            for (Path parent = file.toAbsolutePath().normalize().getParent();
-                    parent != null; parent = parent.getParent()) {
-                if (Files.isRegularFile(parent.resolve(".codetrace-angular-study"), LinkOption.NOFOLLOW_LINKS))
-                    return true;
-            }
+            return hasMarker(file, ".codetrace-angular-study")
+                    || hasMarker(file, ".codetrace-facturador-study");
         }
         return supports(file.getFileName().toString());
     }

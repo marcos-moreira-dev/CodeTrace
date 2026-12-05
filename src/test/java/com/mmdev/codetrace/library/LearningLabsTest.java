@@ -13,7 +13,7 @@ class LearningLabsTest {
     void separateOfflineCollectionPreservesOriginalCatalog() throws Exception {
         var library = new BuiltInLibrary(temp);
         assertEquals(14, library.packs().size());
-        assertEquals(18, library.allPacks().size());
+        assertEquals(19, library.allPacks().size());
         assertFalse(library.allPacks().contains(BuiltInLibrary.LEARNING_LABS));
         assertEquals(1037, library.packs().stream().mapToInt(library::size).sum());
         var labs = BuiltInLibrary.LEARNING_LABS;

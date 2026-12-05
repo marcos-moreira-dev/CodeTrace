@@ -16,7 +16,7 @@ class AngularLibraryTest {
         var library = new BuiltInLibrary(temp.resolve("v19"));
         var pack = BuiltInLibrary.ANGULAR;
         assertTrue(library.allPacks().contains(pack));
-        assertEquals(18, library.allPacks().size());
+        assertEquals(19, library.allPacks().size());
         assertEquals(16, library.projectCount(pack));
         assertEquals(1037, library.packs().stream().mapToInt(library::size).sum());
         Path root = library.open(pack);

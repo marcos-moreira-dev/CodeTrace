@@ -849,8 +849,7 @@ public final class CodeTraceApp extends Application {
         String relative = relative(file);
         // Study guides are intentionally explanatory, so opening one does
         // not require a recurring warning or create a typing session.
-        if (com.mmdev.codetrace.reference.PracticeEligibility.studyGuide(
-                file.getFileName().toString())) {
+        if (com.mmdev.codetrace.reference.PracticeEligibility.studyGuide(file)) {
             openTextReference(file, relative);
             return;
         }

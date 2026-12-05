@@ -25,8 +25,8 @@ import java.util.Set;
   * <p><strong>Engineering rationale.</strong> Practice packs are bundled, offline teaching content distinct from the user's selected reference folder. Extraction must use controlled destinations and paths, and loading a lesson should still enter the usual read-only reference and transcription workflow instead of creating a second editor.</p>
 */
 public final class BuiltInLibrary {
-    /** v19 adds the Angular collection without rewriting earlier references. */
-    public static final String CATALOG_VERSION = "v19";
+    /** v20 adds the integrated Ecuador invoicing study without rewriting earlier caches. */
+    public static final String CATALOG_VERSION = "v20";
 
     public record Pack(String id, String name, String extension) {
         public Pack {
@@ -59,7 +59,9 @@ public final class BuiltInLibrary {
     public static final Pack POSTGRESQL = new Pack("postgresql18", "PostgreSQL 18", ".sql");
     public static final Pack SPRING_BOOT = new Pack("spring-boot4", "Spring Boot 4", ".java");
     public static final Pack ANGULAR = new Pack("angular22", "Angular 22", ".ts");
-    private static final List<Pack> STUDY_PACKS = List.of(JAVAFX, POSTGRESQL, SPRING_BOOT, ANGULAR);
+    public static final Pack FACTURADOR = new Pack("facturador-ecuador", "Facturador electrónico · Ecuador", ".sql");
+    private static final List<Pack> STUDY_PACKS = List.of(JAVAFX, POSTGRESQL, SPRING_BOOT, ANGULAR, FACTURADOR);
+    private final List<String> facturadorEntries;
     private final List<String> angularEntries;
     private final Map<String, List<StudyLayout.Resource>> studyLayouts;
     private final List<String> labEntries;
@@ -81,6 +83,9 @@ public final class BuiltInLibrary {
         this.angularEntries = readResourcePaths("/angular-labs/catalog.txt");
         if (angularEntries.isEmpty() || !angularEntries.getFirst().equals("GUIA.md"))
             throw new IOException("Angular collection must begin with GUIA.md");
+        this.facturadorEntries = readResourcePaths("/facturador-ecuador/catalog.txt");
+        if (facturadorEntries.isEmpty() || !facturadorEntries.getFirst().equals("GUIA.md"))
+            throw new IOException("Facturador collection must begin with GUIA.md");
         this.studyLayouts = Map.of(
                 JAVAFX.id(), StudyLayout.read(JAVAFX.id()),
                 POSTGRESQL.id(), StudyLayout.read(POSTGRESQL.id()),
@@ -105,6 +110,7 @@ public final class BuiltInLibrary {
     public List<String> entries(Pack pack) {
         validate(pack);
         if (ANGULAR.equals(pack)) return angularEntries;
+        if (FACTURADOR.equals(pack)) return facturadorEntries;
         if (STUDY_PACKS.contains(pack))
             return studyLayouts.get(pack.id()).stream().map(StudyLayout.Resource::destination).toList();
         return LEARNING_LABS.equals(pack) ? labEntries : catalog.get(pack.id());
@@ -116,6 +122,7 @@ public final class BuiltInLibrary {
 
     public int projectCount(Pack pack) {
         if (!studyPack(pack)) return 0;
+        if (FACTURADOR.equals(pack)) return 1;
         return (int) entries(pack).stream().filter(p -> p.endsWith("/BUILD_ORDER.md")).count();
     }
 
@@ -143,6 +150,9 @@ public final class BuiltInLibrary {
                 : "/practice/" + pack.id() + "/";
         if (ANGULAR.equals(pack)) {
             for (String name : entries(pack)) materialize(folder, "/angular-labs/" + name, name, null);
+        } else if (FACTURADOR.equals(pack)) {
+            for (String name : entries(pack))
+                materialize(folder, "/facturador-ecuador/" + name, name, null);
         } else if (studyPack(pack)) {
             for (var resource : studyLayouts.get(pack.id())) {
                 materialize(folder, "/learning-labs/" + resource.source(),
