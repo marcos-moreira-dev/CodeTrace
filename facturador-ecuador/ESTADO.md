@@ -51,3 +51,5 @@ Tanda 22: contratos SOAP 1.1 de recepción y autorización con datos sintéticos
 Tanda 23: CI 47450615301, 47450615310 y 47450615377 aprobados: firma, XSD, SOAP, regresión integral y CodeTrace anterior. Se incorpora categoría independiente v20 y versión 0.6.0-SNAPSHOT; pruebas de extracción, práctica y escena pendientes. Los XSD originales se consultan por separado hasta revisar redistribución.
 
 CI 47451250632 detectó exclusión Maven de .gitignore y dos expectativas v19 obsoletas. Se retiran solo los .gitignore del catálogo empaquetado y se actualiza expectativa de caché v20. No se modifican referencias antiguas.
+
+Tanda 24: candidato 47451601519 aprobó 298 tests (8 skips) y smoke de cinco lenguajes; artefacto offline 15902223146 contiene 183 referencias y 31 huellas comprobadas de nuevo. La captura anterior abrió la referencia directamente y mostró árbol vacío. Se mejora smoke para usar activateReference y esperar el índice normal. Empaquetado Windows pendiente de confirmación.

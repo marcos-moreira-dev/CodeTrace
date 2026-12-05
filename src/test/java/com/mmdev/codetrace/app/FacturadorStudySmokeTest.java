@@ -38,42 +38,65 @@ class FacturadorStudySmokeTest {
             try {
                 var app = new CodeTraceApp();
                 app.start(stage);
-                field("reference").set(app, root);
+                Method activate = CodeTraceApp.class.getDeclaredMethod("activateReference", Path.class);
+                activate.setAccessible(true);
+                activate.invoke(app, root);
                 Method open = CodeTraceApp.class.getDeclaredMethod("openForPractice", Path.class);
                 open.setAccessible(true);
                 var tabs = (TabPane) field("tabs").get(app);
                 var sessions = (Map<?, ?>) field("sessions").get(app);
-                open.invoke(app, root.resolve("00-dominio/DOMINIO.md"));
-                assertInstanceOf(ReadOnlyMarkdownPane.class, tabs.getSelectionModel().getSelectedItem().getContent());
-                assertTrue(sessions.isEmpty());
-                for (String name : java.util.List.of("01-postgresql/01_schema.sql",
-                        "02-spring-boot/src/main/java/com/mmdev/facturador/dominio/CalculadoraFactura.java",
-                        "03-angular/app.html", "03-angular/app.css", "03-angular/app.ts")) {
-                    open.invoke(app, root.resolve(name));
-                    assertInstanceOf(TypingEditor.class, tabs.getSelectionModel().getSelectedItem().getContent());
-                    assertTrue(sessions.containsKey(name));
-                    capture(stage, "facturador-" + name.substring(name.lastIndexOf('.') + 1) + ".png");
-                }
-                assertEquals(5, sessions.size());
-                ((DocumentTabs) field("documents").get(app)).closeAll();
+                var tree = (com.mmdev.codetrace.ui.ReferenceTree) field("tree").get(app);
+                var poll = new javafx.animation.Timeline();
+                poll.getKeyFrames().add(new javafx.animation.KeyFrame(javafx.util.Duration.millis(100), event -> {
+                    try {
+                        if (tree.isBusy() || tree.isIndexing() || field("referenceIndex").get(app) == null) return;
+                        poll.stop();
+                        assertEquals(root, tree.getRoot().getValue());
+                        assertFalse(tree.getRoot().getChildren().isEmpty());
+                        open.invoke(app, root.resolve("00-dominio/DOMINIO.md"));
+                        assertInstanceOf(ReadOnlyMarkdownPane.class, tabs.getSelectionModel().getSelectedItem().getContent());
+                        assertTrue(sessions.isEmpty());
+                        for (String name : java.util.List.of("01-postgresql/01_schema.sql",
+                                "02-spring-boot/src/main/java/com/mmdev/facturador/dominio/CalculadoraFactura.java",
+                                "03-angular/app.html", "03-angular/app.css", "03-angular/app.ts")) {
+                            open.invoke(app, root.resolve(name));
+                            assertInstanceOf(TypingEditor.class, tabs.getSelectionModel().getSelectedItem().getContent());
+                            assertTrue(sessions.containsKey(name));
+                            capture(stage, "facturador-" + name.substring(name.lastIndexOf('.') + 1) + ".png");
+                        }
+                        assertEquals(5, sessions.size());
+                        ((DocumentTabs) field("documents").get(app)).closeAll();
+                        finish(stage, finished);
+                    } catch (Throwable error) {
+                        poll.stop();
+                        failure.set(error);
+                        finish(stage, finished);
+                    }
+                }));
+                poll.setCycleCount(180);
+                poll.setOnFinished(event -> {
+                    failure.set(new AssertionError("Reference tree did not finish indexing"));
+                    finish(stage, finished);
+                });
+                poll.play();
             } catch (Throwable error) {
                 failure.set(error);
-            } finally {
-                // Finish startup before shutdown, cancel the app's background work,
-                // then let pending JavaFX tasks drain on the event loop.
-                stage.fireEvent(new javafx.stage.WindowEvent(stage,
-                        javafx.stage.WindowEvent.WINDOW_CLOSE_REQUEST));
-                stage.hide();
-                var drain = new javafx.animation.PauseTransition(javafx.util.Duration.millis(1000));
-                drain.setOnFinished(event -> {
-                    finished.countDown();
-                    Platform.exit();
-                });
-                drain.play();
+                finish(stage, finished);
             }
         });
         assertTrue(finished.await(30, TimeUnit.SECONDS), "Facturador editor test timed out");
         if (failure.get() != null) fail("Facturador editor integration", failure.get());
+    }
+
+    private static void finish(Stage stage, CountDownLatch finished) {
+        stage.fireEvent(new javafx.stage.WindowEvent(stage, javafx.stage.WindowEvent.WINDOW_CLOSE_REQUEST));
+        stage.hide();
+        var drain = new javafx.animation.PauseTransition(javafx.util.Duration.millis(1000));
+        drain.setOnFinished(event -> {
+            finished.countDown();
+            Platform.exit();
+        });
+        drain.play();
     }
 
     /** Evidence from a synthetic CI project only; never captures the host desktop. */
