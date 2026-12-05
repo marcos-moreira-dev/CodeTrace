@@ -2,6 +2,12 @@
 
 Proyecto integral de CodeTrace 0.6.0, con Delta Informática como empresa ficticia. Aprende a reconstruir una aplicación completa desde sus reglas de negocio. Abre BUILD_ORDER.md y 00-dominio/DOMINIO.md antes del código.
 
+## Mira primero el resultado
+
+Abre [RESULTADOS.md](RESULTADOS.md): galería de las ocho pantallas reales, estados de emisión, cobros y laboratorio. Las imágenes originales también están en `03-angular/capturas/`; los diagramas explican la arquitectura, no sustituyen las pantallas.
+
+![Factura en ejecución](03-angular/capturas/escritorio.png)
+
 ## Mapa del proyecto
 
 | Carpeta | Responsabilidad |

@@ -14,7 +14,7 @@ public final class PracticeEligibility {
     // Ordinary README.md and Markdown practice files remain eligible.
     private static final Set<String> STUDY_GUIDES = Set.of(
             "BUILD_ORDER.MD", "COMO_CONSTRUIR_SOFTWARE.MD",
-            "CRITERIO-DIDACTICO.MD", "AUDITORIA-ORDEN.MD", "EXPECTED.MD", "GUIA.MD", "GUIA.MARKDOWN", "DISENO.MD", "DISENO.MARKDOWN", "ORIGEN.MD");
+            "CRITERIO-DIDACTICO.MD", "AUDITORIA-ORDEN.MD", "EXPECTED.MD", "GUIA.MD", "GUIA.MARKDOWN", "DISENO.MD", "DISENO.MARKDOWN", "ORIGEN.MD", "DOMINIO.MD", "RESULTADOS.MD");
 
     private PracticeEligibility() {}
 

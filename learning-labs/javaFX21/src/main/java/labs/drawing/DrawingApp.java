@@ -29,6 +29,7 @@ public final class DrawingApp extends Application {
         // setStroke configura la pintura de los trazos siguientes.
         pen.setStroke(Color.DARKSLATEGRAY);
         pen.strokeRect(35, 30, 435, 180);
+        status.setText("Ready");
         // MouseEvent proporciona las coordenadas locales al iniciar el gesto.
         canvas.setOnMousePressed(event -> {
             pen.beginPath();
@@ -45,6 +46,8 @@ public final class DrawingApp extends Application {
         Button reset = new Button("Clear");
         reset.setOnAction(event -> clear());
         status.getStyleClass().add("status");
+        // BorderPane puede ampliar el nodo inferior; Label debe admitir ese ancho.
+        status.setMaxWidth(Double.MAX_VALUE);
         // BorderPane distribuye sus nodos entre centro, arriba, derecha, abajo e izquierda.
         var root = new BorderPane(new StackPane(canvas), new ToolBar(color, reset), null, status, null);
         // Scene contiene el grafo de nodos y establece el tamaño inicial.

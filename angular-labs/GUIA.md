@@ -1,6 +1,6 @@
 # Angular 22 — arquetipos de productos web
 
-Colección en desarrollo para CodeTrace 0.5.0. Cada proyecto es independiente: fuentes principales en la raíz, recursos locales, configuración, BUILD_ORDER.md, DISENO.md y pruebas. Angular 22.3.0, TypeScript 6.0.3 y Node 24.15+. No se requiere backend.
+Colección de 16 arquetipos independientes. Cada proyecto es independiente: fuentes principales en la raíz, recursos locales, configuración, BUILD_ORDER.md, DISENO.md y pruebas. Angular 22.3.0, TypeScript 6.0.3 y Node 24.15+. No se requiere backend.
 
 ## Primera entrega
 
@@ -41,3 +41,24 @@ Los 16 arquetipos tienen implementación inicial. Los 16 proyectos aprobaron en 
 ## Criterio editorial
 
 Complejidad justa, explicaciones de Angular vinculadas al dominio, HTML semántico y CSS comentado por intención. Las guías explican cómo construir desde cero; no son un índice. No se distribuyen node_modules ni dependencias descargadas. Primera instalación en una copia con Internet, después ejecución local.
+
+## Contexto antes del código
+
+Cada proyecto incluye DOMINIO.md: qué problema resuelve, conceptos, flujo, reglas y resultado auténtico. Empieza por ese documento; después consulta DISENO.md y BUILD_ORDER.md.
+
+- [Página de presentación comercial](01-landing/DOMINIO.md)
+- [Acceso e identidad](02-login/DOMINIO.md)
+- [Catálogo comercial](03-catalogo/DOMINIO.md)
+- [Panel de control operativo](04-dashboard/DOMINIO.md)
+- [Administración de datos maestros](05-crud/DOMINIO.md)
+- [Cotización comercial](06-cotizador/DOMINIO.md)
+- [Agenda y reservas](07-agenda/DOMINIO.md)
+- [Carrito de compra](08-carrito/DOMINIO.md)
+- [Punto de venta](09-pos/DOMINIO.md)
+- [Tablero de trabajo](10-kanban/DOMINIO.md)
+- [Orden de trabajo y detalle](11-maestro-detalle/DOMINIO.md)
+- [Portal de seguimiento de servicio](12-portal/DOMINIO.md)
+- [Reportes administrativos](13-reportes/DOMINIO.md)
+- [Configuración de productos compatibles](14-configurador/DOMINIO.md)
+- [Portafolio profesional](15-portafolio/DOMINIO.md)
+- [Preferencias de una aplicación](16-configuracion/DOMINIO.md)

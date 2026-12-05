@@ -13,4 +13,15 @@ Ocho aplicaciones independientes. Cada carpeta contiene directamente las clases 
 7. [Editor gráfico](07-drawing/BUILD_ORDER.md)
 8. [Gestor de configuración](08-settings/BUILD_ORDER.md)
 
-En el árbol de la izquierda, abre primero BUILD_ORDER.md de la carpeta elegida: explica cómo reconstruir el programa desde una carpeta vacía. No necesitas copiar todos los proyectos a la vez. Los archivos de la biblioteca son referencias inmutables; practica sobre una copia o en el espacio virtual de CodeTrace.
+En el árbol de la izquierda, abre primero DOMINIO.md y luego BUILD_ORDER.md de la carpeta elegida: explica cómo reconstruir el programa desde una carpeta vacía. No necesitas copiar todos los proyectos a la vez. Los archivos de la biblioteca son referencias inmutables; practica sobre una copia o en el espacio virtual de CodeTrace.
+
+## Contexto conceptual de cada aplicación
+
+- [Inspector de archivos](01-inspector/DOMINIO.md)
+- [Espacio de trabajo de un editor](02-workspace/DOMINIO.md)
+- [Explorador de archivos](03-explorer/DOMINIO.md)
+- [Monitor de datos temporales](04-monitor/DOMINIO.md)
+- [Gestor de registros](05-records/DOMINIO.md)
+- [Visor multimedia](06-media/DOMINIO.md)
+- [Editor gráfico y lienzo digital](07-drawing/DOMINIO.md)
+- [Preferencias de escritorio](08-settings/DOMINIO.md)

@@ -1,0 +1,46 @@
+name: JavaFX native window evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/facturador-ecuador-20261204]
+    paths: ['learning-labs/javaFX21/**', '.github/workflows/javafx-native-captures.yml']
+permissions:
+  contents: read
+jobs:
+  native-window:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Install real X11 window manager
+        run: sudo apt-get update && sudo apt-get install -y openbox xvfb
+      - name: Compile and capture eight real decorated windows
+        working-directory: learning-labs/javaFX21
+        shell: bash
+        run: |
+          mvn -B -ntp test
+          export CODETRACE_CAPTURE_DIR="$RUNNER_TEMP/native-fx"
+          export CODETRACE_CAPTURE_WINDOW=true
+          mkdir -p "$CODETRACE_CAPTURE_DIR"
+          xvfb-run -a -s "-screen 0 1280x900x24" bash -ec '
+            openbox >/tmp/codetrace-openbox.log 2>&1 &
+            wm=$!
+            trap "kill $wm || true" EXIT
+            sleep 2
+            for app in InspectorApp WorkspaceApp ExplorerApp MonitorApp RecordsApp MediaApp DrawingApp SettingsApp; do
+              package="$(echo "$app" | sed "s/App$//" | tr "[:upper:]" "[:lower:]")"
+              timeout 120s mvn -B -ntp "-Dmain.class=labs.$package.$app" compile javafx:run
+            done
+          '
+          test "$(find "$CODETRACE_CAPTURE_DIR" -name '*.png' | wc -l)" -eq 8
+          (cd "$CODETRACE_CAPTURE_DIR" && sha256sum *.png > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: javafx-native-linux-windows
+          path: ${{ runner.temp }}/native-fx/
+          if-no-files-found: error

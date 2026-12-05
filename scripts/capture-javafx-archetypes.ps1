@@ -11,6 +11,8 @@ $images = Join-Path $temp 'screenshots'
 $logs = Join-Path $temp 'logs'
 New-Item -ItemType Directory -Force -Path $images,$logs,$reports | Out-Null
 $oldCapture = $env:CODETRACE_CAPTURE_DIR
+$oldWindow = $env:CODETRACE_CAPTURE_WINDOW
+$env:CODETRACE_CAPTURE_WINDOW = "true"
 $env:CODETRACE_CAPTURE_DIR = $images
 $failed = $false
 $apps = @(
@@ -57,7 +59,7 @@ try {
   # Only real PNGs from the current run; include an illustrated Markdown gallery.
   $gallery = Join-Path $images 'README.md'
   @('# JavaFX 21 - Real execution screenshots','',
-    'Captured from the actual JavaFX scenes; native OS window borders are not included.','') |
+    'Captured from actual native windows, including the title bar and OS window controls.','') |
     Set-Content -LiteralPath $gallery -Encoding UTF8
   foreach ($app in $apps) {
     $name = $app[1]
@@ -76,6 +78,7 @@ try {
   "$_" | Add-Content (Join-Path $logs 'result.txt')
 } finally {
   $env:CODETRACE_CAPTURE_DIR = $oldCapture
+  $env:CODETRACE_CAPTURE_WINDOW = $oldWindow
   $zip = Join-Path $reports "CodeTrace-javafx-captures-$stamp.zip"
   Compress-Archive -Path $logs,$images -DestinationPath $zip -Force
   Remove-Item -LiteralPath $temp -Recurse -Force

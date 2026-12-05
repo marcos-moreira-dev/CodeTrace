@@ -17,6 +17,11 @@ public final class PreviewCapture {
         String folder = System.getenv("CODETRACE_CAPTURE_DIR");
         if (folder == null || folder.isBlank()) return;
 
+        boolean ventana = "true".equalsIgnoreCase(System.getenv("CODETRACE_CAPTURE_WINDOW"));
+        if (ventana) {
+            stage.centerOnScreen();
+            stage.toFront();
+        }
         // Let JavaFX render and lay out the actual scene before saving its pixels.
         // PauseTransition programa una acción posterior sin bloquear el hilo gráfico.
         PauseTransition delay = new PauseTransition(Duration.seconds(2));
@@ -26,9 +31,21 @@ public final class PreviewCapture {
                 Path output = Path.of(folder).resolve(name + ".png");
                 Files.createDirectories(output.getParent());
                 // snapshot captura los píxeles del grafo de escena.
-                var image = stage.getScene().snapshot(null);
-                // SwingFXUtils convierte una imagen JavaFX en BufferedImage.
-                if (!ImageIO.write(SwingFXUtils.fromFXImage(image, null), "png", output.toFile())) {
+                java.awt.image.BufferedImage image;
+                if (ventana) {
+                    // Robot captura el escritorio real, incluyendo la decoración del gestor de ventanas.
+                    int x = (int) Math.floor(stage.getX());
+                    int y = (int) Math.floor(stage.getY());
+                    int width = (int) Math.ceil(stage.getWidth());
+                    int height = (int) Math.ceil(stage.getHeight());
+                    if (width <= stage.getScene().getWidth() || height <= stage.getScene().getHeight())
+                        throw new IllegalStateException("Window manager decoration unavailable");
+                    image = new java.awt.Robot().createScreenCapture(new java.awt.Rectangle(x, y, width, height));
+                } else {
+                    // La captura de escena sigue disponible para diagnósticos sin gestor de ventanas.
+                    image = SwingFXUtils.fromFXImage(stage.getScene().snapshot(null), null);
+                }
+                if (!ImageIO.write(image, "png", output.toFile())) {
                     throw new IllegalStateException("PNG writer unavailable");
                 }
                 System.out.println("CAPTURE: " + output);

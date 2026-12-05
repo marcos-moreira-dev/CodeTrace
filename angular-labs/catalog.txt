@@ -2,6 +2,7 @@ GUIA.md
 .codetrace-angular-study
 01-landing/BUILD_ORDER.md
 01-landing/DISENO.md
+01-landing/DOMINIO.md
 01-landing/_pruebas/catalogo.test.ts
 01-landing/_pruebas/landing.spec.ts
 01-landing/angular.json
@@ -27,6 +28,7 @@ GUIA.md
 01-landing/vitest.config.ts
 02-login/BUILD_ORDER.md
 02-login/DISENO.md
+02-login/DOMINIO.md
 02-login/_pruebas/app.spec.ts
 02-login/_pruebas/auth.test.ts
 02-login/angular.json
@@ -49,6 +51,7 @@ GUIA.md
 02-login/vitest.config.ts
 03-catalogo/BUILD_ORDER.md
 03-catalogo/DISENO.md
+03-catalogo/DOMINIO.md
 03-catalogo/_pruebas/app.spec.ts
 03-catalogo/_pruebas/productos.test.ts
 03-catalogo/angular.json
@@ -75,6 +78,7 @@ GUIA.md
 03-catalogo/vitest.config.ts
 04-dashboard/BUILD_ORDER.md
 04-dashboard/DISENO.md
+04-dashboard/DOMINIO.md
 04-dashboard/_pruebas/app.spec.ts
 04-dashboard/_pruebas/datos.test.ts
 04-dashboard/angular.json
@@ -100,6 +104,7 @@ GUIA.md
 04-dashboard/vitest.config.ts
 05-crud/BUILD_ORDER.md
 05-crud/DISENO.md
+05-crud/DOMINIO.md
 05-crud/_pruebas/app.spec.ts
 05-crud/_pruebas/clientes.test.ts
 05-crud/angular.json
@@ -123,6 +128,7 @@ GUIA.md
 05-crud/vitest.config.ts
 06-cotizador/BUILD_ORDER.md
 06-cotizador/DISENO.md
+06-cotizador/DOMINIO.md
 06-cotizador/_pruebas/app.spec.ts
 06-cotizador/_pruebas/cotizacion.test.ts
 06-cotizador/angular.json
@@ -145,6 +151,7 @@ GUIA.md
 06-cotizador/vitest.config.ts
 07-agenda/BUILD_ORDER.md
 07-agenda/DISENO.md
+07-agenda/DOMINIO.md
 07-agenda/_pruebas/agenda.test.ts
 07-agenda/_pruebas/app.spec.ts
 07-agenda/agenda.ts
@@ -167,6 +174,7 @@ GUIA.md
 07-agenda/vitest.config.ts
 08-carrito/BUILD_ORDER.md
 08-carrito/DISENO.md
+08-carrito/DOMINIO.md
 08-carrito/_pruebas/app.spec.ts
 08-carrito/_pruebas/carrito.test.ts
 08-carrito/angular.json
@@ -193,6 +201,7 @@ GUIA.md
 08-carrito/vitest.config.ts
 09-pos/BUILD_ORDER.md
 09-pos/DISENO.md
+09-pos/DOMINIO.md
 09-pos/_pruebas/app.spec.ts
 09-pos/_pruebas/venta.test.ts
 09-pos/angular.json
@@ -215,6 +224,7 @@ GUIA.md
 09-pos/vitest.config.ts
 10-kanban/BUILD_ORDER.md
 10-kanban/DISENO.md
+10-kanban/DOMINIO.md
 10-kanban/_pruebas/app.spec.ts
 10-kanban/_pruebas/tareas.test.ts
 10-kanban/angular.json
@@ -237,6 +247,7 @@ GUIA.md
 10-kanban/vitest.config.ts
 11-maestro-detalle/BUILD_ORDER.md
 11-maestro-detalle/DISENO.md
+11-maestro-detalle/DOMINIO.md
 11-maestro-detalle/_pruebas/app.spec.ts
 11-maestro-detalle/_pruebas/ordenes.test.ts
 11-maestro-detalle/angular.json
@@ -262,6 +273,7 @@ GUIA.md
 11-maestro-detalle/vitest.config.ts
 12-portal/BUILD_ORDER.md
 12-portal/DISENO.md
+12-portal/DOMINIO.md
 12-portal/_pruebas/app.spec.ts
 12-portal/_pruebas/solicitud.test.ts
 12-portal/angular.json
@@ -294,6 +306,7 @@ GUIA.md
 12-portal/vitest.config.ts
 13-reportes/BUILD_ORDER.md
 13-reportes/DISENO.md
+13-reportes/DOMINIO.md
 13-reportes/_pruebas/app.spec.ts
 13-reportes/_pruebas/ventas.test.ts
 13-reportes/angular.json
@@ -316,6 +329,7 @@ GUIA.md
 13-reportes/vitest.config.ts
 14-configurador/BUILD_ORDER.md
 14-configurador/DISENO.md
+14-configurador/DOMINIO.md
 14-configurador/_pruebas/app.spec.ts
 14-configurador/_pruebas/componentes.test.ts
 14-configurador/angular.json
@@ -339,6 +353,7 @@ GUIA.md
 14-configurador/vitest.config.ts
 15-portafolio/BUILD_ORDER.md
 15-portafolio/DISENO.md
+15-portafolio/DOMINIO.md
 15-portafolio/_pruebas/app.spec.ts
 15-portafolio/_pruebas/proyectos.test.ts
 15-portafolio/angular.json
@@ -361,6 +376,7 @@ GUIA.md
 15-portafolio/vitest.config.ts
 16-configuracion/BUILD_ORDER.md
 16-configuracion/DISENO.md
+16-configuracion/DOMINIO.md
 16-configuracion/_pruebas/app.spec.ts
 16-configuracion/_pruebas/preferencias.test.ts
 16-configuracion/angular.json

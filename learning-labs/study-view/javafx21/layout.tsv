@@ -64,3 +64,11 @@ GUIA.md	study-view/javafx21/GUIA.md
 08-settings/classic.css	javaFX21/src/main/resources/classic.css
 08-settings/_soporte/PreviewCapture.java	javaFX21/src/main/java/labs/support/PreviewCapture.java
 08-settings/pom.xml	study-view/javafx21/08-settings/pom.xml
+01-inspector/DOMINIO.md	study-view/javafx21/01-inspector/DOMINIO.md
+02-workspace/DOMINIO.md	study-view/javafx21/02-workspace/DOMINIO.md
+03-explorer/DOMINIO.md	study-view/javafx21/03-explorer/DOMINIO.md
+04-monitor/DOMINIO.md	study-view/javafx21/04-monitor/DOMINIO.md
+05-records/DOMINIO.md	study-view/javafx21/05-records/DOMINIO.md
+06-media/DOMINIO.md	study-view/javafx21/06-media/DOMINIO.md
+07-drawing/DOMINIO.md	study-view/javafx21/07-drawing/DOMINIO.md
+08-settings/DOMINIO.md	study-view/javafx21/08-settings/DOMINIO.md
