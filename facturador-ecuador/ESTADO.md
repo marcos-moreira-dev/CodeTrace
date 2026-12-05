@@ -49,3 +49,5 @@ Tanda 21: CI 47445864210 aprobó las dos muestras estructurales y ejemplos ofici
 Tanda 22: contratos SOAP 1.1 de recepción y autorización con datos sintéticos; Base64, correlación de clave, mensajes, estados, ambiente, SOAP Fault y campos duplicados. Prueba local sin sockets escrita; CI pendiente. No hay transporte real ni certificación.
 
 Tanda 23: CI 47450615301, 47450615310 y 47450615377 aprobados: firma, XSD, SOAP, regresión integral y CodeTrace anterior. Se incorpora categoría independiente v20 y versión 0.6.0-SNAPSHOT; pruebas de extracción, práctica y escena pendientes. Los XSD originales se consultan por separado hasta revisar redistribución.
+
+CI 47451250632 detectó exclusión Maven de .gitignore y dos expectativas v19 obsoletas. Se retiran solo los .gitignore del catálogo empaquetado y se actualiza expectativa de caché v20. No se modifican referencias antiguas.

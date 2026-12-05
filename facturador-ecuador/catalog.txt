@@ -71,7 +71,6 @@ GUIA.md
 02-spring-boot/src/test/java/com/mmdev/facturador/dominio/CalculadoraFacturaTest.java
 02-spring-boot/src/test/java/com/mmdev/facturador/sri/ClaveAccesoTest.java
 02-spring-boot/src/test/java/com/mmdev/facturador/sri/XmlDemoTest.java
-03-angular/.gitignore
 03-angular/BUILD_ORDER.md
 03-angular/DISENO.md
 03-angular/_pruebas/app.spec.ts
@@ -123,7 +122,6 @@ GUIA.md
 03-angular/styles.css
 03-angular/tsconfig.json
 03-angular/vitest.config.ts
-04-normativa-sri/.gitignore
 04-normativa-sri/ACTUALIZACION_NORMATIVA.md
 04-normativa-sri/BUILD_ORDER.md
 04-normativa-sri/FIRMA_LAB.md

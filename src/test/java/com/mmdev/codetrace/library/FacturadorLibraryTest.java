@@ -18,7 +18,7 @@ class FacturadorLibraryTest {
         assertEquals(16, library.projectCount(BuiltInLibrary.ANGULAR));
         Path root = library.open(pack);
         assertEquals("GUIA.md", library.entries(pack).getFirst());
-        assertTrue(library.entries(pack).size() >= 150);
+        assertTrue(library.entries(pack).size() >= 149);
         for (String name : library.entries(pack))
             assertTrue(Files.isRegularFile(root.resolve(name)), name);
         var index = ReferenceCatalogue.scan(root);

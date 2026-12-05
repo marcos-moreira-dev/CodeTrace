@@ -57,7 +57,11 @@ jobs:
       - name: Build Angular and install Chromium
         working-directory: facturador-ecuador/03-angular
         run: |
-          npm install --no-audit --no-fund
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
           npm run build
           npm test
           npx playwright install --with-deps chromium
