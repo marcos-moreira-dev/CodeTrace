@@ -1,5 +1,6 @@
 package com.mmdev.codetrace.ui;
 
+import com.mmdev.codetrace.app.EditorAppearance;
 import com.mmdev.codetrace.languages.DelimiterIndex;
 import com.mmdev.codetrace.languages.LanguageRegistry;
 import com.mmdev.codetrace.languages.LanguageSupport;
@@ -42,16 +43,12 @@ import javafx.scene.text.Text;
 public final class TypingEditor extends BorderPane {
     // Unwritten reference characters must remain comfortably legible on white.
     // Existing opacity preferences still apply; correctness colors stay intact.
-    private static final Color PENDING = Color.web("#263B4C");
-    private static final Color CORRECT = Color.web("#26834B");
-    private static final Color INCORRECT = Color.web("#B63E41");
-    private static final Color SKIPPED = Color.web("#647689");
-    private static final Color CARET = Color.web("#326B9F");
     private static final Color KEYWORD = Color.web("#164D9F");
 
     private final TypingSession session;
     private final String filename;
-    private final Color[] syntaxColors;
+    private Color[] syntaxColors;
+    private EditorAppearance appearance = EditorAppearance.DEFAULT;
     private final DelimiterIndex delimiters;
     private final int[] sourceOffsets;
     private boolean highlightDelimiters = true;
@@ -87,7 +84,7 @@ public final class TypingEditor extends BorderPane {
         this.onTypedCharacter = onTypedCharacter;
         this.fontFamily = fontFamily;
         this.fontSize = fontSize;
-        this.syntaxColors = syntaxColors(session, filename);
+        this.syntaxColors = syntaxColors(session, filename, appearance.theme());
         this.delimiters = new DelimiterIndex(session.expectedText(), filename);
         this.sourceOffsets = new int[session.size() + 1];
         for (int i = 0; i < session.size(); i++) {
@@ -171,6 +168,16 @@ public final class TypingEditor extends BorderPane {
     }
 
     /** View-only decoration; correctness and reference offsets remain unchanged. */
+    public void setEditorAppearance(EditorAppearance next) {
+        java.util.Objects.requireNonNull(next);
+        if (appearance.theme() != next.theme()) {
+            syntaxColors = syntaxColors(session, filename, next.theme());
+            SyntaxPalette.applyThemeClass(this, next.theme());
+        }
+        appearance = next;
+        setDelimiterHighlight(next.delimiters(), Color.web(next.accent().hex(next.theme())));
+    }
+
     public void setDelimiterHighlight(boolean enabled, Color color) {
         highlightDelimiters = enabled;
         delimiterColor = java.util.Objects.requireNonNull(color);
@@ -611,7 +618,9 @@ public final class TypingEditor extends BorderPane {
         double tileHeight = Math.max(22, Math.ceil(fontSize * 1.45));
         double rowWidth = 0;
         DelimiterIndex.Pair activeDelimiter = highlightDelimiters
-                ? delimiters.at(sourceOffsets[session.caret()]) : null;
+                ? (appearance.mode() == EditorAppearance.Mode.ADJACENT
+                    ? delimiters.adjacentAt(sourceOffsets[session.caret()])
+                    : delimiters.at(sourceOffsets[session.caret()])) : null;
 
         for (int index = line.first(); index < line.last(); index++) {
             TypingSession.Cell cell = session.cell(index);
@@ -628,9 +637,9 @@ public final class TypingEditor extends BorderPane {
                     : syntaxColors[index].equals(KEYWORD)
                         ? Math.max(0.92, pendingOpacity) : pendingOpacity);
             glyph.setFill(switch (cell.state()) {
-                case CORRECT -> CORRECT;
-                case INCORRECT -> INCORRECT;
-                case SKIPPED -> SKIPPED;
+                case CORRECT -> SyntaxPalette.correct(appearance.theme());
+                case INCORRECT -> SyntaxPalette.incorrect(appearance.theme());
+                case SKIPPED -> SyntaxPalette.skipped(appearance.theme());
                 case PENDING -> pending ? Color.web("#594700") : syntaxColors[index];
             });
 
@@ -702,10 +711,10 @@ public final class TypingEditor extends BorderPane {
         tile.setMaxSize(width, height);
     }
 
-    private static Color[] syntaxColors(TypingSession session, String filename) {
+    private static Color[] syntaxColors(TypingSession session, String filename, EditorAppearance.Theme theme) {
         String original = session.expectedText();
         Color[] colors = new Color[session.size()];
-        Arrays.fill(colors, PENDING);
+        Arrays.fill(colors, SyntaxPalette.plain(theme));
         int[] units = new int[original.length() + 1];
         int offset = 0;
         for (int i = 0; i < session.size(); i++) {
@@ -719,7 +728,7 @@ public final class TypingEditor extends BorderPane {
             if (token.start() == token.end()) continue;
             int first = units[token.start()];
             int last = units[token.end() - 1] + 1;
-            Color tint = SyntaxPalette.color(token.kind());
+            Color tint = SyntaxPalette.color(token.kind(), theme);
             Arrays.fill(colors, first, last, tint);
         }
         return colors;
