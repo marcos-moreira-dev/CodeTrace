@@ -2210,3 +2210,83 @@
 .trace-highlight-pending {
     -fx-background-color: #ffdf66;
 }
+
+
+/* Editor-only palettes: do not recolor toolbar, menus or auxiliary panels. */
+.editor-dark {
+    -ct-code-bg: #1e1e1e;
+    -ct-code-active: #292929;
+    -ct-code-gutter: #252526;
+    -ct-code-gutter-border: #404040;
+    -ct-code-correct: #24452c;
+    -ct-code-error: #622e37;
+    -ct-code-skipped: #34363b;
+}
+.editor-nord {
+    -ct-code-bg: #2e3440;
+    -ct-code-active: #3b4252;
+    -ct-code-gutter: #303846;
+    -ct-code-gutter-border: #4c566a;
+    -ct-code-correct: #364f46;
+    -ct-code-error: #633e48;
+    -ct-code-skipped: #434c5e;
+}
+.editor-dark, .editor-nord,
+.editor-dark .typing-lines, .editor-nord .typing-lines,
+.editor-dark .reference-colored-lines, .editor-nord .reference-colored-lines,
+.editor-dark .typing-lines .list-cell, .editor-nord .typing-lines .list-cell,
+.editor-dark .reference-colored-lines .list-cell, .editor-nord .reference-colored-lines .list-cell {
+    -fx-background-color: -ct-code-bg;
+    -fx-text-fill: #eceff4;
+}
+.editor-dark .typing-lines .list-cell:filled:selected,
+.editor-nord .typing-lines .list-cell:filled:selected,
+.editor-dark .typing-lines:focused .list-cell:filled:selected,
+.editor-nord .typing-lines:focused .list-cell:filled:selected,
+.editor-dark .reference-colored-lines .list-cell:filled:selected,
+.editor-nord .reference-colored-lines .list-cell:filled:selected,
+.editor-dark .typing-lines .list-cell:filled:hover:!selected,
+.editor-nord .typing-lines .list-cell:filled:hover:!selected,
+.editor-dark .reference-colored-lines .list-cell:filled:hover:!selected,
+.editor-nord .reference-colored-lines .list-cell:filled:hover:!selected {
+    -fx-background-color: -ct-code-active;
+}
+.editor-dark .code-line-number, .editor-nord .code-line-number {
+    -fx-background-color: -ct-code-gutter;
+    -fx-text-fill: #bac5d3;
+    -fx-border-color: transparent -ct-code-gutter-border transparent transparent;
+}
+.editor-dark .typing-lines .list-cell:filled:selected .code-line-number,
+.editor-nord .typing-lines .list-cell:filled:selected .code-line-number,
+.editor-dark .reference-colored-lines .list-cell:filled:selected .code-line-number,
+.editor-nord .reference-colored-lines .list-cell:filled:selected .code-line-number {
+    -fx-background-color: -ct-code-active;
+    -fx-text-fill: #eceff4;
+}
+.editor-dark .trace-correct, .editor-nord .trace-correct {
+    -fx-background-color: -ct-code-correct;
+}
+.editor-dark .trace-incorrect, .editor-nord .trace-incorrect {
+    -fx-background-color: -ct-code-error;
+}
+.editor-dark .trace-skipped, .editor-nord .trace-skipped {
+    -fx-background-color: -ct-code-skipped;
+}
+.editor-dark .trace-highlight-pending, .editor-nord .trace-highlight-pending {
+    -fx-background-color: #ffdf66;
+}
+.editor-dark .trace-caret, .editor-nord .trace-caret {
+    -fx-border-color: transparent transparent #9cc9ff transparent;
+}
+.editor-dark .trace-end-caret, .editor-nord .trace-end-caret {
+    -fx-border-color: #728196 #728196 #9cc9ff #728196;
+}
+.editor-dark .trace-search-hit, .editor-nord .trace-search-hit {
+    -fx-border-color: #f4d477;
+    -fx-border-width: 0 0 2px 0;
+}
+.prefs-code-preview.editor-dark, .prefs-code-preview.editor-nord {
+    -fx-background-color: -ct-code-bg;
+    -fx-text-fill: #eceff4;
+    -fx-border-color: -ct-code-gutter-border;
+}
