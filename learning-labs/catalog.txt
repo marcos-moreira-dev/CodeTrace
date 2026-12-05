@@ -139,3 +139,13 @@ javaFX21/screenshots/06-media.png
 javaFX21/screenshots/07-drawing.png
 javaFX21/screenshots/08-settings.png
 javaFX21/screenshots/SHA256SUMS.txt
+javaFX21/screenshots-native/README.md
+javaFX21/screenshots-native/SHA256SUMS.txt
+javaFX21/screenshots-native/01-inspector.png
+javaFX21/screenshots-native/02-workspace.png
+javaFX21/screenshots-native/03-explorer.png
+javaFX21/screenshots-native/04-monitor.png
+javaFX21/screenshots-native/05-records.png
+javaFX21/screenshots-native/06-media.png
+javaFX21/screenshots-native/07-drawing.png
+javaFX21/screenshots-native/08-settings.png

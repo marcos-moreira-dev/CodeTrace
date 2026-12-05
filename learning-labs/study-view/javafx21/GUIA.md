@@ -25,3 +25,16 @@ En el árbol de la izquierda, abre primero DOMINIO.md y luego BUILD_ORDER.md de 
 - [Visor multimedia](06-media/DOMINIO.md)
 - [Editor gráfico y lienzo digital](07-drawing/DOMINIO.md)
 - [Preferencias de escritorio](08-settings/DOMINIO.md)
+
+## Resultados con decoración nativa
+
+Cada proyecto conserva resultado.png (escena Windows histórica) y añade resultado-ventana-nativa.png (ventana real en Linux/Openbox). Las capturas nuevas incluyen minimizar, maximizar y cerrar.
+
+- [01-inspector](01-inspector/resultado-ventana-nativa.png)
+- [02-workspace](02-workspace/resultado-ventana-nativa.png)
+- [03-explorer](03-explorer/resultado-ventana-nativa.png)
+- [04-monitor](04-monitor/resultado-ventana-nativa.png)
+- [05-records](05-records/resultado-ventana-nativa.png)
+- [06-media](06-media/resultado-ventana-nativa.png)
+- [07-drawing](07-drawing/resultado-ventana-nativa.png)
+- [08-settings](08-settings/resultado-ventana-nativa.png)
