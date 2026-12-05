@@ -17,7 +17,7 @@ Cada paquete contiene BUILD_ORDER.md. Ejecutar desde esta carpeta con Java 21 y 
 
 ## Capturas reales
 
-Desde la raíz del repositorio, ejecutar `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/capture-javafx-archetypes.ps1`. Se abren las ocho aplicaciones una por una; JavaFX captura los píxeles de la escena real después del layout, sin inventar imágenes ni capturar el escritorio privado. No incluye el marco nativo de la ventana. Cada aplicación se cierra sola. Los PNG se guardan en `screenshots/` y también en un ZIP de retroalimentación. Revisa las imágenes y conserva las ocho PNG versionadas. La carpeta inicialmente contiene solo el índice: las capturas reales aún no están generadas.
+Desde la raíz del repositorio, ejecutar `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/capture-javafx-archetypes.ps1`. Se abren las ocho aplicaciones una por una; JavaFX captura la ventana real con su marco nativo y controles del sistema después del layout. Cada aplicación se cierra sola. El script genera un ZIP de retroalimentación en `reports/`, sin sobrescribir las ocho capturas históricas ya versionadas en `screenshots/`. Realiza esta prueba con las ventanas visibles y sin otras aplicaciones superpuestas. La galería histórica documenta su procedencia y no debe confundirse con las capturas nuevas.
 
 ## Límites didácticos
 
