@@ -41,21 +41,18 @@ public final class PracticeEligibility {
 
     public static boolean supports(String filename) {
         if (filename == null || filename.isBlank() || studyGuide(filename)) return false;
+        String lower = filename.toLowerCase(Locale.ROOT);
+        // HTML and style sources are practiceable in every main reference project.
+        // XML configuration and SVG images remain consultation material.
+        if (lower.endsWith(".html") || lower.endsWith(".htm")) return true;
         return switch (LanguageRegistry.forFile(filename).name()) {
-            case "Texto", "CSS", "JSON", "XML", "YAML", "Properties" -> false;
+            case "Texto", "JSON", "XML", "YAML", "Properties" -> false;
             default -> true;
         };
     }
 
     public static boolean supports(Path file) {
         if (file == null || file.getFileName() == null || studyGuide(file)) return false;
-        String name = file.getFileName().toString().toLowerCase(Locale.ROOT);
-        if (name.endsWith(".html") || name.endsWith(".htm") || name.endsWith(".css")) {
-            // Only the Angular study collection opts into markup/style transcription.
-            // The marker travels with a copied collection; no global settings change.
-            return hasMarker(file, ".codetrace-angular-study")
-                    || hasMarker(file, ".codetrace-facturador-study");
-        }
         return supports(file.getFileName().toString());
     }
 }
