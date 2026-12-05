@@ -51,6 +51,8 @@ public final class InspectorApp extends Application {
         var split = new SplitPane(tree, properties);
         split.setDividerPositions(0.40);
         status.getStyleClass().add("status");
+        // La barra inferior ocupa el ancho disponible del BorderPane.
+        status.setMaxWidth(Double.MAX_VALUE);
         // BorderPane distribuye sus nodos entre centro, arriba, derecha, abajo e izquierda.
         var root = new BorderPane(split, new ToolBar(open), null, status, null);
         // Scene contiene el grafo de nodos y establece el tamaño inicial.

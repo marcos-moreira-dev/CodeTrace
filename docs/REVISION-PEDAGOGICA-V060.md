@@ -10,3 +10,5 @@
 - La primera captura nativa con AWT agotó el tiempo. Se sustituyó por JavaFX Robot para evitar mezclar subsistemas gráficos. Se requiere nueva ejecución y revisión visual antes de reemplazar los PNG originales.
 
 - Seis esquemas conceptuales añadidos donde aportan información distinta de la captura: coordenadas, jerarquía, muestreo, agenda, compatibilidad y transiciones. SVG propios, datos ilustrativos y no fotografías; se comprueba su renderizado mediante DomainStudyTest.
+
+- Ejecución 47471195390 produjo ocho ventanas con decoración nativa, pero solo 202 × 225 px; descartadas tras inspección. La captura espera a que el gestor de ventanas se estabilice, fija una geometría de evidencia de 920 × 580 y exige dimensiones mínimas. Se extiende la barra de estado en los ocho arquetipos por consistencia. Pendiente repetir e inspeccionar.

@@ -18,13 +18,23 @@ public final class PreviewCapture {
         if (folder == null || folder.isBlank()) return;
 
         boolean ventana = "true".equalsIgnoreCase(System.getenv("CODETRACE_CAPTURE_WINDOW"));
+        // En X11 el gestor de ventanas confirma la geometría de forma asíncrona.
+        // Primero se deja aparecer la ventana; después se establece un tamaño de evidencia.
         if (ventana) {
-            stage.centerOnScreen();
-            stage.toFront();
+            var prepare = new PauseTransition(Duration.millis(700));
+            prepare.setOnFinished(event -> {
+                stage.setMinWidth(850);
+                stage.setMinHeight(500);
+                stage.setWidth(920);
+                stage.setHeight(580);
+                stage.centerOnScreen();
+                stage.toFront();
+            });
+            prepare.play();
         }
         // Let JavaFX render and lay out the actual scene before saving its pixels.
         // PauseTransition programa una acción posterior sin bloquear el hilo gráfico.
-        PauseTransition delay = new PauseTransition(Duration.seconds(2));
+        PauseTransition delay = new PauseTransition(Duration.seconds(ventana ? 3 : 2));
         // El manejador se ejecuta al finalizar la transición.
         delay.setOnFinished(event -> {
             try {
@@ -38,6 +48,8 @@ public final class PreviewCapture {
                     int y = (int) Math.floor(stage.getY());
                     int width = (int) Math.ceil(stage.getWidth());
                     int height = (int) Math.ceil(stage.getHeight());
+                    if (width < 850 || height < 500)
+                        throw new IllegalStateException("Native window too small: " + width + "x" + height);
                     if (width <= stage.getScene().getWidth() || height <= stage.getScene().getHeight())
                         throw new IllegalStateException("Window manager decoration unavailable");
                     var robot = new javafx.scene.robot.Robot();
@@ -50,7 +62,7 @@ public final class PreviewCapture {
                 if (!ImageIO.write(image, "png", output.toFile())) {
                     throw new IllegalStateException("PNG writer unavailable");
                 }
-                System.out.println("CAPTURE: " + output);
+                System.out.println("CAPTURE: " + output + " (" + image.getWidth() + "x" + image.getHeight() + ")");
             } catch (Exception ex) {
                 ex.printStackTrace();
             } finally {

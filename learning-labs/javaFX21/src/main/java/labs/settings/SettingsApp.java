@@ -46,6 +46,8 @@ public final class SettingsApp extends Application {
                 new Tab("About", new StackPane(new Label("Technical Settings — JavaFX"))));
         tabs.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
         status.getStyleClass().add("status");
+        // La barra inferior ocupa el ancho disponible del BorderPane.
+        status.setMaxWidth(Double.MAX_VALUE);
         // BorderPane distribuye sus nodos entre centro, arriba, derecha, abajo e izquierda.
         var root = new BorderPane(tabs, new ToolBar(save, reset), null, status, null);
         // Scene contiene el grafo de nodos y establece el tamaño inicial.

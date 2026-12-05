@@ -52,6 +52,8 @@ public final class WorkspaceApp extends Application {
         var split = new SplitPane(side, tabs);
         split.setDividerPositions(0.25);
         status.getStyleClass().add("status");
+        // La barra inferior ocupa el ancho disponible del BorderPane.
+        status.setMaxWidth(Double.MAX_VALUE);
         // selectedItemProperty notifica cuándo cambia la pestaña activa.
         tabs.getSelectionModel().selectedItemProperty().addListener((obs, old, tab) ->
                 status.setText(tab == null ? "Ready" : tab.getText()));

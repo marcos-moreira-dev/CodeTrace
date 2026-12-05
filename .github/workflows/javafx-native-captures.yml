@@ -38,6 +38,16 @@ jobs:
             done
           '
           test "$(find "$CODETRACE_CAPTURE_DIR" -name '*.png' | wc -l)" -eq 8
+          python3 - <<'PY'
+          import pathlib, os, struct
+          root=pathlib.Path(os.environ["CODETRACE_CAPTURE_DIR"])
+          for p in sorted(root.glob("*.png")):
+              data=p.read_bytes()
+              assert data[:8] == b"\x89PNG\r\n\x1a\n", p
+              w,h=struct.unpack(">II",data[16:24])
+              assert w>=850 and h>=500, (p,w,h)
+              print(p.name,w,h)
+          PY
           (cd "$CODETRACE_CAPTURE_DIR" && sha256sum *.png > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:

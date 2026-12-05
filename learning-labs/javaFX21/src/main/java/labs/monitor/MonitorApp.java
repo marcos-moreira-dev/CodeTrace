@@ -49,6 +49,8 @@ public final class MonitorApp extends Application {
             status.setText("Paused");
         });
         status.getStyleClass().add("status");
+        // La barra inferior ocupa el ancho disponible del BorderPane.
+        status.setMaxWidth(Double.MAX_VALUE);
         // BorderPane distribuye sus nodos entre centro, arriba, derecha, abajo e izquierda.
         var root = new BorderPane(chart, new ToolBar(start, pause), null, status, null);
         // Scene contiene el grafo de nodos y establece el tamaño inicial.
