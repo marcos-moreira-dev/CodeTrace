@@ -125,7 +125,7 @@ public record AppSettings(String fontFamily, int fontSize, boolean showExplorer,
     public AppSettings withLayout(String layout) {
         return new AppSettings(fontFamily, fontSize, showExplorer, layout,
                 typingSounds, templateOpacity, turboMode, completionSound,
-                completionDialog, readOnlyNotice, graphLayoutMode);
+                completionDialog, readOnlyNotice, graphLayoutMode, editorAppearance);
     }
 
     public AppSettings withTurbo(boolean enabled) {
