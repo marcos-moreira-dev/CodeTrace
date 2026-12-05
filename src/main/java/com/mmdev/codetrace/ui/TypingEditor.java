@@ -1,5 +1,6 @@
 package com.mmdev.codetrace.ui;
 
+import com.mmdev.codetrace.languages.DelimiterIndex;
 import com.mmdev.codetrace.languages.LanguageRegistry;
 import com.mmdev.codetrace.languages.LanguageSupport;
 import com.mmdev.codetrace.practice.TypingSession;
@@ -51,6 +52,10 @@ public final class TypingEditor extends BorderPane {
     private final TypingSession session;
     private final String filename;
     private final Color[] syntaxColors;
+    private final DelimiterIndex delimiters;
+    private final int[] sourceOffsets;
+    private boolean highlightDelimiters = true;
+    private Color delimiterColor = Color.web("#087E91");
     private final List<SourceLine> sourceLines = new ArrayList<>();
     private final SourceLineIndex lineIndex;
     private final ListView<SourceLine> lines = new ListView<>();
@@ -83,6 +88,11 @@ public final class TypingEditor extends BorderPane {
         this.fontFamily = fontFamily;
         this.fontSize = fontSize;
         this.syntaxColors = syntaxColors(session, filename);
+        this.delimiters = new DelimiterIndex(session.expectedText(), filename);
+        this.sourceOffsets = new int[session.size() + 1];
+        for (int i = 0; i < session.size(); i++) {
+            sourceOffsets[i + 1] = sourceOffsets[i] + session.cell(i).expected().length();
+        }
         buildLines();
         lineIndex = new SourceLineIndex(
                 sourceLines.stream().mapToInt(SourceLine::last).toArray());
@@ -157,6 +167,13 @@ public final class TypingEditor extends BorderPane {
     public void setHighlightPending(boolean enabled) {
         if (highlightPending == enabled) return;
         highlightPending = enabled;
+        lines.refresh();
+    }
+
+    /** View-only decoration; correctness and reference offsets remain unchanged. */
+    public void setDelimiterHighlight(boolean enabled, Color color) {
+        highlightDelimiters = enabled;
+        delimiterColor = java.util.Objects.requireNonNull(color);
         lines.refresh();
     }
 
@@ -593,6 +610,8 @@ public final class TypingEditor extends BorderPane {
         double columnWidth = Math.max(7.0, measure.getLayoutBounds().getWidth());
         double tileHeight = Math.max(22, Math.ceil(fontSize * 1.45));
         double rowWidth = 0;
+        DelimiterIndex.Pair activeDelimiter = highlightDelimiters
+                ? delimiters.at(sourceOffsets[session.caret()]) : null;
 
         for (int index = line.first(); index < line.last(); index++) {
             TypingSession.Cell cell = session.cell(index);
@@ -614,6 +633,15 @@ public final class TypingEditor extends BorderPane {
                 case SKIPPED -> SKIPPED;
                 case PENDING -> pending ? Color.web("#594700") : syntaxColors[index];
             });
+
+            // A delimiter is a visual hint only. Errors and explicitly
+            // highlighted pending positions retain their existing colors.
+            if (activeDelimiter != null && activeDelimiter.marks(sourceOffsets[index])
+                    && cell.state() != TypingSession.State.INCORRECT && !pending) {
+                glyph.setFill(delimiterColor);
+                glyph.setOpacity(1.0);
+                glyph.setUnderline(true);
+            }
 
             // Every position gets exactly the same width regardless of its
             // result. Tabs and wider Unicode graphemes preserve their extent.
