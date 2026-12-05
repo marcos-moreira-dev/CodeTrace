@@ -18,3 +18,6 @@ Top-down: define pantallas y contratos, después baja a servicios, restricciones
 
 ## Criterio de cierre
 Reconstruye cada corte vertical, ejecuta sus pruebas y explica qué regla de negocio protege cada transacción. El proyecto local es de simulación: no sustituye certificación ni legislación vigente.
+
+## Repaso visual y comprobación
+Consulta [05-diagramas/README.md](05-diagramas/README.md) para visualizar las relaciones, componentes, emisión y recuperación. Ejecuta una copia siguiendo EJECUCION.md y contrasta las invariantes con 06-pruebas/README.md. Los casos CU13 y CU18 completos, RIDE fiscal, transporte y certificación quedan fuera de este cierre didáctico.

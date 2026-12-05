@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460">
+<rect width="960" height="460" fill="#f3f6f8"/>
+<g font-family="sans-serif" fill="#29455d">
+<text x="30" y="40" font-size="22" font-weight="bold">Recuperación de una respuesta perdida</text>
+<text x="30" y="65" font-size="13">El simulador persiste su recepción en una transacción distinta.</text>
+<rect x="30" y="105" width="250" height="85" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="155" y="129" text-anchor="middle" font-size="15" font-weight="bold">Preparación local</text>
+<text x="155" y="150" text-anchor="middle" font-size="12">Tarea PROCESANDO</text>
+<text x="155" y="168" text-anchor="middle" font-size="12">XML conservado</text><rect x="355" y="105" width="250" height="85" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="480" y="129" text-anchor="middle" font-size="15" font-weight="bold">Recepción simulada</text>
+<text x="480" y="150" text-anchor="middle" font-size="12">recepcion_demo</text>
+<text x="480" y="168" text-anchor="middle" font-size="12">Resultado persistido</text><rect x="680" y="105" width="250" height="85" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="805" y="129" text-anchor="middle" font-size="15" font-weight="bold">Respuesta perdida</text>
+<text x="805" y="150" text-anchor="middle" font-size="12">Factura INCIERTO</text>
+<text x="805" y="168" text-anchor="middle" font-size="12">No generar otra factura</text><path d="M280 147L355 147M347.06576023709545 151.24827487160894L355 147L347.06576023709545 142.75172512839106" stroke="#53788d" stroke-width="1.7" fill="none"/><path d="M605 147L680 147M672.0657602370954 151.24827487160894L680 147L672.0657602370954 142.75172512839106" stroke="#53788d" stroke-width="1.7" fill="none"/><rect x="680" y="255" width="250" height="85" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="805" y="279" text-anchor="middle" font-size="15" font-weight="bold">Reintento explícito</text>
+<text x="805" y="300" text-anchor="middle" font-size="12">Mismo documento</text>
+<text x="805" y="318" text-anchor="middle" font-size="12">Mismo escenario</text><path d="M805 190L805 255M800.7517251283911 247.06576023709542L805 255L809.2482748716089 247.06576023709542" stroke="#53788d" stroke-width="1.7" fill="none"/><rect x="355" y="255" width="250" height="85" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="480" y="279" text-anchor="middle" font-size="15" font-weight="bold">Consulta de recepción</text>
+<text x="480" y="300" text-anchor="middle" font-size="12">Existe resultado anterior</text>
+<text x="480" y="318" text-anchor="middle" font-size="12">No volver a transmitir</text><path d="M680 297L605 297M612.9342397629046 292.75172512839106L605 297L612.9342397629046 301.24827487160894" stroke="#53788d" stroke-width="1.7" fill="none"/><rect x="30" y="255" width="250" height="85" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="155" y="279" text-anchor="middle" font-size="15" font-weight="bold">Confirmación local</text>
+<text x="155" y="300" text-anchor="middle" font-size="12">AUTORIZADO / FINALIZADA</text>
+<text x="155" y="318" text-anchor="middle" font-size="12">Evento de consulta</text><path d="M355 297L280 297M287.93423976290455 292.75172512839106L280 297L287.93423976290455 301.24827487160894" stroke="#53788d" stroke-width="1.7" fill="none"/><text x="30" y="405" font-size="13">Estudio: si el proceso se interrumpe entre transacciones, se consulta la recepción existente.</text><text x="30" y="428" font-size="13">El adaptador externo real y su política de reintento no están implementados.</text>
+</g></svg>

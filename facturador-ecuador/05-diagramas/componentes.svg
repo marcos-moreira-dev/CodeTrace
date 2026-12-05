@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 530" width="940" height="530">
+<rect width="940" height="530" fill="#f3f6f8"/>
+<g font-family="sans-serif" fill="#29455d">
+<text x="30" y="40" font-size="22" font-weight="bold">Arquitectura ejecutable</text>
+<text x="30" y="65" font-size="13">Monolito modular · datos ficticios · sin conexión tributaria real</text>
+<rect x="30" y="100" width="235" height="105" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="147.5" y="124" text-anchor="middle" font-size="15" font-weight="bold">Angular 22</text>
+<text x="147.5" y="145" text-anchor="middle" font-size="12">Formularios y señales</text>
+<text x="147.5" y="163" text-anchor="middle" font-size="12">HTTP / proxy local</text>
+<text x="147.5" y="181" text-anchor="middle" font-size="12">No calcula el total autoritativo</text><rect x="350" y="100" width="245" height="105" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="472.5" y="124" text-anchor="middle" font-size="15" font-weight="bold">Spring Security</text>
+<text x="472.5" y="145" text-anchor="middle" font-size="12">Sesión HTTP y CSRF</text>
+<text x="472.5" y="163" text-anchor="middle" font-size="12">Roles ADMIN / FACTURADOR</text><path d="M265 152L350 152M342.06576023709545 156.24827487160894L350 152L342.06576023709545 147.75172512839106" stroke="#53788d" stroke-width="1.7" fill="none"/><text x="312.5" y="144" font-size="11" text-anchor="middle">REST</text><rect x="350" y="245" width="245" height="120" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="472.5" y="269" text-anchor="middle" font-size="15" font-weight="bold">Servicios Spring Boot</text>
+<text x="472.5" y="290" text-anchor="middle" font-size="12">Catálogos · borradores · emisión</text>
+<text x="472.5" y="308" text-anchor="middle" font-size="12">Cobros · corrección · historial</text>
+<text x="472.5" y="326" text-anchor="middle" font-size="12">Cálculo puro BigDecimal</text><path d="M472 205L472 245M467.75172512839106 237.06576023709542L472 245L476.24827487160894 237.06576023709542" stroke="#53788d" stroke-width="1.7" fill="none"/><rect x="680" y="245" width="230" height="120" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="795" y="269" text-anchor="middle" font-size="15" font-weight="bold">PostgreSQL</text>
+<text x="795" y="290" text-anchor="middle" font-size="12">17 tablas</text>
+<text x="795" y="308" text-anchor="middle" font-size="12">Restricciones · bloqueos</text>
+<text x="795" y="326" text-anchor="middle" font-size="12">Instantáneas · eventos</text><path d="M595 305L680 305M672.0657602370954 309.24827487160894L680 305L672.0657602370954 300.75172512839106" stroke="#53788d" stroke-width="1.7" fill="none"/><text x="642.5" y="297" font-size="11" text-anchor="middle">JDBC</text><rect x="30" y="245" width="235" height="120" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="147.5" y="269" text-anchor="middle" font-size="15" font-weight="bold">Documentos de práctica</text>
+<text x="147.5" y="290" text-anchor="middle" font-size="12">StAX + XSD local</text>
+<text x="147.5" y="308" text-anchor="middle" font-size="12">PDFBox · descarga</text>
+<text x="147.5" y="326" text-anchor="middle" font-size="12">Simulador persistente</text><path d="M350 305L265 305M272.93423976290455 300.75172512839106L265 305L272.93423976290455 309.24827487160894" stroke="#53788d" stroke-width="1.7" fill="none"/><rect x="350" y="410" width="560" height="87" rx="7" fill="#e5eef3" stroke="#7994a6" stroke-width="1.5"/>
+<text x="630" y="434" text-anchor="middle" font-size="15" font-weight="bold">Laboratorios independientes</text>
+<text x="630" y="455" text-anchor="middle" font-size="12">Clave de acceso · XSD oficiales · firma RSA-SHA256 · SOAP</text>
+<text x="630" y="473" text-anchor="middle" font-size="12">No forman parte de la emisión comercial. No abren conexiones al SRI.</text><path d="M472 365L472 410M467.75172512839106 402.06576023709545L472 410L476.24827487160894 402.06576023709545" stroke="#53788d" stroke-width="1.7" fill="none"/><text x="477" y="379.5" font-size="11" text-anchor="middle">estudio</text>
+</g></svg>

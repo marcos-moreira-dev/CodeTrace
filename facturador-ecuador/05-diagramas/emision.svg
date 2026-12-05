@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 645" width="960" height="645">
+<rect width="960" height="645" fill="#f3f6f8"/>
+<g font-family="sans-serif" fill="#29455d">
+<text x="30" y="40" font-size="22" font-weight="bold">Emisión transaccional</text>
+<text x="30" y="65" font-size="13">Una única intención no debe reservar dos secuenciales.</text>
+<rect x="240" y="94" width="490" height="65" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="485" y="118" text-anchor="middle" font-size="15" font-weight="bold">Angular</text>
+<text x="485" y="139" text-anchor="middle" font-size="12">Confirmación + UUID</text><path d="M485 159L485 179M480.75172512839106 171.06576023709542L485 179L489.24827487160894 171.06576023709542" stroke="#53788d" stroke-width="1.7" fill="none"/><rect x="240" y="179" width="490" height="65" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="485" y="203" text-anchor="middle" font-size="15" font-weight="bold">EmisionService</text>
+<text x="485" y="224" text-anchor="middle" font-size="12">Bloquea factura · valida versión</text><path d="M485 244L485 264M480.75172512839106 256.06576023709545L485 264L489.24827487160894 256.06576023709545" stroke="#53788d" stroke-width="1.7" fill="none"/><rect x="240" y="264" width="490" height="65" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="485" y="288" text-anchor="middle" font-size="15" font-weight="bold">EmisionRepository</text>
+<text x="485" y="309" text-anchor="middle" font-size="12">Reserva secuencial con UPDATE RETURNING</text><path d="M485 329L485 349M480.75172512839106 341.06576023709545L485 349L489.24827487160894 341.06576023709545" stroke="#53788d" stroke-width="1.7" fill="none"/><rect x="240" y="349" width="490" height="65" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="485" y="373" text-anchor="middle" font-size="15" font-weight="bold">Factura y detalles</text>
+<text x="485" y="394" text-anchor="middle" font-size="12">Congela comprador, emisor, totales</text><path d="M485 414L485 434M480.75172512839106 426.06576023709545L485 434L489.24827487160894 426.06576023709545" stroke="#53788d" stroke-width="1.7" fill="none"/><rect x="240" y="434" width="490" height="65" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="485" y="458" text-anchor="middle" font-size="15" font-weight="bold">Documento electrónico</text>
+<text x="485" y="479" text-anchor="middle" font-size="12">Persiste tarea pendiente</text><path d="M485 499L485 519M480.75172512839106 511.06576023709545L485 519L489.24827487160894 511.06576023709545" stroke="#53788d" stroke-width="1.7" fill="none"/><rect x="240" y="519" width="490" height="65" rx="7" fill="#e5eef3" stroke="#7994a6" stroke-width="1.5"/>
+<text x="485" y="543" text-anchor="middle" font-size="15" font-weight="bold">Transacción</text>
+<text x="485" y="564" text-anchor="middle" font-size="12">COMMIT o ROLLBACK completo</text><rect x="30" y="179" width="180" height="405" rx="7" fill="#e5eef3" stroke="#7994a6"/><text x="120" y="210" text-anchor="middle" font-weight="bold" font-size="14">Dentro de la transacción</text><text x="120" y="238" text-anchor="middle" font-size="12">Si hay un error,</text><text x="120" y="257" text-anchor="middle" font-size="12">se revierten las escrituras</text><text x="120" y="276" text-anchor="middle" font-size="12">y el secuencial.</text><text x="120" y="550" text-anchor="middle" font-size="12">Sin llamada externa.</text>
+</g></svg>

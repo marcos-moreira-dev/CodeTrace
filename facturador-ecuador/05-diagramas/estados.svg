@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 515" width="960" height="515">
+<rect width="960" height="515" fill="#f3f6f8"/>
+<g font-family="sans-serif" fill="#29455d">
+<text x="30" y="40" font-size="22" font-weight="bold">Tres estados que no deben confundirse</text>
+<text x="30" y="65" font-size="13">Estado documental, resultado tributario simulado y estado de cobro son dimensiones distintas.</text>
+<text x="30" y="108" font-size="14" font-weight="bold">DOCUMENTAL</text><rect x="30" y="120" width="220" height="66" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="140" y="144" text-anchor="middle" font-size="15" font-weight="bold">BORRADOR</text>
+<text x="140" y="165" text-anchor="middle" font-size="12">Sin número</text><rect x="340" y="120" width="220" height="66" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="450" y="144" text-anchor="middle" font-size="15" font-weight="bold">EMITIDO</text>
+<text x="450" y="165" text-anchor="middle" font-size="12">Con instantáneas</text><rect x="650" y="120" width="280" height="66" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="790" y="144" text-anchor="middle" font-size="15" font-weight="bold">RECTIFICADO</text>
+<text x="790" y="165" text-anchor="middle" font-size="12">Corrección total local sin pagos</text><path d="M250 153L340 153M332.06576023709545 157.24827487160894L340 153L332.06576023709545 148.75172512839106" stroke="#53788d" stroke-width="1.7" fill="none"/><path d="M560 153L650 153M642.0657602370954 157.24827487160894L650 153L642.0657602370954 148.75172512839106" stroke="#53788d" stroke-width="1.7" fill="none"/><text x="30" y="226" font-size="14" font-weight="bold">TRIBUTARIO (SOLO SIMULACIÓN)</text><rect x="30" y="240" width="155" height="65" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="107.5" y="264" text-anchor="middle" font-size="15" font-weight="bold">PENDIENTE</text>
+<text x="107.5" y="285" text-anchor="middle" font-size="12">Tarea persistida</text><rect x="235" y="240" width="180" height="65" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="325" y="264" text-anchor="middle" font-size="15" font-weight="bold">PROCESANDO</text>
+<text x="325" y="285" text-anchor="middle" font-size="12">XML y recepción</text><rect x="490" y="215" width="185" height="65" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="582.5" y="239" text-anchor="middle" font-size="15" font-weight="bold">AUTORIZADO</text>
+<text x="582.5" y="260" text-anchor="middle" font-size="12">Respuesta ficticia</text><rect x="745" y="240" width="185" height="65" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="837.5" y="264" text-anchor="middle" font-size="15" font-weight="bold">CORRECCION</text>
+<text x="837.5" y="285" text-anchor="middle" font-size="12">Rechazo</text><rect x="490" y="315" width="185" height="65" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="582.5" y="339" text-anchor="middle" font-size="15" font-weight="bold">INCIERTO</text>
+<text x="582.5" y="360" text-anchor="middle" font-size="12">Consultar recepción</text><path d="M185 272L235 272M227.06576023709542 276.24827487160894L235 272L227.06576023709542 267.75172512839106" stroke="#53788d" stroke-width="1.7" fill="none"/><path d="M415 265L490 247M483.2762784533968 252.9826054995916L490 247L481.29341355396855 244.7206684186407" stroke="#53788d" stroke-width="1.7" fill="none"/><path d="M415 280L490 345M481.2218566819263 343.01399902130987L490 345L486.786506579946 336.59324913897944" stroke="#53788d" stroke-width="1.7" fill="none"/><path d="M675 347L730 347M722.0657602370954 351.24827487160894L730 347L722.0657602370954 342.75172512839106" stroke="#53788d" stroke-width="1.7" fill="none"/><path d="M730 347V208H580V215" fill="none" stroke="#53788d" stroke-width="1.7"/><text x="750" y="330" font-size="11">consulta</text><path d="M325 305V394H838V305" fill="none" stroke="#53788d" stroke-width="1.7"/><text x="817" y="388" font-size="11">rechazo</text><text x="30" y="420" font-size="14" font-weight="bold">COBRO (DERIVADO DEL SALDO)</text><rect x="30" y="435" width="220" height="62" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="140" y="459" text-anchor="middle" font-size="15" font-weight="bold">PENDIENTE</text>
+<text x="140" y="480" text-anchor="middle" font-size="12">Sin pagos</text><rect x="340" y="435" width="220" height="62" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="450" y="459" text-anchor="middle" font-size="15" font-weight="bold">PARCIAL</text>
+<text x="450" y="480" text-anchor="middle" font-size="12">Saldo positivo</text><rect x="650" y="435" width="280" height="62" rx="7" fill="#ffffff" stroke="#7994a6" stroke-width="1.5"/>
+<text x="790" y="459" text-anchor="middle" font-size="15" font-weight="bold">PAGADO</text>
+<text x="790" y="480" text-anchor="middle" font-size="12">Saldo cero; o RECTIFICADO si aplica</text><path d="M250 466L340 466M332.06576023709545 470.24827487160894L340 466L332.06576023709545 461.75172512839106" stroke="#53788d" stroke-width="1.7" fill="none"/><path d="M560 466L650 466M642.0657602370954 470.24827487160894L650 466L642.0657602370954 461.75172512839106" stroke="#53788d" stroke-width="1.7" fill="none"/>
+</g></svg>

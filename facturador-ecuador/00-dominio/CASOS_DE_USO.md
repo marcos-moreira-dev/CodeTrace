@@ -21,4 +21,8 @@
 | CU17 Historial | Buscar documentos y estados |
 | CU18 Auditoría | Consultar eventos de emisión y errores |
 
-Esta entrega implementa la base de CU06 y el esquema para las demás. No declara completados los casos de uso que aún no tienen servicios.
+## Estado al cierre didáctico
+
+CU01–CU07, CU14–CU15 y CU17 funcionan en simulación. CU08 tiene XML de práctica y laboratorio separado de firma; CU09–CU11 tienen simulador persistente y contratos SOAP sintéticos, no transporte real. CU12 descarga XML de práctica y PDF no fiscal. CU13 (entrega por buzón o correo) no está implementado. CU16 es corrección total local de factura autorizada en simulación y sin pagos. CU18 registra eventos seleccionados, pero no dispone de pantalla de auditoría general.
+
+No se declara completado el alcance comercial ni la certificación SRI.

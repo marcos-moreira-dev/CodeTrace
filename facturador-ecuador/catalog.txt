@@ -164,7 +164,12 @@ GUIA.md
 04-normativa-sri/evidencias/soap-recepcion-solicitud.xml
 04-normativa-sri/validar-esquemas.py
 05-diagramas/README.md
+05-diagramas/componentes.svg
 05-diagramas/contexto.svg
+05-diagramas/emision.svg
+05-diagramas/estados.svg
+05-diagramas/recuperacion.svg
+05-diagramas/tablas.svg
 06-pruebas/BUILD_ORDER.md
 06-pruebas/README.md
 06-pruebas/api-borradores.py
