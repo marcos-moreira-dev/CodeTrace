@@ -30,6 +30,7 @@ class AngularStudySmokeTest {
     void opensActualHtmlCssAndTypescriptInTheEditor() throws Exception {
         var library = new BuiltInLibrary(temp);
         Path root = library.open(BuiltInLibrary.ANGULAR);
+        Path fx = library.open(BuiltInLibrary.JAVAFX);
         CountDownLatch finished = new CountDownLatch(1);
         AtomicReference<Throwable> failure = new AtomicReference<>();
         Platform.startup(() -> Platform.setImplicitExit(false));
@@ -76,6 +77,44 @@ class AngularStudySmokeTest {
                 }
                 assertEquals(3, sessions.size());
                 ((DocumentTabs) field("documents").get(app)).closeAll();
+
+                // Regression: the user's actual JavaFX stylesheet must open
+                // in the practice editor, independently of Angular markers.
+                field("reference").set(app, fx);
+                field("practiceMode").set(app, com.mmdev.codetrace.practice.PracticeMode.DIRECT);
+                Path css = fx.resolve("01-inspector/classic.css");
+                String original = Files.readString(css);
+                open.invoke(app, css);
+                var editor = assertInstanceOf(TypingEditor.class,
+                        tabs.getSelectionModel().getSelectedItem().getContent());
+                assertTrue(sessions.containsKey("01-inspector/classic.css"));
+                editor.setTurboMode(false);
+                editor.setHighlightPending(false);
+                editor.setEditorAppearance(new EditorAppearance(EditorAppearance.Theme.NORD, true,
+                        EditorAppearance.Mode.SCOPE, EditorAppearance.Accent.PURPLE));
+                editor.selectLine(0);
+                for (char ch : ".root {".toCharArray()) {
+                    editor.fireEvent(new javafx.scene.input.KeyEvent(
+                            javafx.scene.input.KeyEvent.KEY_TYPED, String.valueOf(ch), "",
+                            javafx.scene.input.KeyCode.UNDEFINED, false, false, false, false));
+                }
+                assertTrue(editor.session().enteredText().startsWith(".root {"));
+                assertTrue(editor.correctTypedEvents() >= 7);
+                capture(stage, "javafx-css-practice.png");
+                var marked = editor.lookupAll(".trace-character").stream()
+                        .filter(javafx.scene.layout.StackPane.class::isInstance)
+                        .map(javafx.scene.layout.StackPane.class::cast)
+                        .flatMap(tile -> tile.getChildren().stream())
+                        .filter(javafx.scene.text.Text.class::isInstance)
+                        .map(javafx.scene.text.Text.class::cast)
+                        .filter(javafx.scene.text.Text::isUnderline)
+                        .map(javafx.scene.text.Text::getText).toList();
+                assertTrue(marked.contains("{"), "Opening CSS brace must be highlighted");
+                assertTrue(marked.contains("}"), "Closing CSS brace must be highlighted");
+                assertTrue(marked.stream().allMatch(glyph -> glyph.equals("{") || glyph.equals("}")));
+                assertEquals(original, Files.readString(css), "Source reference stays unchanged");
+                ((DocumentTabs) field("documents").get(app)).closeAll();
+                field("dirty").setBoolean(app, false);
             } catch (Throwable error) {
                 failure.set(error);
             } finally {
