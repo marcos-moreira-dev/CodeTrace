@@ -9,7 +9,17 @@ public record AppSettings(String fontFamily, int fontSize, boolean showExplorer,
                           String keyboardLayout, boolean typingSounds,
                           int templateOpacity, boolean turboMode,
                           boolean completionSound, boolean completionDialog,
-                          boolean readOnlyNotice, GraphLayoutEngine.Mode graphLayoutMode) {
+                          boolean readOnlyNotice, GraphLayoutEngine.Mode graphLayoutMode,
+                          EditorAppearance editorAppearance) {
+    /** Compatibility for clients created before editor appearance settings. */
+    public AppSettings(String fontFamily, int fontSize, boolean showExplorer,
+                       String keyboardLayout, boolean typingSounds, int templateOpacity,
+                       boolean turboMode, boolean completionSound, boolean completionDialog,
+                       boolean readOnlyNotice, GraphLayoutEngine.Mode graphLayoutMode) {
+        this(fontFamily, fontSize, showExplorer, keyboardLayout, typingSounds,
+                templateOpacity, turboMode, completionSound, completionDialog,
+                readOnlyNotice, graphLayoutMode, EditorAppearance.DEFAULT);
+    }
     /** Retain the former 10-argument constructor for existing callers/tests. */
     public AppSettings(String fontFamily, int fontSize, boolean showExplorer,
                        String keyboardLayout, boolean typingSounds,
@@ -62,6 +72,7 @@ public record AppSettings(String fontFamily, int fontSize, boolean showExplorer,
     }
 
     public AppSettings {
+        java.util.Objects.requireNonNull(editorAppearance);
         if (graphLayoutMode == null)
             throw new IllegalArgumentException("Graph layout mode is required");
         if (templateOpacity < 20 || templateOpacity > 100) {
@@ -93,7 +104,7 @@ public record AppSettings(String fontFamily, int fontSize, boolean showExplorer,
                 STORE.getBoolean("practice.completionSound", true),
                 STORE.getBoolean("practice.completionDialog", true),
                 STORE.getBoolean("notice.readOnlyConsultation.v2", true),
-                storedGraphMode());
+                storedGraphMode(), EditorAppearance.load(STORE));
     }
 
     private static GraphLayoutEngine.Mode storedGraphMode() {
@@ -108,7 +119,7 @@ public record AppSettings(String fontFamily, int fontSize, boolean showExplorer,
     public AppSettings withGraphLayoutMode(GraphLayoutEngine.Mode mode) {
         return new AppSettings(fontFamily, fontSize, showExplorer,
                 keyboardLayout, typingSounds, templateOpacity, turboMode,
-                completionSound, completionDialog, readOnlyNotice, mode);
+                completionSound, completionDialog, readOnlyNotice, mode, editorAppearance);
     }
 
     public AppSettings withLayout(String layout) {
@@ -120,19 +131,19 @@ public record AppSettings(String fontFamily, int fontSize, boolean showExplorer,
     public AppSettings withTurbo(boolean enabled) {
         return new AppSettings(fontFamily, fontSize, showExplorer,
                 keyboardLayout, typingSounds, templateOpacity, enabled,
-                completionSound, completionDialog, readOnlyNotice, graphLayoutMode);
+                completionSound, completionDialog, readOnlyNotice, graphLayoutMode, editorAppearance);
     }
 
     public AppSettings withCompletionDialog(boolean visible) {
         return new AppSettings(fontFamily, fontSize, showExplorer, keyboardLayout,
                 typingSounds, templateOpacity, turboMode, completionSound,
-                visible, readOnlyNotice, graphLayoutMode);
+                visible, readOnlyNotice, graphLayoutMode, editorAppearance);
     }
 
     public AppSettings withReadOnlyNotice(boolean enabled) {
         return new AppSettings(fontFamily, fontSize, showExplorer, keyboardLayout,
                 typingSounds, templateOpacity, turboMode, completionSound,
-                completionDialog, enabled, graphLayoutMode);
+                completionDialog, enabled, graphLayoutMode, editorAppearance);
     }
 
     public void save() {
@@ -149,5 +160,6 @@ public record AppSettings(String fontFamily, int fontSize, boolean showExplorer,
         // v2 intentionally does not inherit the older experimental GRID choice.
         // New and migrated installations start organized until explicitly changed.
         STORE.put("graph.layout.v2", graphLayoutMode.name());
+        editorAppearance.save(STORE);
     }
 }
