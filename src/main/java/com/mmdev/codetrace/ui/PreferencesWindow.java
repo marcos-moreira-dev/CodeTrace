@@ -1,6 +1,7 @@
 package com.mmdev.codetrace.ui;
 
 import com.mmdev.codetrace.app.AppSettings;
+import com.mmdev.codetrace.app.EditorAppearance;
 import com.mmdev.codetrace.app.FontResources;
 import com.mmdev.codetrace.reference.GraphLayoutEngine;
 import com.mmdev.codetrace.commands.ProjectCommandStore;
@@ -204,6 +205,27 @@ public final class PreferencesWindow {
         recommendedFont.setDisable(!FontResources.bundledCodeAvailable());
         recommendedFont.setOnAction(event ->
                 families.setValue(FontResources.codeFamily()));
+        var appearance = current.editorAppearance();
+        ComboBox<EditorAppearance.Theme> theme = new ComboBox<>(
+                FXCollections.observableArrayList(EditorAppearance.Theme.values()));
+        theme.setValue(appearance.theme());
+        theme.setMaxWidth(Double.MAX_VALUE);
+        SyntaxPalette.applyThemeClass(preview, theme.getValue());
+        theme.valueProperty().addListener((obs, old, next) -> {
+            if (next != null) SyntaxPalette.applyThemeClass(preview, next);
+        });
+        CheckBox delimiters = AppControls.checkBox("Resaltar delimitadores");
+        delimiters.setSelected(appearance.delimiters());
+        ComboBox<EditorAppearance.Mode> delimiterMode = new ComboBox<>(
+                FXCollections.observableArrayList(EditorAppearance.Mode.values()));
+        delimiterMode.setValue(appearance.mode());
+        delimiterMode.setMaxWidth(Double.MAX_VALUE);
+        delimiterMode.disableProperty().bind(delimiters.selectedProperty().not());
+        ComboBox<EditorAppearance.Accent> accent = new ComboBox<>(
+                FXCollections.observableArrayList(EditorAppearance.Accent.values()));
+        accent.setValue(appearance.accent());
+        accent.setMaxWidth(Double.MAX_VALUE);
+        accent.disableProperty().bind(delimiters.selectedProperty().not());
         VBox editorPanel = section("Editor");
         editorPanel.getChildren().addAll(
                 field("Fuente de código", families),
@@ -211,6 +233,8 @@ public final class PreferencesWindow {
                 field("Tamaño de letra", new HBox(10, size, sizeValue)),
                 field("Opacidad de la plantilla", opacityRow),
                 groupHeading("Práctica"), turbo,
+                field("Paleta del código", theme), delimiters,
+                field("Comportamiento", delimiterMode), field("Color del resaltado", accent),
                 groupHeading("Vista previa"), preview);
 
         CheckBox explorer = AppControls.checkBox("Mostrar explorador de proyectos");
@@ -357,7 +381,9 @@ public final class PreferencesWindow {
                     explorer.isSelected(), current.keyboardLayout(), sounds.isSelected(),
                     (int) Math.round(opacity.getValue()), turbo.isSelected(),
                     completionSound.isSelected(), completionDialog.isSelected(),
-                    readOnlyNotice.isSelected(), graphLayout.selected()));
+                    readOnlyNotice.isSelected(), graphLayout.selected(),
+                    new EditorAppearance(theme.getValue(), delimiters.isSelected(),
+                            delimiterMode.getValue(), accent.getValue())));
             return true;
         };
         Button accept = new Button("Aceptar");
