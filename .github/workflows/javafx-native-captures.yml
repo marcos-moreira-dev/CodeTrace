@@ -2,7 +2,7 @@ name: JavaFX native window evidence
 on:
   workflow_dispatch:
   push:
-    branches: [feat/facturador-ecuador-20261204]
+    branches: [feat/facturador-ecuador-20261204, feat/editor-ergonomics-20261204]
     paths: ['learning-labs/javaFX21/**', '.github/workflows/javafx-native-captures.yml']
 permissions:
   contents: read
