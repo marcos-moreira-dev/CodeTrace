@@ -3,3 +3,6 @@
 Categoría única, independiente de JavaFX, Java, PostgreSQL, Spring Boot y Angular. El proyecto de estudio reúne estas últimas tecnologías en una solución de simulación, con guías de reconstrucción. La extracción v20 no modifica v19. El motor de CodeTrace no ejecuta el facturador.
 
 Fuente administrativa y laboratorio tributario aprobados: 34f8350f9a319b71cdacb960cff7fecb402e7d51. CI: 47450615310 y 47450615301. El paquete no declara certificación fiscal. Los archivos originales del SRI y la dependencia W3C se adquieren explícitamente; no se redistribuyen automáticamente. Pendiente incorporar evidencias verificadas y candidato Windows. No publicar release hasta revisión.
+
+## Evidencia y candidato
+El flujo facturador-candidate.yml toma los artefactos de las ejecuciones aprobadas 47450615310 (UI/lockfile), 47450615301 (laboratorio XML/SOAP) y 47399745798 (Angular). El colector importa únicamente 31 archivos enumerados, verifica dimensiones de 20 PNG, resultados XML y dependencias del lockfile, y registra SHA-256. El paquete Windows comprueba el JAR real y los hashes de ambos proyectos. No se publica release. La evidencia queda en el artefacto de colección offline; su incorporación definitiva al repositorio está pendiente de revisión.

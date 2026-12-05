@@ -1,0 +1,110 @@
+name: Facturador CodeTrace candidate
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/facturador-ecuador-20261204]
+    paths: ['.github/workflows/facturador-candidate.yml', 'scripts/collect-facturador-evidence.py', 'scripts/verificar-paquete.ps1']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    if: github.ref == 'refs/heads/feat/facturador-ecuador-20261204'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: facturador-first-vertical-slice
+          run-id: 47450615310
+          github-token: ${{ github.token }}
+          path: target/approved-ui
+      - uses: actions/download-artifact@v4
+        with:
+          name: sri-structural-validation
+          run-id: 47450615301
+          github-token: ${{ github.token }}
+          path: target/approved-sri
+      - name: Collect verified original evidence
+        run: python3 scripts/collect-facturador-evidence.py target/approved-ui target/approved-sri
+      - uses: actions/download-artifact@v4
+        with:
+          name: angular-verified-offline-collection
+          run-id: 47399745798
+          github-token: ${{ github.token }}
+          path: angular-labs
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          mvn-toolchain-vendor: temurin
+          cache: maven
+      - name: Verify library after importing both collections
+        run: |
+          mvn --batch-mode --no-transfer-progress verify
+          xvfb-run -a mvn --batch-mode --no-transfer-progress -Dtest=FacturadorStudySmokeTest -Dcodetrace.facturadorSmoke=true test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: facturador-verified-offline
+          path: facturador-ecuador/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: facturador-editor-scenes
+          path: target/qa-study/facturador-*.png
+          if-no-files-found: error
+          retention-days: 14
+  windows:
+    needs: evidence
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/download-artifact@v4
+        with:
+          name: facturador-verified-offline
+          path: facturador-ecuador
+      - uses: actions/download-artifact@v4
+        with:
+          name: angular-verified-offline-collection
+          run-id: 47399745798
+          github-token: ${{ github.token }}
+          path: angular-labs
+      - name: Build candidate installer and portable
+        shell: pwsh
+        run: ./scripts/package-windows.ps1 -Installer
+      - name: Verify actual packaged references and evidence
+        shell: pwsh
+        run: ./scripts/verificar-paquete.ps1 -RequireAngularEvidence -RequireFacturadorEvidence
+      - name: Hash installer
+        shell: pwsh
+        run: |
+          $installers = @(Get-ChildItem -Path dist -Filter "CodeTrace-*.exe" -File)
+          if ($installers.Count -ne 1) { throw "Expected one installer" }
+          $installer = $installers[0]
+          $hash = (Get-FileHash -LiteralPath $installer.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          [IO.File]::WriteAllText("$($installer.FullName).sha256", "$hash  $($installer.Name)" + [Environment]::NewLine)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CodeTrace-0.6.0-facturador-portable
+          path: |
+            dist/CodeTrace-Windows-portable.zip
+            dist/CodeTrace-Windows-portable.zip.sha256
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CodeTrace-0.6.0-facturador-installer
+          path: |
+            dist/CodeTrace-*.exe
+            dist/CodeTrace-*.exe.sha256
+          if-no-files-found: error
+          retention-days: 14
