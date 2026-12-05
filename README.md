@@ -138,7 +138,7 @@ La pista `05-patrones-diseno-counter-strike/` ahora también existe en C# 12/.NE
 
 TypeScript 5.9 se incorpora a la pista 05 con 13 clientes independientes, fachada y MVC. C++20 separa las operaciones principales de cada patrón en cabeceras `.hpp` y fuentes `.cpp`. Kotlin y el resto de pistas generales permanecen sin cambios.
 
-## Desarrollo 0.4.0 (rama experimental)
+## Desarrollo 0.4.0 (etapa histórica de la candidata)
 
 La versión publicada 0.3.5 sigue siendo la estable hasta validar la candidata. El catálogo de fuentes conserva **1.037 archivos / 14 lenguajes**. Java 21 (244) y TypeScript (125) incluyen 155 guías de construcción y 31 diagramas particulares. La caché v16 mantiene las referencias antiguas v15. Los otros doce lenguajes no se amplían pedagógicamente en este ciclo.
 
@@ -150,3 +150,12 @@ La versión publicada 0.3.5 sigue siendo la estable hasta validar la candidata. 
 ### Biblioteca de estudio: organización directa
 
 JavaFX 21, PostgreSQL 18 y Spring Boot 4 aparecen como tres entradas independientes, junto a los 14 lenguajes. Cada tecnología abre su GUIA.md de consulta. Los proyectos se presentan sin niveles Maven src/main/java/labs intermedios: las clases de estudio están junto a BUILD_ORDER.md, y se mantienen los paquetes semánticos de dominio cuando aportan claridad. Los POM de estas carpetas son autónomos; el repositorio conserva los laboratorios originales y sus pruebas. La caché v17 no modifica v15/v16. Las guías explican su propósito y los recorridos top-down, bottom-up e híbrido.
+
+
+## Desarrollo 0.6.0 — Ergonomía del editor
+
+La candidata de desarrollo conserva las colecciones JavaFX, PostgreSQL y Spring Boot, e incorpora los 16 arquetipos [Angular](angular-labs/GUIA.md) y el [facturador ecuatoriano](facturador-ecuador/GUIA.md). La versión de Maven es `0.6.0-SNAPSHOT`; esto no constituye una publicación oficial.
+
+En Preferencias → Editor se puede elegir la paleta Clásica, Oscura o Nord, así como activar el resaltado de delimitadores, seleccionar su modo y color. La apariencia es independiente del archivo de sesión. El resaltado es aproximado: no es un compilador; Python utiliza únicamente delimitadores explícitos y las etiquetas HTML/XML se emparejan cuando es posible. Los errores de práctica mantienen prioridad visual.
+
+La aceptación manual en Windows y la revisión de las capturas nuevas siguen pendientes. Consultar [criterios de aceptación](docs/QA-EDITOR-V060.md).
