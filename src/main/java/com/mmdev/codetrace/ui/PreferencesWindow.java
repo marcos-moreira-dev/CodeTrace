@@ -347,16 +347,20 @@ public final class PreferencesWindow {
                 groupHeading("Avisos informativos"), readOnlyNotice);
         final javafx.scene.Node stableCommandsPage = commandsPage;
 
+        javafx.scene.control.ScrollPane editorScroll = new javafx.scene.control.ScrollPane(editorPanel);
+        editorScroll.setFitToWidth(true);
+        editorScroll.setHbarPolicy(javafx.scene.control.ScrollPane.ScrollBarPolicy.NEVER);
+        editorScroll.setStyle("-fx-background-color: transparent;");
         BorderPane sectionContent = new BorderPane();
         sectionContent.getStyleClass().add("prefs-content");
-        sectionContent.setCenter(editorPanel);
+        sectionContent.setCenter(editorScroll);
         navigation.getSelectionModel().selectedItemProperty().addListener(
                 (obs, previous, selected) -> sectionContent.setCenter(
                         "Ventana".equals(selected) ? windowPanel
                                 : "Grafo".equals(selected) ? graphPanel
                                 : "Sonido".equals(selected) ? soundPanel
                                 : "Avisos".equals(selected) ? noticesPanel
-                                : "Comandos".equals(selected) ? stableCommandsPage : editorPanel));
+                                : "Comandos".equals(selected) ? stableCommandsPage : editorScroll));
         navigation.getSelectionModel().selectFirst();
         root.setLeft(navigation);
         root.setCenter(sectionContent);
