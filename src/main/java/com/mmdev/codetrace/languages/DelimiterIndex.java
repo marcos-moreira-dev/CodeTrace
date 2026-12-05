@@ -63,9 +63,14 @@ public final class DelimiterIndex {
     /** Adjacent delimiters win; otherwise return the innermost complete pair. */
     public Pair at(int caret) {
         if (caret < 0 || caret >= scope.length) return null;
+        Pair adjacent = adjacentAt(caret);
+        return adjacent != null ? adjacent : scope[caret];
+    }
+
+    public Pair adjacentAt(int caret) {
+        if (caret < 0 || caret >= scope.length) return null;
         if (caret < direct.length && direct[caret] != null) return direct[caret];
-        if (caret > 0 && direct[caret - 1] != null) return direct[caret - 1];
-        return scope[caret];
+        return caret > 0 ? direct[caret - 1] : null;
     }
 
     private static List<Pair> bracketPairs(String source, LanguageSupport support) {
