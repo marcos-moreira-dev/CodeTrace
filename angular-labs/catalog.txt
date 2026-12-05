@@ -163,6 +163,7 @@ GUIA.md
 07-agenda/capturas/escritorio.png
 07-agenda/capturas/movil.png
 07-agenda/capturas/variante-listado.png
+07-agenda/concepto.svg
 07-agenda/index.html
 07-agenda/main.ts
 07-agenda/package-lock.json
@@ -235,6 +236,7 @@ GUIA.md
 10-kanban/capturas/escritorio.png
 10-kanban/capturas/movil.png
 10-kanban/capturas/variante-listado.png
+10-kanban/concepto.svg
 10-kanban/index.html
 10-kanban/main.ts
 10-kanban/package-lock.json
@@ -341,6 +343,7 @@ GUIA.md
 14-configurador/capturas/movil.png
 14-configurador/capturas/variante-etapas.png
 14-configurador/componentes.ts
+14-configurador/concepto.svg
 14-configurador/index.html
 14-configurador/main.ts
 14-configurador/package-lock.json

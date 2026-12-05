@@ -8,3 +8,5 @@
 
 - Caché v21 separada para no invalidar sesiones de práctica anteriores v20. Pruebas nuevas verifican que las 24 guías sean de consulta y rendericen imágenes locales, y que RESULTADOS.md renderice los 20 PNG del facturador.
 - La primera captura nativa con AWT agotó el tiempo. Se sustituyó por JavaFX Robot para evitar mezclar subsistemas gráficos. Se requiere nueva ejecución y revisión visual antes de reemplazar los PNG originales.
+
+- Seis esquemas conceptuales añadidos donde aportan información distinta de la captura: coordenadas, jerarquía, muestreo, agenda, compatibilidad y transiciones. SVG propios, datos ilustrativos y no fotografías; se comprueba su renderizado mediante DomainStudyTest.

@@ -12,6 +12,12 @@ Directorio, archivo, ruta, nodo, padre, hijo, expansión. Navegar → expandir �
 
 Evitar confundir expandir con modificar; manejar directorios vacíos, inaccesibles o enlaces; una lista puede cambiar mientras se consulta.
 
+## Representación del concepto
+
+Relaciones padre-hijo y rutas de un sistema de archivos. Datos ilustrativos.
+
+![Relaciones padre-hijo y rutas de un sistema de archivos. Datos ilustrativos.](concepto.svg)
+
 ## Qué representa este arquetipo
 
 Observa árbol y detalle de la selección.

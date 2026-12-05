@@ -12,6 +12,12 @@ Tarea, responsable, estado, columna, transición. Registrar → priorizar → ej
 
 Una transición debe corresponder al flujo permitido; arrastrar no puede ser el único mecanismo accesible. Un tablero no mide productividad por sí solo.
 
+## Representación del concepto
+
+Ejemplo de estados de una tarea y transiciones entre ellos.
+
+![Ejemplo de estados de una tarea y transiciones entre ellos.](concepto.svg)
+
 ## Qué representa este arquetipo
 
 El ejercicio ilustra cambios de estado y alternativas mediante botones.

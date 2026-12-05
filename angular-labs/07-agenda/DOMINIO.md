@@ -12,6 +12,12 @@ Recurso, cita, duración, fecha, intervalo, disponibilidad. Buscar horario → v
 
 El final de una cita puede coincidir con el inicio de otra; un solapamiento debe verificarse contra el recurso y fecha correctos. Cancelar libera disponibilidad según la política.
 
+## Representación del concepto
+
+Detección de colisiones entre intervalos de un mismo recurso.
+
+![Detección de colisiones entre intervalos de un mismo recurso.](concepto.svg)
+
 ## Qué representa este arquetipo
 
 Los horarios son simulados; no hay concurrencia entre usuarios reales.

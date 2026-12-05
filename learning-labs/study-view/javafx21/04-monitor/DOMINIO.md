@@ -12,6 +12,12 @@ Muestra, instante, unidad, intervalo, serie, historial. Muestrear → almacenar 
 
 No confundir frecuencia de muestreo con velocidad de dibujo; limitar el historial para evitar crecimiento ilimitado. Las muestras de prueba no son mediciones reales.
 
+## Representación del concepto
+
+Relación entre tiempo, muestras e historial. La curva es ilustrativa, no una medición.
+
+![Relación entre tiempo, muestras e historial. La curva es ilustrativa, no una medición.](concepto.svg)
+
 ## Qué representa este arquetipo
 
 Observa actualización periódica y gráfico; no diagnostica equipos.

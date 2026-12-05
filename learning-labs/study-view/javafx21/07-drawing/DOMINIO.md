@@ -12,6 +12,12 @@ Coordenadas locales, píxel, forma, color, trazo, evento del puntero. Presionar 
 
 El color elegido afecta al trazo siguiente; limpiar el lienzo elimina sus píxeles, no crea un historial de deshacer. El estado mostrado debe corresponder a la acción realizada.
 
+## Representación del concepto
+
+Sistema de coordenadas y representación rasterizada. Esquema conceptual, no captura.
+
+![Sistema de coordenadas y representación rasterizada. Esquema conceptual, no captura.](concepto.svg)
+
 ## Qué representa este arquetipo
 
 Observa el círculo y rectángulo iniciales, la barra de herramientas y la barra de estado. La analogía con un videojuego sirve para entender el renderizado, pero este arquetipo no es un juego.

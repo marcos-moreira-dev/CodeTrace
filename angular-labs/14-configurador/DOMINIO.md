@@ -12,6 +12,12 @@ Componente, opción, atributo, compatibilidad, selección, total. Elegir → com
 
 No basta que cada pieza sea válida por separado: la combinación debe serlo. Una opción incompatible debe explicarse. El modelo simplifica el hardware real.
 
+## Representación del concepto
+
+Restricciones de socket y tipo de memoria, con una alternativa incompatible. No es una recomendación de hardware.
+
+![Restricciones de socket y tipo de memoria, con una alternativa incompatible. No es una recomendación de hardware.](concepto.svg)
+
 ## Qué representa este arquetipo
 
 Observa restricciones y estado derivado; no es una certificación de compatibilidad física.
