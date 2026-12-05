@@ -1,36 +1,163 @@
 /* El rail de filtros es fijo; el catálogo aprovecha el resto del espacio. */
-.contenedor { width: min(100% - 48px, 1180px); margin-inline: auto; }
-.cabecera { background: #29483c; color: #fff; padding-block: 20px; }
-.barra, .acciones { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.barra { justify-content: space-between; }
-main { padding-block: 40px; }
-.ceja { color: #46664c; font-size: 12px; font-weight: 750; letter-spacing: 2px; }
-h1 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 10px; line-height: 1.15; }
-.composicion { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; margin-top: 30px; align-items: start; }
-.filtros, .detalle { padding: 20px; border: 1px solid #cbd8cf; background: white; border-radius: 8px; }
-.filtros { display: grid; gap: 12px; }
-.filtros h2 { font-size: 19px; margin-bottom: 0; }
-.filtros label { font-size: 14px; font-weight: 600; }
-.check { display: flex; gap: 8px; align-items: center; }
-/* auto-fit adapta las columnas al espacio real del área de productos. */
-.productos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px; }
-.resultados { margin-bottom: 16px; }
-.producto { background: white; border: 1px solid #d1ddd5; border-radius: 8px; overflow: hidden; }
-.producto img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
-.ficha { padding: 16px; }
-.ficha h3 { margin: 6px 0; font-size: 18px; }
-.ficha p { color: #376248; font-size: 14px; }
-.ficha .agotado { color: #a13c2c; }
-.ficha button { display: block; margin-top: 12px; }
-.listado { grid-template-columns: 1fr; }
-.listado .producto { display: grid; grid-template-columns: 150px 1fr; align-items: center; }
-.detalle { margin-top: 18px; }
-.vacio { padding: 24px; background: white; }
-.pie { border-top: 1px solid #cbd8cf; padding-block: 18px; font-size: 13px; }
-@media (max-width: 760px) {
-  .composicion { grid-template-columns: 1fr; }
-  .contenedor { width: calc(100% - 32px); }
+.contenedor {
+    width: min(100% - 48px, 1180px);
+    margin-inline: auto;
 }
+
+.cabecera {
+    background: #29483c;
+    color: #fff;
+    padding-block: 20px;
+}
+
+.barra, .acciones {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.barra {
+    justify-content: space-between;
+}
+
+main {
+    padding-block: 40px;
+}
+
+.ceja {
+    color: #46664c;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: clamp(32px, 4vw, 48px);
+    margin-bottom: 10px;
+    line-height: 1.15;
+}
+
+.composicion {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 30px;
+    align-items: start;
+}
+
+.filtros, .detalle {
+    padding: 20px;
+    border: 1px solid #cbd8cf;
+    background: white;
+    border-radius: 8px;
+}
+
+.filtros {
+    display: grid;
+    gap: 12px;
+}
+
+.filtros h2 {
+    font-size: 19px;
+    margin-bottom: 0;
+}
+
+.filtros label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.check {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* auto-fit adapta las columnas al espacio real del área de productos. */
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 16px;
+}
+
+.resultados {
+    margin-bottom: 16px;
+}
+
+.producto {
+    background: white;
+    border: 1px solid #d1ddd5;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.producto img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+}
+
+.ficha {
+    padding: 16px;
+}
+
+.ficha h3 {
+    margin: 6px 0;
+    font-size: 18px;
+}
+
+.ficha p {
+    color: #376248;
+    font-size: 14px;
+}
+
+.ficha .agotado {
+    color: #a13c2c;
+}
+
+.ficha button {
+    display: block;
+    margin-top: 12px;
+}
+
+.listado {
+    grid-template-columns: 1fr;
+}
+
+.listado .producto {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    align-items: center;
+}
+
+.detalle {
+    margin-top: 18px;
+}
+
+.vacio {
+    padding: 24px;
+    background: white;
+}
+
+.pie {
+    border-top: 1px solid #cbd8cf;
+    padding-block: 18px;
+    font-size: 13px;
+}
+
+@media (max-width: 760px) {
+    .composicion {
+        grid-template-columns: 1fr;
+    }
+
+    .contenedor {
+        width: calc(100% - 32px);
+    }
+}
+
 @media (max-width: 450px) {
-  .listado .producto { grid-template-columns: 100px minmax(0, 1fr); }
+    .listado .producto {
+        grid-template-columns: 100px minmax(0, 1fr);
+    }
 }

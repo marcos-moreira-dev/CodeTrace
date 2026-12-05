@@ -1,25 +1,126 @@
-header { background: #29483c; color: white; padding: 18px 28px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-weight: 700; }
-header small { color: #d6e8df; font-weight: 400; }
-.contenedor { width: min(100% - 48px, 1200px); margin: 32px auto; }
-.ceja { font-size: 12px; letter-spacing: 1.5px; color: #46664c; font-weight: 700; }
-h1 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 12px; }
-h2 { font-size: 20px; }
-.barra, .acciones { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.barra { justify-content: space-between; margin-bottom: 18px; }
+header {
+    background: #29483c;
+    color: white;
+    padding: 18px 28px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-weight: 700;
+}
+
+header small {
+    color: #d6e8df;
+    font-weight: 400;
+}
+
+.contenedor {
+    width: min(100% - 48px, 1200px);
+    margin: 32px auto;
+}
+
+.ceja {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: #46664c;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin-bottom: 12px;
+}
+
+h2 {
+    font-size: 20px;
+}
+
+.barra, .acciones {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.barra {
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
 /* El editor aparece junto a la tabla solo cuando hay suficiente espacio. */
-.shell { display: grid; gap: 18px; }
-.shell.edicion { grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); align-items: start; }
-.panel { background: white; border: 1px solid #cbd8d0; border-radius: 8px; padding: 20px; min-width: 0; }
-.tabla { overflow-x: auto; }
-table { width: 100%; min-width: 490px; border-collapse: collapse; }
-th, td { padding: 12px 8px; text-align: left; border-bottom: 1px solid #e0e8e2; }
-td small { display: block; } td button { margin: 3px; padding: 6px 9px; }
-form { display: grid; gap: 14px; }
-.centrado { width: min(100%, 460px); justify-self: center; }
-.confirmacion { margin-top: 18px; }
-.confirmacion button { margin-right: 8px; }
-.nota { margin-top: 24px; font-size: 13px; color: #536875; }
+.shell {
+    display: grid;
+    gap: 18px;
+}
+
+.shell.edicion {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+    align-items: start;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #cbd8d0;
+    border-radius: 8px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.tabla {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 490px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px 8px;
+    text-align: left;
+    border-bottom: 1px solid #e0e8e2;
+}
+
+td small {
+    display: block;
+}
+
+td button {
+    margin: 3px;
+    padding: 6px 9px;
+}
+
+form {
+    display: grid;
+    gap: 14px;
+}
+
+.centrado {
+    width: min(100%, 460px);
+    justify-self: center;
+}
+
+.confirmacion {
+    margin-top: 18px;
+}
+
+.confirmacion button {
+    margin-right: 8px;
+}
+
+.nota {
+    margin-top: 24px;
+    font-size: 13px;
+    color: #536875;
+}
+
 @media (max-width: 800px) {
-  .shell.edicion { grid-template-columns: 1fr; }
-  .contenedor { width: calc(100% - 32px); }
+    .shell.edicion {
+        grid-template-columns: 1fr;
+    }
+
+    .contenedor {
+        width: calc(100% - 32px);
+    }
 }
