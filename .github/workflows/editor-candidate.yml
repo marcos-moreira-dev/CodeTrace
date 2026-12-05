@@ -11,82 +11,8 @@ jobs:
   evidence:
     if: github.repository == 'marcos-moreira-dev/CodeTrace' && github.ref == 'refs/heads/feat/editor-ergonomics-20261204'
     runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-      actions: read
-    outputs:
-      candidate: ${{ steps.preserve.outputs.candidate }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: javafx-native-linux-windows
-          run-id: 47472743838
-          github-token: ${{ github.token }}
-          path: target/reviewed-native
-      - name: Preserve reviewed captures without replacing historical Windows PNGs
-        id: preserve
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          from pathlib import Path
-          import hashlib, struct, shutil
-          src=Path('target/reviewed-native')
-          dest=Path('learning-labs/javaFX21/screenshots-native')
-          names=['01-inspector','02-workspace','03-explorer','04-monitor','05-records','06-media','07-drawing','08-settings']
-          sums=dict((name, sha) for sha,name in (line.split() for line in (src/'SHA256SUMS.txt').read_text().splitlines()))
-          assert set(sums)=={name+'.png' for name in names}
-          dest.mkdir(exist_ok=True)
-          for name in names:
-              p=src/(name+'.png')
-              data=p.read_bytes()
-              assert hashlib.sha256(data).hexdigest()==sums[p.name]
-              assert data[:8]==b'\x89PNG\r\n\x1a\n'
-              assert struct.unpack('>II',data[16:24])==(920,580)
-              shutil.copyfile(p,dest/p.name)
-          shutil.copyfile(src/'SHA256SUMS.txt',dest/'SHA256SUMS.txt')
-          gallery='# Ventanas nativas de JavaFX — Linux\n\nCapturas auténticas de la ejecución 47472743838 (Openbox/X11). Incluyen decoración nativa; no son capturas Windows. Los ocho PNG históricos de Windows se conservan por separado.\n\n'
-          for name in names:
-              gallery+=f'## {name}\n\n![{name}]({name}.png)\n\n'
-          (dest/'README.md').write_text(gallery,encoding='utf-8')
-          catalog=Path('learning-labs/catalog.txt')
-          entries=catalog.read_text(encoding='utf-8').splitlines()
-          for name in ['README.md','SHA256SUMS.txt']+[n+'.png' for n in names]:
-              entry='javaFX21/screenshots-native/'+name
-              if entry not in entries: entries.append(entry)
-          catalog.write_text('\n'.join(entries)+'\n',encoding='utf-8')
-          layout=Path('learning-labs/study-view/javafx21/layout.tsv')
-          entries=layout.read_text(encoding='utf-8').splitlines()
-          for name in names:
-              entry=f'{name}/resultado-ventana-nativa.png\tjavaFX21/screenshots-native/{name}.png'
-              if entry not in entries: entries.append(entry)
-          layout.write_text('\n'.join(entries)+'\n',encoding='utf-8')
-          guide=Path('learning-labs/study-view/javafx21/GUIA.md')
-          text=guide.read_text(encoding='utf-8')
-          heading='## Resultados con decoración nativa'
-          if heading not in text:
-              text+='\n'+heading+'\n\nCada proyecto conserva resultado.png (escena Windows histórica) y añade resultado-ventana-nativa.png (ventana real en Linux/Openbox). Las capturas nuevas incluyen minimizar, maximizar y cerrar.\n\n'
-              for name in names:
-                  text+=f'- [{name}]({name}/resultado-ventana-nativa.png)\n'
-              guide.write_text(text,encoding='utf-8')
-          PY
-          git add -f -- learning-labs/javaFX21/screenshots-native/ learning-labs/catalog.txt learning-labs/study-view/javafx21/layout.tsv learning-labs/study-view/javafx21/GUIA.md
-          python3 - <<'PY'
-          import subprocess,re
-          files=subprocess.check_output(['git','diff','--cached','--name-only','-z']).decode().split('\0')
-          for name in filter(None,files):
-              assert name in ('learning-labs/catalog.txt','learning-labs/study-view/javafx21/layout.tsv','learning-labs/study-view/javafx21/GUIA.md') or re.fullmatch(r'learning-labs/javaFX21/screenshots-native/([0-9]{2}-[a-z]+\.png|README\.md|SHA256SUMS\.txt)',name),name
-          PY
-          if ! git diff --cached --quiet; then
-            branch=feat/editor-ergonomics-20261204
-            test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Preserve reviewed native JavaFX captures alongside historical evidence'
-            git push origin "HEAD:refs/heads/$branch"
-          fi
-          echo "candidate=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -102,7 +28,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: editor-palette-scenes
-          path: target/qa-study/editor-*.png
+          path: |
+            target/qa-study/editor-*.png
+            target/qa-study/javafx-css-practice.png
           if-no-files-found: error
           retention-days: 14
   windows:
@@ -111,8 +39,6 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.evidence.outputs.candidate }}
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -137,7 +63,7 @@ jobs:
           [IO.File]::WriteAllText("$($installer.FullName).sha256", "$hash  $($installer.Name)" + [Environment]::NewLine)
       - uses: actions/upload-artifact@v4
         with:
-          name: CodeTrace-0.6.0-editor-portable
+          name: CodeTrace-0.6.0-css-fix-portable
           path: |
             dist/CodeTrace-Windows-portable.zip
             dist/CodeTrace-Windows-portable.zip.sha256
@@ -145,7 +71,7 @@ jobs:
           retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
-          name: CodeTrace-0.6.0-editor-installer
+          name: CodeTrace-0.6.0-css-fix-installer
           path: |
             dist/CodeTrace-*.exe
             dist/CodeTrace-*.exe.sha256
