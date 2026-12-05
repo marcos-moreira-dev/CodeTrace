@@ -53,3 +53,5 @@ Tanda 23: CI 47450615301, 47450615310 y 47450615377 aprobados: firma, XSD, SOAP,
 CI 47451250632 detectó exclusión Maven de .gitignore y dos expectativas v19 obsoletas. Se retiran solo los .gitignore del catálogo empaquetado y se actualiza expectativa de caché v20. No se modifican referencias antiguas.
 
 Tanda 24: candidato 47451601519 aprobó 298 tests (8 skips) y smoke de cinco lenguajes; artefacto offline 15902223146 contiene 183 referencias y 31 huellas comprobadas de nuevo. La captura anterior abrió la referencia directamente y mostró árbol vacío. Se mejora smoke para usar activateReference y esperar el índice normal. Empaquetado Windows pendiente de confirmación.
+
+CI 47451601519 compiló Windows pero el verificador PowerShell quedó corrupto por sustitución de texto. Reconstruido desde el script anterior íntegro con inserción literal; se añade parseo previo al paquete. La aprobación estructural todavía requiere ejecución nueva.

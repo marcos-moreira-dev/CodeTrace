@@ -78,6 +78,14 @@ jobs:
           run-id: 47399745798
           github-token: ${{ github.token }}
           path: angular-labs
+      - name: Parse PowerShell verifier before packaging
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile(
+            (Resolve-Path scripts/verificar-paquete.ps1), [ref]$tokens, [ref]$errors)
+          if ($errors.Count -ne 0) { throw ($errors -join '; ') }
       - name: Build candidate installer and portable
         shell: pwsh
         run: ./scripts/package-windows.ps1 -Installer
