@@ -1,8 +1,50 @@
-:host { display: block; min-width: 0; }
-.cobros { border: 1px solid #c9d7e1; border-radius: 8px; padding: 18px; margin-top: 20px; background: #f4f7fa; }
-.importes { display: grid; grid-template-columns: 1fr auto; gap: 8px; max-width: 440px; }
-dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
-.saldo { font-weight: 750; font-size: 20px; }
-fieldset { border: 0; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; min-width: 0; }
-button { margin: 6px 6px 0 0; }
-@media (max-width: 600px) { fieldset { grid-template-columns: 1fr; } }
+:host {
+    display: block;
+    min-width: 0;
+}
+
+.cobros {
+    border: 1px solid #c9d7e1;
+    border-radius: 8px;
+    padding: 18px;
+    margin-top: 20px;
+    background: #f4f7fa;
+}
+
+.importes {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    max-width: 440px;
+}
+
+dd {
+    margin: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.saldo {
+    font-weight: 750;
+    font-size: 20px;
+}
+
+fieldset {
+    border: 0;
+    padding: 0;
+    margin: 12px 0;
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+    min-width: 0;
+}
+
+button {
+    margin: 6px 6px 0 0;
+}
+
+@media (max-width: 600px) {
+    fieldset {
+        grid-template-columns: 1fr;
+    }
+}

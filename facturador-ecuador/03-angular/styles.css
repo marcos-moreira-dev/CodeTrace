@@ -1,10 +1,61 @@
-* { box-sizing: border-box; }
-body { margin: 0; background: #edf2f6; color: #29455d; font: 16px/1.5 system-ui, sans-serif; }
-button, input, select { font: inherit; color: inherit; }
-button { background: white; border: 1px solid #a7bac9; border-radius: 6px; padding: 10px 16px; cursor: pointer; }
-button:disabled { opacity: .55; cursor: not-allowed; }
-button.primary { background: #315c7c; color: white; border-color: #315c7c; font-weight: 650; }
-input, select { width: 100%; min-width: 0; background: white; border: 1px solid #a7bac9; border-radius: 5px; padding: 10px; }
-:focus-visible { outline: 3px solid #b4782e; outline-offset: 3px; }
-h1, h2, p { margin-top: 0; }
-label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0; }
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #edf2f6;
+    color: #29455d;
+    font: 16px/1.5 system-ui, sans-serif;
+}
+
+button, input, select {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    background: white;
+    border: 1px solid #a7bac9;
+    border-radius: 6px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+button.primary {
+    background: #315c7c;
+    color: white;
+    border-color: #315c7c;
+    font-weight: 650;
+}
+
+input, select {
+    width: 100%;
+    min-width: 0;
+    background: white;
+    border: 1px solid #a7bac9;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+:focus-visible {
+    outline: 3px solid #b4782e;
+    outline-offset: 3px;
+}
+
+h1, h2, p {
+    margin-top: 0;
+}
+
+label {
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    min-width: 0;
+}
