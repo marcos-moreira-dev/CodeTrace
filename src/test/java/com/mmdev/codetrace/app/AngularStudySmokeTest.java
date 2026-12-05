@@ -51,6 +51,28 @@ class AngularStudySmokeTest {
                     assertInstanceOf(TypingEditor.class, tabs.getSelectionModel().getSelectedItem().getContent());
                     assertTrue(sessions.containsKey("01-landing/app." + extension));
                     capture(stage, "angular-" + extension + ".png");
+                    if ("html".equals(extension)) {
+                        var editor = (TypingEditor) tabs.getSelectionModel().getSelectedItem().getContent();
+                        var session = editor.session();
+                        var enteredBefore = session.enteredText();
+                        var caretBefore = session.caret();
+                        var previous = ((AppSettings) field("settings").get(app)).editorAppearance();
+                        try {
+                            for (var theme : EditorAppearance.Theme.values()) {
+                                editor.setEditorAppearance(new EditorAppearance(theme, true,
+                                        EditorAppearance.Mode.SCOPE, EditorAppearance.Accent.AUTO));
+                                assertEquals(theme == EditorAppearance.Theme.DARK,
+                                        editor.getStyleClass().contains("editor-dark"));
+                                assertEquals(theme == EditorAppearance.Theme.NORD,
+                                        editor.getStyleClass().contains("editor-nord"));
+                                assertEquals(enteredBefore, session.enteredText());
+                                assertEquals(caretBefore, session.caret());
+                                capture(stage, "editor-" + theme.name().toLowerCase(java.util.Locale.ROOT) + ".png");
+                            }
+                        } finally {
+                            editor.setEditorAppearance(previous);
+                        }
+                    }
                 }
                 assertEquals(3, sessions.size());
                 ((DocumentTabs) field("documents").get(app)).closeAll();
