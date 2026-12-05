@@ -976,6 +976,7 @@ public final class CodeTraceApp extends Application {
                     () -> practiceMode == PracticeMode.DIRECT || virtualFileExists(relative),
                     () -> requestExplicitCreation(relative));
             editor.setTemplateOpacity(settings.templateOpacity());
+            editor.setEditorAppearance(settings.editorAppearance());
             editor.setTurboMode(settings.turboMode());
             boolean markdown = relative.toLowerCase().endsWith(".md")
                     || relative.toLowerCase().endsWith(".markdown");
@@ -1031,6 +1032,7 @@ public final class CodeTraceApp extends Application {
             } else {
                 ReferenceTextPane text = new ReferenceTextPane(data.content(), name);
                 text.setFontSettings(settings.fontFamily(), settings.fontSize());
+                text.setEditorTheme(settings.editorAppearance().theme());
                 viewer = text;
             }
         } catch (IOException | SecurityException error) {
@@ -1128,6 +1130,7 @@ public final class CodeTraceApp extends Application {
             } else {
                 ReferenceTextPane plain = new ReferenceTextPane(text.content(), name);
                 plain.setFontSettings(settings.fontFamily(), settings.fontSize());
+                plain.setEditorTheme(settings.editorAppearance().theme());
                 viewer = plain;
             }
             Tab tab = new Tab(name, viewer);
@@ -1989,7 +1992,7 @@ public final class CodeTraceApp extends Application {
                 settings.showExplorer(), settings.keyboardLayout(), settings.typingSounds(),
                 settings.templateOpacity(), settings.turboMode(),
                 settings.completionSound(), settings.completionDialog(),
-                settings.readOnlyNotice(), settings.graphLayoutMode());
+                settings.readOnlyNotice(), settings.graphLayoutMode(), settings.editorAppearance());
         settings.save();
         for (Tab tab : tabs.getTabs()) {
             if (tab.getContent() instanceof TypingEditor editor) {
@@ -2009,7 +2012,7 @@ public final class CodeTraceApp extends Application {
         settings = new AppSettings(next.fontFamily(), next.fontSize(),
                 next.showExplorer(), settings.keyboardLayout(), next.typingSounds(),
                 next.templateOpacity(), next.turboMode(), next.completionSound(),
-                next.completionDialog(), next.readOnlyNotice(), next.graphLayoutMode());
+                next.completionDialog(), next.readOnlyNotice(), next.graphLayoutMode(), next.editorAppearance());
         settings.save();
         consolePane.resetExecutionAcknowledgement();
         turboToggle.setSelected(settings.turboMode());
@@ -2023,13 +2026,16 @@ public final class CodeTraceApp extends Application {
             if (tab.getContent() instanceof TypingEditor editor) {
                 editor.setFontSettings(next.fontFamily(), next.fontSize());
                 editor.setTemplateOpacity(next.templateOpacity());
+                editor.setEditorAppearance(next.editorAppearance());
                 editor.setTurboMode(next.turboMode());
             } else if (tab.getContent() instanceof MarkdownPracticePane pane) {
                 pane.editor().setFontSettings(next.fontFamily(), next.fontSize());
                 pane.editor().setTemplateOpacity(next.templateOpacity());
+                pane.editor().setEditorAppearance(next.editorAppearance());
                 pane.editor().setTurboMode(next.turboMode());
             } else if (tab.getContent() instanceof ReferenceTextPane referenceText) {
                 referenceText.setFontSettings(next.fontFamily(), next.fontSize());
+                referenceText.setEditorTheme(next.editorAppearance().theme());
             } else if (tab.getContent() instanceof ReadOnlyMarkdownPane reader) {
                 reader.setFontSettings(next.fontFamily(), next.fontSize());
             } else if (tab.getContent() instanceof DependencyGraphPane graph
