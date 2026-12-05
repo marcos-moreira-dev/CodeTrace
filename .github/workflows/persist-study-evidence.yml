@@ -1,0 +1,59 @@
+name: Preserve approved study evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/facturador-ecuador-20261204]
+    paths: ['.github/workflows/persist-study-evidence.yml', 'scripts/persist-study-evidence.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preserve:
+    if: github.repository == 'marcos-moreira-dev/CodeTrace' && github.ref == 'refs/heads/feat/facturador-ecuador-20261204'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: facturador-verified-offline
+          run-id: 47451601519
+          github-token: ${{ github.token }}
+          path: target/approved-facturador
+      - uses: actions/download-artifact@v4
+        with:
+          name: angular-verified-offline-collection
+          run-id: 47399745798
+          github-token: ${{ github.token }}
+          path: target/approved-angular
+      - name: Verify and stage only enumerated teaching evidence
+        run: |
+          set -euo pipefail
+          python3 scripts/persist-study-evidence.py target/approved-facturador target/approved-angular
+          git add -f -- facturador-ecuador/catalog.txt facturador-ecuador/EVIDENCIAS-SHA256.txt facturador-ecuador/03-angular/package-lock.json facturador-ecuador/03-angular/capturas/ facturador-ecuador/04-normativa-sri/evidencias/
+          git add -f -- angular-labs/catalog.txt angular-labs/GUIA.md angular-labs/CAPTURAS-SHA256.txt angular-labs/*/package-lock.json angular-labs/*/capturas/
+          python3 - <<'PY'
+          import re, subprocess
+          names=subprocess.check_output(['git','diff','--cached','--name-only','-z']).decode().split('\0')
+          patterns=[
+              r'facturador-ecuador/(catalog\.txt|EVIDENCIAS-SHA256\.txt|03-angular/package-lock\.json|03-angular/capturas/[a-zA-Z0-9_-]+\.(png|xml|pdf|md)|04-normativa-sri/evidencias/[a-zA-Z0-9_-]+\.(xml|json|md))',
+              r'angular-labs/(GUIA\.md|catalog\.txt|CAPTURAS-SHA256\.txt|\d{2}-[a-z-]+/(package-lock\.json|capturas/[a-zA-Z0-9_-]+\.(png|md)))'
+          ]
+          for n in filter(None,names):
+              assert any(re.fullmatch(p,n) for p in patterns),n
+          print('Only approved study evidence is staged.')
+          PY
+      - name: Preserve on the development branch without force
+        run: |
+          set -euo pipefail
+          branch=feat/facturador-ecuador-20261204
+          if git diff --cached --quiet; then echo "Already preserved"; exit 0; fi
+          actual="$(git ls-remote origin "refs/heads/$branch" | cut -f1)"
+          test "$actual" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Preserve approved offline study evidence and dependency locks'
+          git push origin "HEAD:refs/heads/$branch"
