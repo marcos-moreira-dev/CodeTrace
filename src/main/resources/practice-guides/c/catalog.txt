@@ -1,0 +1,3 @@
+01-fundamentos/compilacion-y-enlazado/biblioteca-estatica-dinamica/BUILD_ORDER.md
+02-estructuras-datos/pila/BUILD_ORDER.md
+04-patrones-diseno/observer/BUILD_ORDER.md

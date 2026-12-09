@@ -19,9 +19,22 @@ class StudyResourceIsolationTest {
         assertEquals(86, library.guideCount(javaPack));
         assertEquals(125, library.size(tsPack));
         assertEquals(69, library.guideCount(tsPack));
+        var expectedCounts = java.util.Map.of("java21", 86, "typescript", 69,
+                "c", 3, "go", 1, "powershell", 1, "shell", 1, "cmd", 1);
+        assertEquals(1037, library.packs().stream().mapToInt(library::size).sum());
         for (var pack : library.packs()) {
-            if (!pack.equals(javaPack) && !pack.equals(tsPack)) {
-                assertTrue(library.guideEntries(pack).isEmpty());
+            assertEquals(expectedCounts.getOrDefault(pack.id(), 0).intValue(),
+                    library.guideCount(pack), pack.id());
+            Path root = library.open(pack);
+            for (String guide : library.guideEntries(pack)) {
+                Path file = root.resolve(guide);
+                assertTrue(Files.isRegularFile(file), guide);
+                assertFalse(library.entries(pack).contains(guide), guide);
+                if (guide.endsWith("/BUILD_ORDER.md")) {
+                    assertFalse(com.mmdev.codetrace.reference.PracticeEligibility.supports(file), guide);
+                    String content = Files.readString(file);
+                    assertTrue(content.contains("Bottom-up") && content.contains("Top-down"), guide);
+                }
             }
         }
     }

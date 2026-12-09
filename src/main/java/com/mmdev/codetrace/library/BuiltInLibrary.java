@@ -90,9 +90,17 @@ public final class BuiltInLibrary {
                 JAVAFX.id(), StudyLayout.read(JAVAFX.id()),
                 POSTGRESQL.id(), StudyLayout.read(POSTGRESQL.id()),
                 SPRING_BOOT.id(), StudyLayout.read(SPRING_BOOT.id()));
-        this.guides = Map.of(
-                "java21", readGuides("java21"),
-                "typescript", readGuides("typescript"));
+        var availableGuides = new HashMap<String, List<String>>();
+        for (Pack pack : PACKS) {
+            String id = pack.id();
+            String manifest = "/practice-guides/" + id + "/catalog.txt";
+            // Existing documented packs remain mandatory; other packs opt in by manifest.
+            if (id.equals("java21") || id.equals("typescript")
+                    || BuiltInLibrary.class.getResource(manifest) != null) {
+                availableGuides.put(id, readGuides(id));
+            }
+        }
+        this.guides = Map.copyOf(availableGuides);
     }
 
     public List<Pack> packs() { return PACKS; }
