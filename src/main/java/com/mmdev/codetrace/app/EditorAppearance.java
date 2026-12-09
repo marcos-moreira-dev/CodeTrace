@@ -4,7 +4,12 @@ import java.util.Objects;
 import java.util.prefs.Preferences;
 
 /** Persisted editor-only appearance, independent of the .ctrace archive. */
-public record EditorAppearance(Theme theme, boolean delimiters, Mode mode, Accent accent) {
+public record EditorAppearance(Theme theme, boolean delimiters, Mode mode, Accent accent,
+                               int commentOpacityPercent) {
+    /** Compatibility: old settings clients retain full relative opacity. */
+    public EditorAppearance(Theme theme, boolean delimiters, Mode mode, Accent accent) {
+        this(theme, delimiters, mode, accent, 100);
+    }
     public enum Theme {
         CLASSIC("CodeTrace clásico"), DARK("Oscuro"), NORD("Nord");
         private final String label;
@@ -42,6 +47,13 @@ public record EditorAppearance(Theme theme, boolean delimiters, Mode mode, Accen
         Objects.requireNonNull(theme);
         Objects.requireNonNull(mode);
         Objects.requireNonNull(accent);
+        if (commentOpacityPercent < 0 || commentOpacityPercent > 100)
+            throw new IllegalArgumentException("Comment opacity must be 0–100 percent");
+    }
+
+    /** Template-relative alpha, with no effect on the transcription model. */
+    public double commentOpacity(double templateOpacity) {
+        return templateOpacity * commentOpacityPercent / 100.0;
     }
 
     static EditorAppearance load(Preferences store) {
@@ -49,7 +61,8 @@ public record EditorAppearance(Theme theme, boolean delimiters, Mode mode, Accen
                 read(Theme.class, store.get("editor.theme", ""), DEFAULT.theme),
                 store.getBoolean("editor.delimiters", DEFAULT.delimiters),
                 read(Mode.class, store.get("editor.delimiterMode", ""), DEFAULT.mode),
-                read(Accent.class, store.get("editor.delimiterAccent", ""), DEFAULT.accent));
+                read(Accent.class, store.get("editor.delimiterAccent", ""), DEFAULT.accent),
+                Math.max(0, Math.min(100, store.getInt("editor.commentOpacity", 100))));
     }
 
     void save(Preferences store) {
@@ -57,6 +70,7 @@ public record EditorAppearance(Theme theme, boolean delimiters, Mode mode, Accen
         store.putBoolean("editor.delimiters", delimiters);
         store.put("editor.delimiterMode", mode.name());
         store.put("editor.delimiterAccent", accent.name());
+        store.putInt("editor.commentOpacity", commentOpacityPercent);
     }
 
     private static <E extends Enum<E>> E read(Class<E> type, String text, E fallback) {

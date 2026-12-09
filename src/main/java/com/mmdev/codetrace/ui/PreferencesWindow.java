@@ -177,8 +177,27 @@ public final class PreferencesWindow {
         HBox opacityRow = new HBox(10, opacity, opacityValue);
         opacityRow.setAlignment(Pos.CENTER_LEFT);
 
+        Slider commentOpacity = new Slider(0, 100, current.editorAppearance().commentOpacityPercent());
+        commentOpacity.getStyleClass().add("prefs-opacity-slider");
+        commentOpacity.setMajorTickUnit(5);
+        commentOpacity.setMinorTickCount(4);
+        commentOpacity.setBlockIncrement(1);
+        commentOpacity.setSnapToTicks(true);
+        commentOpacity.setMinWidth(130);
+        HBox.setHgrow(commentOpacity, Priority.ALWAYS);
+        commentOpacity.setTooltip(new Tooltip(
+                "Respecto a la opacidad de la plantilla. 0 % oculta comentarios pendientes u omitidos sin cambiar la práctica."));
+        Label commentOpacityValue = new Label(current.editorAppearance().commentOpacityPercent() + " %");
+        commentOpacityValue.setMinWidth(48);
+        commentOpacityValue.getStyleClass().add("prefs-size-value");
+        HBox commentOpacityRow = new HBox(10, commentOpacity, commentOpacityValue);
+        commentOpacityRow.setAlignment(Pos.CENTER_LEFT);
+
         Label preview = new Label("public class Main {\n    int valor = 21;\n}");
-        preview.getStyleClass().add("prefs-code-preview");
+        Label commentPreview = new Label("// Comentario de ejemplo");
+        VBox previewBox = new VBox(3, preview, commentPreview);
+        previewBox.getStyleClass().add("prefs-code-preview");
+        previewBox.setMaxWidth(Double.MAX_VALUE);
         preview.setWrapText(false);
         preview.setMaxWidth(Double.MAX_VALUE);
         preview.setMinHeight(Region.USE_PREF_SIZE);
@@ -186,14 +205,19 @@ public final class PreferencesWindow {
             String family = families.getValue() == null ? "Consolas" : families.getValue();
             int points = (int) Math.round(size.getValue());
             preview.setFont(Font.font(family, points));
+            commentPreview.setFont(Font.font(family, points));
             int percentage = (int) Math.round(opacity.getValue());
             preview.setOpacity(percentage / 100.0);
+            int relative = (int) Math.round(commentOpacity.getValue());
+            commentPreview.setOpacity(percentage * relative / 10000.0);
+            commentOpacityValue.setText(relative + " %");
             opacityValue.setText(percentage + " %");
             sizeValue.setText(points + " pt");
         };
         size.valueProperty().addListener((obs, previous, value) -> updatePreview.run());
         families.valueProperty().addListener((obs, previous, value) -> updatePreview.run());
         opacity.valueProperty().addListener((obs, previous, value) -> updatePreview.run());
+        commentOpacity.valueProperty().addListener((obs, previous, value) -> updatePreview.run());
         updatePreview.run();
 
         CheckBox turbo = AppControls.checkBox("Omitir automáticamente símbolos y puntuación");
@@ -210,10 +234,16 @@ public final class PreferencesWindow {
                 FXCollections.observableArrayList(EditorAppearance.Theme.values()));
         theme.setValue(appearance.theme());
         theme.setMaxWidth(Double.MAX_VALUE);
-        SyntaxPalette.applyThemeClass(preview, theme.getValue());
-        theme.valueProperty().addListener((obs, old, next) -> {
-            if (next != null) SyntaxPalette.applyThemeClass(preview, next);
-        });
+        Runnable updatePreviewTheme = () -> {
+            var palette = theme.getValue();
+            if (palette == null) return;
+            SyntaxPalette.applyThemeClass(previewBox, palette);
+            preview.setTextFill(SyntaxPalette.plain(palette));
+            commentPreview.setTextFill(SyntaxPalette.color(
+                    com.mmdev.codetrace.languages.LanguageSupport.Kind.COMMENT, palette));
+        };
+        updatePreviewTheme.run();
+        theme.valueProperty().addListener((obs, old, next) -> updatePreviewTheme.run());
         CheckBox delimiters = AppControls.checkBox("Resaltar delimitadores");
         delimiters.setSelected(appearance.delimiters());
         ComboBox<EditorAppearance.Mode> delimiterMode = new ComboBox<>(
@@ -232,10 +262,11 @@ public final class PreferencesWindow {
                 recommendedFont,
                 field("Tamaño de letra", new HBox(10, size, sizeValue)),
                 field("Opacidad de la plantilla", opacityRow),
+                field("Opacidad relativa de comentarios", commentOpacityRow),
                 groupHeading("Práctica"), turbo,
                 field("Paleta del código", theme), delimiters,
                 field("Comportamiento", delimiterMode), field("Color del resaltado", accent),
-                groupHeading("Vista previa"), preview);
+                groupHeading("Vista previa"), previewBox);
 
         CheckBox explorer = AppControls.checkBox("Mostrar explorador de proyectos");
         explorer.setSelected(current.showExplorer());
@@ -387,7 +418,8 @@ public final class PreferencesWindow {
                     completionSound.isSelected(), completionDialog.isSelected(),
                     readOnlyNotice.isSelected(), graphLayout.selected(),
                     new EditorAppearance(theme.getValue(), delimiters.isSelected(),
-                            delimiterMode.getValue(), accent.getValue())));
+                            delimiterMode.getValue(), accent.getValue(),
+                            (int) Math.round(commentOpacity.getValue()))));
             return true;
         };
         Button accept = new Button("Aceptar");

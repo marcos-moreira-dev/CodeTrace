@@ -114,6 +114,7 @@ class AngularStudySmokeTest {
                 assertTrue(marked.stream().allMatch(glyph -> glyph.equals("{") || glyph.equals("}")));
                 assertEquals(original, Files.readString(css), "Source reference stays unchanged");
                 ((DocumentTabs) field("documents").get(app)).closeAll();
+                verifyRelativeCommentOpacity(stage);
                 field("dirty").setBoolean(app, false);
             } catch (Throwable error) {
                 failure.set(error);
@@ -133,6 +134,54 @@ class AngularStudySmokeTest {
         });
         assertTrue(finished.await(30, TimeUnit.SECONDS), "Angular editor test timed out");
         if (failure.get() != null) fail("Angular editor integration", failure.get());
+    }
+
+    private static void verifyRelativeCommentOpacity(Stage mainStage) throws Exception {
+        var session = new com.mmdev.codetrace.practice.TypingSession(
+                "int a = 1; // Z\nString s = \"// K\";\n");
+        var editor = new TypingEditor(session, () -> {}, "Demo.java",
+                "Monospace", 18, ignored -> {});
+        editor.setTemplateOpacity(70);
+        editor.setHighlightPending(false);
+        var before = session.enteredText();
+        int caret = session.caret();
+        Stage preview = new Stage();
+        try {
+            var scene = new javafx.scene.Scene(editor, 640, 280);
+            scene.getStylesheets().addAll(mainStage.getScene().getStylesheets());
+            preview.setScene(scene);
+            preview.show();
+            editor.setEditorAppearance(new EditorAppearance(EditorAppearance.Theme.CLASSIC, false,
+                    EditorAppearance.Mode.SCOPE, EditorAppearance.Accent.AUTO, 50));
+            capture(preview, "editor-comment-opacity.png");
+            assertEquals(0.35, glyphOpacity(editor, "Z"), 0.01);
+            assertEquals(0.70, glyphOpacity(editor, "K"), 0.01,
+                    "A string containing comment markers is not a comment");
+            editor.setEditorAppearance(new EditorAppearance(EditorAppearance.Theme.CLASSIC, false,
+                    EditorAppearance.Mode.SCOPE, EditorAppearance.Accent.AUTO, 0));
+            capture(preview, "editor-comment-hidden.png");
+            assertEquals(0.0, glyphOpacity(editor, "Z"), 0.01);
+            assertEquals(0.70, glyphOpacity(editor, "K"), 0.01);
+            assertEquals(before, session.enteredText());
+            assertEquals(caret, session.caret());
+            session.setIncludeComments(false, "Demo.java");
+            editor.refreshCommentPolicy();
+            capture(preview, "editor-comment-omitted.png");
+            assertEquals(0.0, glyphOpacity(editor, "Z"), 0.01);
+        } finally {
+            preview.hide();
+        }
+    }
+
+    private static double glyphOpacity(TypingEditor editor, String text) {
+        return editor.lookupAll(".trace-character").stream()
+                .filter(javafx.scene.layout.StackPane.class::isInstance)
+                .map(javafx.scene.layout.StackPane.class::cast)
+                .flatMap(tile -> tile.getChildren().stream())
+                .filter(javafx.scene.text.Text.class::isInstance)
+                .map(javafx.scene.text.Text.class::cast)
+                .filter(glyph -> glyph.getText().equals(text))
+                .findFirst().orElseThrow(() -> new AssertionError("Missing glyph " + text)).getOpacity();
     }
 
     /** Evidence from a synthetic CI project only; never captures the host desktop. */

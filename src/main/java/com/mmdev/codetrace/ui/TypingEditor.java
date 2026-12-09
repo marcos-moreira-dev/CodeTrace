@@ -5,6 +5,8 @@ import com.mmdev.codetrace.languages.DelimiterIndex;
 import com.mmdev.codetrace.languages.LanguageRegistry;
 import com.mmdev.codetrace.languages.LanguageSupport;
 import com.mmdev.codetrace.practice.TypingSession;
+import com.mmdev.codetrace.practice.CommentSpans;
+import java.util.BitSet;
 import com.mmdev.codetrace.practice.EmojiUnits;
 import com.mmdev.codetrace.practice.DependencyDeclarationRules;
 import com.mmdev.codetrace.reference.SourceRange;
@@ -51,6 +53,7 @@ public final class TypingEditor extends BorderPane {
     private EditorAppearance appearance = EditorAppearance.DEFAULT;
     private final DelimiterIndex delimiters;
     private final int[] sourceOffsets;
+    private final BitSet commentCells;
     private boolean highlightDelimiters = true;
     private Color delimiterColor = Color.web("#087E91");
     private final List<SourceLine> sourceLines = new ArrayList<>();
@@ -89,6 +92,16 @@ public final class TypingEditor extends BorderPane {
         this.sourceOffsets = new int[session.size() + 1];
         for (int i = 0; i < session.size(); i++) {
             sourceOffsets[i + 1] = sourceOffsets[i] + session.cell(i).expected().length();
+        }
+        this.commentCells = new BitSet(session.size());
+        // Reuse the existing lexical policy, independent of theme colors and
+        // whether the learner has opted to include comments in the exercise.
+        var spans = CommentSpans.find(filename, session.expectedText());
+        int range = 0;
+        for (int i = 0; i < session.size() && range < spans.size(); i++) {
+            while (range < spans.size() && spans.get(range).end() <= sourceOffsets[i]) range++;
+            if (range < spans.size() && spans.get(range).start() < sourceOffsets[i + 1]
+                    && spans.get(range).end() > sourceOffsets[i]) commentCells.set(i);
         }
         buildLines();
         lineIndex = new SourceLineIndex(
@@ -650,6 +663,14 @@ public final class TypingEditor extends BorderPane {
                 glyph.setFill(delimiterColor);
                 glyph.setOpacity(1.0);
                 glyph.setUnderline(true);
+            }
+
+            // Pending and skipped comment glyphs remain template content.
+            // Correct/incorrect feedback stays fully opaque; caret and tile
+            // geometry are untouched even at zero relative comment opacity.
+            if (commentCells.get(index) && (cell.state() == TypingSession.State.PENDING
+                    || cell.state() == TypingSession.State.SKIPPED)) {
+                glyph.setOpacity(appearance.commentOpacity(pendingOpacity));
             }
 
             // Every position gets exactly the same width regardless of its
