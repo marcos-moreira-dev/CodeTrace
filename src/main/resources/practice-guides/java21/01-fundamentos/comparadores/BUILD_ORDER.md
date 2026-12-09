@@ -1,16 +1,43 @@
-# Comparadores encadenados
+# Comparadores encadenados — Java 21
 
-Producto es un record interno. Comparator ordena por precio y luego por código, no filtra. Los precios double son solo datos didácticos.
+## Concepto
 
-Archivos de esta unidad: `ComparadoresEncadenados.java`.
+Comparator ordena por precio y luego por código; no filtra. Producto es un record interno. double se utiliza solo como dato didáctico.
 
 ## Bottom-up
-Record Producto → datos → comparador de precio → desempate por código → sort e impresión.
+
+1. `ComparadoresEncadenados.java`: definir record Producto.
+2. Preparar datos; crear comparador por precio y desempate por código.
+3. Ordenar e imprimir.
 
 ## Top-down
-Predice el orden B,C,A; escribe el comparador que lo produce.
+
+1. Predecir B,C,A en `ComparadoresEncadenados.java`.
+2. Deducir record y comparador; completar la lista y sort.
+
+Los bocetos pueden no compilar hasta completar sus colaboradores. No se crean archivos adicionales para separar tipos internos.
 
 ## Híbrido y comprobación
-Cambia el orden de entrada y comprueba que el desempate conserva B antes de C.
 
-Trabaja en una copia. Usa las instrucciones de compilación de las cabeceras de las fuentes. Cuando no haya main, crea un cliente temporal fuera de la biblioteca. Los ejemplos independientes no requieren inventar dependencias ni separar los tipos internos en archivos adicionales.
+Reconstruye primero un caso mínimo, completa la unidad y comprueba el ejemplo. En PowerShell, desde una copia de esta carpeta, con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out ComparadoresEncadenados.java
+java -cp out ComparadoresEncadenados
+```
+
+Si falla javac, no ejecutes los clientes.
+
+Resultado esperado:
+
+```text
+Producto[codigo=B, nombre=Resistencia, precio=0.1]
+Producto[codigo=C, nombre=Cable, precio=0.1]
+Producto[codigo=A, nombre=Sensor, precio=3.5]
+```
+
+## Reto
+
+Cambiar el orden de entrada y comprobar el desempate.
+
+Esta guía se consulta, no se mecanografía.

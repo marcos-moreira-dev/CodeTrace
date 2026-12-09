@@ -1,16 +1,45 @@
-# Excepción checked del dominio
+# Excepción checked del dominio — Java 21
 
-La excepción contiene solicitado y disponible. Cuenta protege saldo no negativo; el cliente maneja el rechazo.
+## Concepto
 
-Archivos de esta unidad: `SaldoInsuficienteException.java`, `Cuenta.java`, `MainExcepcionChecked.java`.
+Cuenta conserva saldo no negativo. SaldoInsuficienteException transporta solicitado y disponible; retirar declara throws y el cliente debe capturar o propagar.
 
 ## Bottom-up
-SaldoInsuficienteException.java → Cuenta.java → MainExcepcionChecked.java.
+
+1. `SaldoInsuficienteException.java`: definir constructor y accesores.
+2. `Cuenta.java`: validar saldo inicial y monto, retirar y consultar saldo.
+3. `MainExcepcionChecked.java`: probar retiro válido y rechazo.
 
 ## Top-down
-MainExcepcionChecked.java (boceto de retirar y catch) → contrato de Cuenta.java → SaldoInsuficienteException.java → completar Cuenta y cliente.
+
+1. `MainExcepcionChecked.java`: bosquejar retiro y catch.
+2. `Cuenta.java`: declarar contrato retirar y saldo.
+3. `SaldoInsuficienteException.java`: definir los datos del rechazo.
+4. `Cuenta.java`: implementar la validación antes de modificar saldo.
+5. `MainExcepcionChecked.java`: completar y comprobar.
+
+Los bocetos pueden no compilar hasta completar sus colaboradores. No se crean archivos adicionales para separar tipos internos.
 
 ## Híbrido y comprobación
-Saldo inicial 100, retiro 30, rechazo de 200. Comprueba que se conservan 70 unidades.
 
-Trabaja en una copia. Usa las instrucciones de compilación de las cabeceras de las fuentes. Cuando no haya main, crea un cliente temporal fuera de la biblioteca. Los ejemplos independientes no requieren inventar dependencias ni separar los tipos internos en archivos adicionales.
+Reconstruye primero un caso mínimo, completa la unidad y comprueba el ejemplo. En PowerShell, desde una copia de esta carpeta, con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out SaldoInsuficienteException.java Cuenta.java MainExcepcionChecked.java
+java -cp out MainExcepcionChecked
+```
+
+Si falla javac, no ejecutes los clientes.
+
+Resultado esperado:
+
+```text
+No se retiraron 200; hay 70
+Saldo preservado: 70
+```
+
+## Reto
+
+Probar monto cero y distinguir IllegalArgumentException del rechazo por saldo.
+
+Esta guía se consulta, no se mecanografía.

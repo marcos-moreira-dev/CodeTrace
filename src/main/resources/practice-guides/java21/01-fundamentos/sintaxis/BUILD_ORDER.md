@@ -1,16 +1,42 @@
-# Sintaxis, tipos y control
+# Sintaxis y control — Java 21
 
-Son dos ejemplos independientes. Tipos declara variables y calcula un total; Control contiene un método con for, if y acumulador, sin main propio.
+## Concepto
 
-Archivos de esta unidad: `Tipos.java`, `Control.java`.
+Tipos.java es un cliente autónomo; Control.java solo declara sumarPares. No existe dependencia entre ambos.
 
 ## Bottom-up
-Tipos.java: declarar variables → calcular → imprimir. Control.java: contrato sumarPares → total inicial → bucle → condición → retorno.
+
+1. `Tipos.java`: declarar valores, calcular total e imprimir.
+2. `Control.java`: definir sumarPares, acumulador, bucle, condición y retorno.
 
 ## Top-down
-Empieza por el resultado esperado Cuaderno: 62.5; para Control, bosqueja sumarPares(10)=30 en un cliente temporal.
+
+1. `Tipos.java`: partir de Cuaderno: 62.5 y true; completar datos.
+2. `Control.java`: partir del resultado sumarPares(10)=30; deducir algoritmo y firma.
+
+Los bocetos pueden no compilar hasta completar sus colaboradores. No se crean archivos adicionales para separar tipos internos.
 
 ## Híbrido y comprobación
-Ejecuta Tipos; luego prueba Control.sumarPares(10) y sumarPares(0) desde una clase temporal. No hay dependencia entre ambos archivos.
 
-Trabaja en una copia. Usa las instrucciones de compilación de las cabeceras de las fuentes. Cuando no haya main, crea un cliente temporal fuera de la biblioteca. Los ejemplos independientes no requieren inventar dependencias ni separar los tipos internos en archivos adicionales.
+Reconstruye primero un caso mínimo, completa la unidad y comprueba el ejemplo. En PowerShell, desde una copia de esta carpeta, con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out Tipos.java Control.java
+java -cp out Tipos
+```
+
+Si falla javac, no ejecutes los clientes.
+
+Resultado esperado:
+
+```text
+Cuaderno: 62.5
+true
+Control.java: sin main; un cliente temporal para sumarPares(10) obtiene 30.
+```
+
+## Reto
+
+Probar sumarPares(0) en un cliente temporal.
+
+Esta guía se consulta, no se mecanografía.

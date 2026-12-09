@@ -1,16 +1,44 @@
-# Excepción unchecked del dominio
+# Excepción unchecked del dominio — Java 21
 
-StockInsuficienteException extiende RuntimeException. Inventario valida antes de restar; el cliente puede capturar aunque el compilador no lo exija.
+## Concepto
 
-Archivos de esta unidad: `StockInsuficienteException.java`, `Inventario.java`, `MainExcepcionUnchecked.java`.
+Inventario valida antes de disminuir unidades. StockInsuficienteException extiende RuntimeException y comunica el rechazo mediante su mensaje. El compilador no exige capturarla.
 
 ## Bottom-up
-StockInsuficienteException.java → Inventario.java → MainExcepcionUnchecked.java.
+
+1. `StockInsuficienteException.java`: definir constructor y mensaje.
+2. `Inventario.java`: validar datos, despachar y consultar disponibles.
+3. `MainExcepcionUnchecked.java`: comprobar despacho y rechazo.
 
 ## Top-down
-Bosqueja despacho y rechazo en MainExcepcionUnchecked.java → Inventario.java → tipo de excepción → completar y probar.
+
+1. `MainExcepcionUnchecked.java`: bosquejar caso válido y catch.
+2. `Inventario.java`: definir contrato de despacho.
+3. `StockInsuficienteException.java`: definir rechazo.
+4. `Inventario.java`: completar invariantes.
+5. `MainExcepcionUnchecked.java`: verificar.
+
+Los bocetos pueden no compilar hasta completar sus colaboradores. No se crean archivos adicionales para separar tipos internos.
 
 ## Híbrido y comprobación
-Existencia 5, despacho 2, rechazo de 10: quedan 3. Checked no significa automáticamente más grave que unchecked.
 
-Trabaja en una copia. Usa las instrucciones de compilación de las cabeceras de las fuentes. Cuando no haya main, crea un cliente temporal fuera de la biblioteca. Los ejemplos independientes no requieren inventar dependencias ni separar los tipos internos en archivos adicionales.
+Reconstruye primero un caso mínimo, completa la unidad y comprueba el ejemplo. En PowerShell, desde una copia de esta carpeta, con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out StockInsuficienteException.java Inventario.java MainExcepcionUnchecked.java
+java -cp out MainExcepcionUnchecked
+```
+
+Si falla javac, no ejecutes los clientes.
+
+Resultado esperado:
+
+```text
+Rechazo controlado: Producto A-001: solicitado 10, disponible 3
+```
+
+## Reto
+
+Comprobar que quedan tres unidades; checked y unchecked no determinan gravedad.
+
+Esta guía se consulta, no se mecanografía.

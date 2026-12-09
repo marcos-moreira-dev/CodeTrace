@@ -1,16 +1,42 @@
-# Optional y ausencia
+# Optional y resultados — Java 21
 
-Optional.ofNullable hace explícita la ausencia. map transforma un valor presente; orElseGet calcula una alternativa cuando falta. Java no obliga a usar el resultado.
+## Concepto
 
-Archivos de esta unidad: `OptionalYResultados.java`.
+Optional expresa ausencia en el retorno; map transforma el valor presente y orElseGet calcula alternativa si falta. No sustituye todos los campos ni referencias.
 
 ## Bottom-up
-Mapa → encontrar → caso presente con map → caso ausente → imprimir.
+
+1. `OptionalYResultados.java`: definir encontrar con ofNullable.
+2. Preparar mapa de nombres; transformar el resultado presente.
+3. Consultar id ausente y proporcionar alternativa.
 
 ## Top-down
-Bosqueja búsqueda por ID y sus dos resultados, después define encontrar.
+
+1. Bosquejar las salidas ADA y NO EXISTE.
+2. En `OptionalYResultados.java`, definir encontrar y completar transformaciones.
+
+Los bocetos pueden no compilar hasta completar sus colaboradores. No se crean archivos adicionales para separar tipos internos.
 
 ## Híbrido y comprobación
-42 devuelve ADA y 99 devuelve NO EXISTE. No confundas Optional con una obligación de capturar una excepción.
 
-Trabaja en una copia. Usa las instrucciones de compilación de las cabeceras de las fuentes. Cuando no haya main, crea un cliente temporal fuera de la biblioteca. Los ejemplos independientes no requieren inventar dependencias ni separar los tipos internos en archivos adicionales.
+Reconstruye primero un caso mínimo, completa la unidad y comprueba el ejemplo. En PowerShell, desde una copia de esta carpeta, con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out OptionalYResultados.java
+java -cp out OptionalYResultados
+```
+
+Si falla javac, no ejecutes los clientes.
+
+Resultado esperado:
+
+```text
+ADA
+NO EXISTE
+```
+
+## Reto
+
+Usar un id ausente con orElseGet y observar cuándo se invoca el proveedor.
+
+Esta guía se consulta, no se mecanografía.

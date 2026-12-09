@@ -1,16 +1,41 @@
-# Genéricos y PECS
+# Genéricos y contratos — Java 21
 
-List<? extends Number> permite leer Number; List<? super Integer> admite insertar Integer. El tipo concreto List<Number> satisface ambos contratos.
+## Concepto
 
-Archivos de esta unidad: `GenericosYContratos.java`.
+PECS: extends permite leer Number; super Integer permite insertar Integer. No se crean jerarquías adicionales.
 
 ## Bottom-up
-Define sumar → agregarEnteros → main con List<Number>.
+
+1. `GenericosYContratos.java`: definir sumar con List<? extends Number>.
+2. Definir agregarEnteros con List<? super Integer>.
+3. Crear List<Number>, agregar valores y mostrar total.
 
 ## Top-down
-Bosqueja sumar una lista de números y agregar enteros; decide qué comodín satisface cada operación.
+
+1. Bosquejar agregar y sumar 2,3,5.
+2. En `GenericosYContratos.java`, deducir los comodines requeridos y completar ambas operaciones.
+
+Los bocetos pueden no compilar hasta completar sus colaboradores. No se crean archivos adicionales para separar tipos internos.
 
 ## Híbrido y comprobación
-Agrega 2, 3, 5 y calcula 10.0. Prueba sumar List.of(1.5, 2.5) en una copia.
 
-Trabaja en una copia. Usa las instrucciones de compilación de las cabeceras de las fuentes. Cuando no haya main, crea un cliente temporal fuera de la biblioteca. Los ejemplos independientes no requieren inventar dependencias ni separar los tipos internos en archivos adicionales.
+Reconstruye primero un caso mínimo, completa la unidad y comprueba el ejemplo. En PowerShell, desde una copia de esta carpeta, con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out GenericosYContratos.java
+java -cp out GenericosYContratos
+```
+
+Si falla javac, no ejecutes los clientes.
+
+Resultado esperado:
+
+```text
+Total: 10.0
+```
+
+## Reto
+
+Probar sumar una List<Double> y explicar por qué no se agregan enteros a la fuente extends.
+
+Esta guía se consulta, no se mecanografía.

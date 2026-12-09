@@ -1,19 +1,45 @@
-# Concurrencia con hilos virtuales
+# Concurrencia con hilos virtuales — Java 21
 
-ExecutorService recibe dos tareas y devuelve Future. get espera el resultado y puede propagar fallos; try-with-resources cierra el ejecutor. No mide rendimiento.
+## Concepto
 
-Archivos de esta unidad: `ConcurrenciaVirtual.java`.
+ExecutorService recibe tareas; Future.get espera resultados y puede propagar fallos. Los hilos virtuales no garantizan paralelismo de CPU ni aceleración. try-with-resources cierra el ejecutor.
 
 ## Bottom-up
-Crear ejecutor → enviar tarea entera → enviar tarea de texto → get → cierre automático.
+
+1. `ConcurrenciaVirtual.java`: crear ejecutor en try-with-resources.
+2. Enviar las dos lambdas y conservar sus Future tipados.
+3. Obtener e imprimir resultados en orden.
 
 ## Top-down
-Bosqueja qué tareas quieres ejecutar y qué tipos de resultado necesitas; después define las lambdas.
+
+1. Bosquejar los resultados 42 y tarea finalizada.
+2. En `ConcurrenciaVirtual.java`, deducir tipos Future y completar envío, espera y cierre.
+
+Los bocetos pueden no compilar hasta completar sus colaboradores. No se crean archivos adicionales para separar tipos internos.
 
 ## Híbrido y comprobación
-Predice 42 y tarea finalizada. La impresión tiene orden fijo por los get, no implica que las tareas terminaron en ese orden.
 
-Trabaja en una copia. Usa las instrucciones de compilación de las cabeceras de las fuentes. Cuando no haya main, crea un cliente temporal fuera de la biblioteca. Los ejemplos independientes no requieren inventar dependencias ni separar los tipos internos en archivos adicionales.
+Reconstruye primero un caso mínimo, completa la unidad y comprueba el ejemplo. En PowerShell, desde una copia de esta carpeta, con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out ConcurrenciaVirtual.java
+java -cp out ConcurrenciaVirtual
+```
+
+Si falla javac, no ejecutes los clientes.
+
+Resultado esperado:
+
+```text
+42
+tarea finalizada
+```
+
+## Reto
+
+Distinguir el orden de impresión del orden en que terminan las tareas.
+
+Esta guía se consulta, no se mecanografía.
 
 ## Diagrama explicativo
 

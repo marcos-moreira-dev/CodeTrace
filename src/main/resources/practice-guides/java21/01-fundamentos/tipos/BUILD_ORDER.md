@@ -1,16 +1,40 @@
-# Tipos propios y contratos
+# Contratos y records — Java 21
 
-Persona es un record con validación de edad y consulta esMayorDeEdad. Contrato es una interfaz funcional con método abstracto y uno default. No dependen entre sí ni tienen main.
+## Concepto
 
-Archivos de esta unidad: `Persona.java`, `Contrato.java`.
+Contrato.java declara calcular y un método default aplica; Persona.java valida edad y expone esMayorDeEdad. Son independientes y ninguno tiene main.
 
 ## Bottom-up
-Persona.java: componentes → constructor compacto → consulta. Contrato.java: calcular → aplica.
+
+1. `Contrato.java`: declarar firma calcular y método default aplica.
+2. `Persona.java`: definir record, constructor compacto y esMayorDeEdad.
 
 ## Top-down
-Bosqueja una Persona de 18 años y un Contrato que aplique un descuento del 10 %. Después escribe cada tipo por separado.
+
+1. `Contrato.java`: bosquejar una operación sobre subtotal y cuándo aplica; deducir firma.
+2. `Persona.java`: bosquejar mayoría de edad y rechazo de edad negativa; completar record.
+
+Los bocetos pueden no compilar hasta completar sus colaboradores. No se crean archivos adicionales para separar tipos internos.
 
 ## Híbrido y comprobación
-En un cliente temporal, prueba edades 17 y 18, y una lambda subtotal -> subtotal * 0.9; comprueba aplica(0).
 
-Trabaja en una copia. Usa las instrucciones de compilación de las cabeceras de las fuentes. Cuando no haya main, crea un cliente temporal fuera de la biblioteca. Los ejemplos independientes no requieren inventar dependencias ni separar los tipos internos en archivos adicionales.
+Reconstruye primero un caso mínimo, completa la unidad y comprueba el ejemplo. En PowerShell, desde una copia de esta carpeta, con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out Contrato.java Persona.java
+
+```
+
+No hay punto de entrada: la comprobación original es de compilación. Usa un cliente temporal en una copia para observar comportamiento.
+
+Resultado esperado:
+
+```text
+Sin salida propia. En un cliente temporal Persona("Ada",18).esMayorDeEdad() devuelve true; una edad negativa se rechaza.
+```
+
+## Reto
+
+Implementar Contrato con una lambda en una copia; probar aplica(0).
+
+Esta guía se consulta, no se mecanografía.

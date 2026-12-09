@@ -1,16 +1,42 @@
-# Archivos y NIO.2
+# Archivos y NIO.2 — Java 21
 
-Path identifica una ubicación y Files realiza operaciones. Se crea un temporal fuera del proyecto y finally lo elimina.
+## Concepto
 
-Archivos de esta unidad: `ArchivosYNio.java`.
+Path identifica una ubicación; Files realiza operaciones. El temporal se crea fuera de la práctica y finally intenta eliminarlo incluso si falla la lectura.
 
 ## Bottom-up
-Crear Path → try con escritura y lectura UTF-8 → finally con deleteIfExists.
+
+1. `ArchivosYNio.java`: importar Path, Files y UTF-8.
+2. Crear el temporal; escribir y leer dentro de try.
+3. Imprimir texto y nombre; eliminar con finally.
 
 ## Top-down
-Bosqueja el texto que quieres leer y decide dónde almacenar la copia temporal; después completa el ciclo de vida.
+
+1. Bosquejar la salida y el ciclo de vida del archivo.
+2. En `ArchivosYNio.java`, definir creación, escritura, lectura y limpieza.
+
+Los bocetos pueden no compilar hasta completar sus colaboradores. No se crean archivos adicionales para separar tipos internos.
 
 ## Híbrido y comprobación
-Ejecuta y confirma que el nombre es variable y que el temporal no permanece. No uses archivos personales como datos de prueba.
 
-Trabaja en una copia. Usa las instrucciones de compilación de las cabeceras de las fuentes. Cuando no haya main, crea un cliente temporal fuera de la biblioteca. Los ejemplos independientes no requieren inventar dependencias ni separar los tipos internos en archivos adicionales.
+Reconstruye primero un caso mínimo, completa la unidad y comprueba el ejemplo. En PowerShell, desde una copia de esta carpeta, con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out ArchivosYNio.java
+java -cp out ArchivosYNio
+```
+
+Si falla javac, no ejecutes los clientes.
+
+Resultado esperado:
+
+```text
+Hola desde NIO.2
+Nombre: codetrace-estudio-… .txt (nombre variable)
+```
+
+## Reto
+
+Comprobar que el temporal no permanece; no utilizar archivos personales.
+
+Esta guía se consulta, no se mecanografía.

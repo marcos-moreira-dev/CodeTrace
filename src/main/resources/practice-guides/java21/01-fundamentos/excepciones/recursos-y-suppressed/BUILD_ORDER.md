@@ -1,19 +1,47 @@
-# Recursos y excepciones suprimidas
+# Recursos y excepciones suprimidas — Java 21
 
-El recurso simula fallos en procesar y close. El cuerpo produce la excepción principal; el cierre fallido se conserva en getSuppressed.
+## Concepto
 
-Archivos de esta unidad: `RecursoDemostrativo.java`, `MainRecursosYSuppressed.java`.
+RecursoDemostrativo implementa AutoCloseable y falla deliberadamente al procesar y cerrar. El fallo del cuerpo queda como principal, el de cierre se conserva en getSuppressed.
 
 ## Bottom-up
-RecursoDemostrativo.java → constructor → procesar → close → MainRecursosYSuppressed.java.
+
+1. `RecursoDemostrativo.java`: definir constructor, procesar y close.
+2. `MainRecursosYSuppressed.java`: gestionar el recurso y verificar ambas excepciones.
 
 ## Top-down
-Bosqueja el try-with-resources y qué errores esperas → define RecursoDemostrativo.java → completa el cliente.
+
+1. `MainRecursosYSuppressed.java`: bosquejar try-with-resources y diagnóstico esperado.
+2. `RecursoDemostrativo.java`: definir contrato y fallos simulados.
+3. `MainRecursosYSuppressed.java`: completar comprobaciones.
+
+Los bocetos pueden no compilar hasta completar sus colaboradores. No se crean archivos adicionales para separar tipos internos.
 
 ## Híbrido y comprobación
-Comprueba principal Error del proceso demostración y una suprimida Error al cerrar demostración. No hay archivos ni conexiones reales.
 
-Trabaja en una copia. Usa las instrucciones de compilación de las cabeceras de las fuentes. Cuando no haya main, crea un cliente temporal fuera de la biblioteca. Los ejemplos independientes no requieren inventar dependencias ni separar los tipos internos en archivos adicionales.
+Reconstruye primero un caso mínimo, completa la unidad y comprueba el ejemplo. En PowerShell, desde una copia de esta carpeta, con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out RecursoDemostrativo.java MainRecursosYSuppressed.java
+java -cp out MainRecursosYSuppressed
+```
+
+Si falla javac, no ejecutes los clientes.
+
+Resultado esperado:
+
+```text
+Abrir: demostración
+Cerrar: demostración
+Principal: Error del proceso demostración
+Suprimidas: 1
+```
+
+## Reto
+
+El cliente verifica además el mensaje de cierre; no lo imprime.
+
+Esta guía se consulta, no se mecanografía.
 
 ## Diagrama explicativo
 

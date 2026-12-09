@@ -1,16 +1,45 @@
-# Records y enums
+# Records y enums — Java 21
 
-Estado es un conjunto cerrado; Pedido agrupa componentes y valida código, total finito no negativo y estado no nulo. RecordsYEnums crea ejemplos y comprueba rechazos. No implementa transiciones de estado ni contabilidad.
+## Concepto
 
-Archivos de esta unidad: `Estado.java`, `Pedido.java`, `RecordsYEnums.java`.
+Estado representa valores cerrados; Pedido es un record que depende de Estado y valida datos en el constructor compacto. La inmutabilidad de records es superficial. No hay transición automática de estados.
 
 ## Bottom-up
-Estado.java → Pedido.java → RecordsYEnums.java.
+
+1. `Estado.java`: declarar RECIBIDO, PREPARANDO, ENTREGADO.
+2. `Pedido.java`: definir componentes y validar código, total finito no negativo y estado.
+3. `RecordsYEnums.java`: crear dos pedidos y comprobar rechazos.
 
 ## Top-down
-Bosqueja dos pedidos en RecordsYEnums.java → define Estado.java → define Pedido.java → completar cliente.
+
+1. `RecordsYEnums.java`: bosquejar los pedidos válidos e inválidos.
+2. `Pedido.java`: deducir componentes e invariantes.
+3. `Estado.java`: definir valores cerrados.
+4. `Pedido.java`: completar constructor compacto.
+5. `RecordsYEnums.java`: completar y comprobar.
+
+Los bocetos pueden no compilar hasta completar sus colaboradores. No se crean archivos adicionales para separar tipos internos.
 
 ## Híbrido y comprobación
-Comprueba que un pedido válido se imprime y que NaN y estado null se rechazan. Double sigue siendo una simplificación didáctica.
 
-Trabaja en una copia. Usa las instrucciones de compilación de las cabeceras de las fuentes. Cuando no haya main, crea un cliente temporal fuera de la biblioteca. Los ejemplos independientes no requieren inventar dependencias ni separar los tipos internos en archivos adicionales.
+Reconstruye primero un caso mínimo, completa la unidad y comprueba el ejemplo. En PowerShell, desde una copia de esta carpeta, con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out Estado.java Pedido.java RecordsYEnums.java
+java -cp out RecordsYEnums
+```
+
+Si falla javac, no ejecutes los clientes.
+
+Resultado esperado:
+
+```text
+Pedido[codigo=P-001, total=12.5, estado=RECIBIDO]
+Pedido[codigo=P-002, total=20.0, estado=ENTREGADO]
+```
+
+## Reto
+
+Las pruebas de NaN y estado null no imprimen si pasan; probar también código vacío.
+
+Esta guía se consulta, no se mecanografía.

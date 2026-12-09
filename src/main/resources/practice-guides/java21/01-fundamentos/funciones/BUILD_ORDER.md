@@ -1,19 +1,56 @@
-# Métodos, lambdas y callbacks
+# Funciones y callbacks — Java 21
 
-Excepciones y Lambdas son independientes; Receptor es el contrato que necesita Callbacks. ReferenciasYCallbacks usa IntUnaryOperator y Runnable sin depender de Receptor.
+## Concepto
 
-Archivos de esta unidad: `Excepciones.java`, `Lambdas.java`, `Receptor.java`, `Callbacks.java`, `ReferenciasYCallbacks.java`.
+Receptor.java y Callbacks.java colaboran. Excepciones.java, Lambdas.java y ReferenciasYCallbacks.java son ejemplos independientes. El orden entre esas cuatro unidades es de estudio, no dependencia.
 
 ## Bottom-up
-Primero Excepciones.java y Lambdas.java por separado. Después Receptor.java → Callbacks.java. Termina con ReferenciasYCallbacks.java.
+
+1. `Excepciones.java`: definir dividir y probar divisor cero.
+2. `Lambdas.java`: definir transformar con IntUnaryOperator y llamada.
+3. `Receptor.java`: declarar interfaz funcional.
+4. `Callbacks.java`: definir notificar y mostrar; pasar referencia y ejecutar Runnable.
+5. `ReferenciasYCallbacks.java`: definir duplicar y aplicar; comparar referencia, lambda y Runnable.
 
 ## Top-down
-Bosqueja notificar(texto, receptor) en Callbacks.java → define Receptor.java → completa Callbacks. Los otros tres ejemplos pueden escribirse en cualquier orden.
+
+1. `Callbacks.java`: bosquejar Hola y Lista.
+2. `Receptor.java`: deducir la firma recibir.
+3. `Callbacks.java`: completar implementación.
+4. `Excepciones.java`: partir del rechazo esperado y definir dividir.
+5. `Lambdas.java`: partir de 14 y definir transformar.
+6. `ReferenciasYCallbacks.java`: partir de 14, 10 y aviso; completar los métodos.
+
+Los bocetos pueden no compilar hasta completar sus colaboradores. No se crean archivos adicionales para separar tipos internos.
 
 ## Híbrido y comprobación
-Ejecuta primero la lambda que duplica 7. Luego pasa mostrar como referencia sin invocarlo hasta recibir. Contrasta con Runnable.run() y con el rechazo del divisor cero.
 
-Trabaja en una copia. Usa las instrucciones de compilación de las cabeceras de las fuentes. Cuando no haya main, crea un cliente temporal fuera de la biblioteca. Los ejemplos independientes no requieren inventar dependencias ni separar los tipos internos en archivos adicionales.
+Reconstruye primero un caso mínimo, completa la unidad y comprueba el ejemplo. En PowerShell, desde una copia de esta carpeta, con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out Excepciones.java Lambdas.java Receptor.java Callbacks.java ReferenciasYCallbacks.java
+java -cp out Excepciones
+java -cp out Lambdas
+java -cp out Callbacks
+java -cp out ReferenciasYCallbacks
+```
+
+Si falla javac, no ejecutes los clientes.
+
+Resultado esperado:
+
+```text
+Excepciones: Divisor cero
+Lambdas: 14
+Callbacks: Hola / Lista (dos líneas)
+ReferenciasYCallbacks: 14 / 10 / Operación finalizada (tres líneas)
+```
+
+## Reto
+
+Distinguir pasar comportamiento de ejecutarlo.
+
+Esta guía se consulta, no se mecanografía.
 
 ## Diagrama explicativo
 
