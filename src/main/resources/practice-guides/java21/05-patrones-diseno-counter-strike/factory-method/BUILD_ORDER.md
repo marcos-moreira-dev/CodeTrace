@@ -1,23 +1,52 @@
-# Factory Method: exportadores
+# Factory Method — Java 21
 
-CreadorReporte fija publicar y deja crearExportador a las subclases. Los exportadores devuelven cadenas; el punto y coma representa una separación ilustrativa, no un archivo CSV real.
+## Concepto y papel en el integrador
+
+CreadorReporte fija publicar y delega crearExportador a las subclases. Los productos devuelven texto, incluido un formato CSV simplificado; no escriben archivos.
+
+Este patrón aporta colaboradores a la partida principal. El Main local es una demostración independiente, no es invocado por la fachada.
 
 ## Bottom-up
-1. `ExportadorResultado.java`
-2. `ExportadorTexto.java`
-3. `ExportadorCsv.java`
-4. `CreadorReporte.java`
-5. `CreadorTexto.java`
-6. `CreadorCsv.java`
-7. `MainFactoryMethodCS.java`
+
+1. `ExportadorResultado.java` — Declarar exportar.
+2. `ExportadorTexto.java` — Implementar texto.
+3. `ExportadorCsv.java` — Implementar representación CSV.
+4. `CreadorReporte.java` — Definir flujo publicar y método de creación.
+5. `CreadorTexto.java` — Crear exportador de texto.
+6. `CreadorCsv.java` — Crear exportador CSV.
+7. `MainFactoryMethodCS.java` — Comparar ambos formatos con siete puntos.
 
 ## Top-down
-Bosqueja `MainFactoryMethodCS.java` para entender el resultado; define los contratos y tipos anteriores, implementa sus colaboradores y vuelve al cliente.
 
-## Híbrido
-Implementa el formato texto, extrae el creador abstracto y agrega el formato CSV.
+1. `MainFactoryMethodCS.java` — Bosquejar el resultado: Comparar ambos formatos con siete puntos.
+2. `CreadorCsv.java` — Crear exportador CSV.
+3. `CreadorTexto.java` — Crear exportador de texto.
+4. `CreadorReporte.java` — Definir flujo publicar y método de creación.
+5. `ExportadorCsv.java` — Implementar representación CSV.
+6. `ExportadorTexto.java` — Implementar texto.
+7. `ExportadorResultado.java` — Declarar exportar.
+8. `MainFactoryMethodCS.java` — Completar el cliente y verificar.
+
+Los bocetos pueden no compilar hasta completar los contratos y clases requeridos.
+
+## Híbrido y comprobación
+
+Reconstruir primero el contrato y un caso pequeño; después completar la demostración. Desde PowerShell en una copia de esta subcarpeta con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out ExportadorResultado.java ExportadorTexto.java ExportadorCsv.java CreadorReporte.java CreadorTexto.java CreadorCsv.java MainFactoryMethodCS.java
+java -cp out codetrace.practica.counterstrike.factorymethod.MainFactoryMethodCS
+```
+
+Resultado esperado:
+
+```text
+Texto: CT=7
+CSV: equipo,rondas;CT,7
+```
 
 ## Reto
-Comprueba ambos formatos para 7 rondas; no hay escritura a disco.
 
-Compila desde la raíz Java 21 con los comandos de las cabeceras. Trabaja en una copia.
+Añadir otro formato sin cambiar publicar.
+
+Esta guía se consulta, no se mecanografía.

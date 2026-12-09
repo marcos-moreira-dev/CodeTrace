@@ -1,17 +1,26 @@
-# Facade: punto de entrada del simulador
+# Facade — Java 21
 
-No es un ejemplo aislado: depende de infraestructura y su cliente está en ../MainCounterStrike.java. La fachada construye vista y controlador y devuelve EstadoPartida.
+FachadaCounterStrike crea VistaConsola y ControladorPartida con semilla; devuelve EstadoPartida. No implementa reglas de negocio. Su cliente está en ../MainCounterStrike.java; no existe Main local.
 
 ## Bottom-up
-1. `FachadaCounterStrike.java`
+
+1. `../infraestructura/EstadoPartida.java` — preparar modelo y dependencias.
+2. `../infraestructura/VistaConsola.java` — preparar presentación.
+3. `../infraestructura/ControladorPartida.java` — completar coordinación y patrones.
+4. `FachadaCounterStrike.java` — crear vista y controlador y delegar simular.
+5. `../MainCounterStrike.java` — ejecutar con semilla 42.
 
 ## Top-down
-Bosqueja `../MainCounterStrike.java` y la operación de la fachada; identifica los contratos del modelo, vista y controlador. Consulta la guía principal.
 
-## Híbrido
-Termina primero el modelo y el controlador descritos en ../infraestructura/BUILD_ORDER.md; escribe la fachada y finalmente MainCounterStrike.
+1. `../MainCounterStrike.java` — bosquejar solicitud de una sesión.
+2. `FachadaCounterStrike.java` — definir jugarPartida(long) y resultado.
+3. `../infraestructura/ControladorPartida.java` — definir simular.
+4. `../infraestructura/EstadoPartida.java` — concretar estado y reglas conforme a la guía de infraestructura.
+5. `../infraestructura/VistaConsola.java` — concretar presentación.
+6. Completar los colaboradores de los patrones y el controlador.
+7. `FachadaCounterStrike.java` — completar composición.
+8. `../MainCounterStrike.java` — comprobar ejecución.
 
-## Reto
-Ejecuta el cliente principal y comprueba que la fachada no contiene reglas de la partida.
+## Híbrido y comprobación
 
-Compila desde la raíz Java 21 con los comandos de las cabeceras. Trabaja en una copia.
+Ejecuta desde la raíz conforme a su BUILD_ORDER.md. En una copia, llama jugarPartida(42) dos veces; verifica que ambas sesiones producen tres registros, marcador 2–1 y saldo final 1550 sin compartir el estado.

@@ -1,19 +1,43 @@
-# Builder: configuración de sala
+# Builder — Java 21
 
-El record contiene el resultado y valida sus datos. ConfiguradorSala acumula opciones y devuelve el record mediante construir.
+## Concepto y papel en el integrador
+
+El configurador mutable acumula opciones; el constructor del record valida mapa no vacío y rondas positivas. No abre un servidor.
+
+Este patrón aporta colaboradores a la partida principal. El Main local es una demostración independiente, no es invocado por la fachada.
 
 ## Bottom-up
-1. `ConfiguracionSala.java`
-2. `ConfiguradorSala.java`
-3. `MainBuilderCS.java`
+
+1. `ConfiguracionSala.java` — Definir record y constructor compacto.
+2. `ConfiguradorSala.java` — Definir opciones, métodos fluidos y construir.
+3. `MainBuilderCS.java` — Construir cs_office con 12 rondas y rescate habilitado.
 
 ## Top-down
-Bosqueja `MainBuilderCS.java` para entender el resultado; define los contratos y tipos anteriores, implementa sus colaboradores y vuelve al cliente.
 
-## Híbrido
-Primero construye el record; después el builder con valores iniciales, métodos encadenados y construir.
+1. `MainBuilderCS.java` — Bosquejar el resultado: Construir cs_office con 12 rondas y rescate habilitado.
+2. `ConfiguradorSala.java` — Definir opciones, métodos fluidos y construir.
+3. `ConfiguracionSala.java` — Definir record y constructor compacto.
+4. `MainBuilderCS.java` — Completar el cliente y verificar.
+
+Los bocetos pueden no compilar hasta completar los contratos y clases requeridos.
+
+## Híbrido y comprobación
+
+Reconstruir primero el contrato y un caso pequeño; después completar la demostración. Desde PowerShell en una copia de esta subcarpeta con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out ConfiguracionSala.java ConfiguradorSala.java MainBuilderCS.java
+java -cp out codetrace.practica.counterstrike.builder.MainBuilderCS
+```
+
+Resultado esperado:
+
+```text
+Sala: cs_office, rondas=12, rehenes=true
+```
 
 ## Reto
-Cambia el número de rondas y comprueba las validaciones del record.
 
-Compila desde la raíz Java 21 con los comandos de las cabeceras. Trabaja en una copia.
+Probar cero rondas y reutilizar el configurador.
+
+Esta guía se consulta, no se mecanografía.

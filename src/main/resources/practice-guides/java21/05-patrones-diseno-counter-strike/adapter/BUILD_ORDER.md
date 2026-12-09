@@ -1,20 +1,45 @@
-# Adapter: telemetría
+# Adapter — Java 21
 
-VistaPing es el contrato del consumidor. TelemetriaLegada produce microsegundos y AdaptadorPing presenta milisegundos.
+## Concepto y papel en el integrador
+
+TelemetriaLegada devuelve una latencia ficticia de 42000 microsegundos. AdaptadorPing divide entre mil usando aritmética entera; no mide una conexión real.
+
+Este patrón aporta colaboradores a la partida principal. El Main local es una demostración independiente, no es invocado por la fachada.
 
 ## Bottom-up
-1. `VistaPing.java`
-2. `TelemetriaLegada.java`
-3. `AdaptadorPing.java`
-4. `MainAdapterCS.java`
+
+1. `VistaPing.java` — Declarar mostrarPing.
+2. `TelemetriaLegada.java` — Definir dato de origen.
+3. `AdaptadorPing.java` — Implementar contrato y conversión.
+4. `MainAdapterCS.java` — Consumir el adaptador mediante VistaPing.
 
 ## Top-down
-Bosqueja `MainAdapterCS.java` para entender el resultado; define los contratos y tipos anteriores, implementa sus colaboradores y vuelve al cliente.
 
-## Híbrido
-Esboza mostrarPing, implementa el proveedor existente, adapta la unidad y ejecuta el cliente.
+1. `MainAdapterCS.java` — Bosquejar el resultado: Consumir el adaptador mediante VistaPing.
+2. `AdaptadorPing.java` — Implementar contrato y conversión.
+3. `TelemetriaLegada.java` — Definir dato de origen.
+4. `VistaPing.java` — Declarar mostrarPing.
+5. `MainAdapterCS.java` — Completar el cliente y verificar.
+
+Los bocetos pueden no compilar hasta completar los contratos y clases requeridos.
+
+## Híbrido y comprobación
+
+Reconstruir primero el contrato y un caso pequeño; después completar la demostración. Desde PowerShell en una copia de esta subcarpeta con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out VistaPing.java TelemetriaLegada.java AdaptadorPing.java MainAdapterCS.java
+java -cp out codetrace.practica.counterstrike.adapter.MainAdapterCS
+```
+
+Resultado esperado:
+
+```text
+Ping: 42 ms
+```
 
 ## Reto
-42 000 microsegundos corresponden a 42 ms.
 
-Compila desde la raíz Java 21 con los comandos de las cabeceras. Trabaja en una copia.
+Distinguir unidad del proveedor y unidad del cliente.
+
+Esta guía se consulta, no se mecanografía.
