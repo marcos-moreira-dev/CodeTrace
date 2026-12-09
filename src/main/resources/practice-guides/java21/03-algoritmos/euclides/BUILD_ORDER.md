@@ -1,23 +1,40 @@
-# Máximo común divisor
+# Algoritmo de Euclides — Java 21
 
-mcd(a,b)=mcd(b,a%b) para b distinto de cero. La unidad no tiene main propio.
+## Concepto
+
+mcd acepta enteros no negativos. Repite la identidad mcd(a,b)=mcd(b,a mod b) hasta b=0. Devuelve cero para (0,0).
 
 ## Bottom-up
 
-1. `Euclides.java`
-
-Define el contrato de enteros no negativos, el bucle y el retorno; prueba desde un cliente temporal.
+1. `Euclides.java` — Definir mcd, validación, resto y reasignación.
+2. Comprobar en la misma fuente o con cliente temporal: Crear un cliente temporal para mcd(48,18) y mcd(9,0).
 
 ## Top-down
 
-Bosqueja el contrato de `Euclides.java` y un ejemplo de entrada/salida; después implementa los pasos internos. No necesitas dividirlo en archivos artificiales.
+1. `Euclides.java` — Partir del caso esperado: Crear un cliente temporal para mcd(48,18) y mcd(9,0).
+2. Deducir contrato y completar el algoritmo: Definir mcd, validación, resto y reasignación.
 
-## Híbrido
+La referencia contiene una fuente; no es necesario dividirla en archivos adicionales.
 
-Define el contrato de enteros no negativos, el bucle y el retorno; prueba desde un cliente temporal. Comprueba el caso pequeño antes de incorporar la siguiente operación.
+## Híbrido y comprobación
+
+Reconstruir primero un caso pequeño; completar el algoritmo y verificar casos límite. Desde PowerShell en una copia de esta carpeta con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out Euclides.java
+
+```
+
+No hay main: compila el módulo y crea un cliente temporal en una copia para ejecutarlo.
+
+Resultado esperado:
+
+```text
+Sin salida propia; el cliente temporal debe obtener 6 y 9.
+```
 
 ## Reto
 
-Traza mcd(48,18)=6. Prueba mcd(0,7)=7.
+Trazar los restos 12,6,0.
 
-Compila en una copia de las referencias con los comandos de las cabeceras. Esta fuente no declara main; usa un cliente temporal que invoque su método.
+Esta guía se consulta, no se mecanografía.

@@ -1,23 +1,40 @@
-# Ordenamiento por inserción
+# Ordenamiento por inserción — Java 21
 
-El prefijo anterior al índice i está ordenado. Guarda la clave antes de desplazar elementos mayores. No tiene main propio.
+## Concepto
+
+Ordena el arreglo recibido manteniendo un prefijo ordenado. Desplaza solo valores estrictamente mayores; preserva estabilidad. No contiene main.
 
 ## Bottom-up
 
-1. `Insercion.java`
-
-Escribe el bucle exterior, conserva la clave, desplaza elementos y prueba desde un cliente temporal.
+1. `Insercion.java` — Implementar ordenar, clave, desplazamiento y colocación.
+2. Comprobar en la misma fuente o con cliente temporal: En un cliente temporal, ordenar [5,1,3,3,2].
 
 ## Top-down
 
-Bosqueja el contrato de `Insercion.java` y un ejemplo de entrada/salida; después implementa los pasos internos. No necesitas dividirlo en archivos artificiales.
+1. `Insercion.java` — Partir del caso esperado: En un cliente temporal, ordenar [5,1,3,3,2].
+2. Deducir contrato y completar el algoritmo: Implementar ordenar, clave, desplazamiento y colocación.
 
-## Híbrido
+La referencia contiene una fuente; no es necesario dividirla en archivos adicionales.
 
-Escribe el bucle exterior, conserva la clave, desplaza elementos y prueba desde un cliente temporal. Comprueba el caso pequeño antes de incorporar la siguiente operación.
+## Híbrido y comprobación
+
+Reconstruir primero un caso pequeño; completar el algoritmo y verificar casos límite. Desde PowerShell en una copia de esta carpeta con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out Insercion.java
+
+```
+
+No hay main: compila el módulo y crea un cliente temporal en una copia para ejecutarlo.
+
+Resultado esperado:
+
+```text
+Sin salida propia; el arreglo del cliente temporal debe quedar [1,2,3,3,5].
+```
 
 ## Reto
 
-[3,1,2,1] termina [1,1,2,3]; no desplazar claves iguales permite estabilidad.
+Contar desplazamientos para datos descendentes.
 
-Compila en una copia de las referencias con los comandos de las cabeceras. Esta fuente no declara main; usa un cliente temporal que invoque su método.
+Esta guía se consulta, no se mecanografía.

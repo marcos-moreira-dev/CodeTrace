@@ -1,27 +1,44 @@
-# Cuatro reinas
+# Cuatro reinas — Java 21
 
-El arreglo guarda una columna por fila; solo se consulta el prefijo ya asignado. Al retroceder, la siguiente candidata sobrescribe la posición: no hace falta limpiar el arreglo.
+## Concepto
+
+El backtracking asigna una columna a cada fila y descarta conflictos de columna o diagonal. El arreglo parcial se reutiliza: solo importa el prefijo ya asignado. Cada solución se copia. n entre 1 y 12.
 
 ## Bottom-up
 
-1. `CuatroReinas.java`
-
-Define soluciones(n), caso base, validación de columna/diagonal y llamada recursiva; finalmente main.
+1. `CuatroReinas.java` — Definir resolver con caso base, candidatos, comprobación de conflictos y recursión; definir soluciones y main.
+2. Comprobar en la misma fuente o con cliente temporal: Resolver cuatro reinas e imprimir ambas soluciones con índices base cero.
 
 ## Top-down
 
-Bosqueja el contrato de `CuatroReinas.java` y un ejemplo de entrada/salida; después implementa los pasos internos. No necesitas dividirlo en archivos artificiales.
+1. `CuatroReinas.java` — Partir del caso esperado: Resolver cuatro reinas e imprimir ambas soluciones con índices base cero.
+2. Deducir contrato y completar el algoritmo: Definir resolver con caso base, candidatos, comprobación de conflictos y recursión; definir soluciones y main.
 
-## Híbrido
+La referencia contiene una fuente; no es necesario dividirla en archivos adicionales.
 
-Define soluciones(n), caso base, validación de columna/diagonal y llamada recursiva; finalmente main. Comprueba el caso pequeño antes de incorporar la siguiente operación.
+## Híbrido y comprobación
+
+Reconstruir primero un caso pequeño; completar el algoritmo y verificar casos límite. Desde PowerShell en una copia de esta carpeta con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out CuatroReinas.java
+java -cp out codetrace.practica.reinas.CuatroReinas
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+4 reinas: [[1, 3, 0, 2], [2, 0, 3, 1]]
+```
 
 ## Reto
 
-Para n=4 predice las dos soluciones [1,3,0,2] y [2,0,3,1].
+Dibujar ambas cuadrículas; no hace falta limpiar físicamente la celda al retroceder.
 
-Compila en una copia de las referencias con los comandos de las cabeceras. Ejecuta el cliente y compara la salida esperada.
+Esta guía se consulta, no se mecanografía.
 
-## Diagrama de ejecución
+## Diagrama explicativo
 
-![Representación del algoritmo](algoritmo.svg)
+![Algoritmo del ejemplo](algoritmo.svg)

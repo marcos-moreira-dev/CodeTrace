@@ -1,28 +1,46 @@
-# Orden topológico de dependencias
+# Orden topológico de Kahn — Java 21
 
-Cada arista previa→siguiente impone un requisito. Kahn cuenta entradas, libera tareas con grado cero y detecta ciclos por cantidad procesada.
+## Concepto
+
+Una arista A→B indica precedencia. Kahn cuenta entradas, procesa vértices de grado cero y detecta ciclos si faltan tareas. No existe necesariamente un único orden.
 
 ## Bottom-up
 
-1. `OrdenTopologico.java`
-2. `MainTopologico.java`
-
-Representa tareas → calcular grados → cola → liberar sucesores → detectar ciclos → cliente.
+1. `OrdenTopologico.java` — Definir tarea, antesQue y ordenar con grados y cola.
+2. `MainTopologico.java` — Construir dependencias de fases y añadir ciclo.
 
 ## Top-down
 
-Bosqueja el uso en `MainTopologico.java`. Después escribe `OrdenTopologico.java` y completa los clientes. El bosquejo inicial puede no compilar.
+1. `MainTopologico.java` — Bosquejar el caso: Construir dependencias de fases y añadir ciclo.
+2. `OrdenTopologico.java` — Definir tarea, antesQue y ordenar con grados y cola.
+3. `MainTopologico.java` — Completar y verificar.
 
-## Híbrido
+Los bocetos pueden no compilar hasta completar los módulos.
 
-Representa tareas → calcular grados → cola → liberar sucesores → detectar ciclos → cliente. Comprueba el caso pequeño antes de incorporar la siguiente operación.
+## Híbrido y comprobación
+
+Reconstruir primero un caso pequeño; completar el algoritmo y verificar casos límite. Desde PowerShell en una copia de esta carpeta con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out OrdenTopologico.java MainTopologico.java
+java -cp out codetrace.practica.grafostopologico.MainTopologico
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+Orden permitido: [Fuentes, Compilar, Pruebas, Empaquetar, Desplegar]
+Ciclo detectado correctamente
+```
 
 ## Reto
 
-Fuentes antes de Compilar; Pruebas y Empaquetar antes de Desplegar. Añade Desplegar→Compilar.
+Pruebas y Empaquetar no dependen entre sí; ambos preceden a Desplegar.
 
-Compila en una copia de las referencias con los comandos de las cabeceras. Ejecuta el cliente y compara la salida esperada.
+Esta guía se consulta, no se mecanografía.
 
-## Diagrama de ejecución
+## Diagrama explicativo
 
-![Representación del algoritmo](algoritmo.svg)
+![Algoritmo del ejemplo](algoritmo.svg)

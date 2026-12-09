@@ -1,24 +1,45 @@
-# Cinco ordenamientos
+# Comparativa de cinco ordenamientos — Java 21
 
-Inserción y burbuja son iterativos; mezcla divide y combina, heap organiza un montículo, quick particiona. El cliente clona la misma entrada y comprueba resultados, no mide rendimiento.
+## Concepto
+
+Inserción, burbuja, mezcla, heap y quicksort modifican el arreglo. Mezcla usa auxiliar; quicksort elige pivote final. Las pruebas funcionales no demuestran tiempos asintóticos ni estabilidad.
 
 ## Bottom-up
 
-1. `Ordenadores.java`
-2. `MainOrdenamientos.java`
-
-Inserción → burbuja → mezcla → heap → quick, ejecutando una comprobación tras cada método; finalmente el cliente comparativo.
+1. `Ordenadores.java` — Implementar insercion, burbuja, mezcla, heap y rapido con sus auxiliares.
+2. `MainOrdenamientos.java` — Aplicar métodos a copias iguales; comprobar vacío y repetidos.
 
 ## Top-down
 
-Bosqueja el uso en `MainOrdenamientos.java`. Después escribe `Ordenadores.java` y completa los clientes. El bosquejo inicial puede no compilar.
+1. `MainOrdenamientos.java` — Bosquejar el caso: Aplicar métodos a copias iguales; comprobar vacío y repetidos.
+2. `Ordenadores.java` — Implementar insercion, burbuja, mezcla, heap y rapido con sus auxiliares.
+3. `MainOrdenamientos.java` — Completar y verificar.
 
-## Híbrido
+Los bocetos pueden no compilar hasta completar los módulos.
 
-Inserción → burbuja → mezcla → heap → quick, ejecutando una comprobación tras cada método; finalmente el cliente comparativo. Comprueba el caso pequeño antes de incorporar la siguiente operación.
+## Híbrido y comprobación
+
+Reconstruir primero un caso pequeño; completar el algoritmo y verificar casos límite. Desde PowerShell en una copia de esta carpeta con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out Ordenadores.java MainOrdenamientos.java
+java -cp out codetrace.practica.ordenamientos.MainOrdenamientos
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+Insercion: [1, 2, 3, 5, 7, 8, 9]
+Burbuja: [1, 2, 3, 5, 7, 8, 9]
+Mezcla: [1, 2, 3, 5, 7, 8, 9]
+HeapSort: [1, 2, 3, 5, 7, 8, 9]
+QuickSort: [1, 2, 3, 5, 7, 8, 9]
+```
 
 ## Reto
 
-Compara memoria, estabilidad y peor caso. No confundir la salida igual con el costo igual.
+Contrastar memoria auxiliar, estabilidad y peor caso de quicksort.
 
-Compila en una copia de las referencias con los comandos de las cabeceras. Ejecuta el cliente y compara la salida esperada.
+Esta guía se consulta, no se mecanografía.

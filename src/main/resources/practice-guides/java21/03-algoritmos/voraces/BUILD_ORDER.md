@@ -1,23 +1,40 @@
-# Selección voraz de actividades
+# Selección de actividades — Java 21
 
-Ordena por fin y acepta la próxima actividad compatible. Maximiza cantidad de intervalos, no beneficio ponderado. Intervalos semiabiertos.
+## Concepto
+
+Maximiza cantidad de intervalos no solapados, no ingresos. Ordena por fin y acepta inicio >= último fin; intervalos semiabiertos. Copia la entrada antes de ordenar.
 
 ## Bottom-up
 
-1. `SeleccionActividades.java`
-
-Define Intervalo y validación; ordena copia, guarda ultimoFin y selecciona; prueba main.
+1. `SeleccionActividades.java` — Definir Intervalo y validación; ordenar por fin y elegir compatibles; main.
+2. Comprobar en la misma fuente o con cliente temporal: Seleccionar actividades de la agenda original.
 
 ## Top-down
 
-Bosqueja el contrato de `SeleccionActividades.java` y un ejemplo de entrada/salida; después implementa los pasos internos. No necesitas dividirlo en archivos artificiales.
+1. `SeleccionActividades.java` — Partir del caso esperado: Seleccionar actividades de la agenda original.
+2. Deducir contrato y completar el algoritmo: Definir Intervalo y validación; ordenar por fin y elegir compatibles; main.
 
-## Híbrido
+La referencia contiene una fuente; no es necesario dividirla en archivos adicionales.
 
-Define Intervalo y validación; ordena copia, guarda ultimoFin y selecciona; prueba main. Comprueba el caso pequeño antes de incorporar la siguiente operación.
+## Híbrido y comprobación
+
+Reconstruir primero un caso pequeño; completar el algoritmo y verificar casos límite. Desde PowerShell en una copia de esta carpeta con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out SeleccionActividades.java
+java -cp out codetrace.practica.actividades.SeleccionActividades
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+[Intervalo[inicio=1, fin=4], Intervalo[inicio=5, fin=7], Intervalo[inicio=8, fin=9]]
+```
 
 ## Reto
 
-Cliente: [1,4), [5,7), [8,9).
+Explicar por qué elegir menor fin deja espacio para las actividades siguientes.
 
-Compila en una copia de las referencias con los comandos de las cabeceras. Ejecuta el cliente y compara la salida esperada.
+Esta guía se consulta, no se mecanografía.

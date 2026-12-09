@@ -1,28 +1,46 @@
-# BFS y DFS: orden de visita
+# BFS y DFS — Java 21
 
-BFS emplea cola FIFO; DFS pila LIFO e inserción de vecinos en orden inverso para visitar primero el vecino original.
+## Concepto
+
+BFS usa FIFO y marca al encolar. DFS usa LIFO, inserta vecinos en orden inverso y marca al extraer. El orden depende de los vecinos; la pila puede contener entradas duplicadas y crecer hasta O(E).
 
 ## Bottom-up
 
-1. `Recorridos.java`
-2. `MainRecorridos.java`
-
-Implementa BFS; luego DFS conservando el conjunto de visitados; compara el cliente.
+1. `Recorridos.java` — Implementar bfs y dfs sobre mapas de adyacencias.
+2. `MainRecorridos.java` — Construir A→B,C; B→D; C→E; recorrer desde A.
 
 ## Top-down
 
-Bosqueja el uso en `MainRecorridos.java`. Después escribe `Recorridos.java` y completa los clientes. El bosquejo inicial puede no compilar.
+1. `MainRecorridos.java` — Bosquejar el caso: Construir A→B,C; B→D; C→E; recorrer desde A.
+2. `Recorridos.java` — Implementar bfs y dfs sobre mapas de adyacencias.
+3. `MainRecorridos.java` — Completar y verificar.
 
-## Híbrido
+Los bocetos pueden no compilar hasta completar los módulos.
 
-Implementa BFS; luego DFS conservando el conjunto de visitados; compara el cliente. Comprueba el caso pequeño antes de incorporar la siguiente operación.
+## Híbrido y comprobación
+
+Reconstruir primero un caso pequeño; completar el algoritmo y verificar casos límite. Desde PowerShell en una copia de esta carpeta con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out Recorridos.java MainRecorridos.java
+java -cp out codetrace.practica.recorridos.MainRecorridos
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+BFS: [A, B, C, D, E]
+DFS: [A, B, D, C, E]
+```
 
 ## Reto
 
-El cliente visita BFS A,B,C,D,E; DFS A,B,D,C,E.
+Cambiar orden de vecinos; añadir un ciclo y observar visitados.
 
-Compila en una copia de las referencias con los comandos de las cabeceras. Ejecuta el cliente y compara la salida esperada.
+Esta guía se consulta, no se mecanografía.
 
-## Diagrama de ejecución
+## Diagrama explicativo
 
-![Representación del algoritmo](algoritmo.svg)
+![Algoritmo del ejemplo](algoritmo.svg)

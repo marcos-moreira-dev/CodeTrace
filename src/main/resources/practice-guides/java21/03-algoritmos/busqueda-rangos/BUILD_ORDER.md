@@ -1,28 +1,46 @@
-# Límites de un rango ordenado
+# Búsqueda de rangos — Java 21
 
-lowerBound encuentra el primer valor mayor o igual; upperBound el primero estrictamente mayor. El intervalo de búsqueda es semiabierto [lo,hi).
+## Concepto
+
+lowerBound devuelve primera posición con valor >= x; upperBound la primera con valor > x. El intervalo semiabierto contiene los iguales. No se ordena la entrada.
 
 ## Bottom-up
 
-1. `LimitesOrdenados.java`
-2. `MainLimitesOrdenados.java`
-
-Implementa lowerBound; adapta una comparación para upperBound; compara ambos en el cliente.
+1. `LimitesOrdenados.java` — Implementar ambos límites con intervalo [lo,hi).
+2. `MainLimitesOrdenados.java` — Buscar 3 y 4 en [1,3,3,3,5,9] y comprobar límites.
 
 ## Top-down
 
-Bosqueja el uso en `MainLimitesOrdenados.java`. Después escribe `LimitesOrdenados.java` y completa los clientes. El bosquejo inicial puede no compilar.
+1. `MainLimitesOrdenados.java` — Bosquejar el caso: Buscar 3 y 4 en [1,3,3,3,5,9] y comprobar límites.
+2. `LimitesOrdenados.java` — Implementar ambos límites con intervalo [lo,hi).
+3. `MainLimitesOrdenados.java` — Completar y verificar.
 
-## Híbrido
+Los bocetos pueden no compilar hasta completar los módulos.
 
-Implementa lowerBound; adapta una comparación para upperBound; compara ambos en el cliente. Comprueba el caso pequeño antes de incorporar la siguiente operación.
+## Híbrido y comprobación
+
+Reconstruir primero un caso pequeño; completar el algoritmo y verificar casos límite. Desde PowerShell en una copia de esta carpeta con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out LimitesOrdenados.java MainLimitesOrdenados.java
+java -cp out codetrace.practica.algoritmos.limites.MainLimitesOrdenados
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+Valor 3: [1, 4)
+Insertar 4 en indice: 4
+```
 
 ## Reto
 
-En [1,3,3,3,5,9], el rango de 3 es [1,4).
+Probar vacío y objetivo superior al máximo.
 
-Compila en una copia de las referencias con los comandos de las cabeceras. Ejecuta el cliente y compara la salida esperada.
+Esta guía se consulta, no se mecanografía.
 
-## Diagrama de ejecución
+## Diagrama explicativo
 
-![Representación del algoritmo](algoritmo.svg)
+![Algoritmo del ejemplo](algoritmo.svg)

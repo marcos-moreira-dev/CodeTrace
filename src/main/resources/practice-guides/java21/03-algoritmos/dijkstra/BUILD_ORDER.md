@@ -1,27 +1,44 @@
-# Dijkstra básico
+# Dijkstra con cola de prioridad — Java 21
 
-La cola guarda costo y vértice; las entradas obsoletas se descartan. Valida todas las aristas. Integer.MAX_VALUE es el centinela, por lo que costos iguales o superiores no se representan.
+## Concepto
+
+Grafo dirigido con costos enteros no negativos. Valida todas las aristas, descarta entradas obsoletas de PriorityQueue y evita desbordamiento. Integer.MAX_VALUE representa infinito; no representa rutas con costo igual o mayor ni reconstruye caminos.
 
 ## Bottom-up
 
-1. `Dijkstra.java`
-
-Define Arista, validación, distancias, cola y relajación; prepara tres vértices en main.
+1. `Dijkstra.java` — Definir Arista, validar grafo, inicializar distancias, cola y relajación; escribir main.
+2. Comprobar en la misma fuente o con cliente temporal: Calcular distancias desde 0 y rechazar peso negativo en componente aislado.
 
 ## Top-down
 
-Bosqueja el contrato de `Dijkstra.java` y un ejemplo de entrada/salida; después implementa los pasos internos. No necesitas dividirlo en archivos artificiales.
+1. `Dijkstra.java` — Partir del caso esperado: Calcular distancias desde 0 y rechazar peso negativo en componente aislado.
+2. Deducir contrato y completar el algoritmo: Definir Arista, validar grafo, inicializar distancias, cola y relajación; escribir main.
 
-## Híbrido
+La referencia contiene una fuente; no es necesario dividirla en archivos adicionales.
 
-Define Arista, validación, distancias, cola y relajación; prepara tres vértices en main. Comprueba el caso pequeño antes de incorporar la siguiente operación.
+## Híbrido y comprobación
+
+Reconstruir primero un caso pequeño; completar el algoritmo y verificar casos límite. Desde PowerShell en una copia de esta carpeta con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out Dijkstra.java
+java -cp out Dijkstra
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+[0, 2, 5]
+```
 
 ## Reto
 
-0→1 cuesta 2, 0→2 cuesta 8, 1→2 cuesta 3. Distancias [0,2,5].
+Trazar 0→1→2 frente a 0→2; mantener inicio válido.
 
-Compila en una copia de las referencias con los comandos de las cabeceras. Ejecuta el cliente y compara la salida esperada.
+Esta guía se consulta, no se mecanografía.
 
-## Diagrama de ejecución
+## Diagrama explicativo
 
-![Representación del algoritmo](algoritmo.svg)
+![Algoritmo del ejemplo](algoritmo.svg)

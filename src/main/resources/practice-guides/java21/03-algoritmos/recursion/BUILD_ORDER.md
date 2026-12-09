@@ -1,23 +1,40 @@
-# Fibonacci con memoización
+# Fibonacci memoizado — Java 21
 
-Caso base n<2; cache[n] conserva resultados ya calculados. Long limita n a 92.
+## Concepto
+
+La recursión almacena subresultados en cache y reduce recálculo a O(n). La tabla y pila usan O(n). Se limita n a 92 por long firmado.
 
 ## Bottom-up
 
-1. `FibonacciMemoizado.java`
-
-Escribe casos base, consulta cache, llamadas recursivas y asignación; inicializa tabla y ejecuta main.
+1. `FibonacciMemoizado.java` — Definir calcular con caso base y cache; fibonacci con validación y centinela; main.
+2. Comprobar en la misma fuente o con cliente temporal: Calcular F(40).
 
 ## Top-down
 
-Bosqueja el contrato de `FibonacciMemoizado.java` y un ejemplo de entrada/salida; después implementa los pasos internos. No necesitas dividirlo en archivos artificiales.
+1. `FibonacciMemoizado.java` — Partir del caso esperado: Calcular F(40).
+2. Deducir contrato y completar el algoritmo: Definir calcular con caso base y cache; fibonacci con validación y centinela; main.
 
-## Híbrido
+La referencia contiene una fuente; no es necesario dividirla en archivos adicionales.
 
-Escribe casos base, consulta cache, llamadas recursivas y asignación; inicializa tabla y ejecuta main. Comprueba el caso pequeño antes de incorporar la siguiente operación.
+## Híbrido y comprobación
+
+Reconstruir primero un caso pequeño; completar el algoritmo y verificar casos límite. Desde PowerShell en una copia de esta carpeta con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out FibonacciMemoizado.java
+java -cp out codetrace.practica.fibonacci.FibonacciMemoizado
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+F(40) = 102334155
+```
 
 ## Reto
 
-F(40)=102334155. Dibuja F(5) y marca subproblemas repetidos.
+Probar 0, 1 y el rechazo de 93.
 
-Compila en una copia de las referencias con los comandos de las cabeceras. Ejecuta el cliente y compara la salida esperada.
+Esta guía se consulta, no se mecanografía.

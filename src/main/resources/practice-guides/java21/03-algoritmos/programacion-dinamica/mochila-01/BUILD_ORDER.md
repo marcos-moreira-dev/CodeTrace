@@ -1,27 +1,44 @@
-# Mochila 0/1
+# Mochila 0/1 — Java 21
 
-dp[c] contiene el mejor valor con los artículos procesados. Recorrer capacidad en orden descendente evita reutilizar el mismo artículo.
+## Concepto
+
+Cada artículo se usa cero o una vez; dp[c] guarda máximo beneficio para capacidad c. Recorrer capacidad de forma descendente impide reutilizar el artículo. Complejidad seudopolinómica O(nC).
 
 ## Bottom-up
 
-1. `Mochila01.java`
-
-Valida entradas, crea dp, recorre artículos y capacidades descendentes, devuelve el resultado; main.
+1. `Mochila01.java` — Validar datos, inicializar dp, recorrer artículos y capacidades descendentes; definir main.
+2. Comprobar en la misma fuente o con cliente temporal: Capacidad 8, pesos 2,3,4,5 y valores 3,4,5,8.
 
 ## Top-down
 
-Bosqueja el contrato de `Mochila01.java` y un ejemplo de entrada/salida; después implementa los pasos internos. No necesitas dividirlo en archivos artificiales.
+1. `Mochila01.java` — Partir del caso esperado: Capacidad 8, pesos 2,3,4,5 y valores 3,4,5,8.
+2. Deducir contrato y completar el algoritmo: Validar datos, inicializar dp, recorrer artículos y capacidades descendentes; definir main.
 
-## Híbrido
+La referencia contiene una fuente; no es necesario dividirla en archivos adicionales.
 
-Valida entradas, crea dp, recorre artículos y capacidades descendentes, devuelve el resultado; main. Comprueba el caso pequeño antes de incorporar la siguiente operación.
+## Híbrido y comprobación
+
+Reconstruir primero un caso pequeño; completar el algoritmo y verificar casos límite. Desde PowerShell en una copia de esta carpeta con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out Mochila01.java
+java -cp out codetrace.practica.mochila.Mochila01
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+Óptimo: 12
+```
 
 ## Reto
 
-Pesos [2,3,4,5], valores [3,4,5,8], capacidad 8: óptimo 12.
+El diagrama ilustra capacidad 4 y un artículo, no toda la entrada real.
 
-Compila en una copia de las referencias con los comandos de las cabeceras. Ejecuta el cliente y compara la salida esperada.
+Esta guía se consulta, no se mecanografía.
 
-## Diagrama de ejecución
+## Diagrama explicativo
 
-![Representación del algoritmo](algoritmo.svg)
+![Algoritmo del ejemplo](algoritmo.svg)

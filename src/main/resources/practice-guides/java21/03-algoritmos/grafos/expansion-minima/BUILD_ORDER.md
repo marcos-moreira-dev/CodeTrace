@@ -1,25 +1,44 @@
-# Árbol y bosque de expansión mínima
+# Prim y Kruskal — Java 21
 
-Kruskal ordena aristas y usa UnionFind; Prim usa una cola de prioridad para extender componentes. Ambos minimizan costo de conexión global, no distancias desde un origen.
+## Concepto
+
+Un bosque mínimo conecta cada componente de un grafo no dirigido minimizando suma de pesos, no distancia entre dos nodos. Kruskal usa UnionFind por rango; Prim una cola de prioridad y frontera local. Admite pesos negativos.
 
 ## Bottom-up
 
-1. `UnionFind.java`
-2. `ExpansionMinima.java`
-3. `MainExpansionMinima.java`
-
-UnionFind → records Arista y Resultado → validar → Kruskal → Prim → cliente.
+1. `UnionFind.java` — Definir encontrar, unir por rango y componentes.
+2. `ExpansionMinima.java` — Definir Arista, Resultado, validar, kruskal y prim.
+3. `MainExpansionMinima.java` — Comparar costo 8 y cuatro aristas; añadir un sexto vértice aislado.
 
 ## Top-down
 
-Bosqueja el uso en `MainExpansionMinima.java`. Después escribe `UnionFind.java`, `ExpansionMinima.java` y completa los clientes. El bosquejo inicial puede no compilar.
+1. `MainExpansionMinima.java` — Bosquejar el caso: Comparar costo 8 y cuatro aristas; añadir un sexto vértice aislado.
+2. `ExpansionMinima.java` — Definir Arista, Resultado, validar, kruskal y prim.
+3. `UnionFind.java` — Definir encontrar, unir por rango y componentes.
+4. `MainExpansionMinima.java` — Completar y verificar.
 
-## Híbrido
+Los bocetos pueden no compilar hasta completar los módulos.
 
-UnionFind → records Arista y Resultado → validar → Kruskal → Prim → cliente. Comprueba el caso pequeño antes de incorporar la siguiente operación.
+## Híbrido y comprobación
+
+Reconstruir primero un caso pequeño; completar el algoritmo y verificar casos límite. Desde PowerShell en una copia de esta carpeta con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out UnionFind.java ExpansionMinima.java MainExpansionMinima.java
+java -cp out codetrace.practica.grafosmst.MainExpansionMinima
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+Prim y Kruskal imprimen sus aristas y costo 8.
+Seis vértices, dos componentes: 2
+```
 
 ## Reto
 
-En la red del cliente ambos costos son 8; al añadir un sexto vértice aislado quedan dos componentes.
+Comparar la DSU por rango de esta unidad con la DSU por tamaño de estructuras de datos.
 
-Compila en una copia de las referencias con los comandos de las cabeceras. Ejecuta el cliente y compara la salida esperada.
+Esta guía se consulta, no se mecanografía.

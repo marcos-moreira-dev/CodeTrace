@@ -1,28 +1,46 @@
-# Cambio: voraz frente a dinámica
+# Cambio mínimo de monedas — Java 21
 
-Voraz toma denominaciones mayores primero; -1 solo significa que esa estrategia falló. DP reutiliza mínimos de montos menores.
+## Concepto
+
+Voraz toma denominaciones mayores primero y puede fallar aunque exista solución. DP calcula mínimo para montos crecientes, con denominaciones reutilizables. -1 en DP indica imposibilidad; en voraz solo indica que su estrategia falló.
 
 ## Bottom-up
 
-1. `Monedas.java`
-2. `MainMonedas.java`
-
-Validación → voraz → inicializar dp[0] → transición y resultado → cliente.
+1. `Monedas.java` — Implementar validar, voraz y dinamica.
+2. `MainMonedas.java` — Comparar 1,3,4 para monto 6 y comprobar contraejemplo con 3,4.
 
 ## Top-down
 
-Bosqueja el uso en `MainMonedas.java`. Después escribe `Monedas.java` y completa los clientes. El bosquejo inicial puede no compilar.
+1. `MainMonedas.java` — Bosquejar el caso: Comparar 1,3,4 para monto 6 y comprobar contraejemplo con 3,4.
+2. `Monedas.java` — Implementar validar, voraz y dinamica.
+3. `MainMonedas.java` — Completar y verificar.
 
-## Híbrido
+Los bocetos pueden no compilar hasta completar los módulos.
 
-Validación → voraz → inicializar dp[0] → transición y resultado → cliente. Comprueba el caso pequeño antes de incorporar la siguiente operación.
+## Híbrido y comprobación
+
+Reconstruir primero un caso pequeño; completar el algoritmo y verificar casos límite. Desde PowerShell en una copia de esta carpeta con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out Monedas.java MainMonedas.java
+java -cp out codetrace.practica.monedas.MainMonedas
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+Voraz: 3
+Óptimo DP: 2
+```
 
 ## Reto
 
-{1,3,4}, monto 6: voraz 3 monedas y óptimo 2. {3,4}: voraz falla pero 3+3 funciona.
+Trazar dp[0..6] y distinguir los dos significados de -1.
 
-Compila en una copia de las referencias con los comandos de las cabeceras. Ejecuta el cliente y compara la salida esperada.
+Esta guía se consulta, no se mecanografía.
 
-## Diagrama de ejecución
+## Diagrama explicativo
 
-![Representación del algoritmo](algoritmo.svg)
+![Algoritmo del ejemplo](algoritmo.svg)

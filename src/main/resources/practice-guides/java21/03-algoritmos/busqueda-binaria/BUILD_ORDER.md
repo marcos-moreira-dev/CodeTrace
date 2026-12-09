@@ -1,24 +1,41 @@
-# Búsqueda binaria
+# Búsqueda binaria — Java 21
 
-El intervalo cerrado [izquierda,derecha] contiene cualquier coincidencia aún posible. Requiere arreglo ascendente.
+## Concepto
+
+Requiere un arreglo ascendente. Reduce el intervalo inclusivo por comparación. Devuelve un índice coincidente o -1, no necesariamente la primera aparición.
 
 ## Bottom-up
 
-1. `BusquedaBinaria.java`
-2. `MainBusquedaBinaria.java`
-
-Define buscar; prueba un arreglo vacío, un elemento, una coincidencia y una ausencia; escribe el cliente.
+1. `BusquedaBinaria.java` — Definir buscar, extremos, medio y reducción.
+2. `MainBusquedaBinaria.java` — Comparar búsqueda de 9 con Arrays.binarySearch y comprobar ausencia de 8.
 
 ## Top-down
 
-Bosqueja el uso en `MainBusquedaBinaria.java`. Después escribe `BusquedaBinaria.java` y completa los clientes. El bosquejo inicial puede no compilar.
+1. `MainBusquedaBinaria.java` — Bosquejar el caso: Comparar búsqueda de 9 con Arrays.binarySearch y comprobar ausencia de 8.
+2. `BusquedaBinaria.java` — Definir buscar, extremos, medio y reducción.
+3. `MainBusquedaBinaria.java` — Completar y verificar.
 
-## Híbrido
+Los bocetos pueden no compilar hasta completar los módulos.
 
-Define buscar; prueba un arreglo vacío, un elemento, una coincidencia y una ausencia; escribe el cliente. Comprueba el caso pequeño antes de incorporar la siguiente operación.
+## Híbrido y comprobación
+
+Reconstruir primero un caso pequeño; completar el algoritmo y verificar casos límite. Desde PowerShell en una copia de esta carpeta con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out BusquedaBinaria.java MainBusquedaBinaria.java
+java -cp out MainBusquedaBinaria
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+Índice: 4; inexistente: -1
+```
 
 ## Reto
 
-En [1,3,4,7,9,12,16], buscar 9 da 4 y buscar 8 da -1.
+Probar arreglo vacío y duplicados.
 
-Compila en una copia de las referencias con los comandos de las cabeceras. Ejecuta el cliente y compara la salida esperada.
+Esta guía se consulta, no se mecanografía.

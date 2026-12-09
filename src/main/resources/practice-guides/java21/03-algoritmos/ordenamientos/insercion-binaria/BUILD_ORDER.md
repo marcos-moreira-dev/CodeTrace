@@ -1,28 +1,45 @@
-# Inserción con búsqueda binaria
+# Inserción binaria — Java 21
 
-Busca la posición después de valores iguales en el prefijo y desplaza para abrir espacio. Reduce comparaciones, no el costo cuadrático de desplazamientos.
+## Concepto
+
+Busca límite superior del prefijo ordenado. Reduce comparaciones, no los desplazamientos cuadráticos de peor caso. Insertar después de iguales conserva estabilidad.
 
 ## Bottom-up
 
-1. `InsercionBinaria.java`
-2. `MainInsercionBinaria.java`
-
-Conserva clave → busca posición en [0,i) → desplaza → escribe clave → cliente.
+1. `InsercionBinaria.java` — Definir ordenar, búsqueda semiabierta, desplazamiento e inserción.
+2. `MainInsercionBinaria.java` — Ordenar 5,1,3,3,2 y ejecutar sobre vacío.
 
 ## Top-down
 
-Bosqueja el uso en `MainInsercionBinaria.java`. Después escribe `InsercionBinaria.java` y completa los clientes. El bosquejo inicial puede no compilar.
+1. `MainInsercionBinaria.java` — Bosquejar el caso: Ordenar 5,1,3,3,2 y ejecutar sobre vacío.
+2. `InsercionBinaria.java` — Definir ordenar, búsqueda semiabierta, desplazamiento e inserción.
+3. `MainInsercionBinaria.java` — Completar y verificar.
 
-## Híbrido
+Los bocetos pueden no compilar hasta completar los módulos.
 
-Conserva clave → busca posición en [0,i) → desplaza → escribe clave → cliente. Comprueba el caso pequeño antes de incorporar la siguiente operación.
+## Híbrido y comprobación
+
+Reconstruir primero un caso pequeño; completar el algoritmo y verificar casos límite. Desde PowerShell en una copia de esta carpeta con JDK 21:
+
+```powershell
+javac --release 21 -encoding UTF-8 -d out InsercionBinaria.java MainInsercionBinaria.java
+java -cp out codetrace.practica.algoritmos.insercionbinaria.MainInsercionBinaria
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+Insercion binaria: [1, 2, 3, 3, 5]
+```
 
 ## Reto
 
-[5,1,3,3,2] termina [1,2,3,3,5].
+Trazar inserción de una clave igual a otra.
 
-Compila en una copia de las referencias con los comandos de las cabeceras. Ejecuta el cliente y compara la salida esperada.
+Esta guía se consulta, no se mecanografía.
 
-## Diagrama de ejecución
+## Diagrama explicativo
 
-![Representación del algoritmo](algoritmo.svg)
+![Algoritmo del ejemplo](algoritmo.svg)
