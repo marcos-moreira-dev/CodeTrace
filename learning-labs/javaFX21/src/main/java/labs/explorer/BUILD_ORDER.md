@@ -1,21 +1,39 @@
 # Explorador de archivos
-**Arquetipo:** Navegar contenedores, rutas y listas.
 
-Archivos de estudio: FileEntry.java, ExplorerApp.java. El CSS y el pom.xml son compartidos. PreviewCapture.java es una utilidad de pruebas, no es necesario escribirla para practicar el arquetipo.
+## Objetivo y preparación
 
-## Top-down
-ExplorerApp.java: bosquejar navegación; FileEntry.java; completar App.
+Consulta DOMINIO.md en la carpeta de estudio de CodeTrace. Reconstruye los archivos según sus responsabilidades.
+
+El CSS y el pom.xml son compartidos. En la vista de estudio copia la configuración, classic.css y _soporte/PreviewCapture.java. PreviewCapture.java es una utilidad de captura, no es necesario mecanografiarla, pero la clase principal la invoca y se necesita para compilar la referencia original sin cambios. Copia también demo-files para reproducir la demostración inicial. Trabaja siempre en una copia.
 
 ## Bottom-up
-FileEntry.java; ExplorerApp.java.
+
+1. `FileEntry.java` — Representar ruta y si es carpeta.
+2. `ExplorerApp.java` — Listar entradas, mostrar ruta y conectar navegación.
+
+## Top-down
+
+1. `ExplorerApp.java` — Bosquejar barra de ruta, botones y lista.
+2. `FileEntry.java` — Definir la entrada que necesita la lista.
+3. `ExplorerApp.java` — Completar showFolder y eventos de navegación.
+
+El boceto inicial puede no compilar; completa los colaboradores antes de la ejecución integral.
 
 ## Híbrido
-Listado fijo; listado real; doble clic; subir y errores.
+
+1. Mostrar una lista de entradas de prueba.
+2. Leer una carpeta real y actualizar la ruta.
+3. Conectar doble clic, Up y Browse; mostrar el mensaje de error cuando no se puede abrir.
+
+## Comprobación
+
+Abrir demo-files, entrar a project con doble clic y regresar con Up. La lista muestra hasta 100 entradas.
 
 ## Ejecutar (desde javaFX21)
+
 `mvn "-Dmain.class=labs.explorer.ExplorerApp" javafx:run`
 
-Escribe el código a mano, prueba cada cambio y compara con la captura real cuando se haya generado. No memorices el orden; dedúcelo de las responsabilidades.
+En CodeTrace los archivos del proyecto están agrupados en una carpeta de estudio con POM propio. Usa Java 21 y Maven; la primera resolución de dependencias puede requerir Internet.
 
 ## Resultado visual de la aplicación real
 

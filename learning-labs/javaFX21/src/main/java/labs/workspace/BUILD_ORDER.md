@@ -1,27 +1,47 @@
 # Workspace técnico
-**Arquetipo:** Coordinar documentos abiertos y navegación.
 
-Archivos de estudio: Document.java, WorkspaceModel.java, WorkspaceApp.java. El CSS y el pom.xml son compartidos. PreviewCapture.java es una utilidad de pruebas, no es necesario escribirla para practicar el arquetipo.
+## Objetivo y preparación
 
-## Top-down
-WorkspaceApp.java: bosquejar sidebar y pestañas; Document.java; WorkspaceModel.java; completar App.
+Consulta DOMINIO.md en la carpeta de estudio de CodeTrace. Reconstruye los archivos según sus responsabilidades.
+
+El CSS y el pom.xml son compartidos. En la vista de estudio copia la configuración, classic.css y _soporte/PreviewCapture.java. PreviewCapture.java es una utilidad de captura, no es necesario mecanografiarla, pero la clase principal la invoca y se necesita para compilar la referencia original sin cambios. Trabaja siempre en una copia.
 
 ## Bottom-up
-Document.java; WorkspaceModel.java; WorkspaceApp.java.
+
+1. `Document.java` — Definir título y contenido.
+2. `WorkspaceModel.java` — Proporcionar documentos de ejemplo.
+3. `WorkspaceApp.java` — Componer lista, pestañas y barra de estado.
+
+## Top-down
+
+1. `WorkspaceApp.java` — Bosquejar lista y pestañas.
+2. `Document.java` — Definir el documento que la vista necesita.
+3. `WorkspaceModel.java` — Proporcionar los documentos.
+4. `WorkspaceApp.java` — Completar apertura, selección y cierre.
+
+El boceto inicial puede no compilar; completa los colaboradores antes de la ejecución integral.
 
 ## Híbrido
-Ventana vacía; documentos de ejemplo; abrir pestañas; evitar duplicados.
+
+1. Construir la ventana con SplitPane y TabPane.
+2. Cargar los documentos del modelo y abrir una pestaña.
+3. Evitar duplicados por título; comprobar selección y Close all.
+
+## Comprobación
+
+Abrir un documento por botón o doble clic; repetir la apertura y observar que se selecciona la pestaña existente. Close all cierra las vistas.
 
 ## Ejecutar (desde javaFX21)
+
 `mvn "-Dmain.class=labs.workspace.WorkspaceApp" javafx:run`
 
-Escribe el código a mano, prueba cada cambio y compara con la captura real cuando se haya generado. No memorices el orden; dedúcelo de las responsabilidades.
+En CodeTrace los archivos del proyecto están agrupados en una carpeta de estudio con POM propio. Usa Java 21 y Maven; la primera resolución de dependencias puede requerir Internet.
 
 ## Anatomía visual
 
 ![Anatomía del workspace](../../../../../../diagramas/workspace-anatomia.svg)
 
-El diagrama explica la composición de contenedores, no sustituye la captura real.
+Composición de contenedores, no captura.
 
 ## Resultado visual de la aplicación real
 

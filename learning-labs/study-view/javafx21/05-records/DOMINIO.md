@@ -14,7 +14,7 @@ Conservar la identidad del registro; distinguir orden visual de identidad; valid
 
 ## Qué representa este arquetipo
 
-Observa tabla, formulario y modelo de producto.
+Product contiene nombre y stock; no tiene identificador persistente. RecordsApp utiliza la selección de TableView y reemplaza el objeto de la posición seleccionada al actualizar. Agrega y elimina productos de la lista en memoria; el formulario rechaza valores inválidos. No hay base de datos ni gestión de identidad estable fuera de esta lista.
 
 ![Resultado real del arquetipo](resultado.png)
 

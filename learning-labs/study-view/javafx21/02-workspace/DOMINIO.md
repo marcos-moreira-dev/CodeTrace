@@ -6,7 +6,7 @@ Un workspace organiza documentos y herramientas alrededor de una tarea. Un edito
 
 ## Conceptos y flujo
 
-Documento, pestaña, selección, estado modificado, acción. Abrir → seleccionar → editar → cerrar.
+Documento, pestaña, selección, acción. Abrir → seleccionar → consultar → cerrar. La edición y el estado modificado son conceptos de editores completos, no de esta práctica.
 
 ## Reglas del dominio
 
@@ -14,7 +14,7 @@ Cerrar una vista no equivale a borrar un documento. En una herramienta real los 
 
 ## Qué representa este arquetipo
 
-Observa menús, paneles y pestañas como organización de una herramienta, no como dominio aislado.
+El ejemplo usa documentos de muestra y TextArea de solo lectura. WorkspaceApp evita pestañas duplicadas comparando el título y actualiza la barra de estado al seleccionar otra pestaña. Cerrar una pestaña no elimina el documento. No hay edición, persistencia de sesión ni detección de cambios sin guardar.
 
 ![Resultado real del arquetipo](resultado.png)
 

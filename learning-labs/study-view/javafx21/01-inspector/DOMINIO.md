@@ -14,7 +14,7 @@ No confundir contenido con metadatos; contemplar archivos ausentes y permisos. L
 
 ## Qué representa este arquetipo
 
-Observa la separación entre lista, modelo y panel de propiedades.
+FileInfo representa los metadatos. FileRepository lista las entradas inmediatas de una carpeta; InspectorApp muestra una raíz con sus hijos, sin exploración recursiva. La lectura se ejecuta mediante Task en un hilo virtual y la interfaz se actualiza en onSucceeded. Un contador de revisión evita presentar resultados obsoletos. El máximo es 500 entradas; la selección no modifica archivos.
 
 ![Resultado real del arquetipo](resultado.png)
 

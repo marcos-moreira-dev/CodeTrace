@@ -14,7 +14,7 @@ Un formato no garantiza que exista códec compatible; manejar recursos ausentes 
 
 ## Qué representa este arquetipo
 
-Observa controles y espacio de visualización; no es un editor multimedia completo.
+MediaApp genera una imagen inicial con WritableImage, utiliza ImageView para PNG/JPEG y MediaPlayer/MediaView para otros archivos seleccionados. Play y Pause actúan sobre el reproductor existente; stop libera sus recursos mediante dispose cuando se cambia de medio o se cierra la aplicación. La extensión no garantiza compatibilidad; los errores se muestran en la barra de estado. No hay edición multimedia.
 
 ![Resultado real del arquetipo](resultado.png)
 

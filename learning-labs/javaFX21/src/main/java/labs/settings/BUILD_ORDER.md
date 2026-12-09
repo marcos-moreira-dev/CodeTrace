@@ -1,21 +1,39 @@
 # Gestor de configuración
-**Arquetipo:** Editar y exportar preferencias. El formulario no cambia el tema de la propia ventana.
 
-Archivos de estudio: AppSettings.java, SettingsApp.java. El CSS y el pom.xml son compartidos. PreviewCapture.java es una utilidad de pruebas, no es necesario escribirla para practicar el arquetipo.
+## Objetivo y preparación
 
-## Top-down
-SettingsApp.java: bosquejar controles; AppSettings.java; completar guardado.
+Consulta DOMINIO.md en la carpeta de estudio de CodeTrace. Reconstruye los archivos según sus responsabilidades.
+
+El CSS y el pom.xml son compartidos. En la vista de estudio copia la configuración, classic.css y _soporte/PreviewCapture.java. PreviewCapture.java es una utilidad de captura, no es necesario mecanografiarla, pero la clase principal la invoca y se necesita para compilar la referencia original sin cambios. Trabaja siempre en una copia.
 
 ## Bottom-up
-AppSettings.java; SettingsApp.java.
+
+1. `AppSettings.java` — Representar tema, visibilidad de estado y tamaño de fuente.
+2. `SettingsApp.java` — Construir controles, restaurar valores y exportar Properties.
+
+## Top-down
+
+1. `SettingsApp.java` — Bosquejar formulario y acciones.
+2. `AppSettings.java` — Definir los valores que se guardarán.
+3. `SettingsApp.java` — Completar restauración y escritura del archivo.
+
+El boceto inicial puede no compilar; completa los colaboradores antes de la ejecución integral.
 
 ## Híbrido
-Formulario; modelo; valores por defecto; exportar propiedades.
+
+1. Construir formulario con Classic, 12 y barra de estado seleccionada.
+2. Modificar opciones y comprobar Restore defaults.
+3. Exportar settings.properties y comprobar las tres claves.
+
+## Comprobación
+
+Save as exporta theme, showStatus y fontSize; Restore defaults restablece Classic, true y 12. No aplica el tema ni importa configuraciones.
 
 ## Ejecutar (desde javaFX21)
+
 `mvn "-Dmain.class=labs.settings.SettingsApp" javafx:run`
 
-Escribe el código a mano, prueba cada cambio y compara con la captura real cuando se haya generado. No memorices el orden; dedúcelo de las responsabilidades.
+En CodeTrace los archivos del proyecto están agrupados en una carpeta de estudio con POM propio. Usa Java 21 y Maven; la primera resolución de dependencias puede requerir Internet.
 
 ## Resultado visual de la aplicación real
 

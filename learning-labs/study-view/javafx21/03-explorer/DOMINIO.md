@@ -6,7 +6,7 @@ Un sistema de archivos organiza recursos jerárquicamente en directorios y archi
 
 ## Conceptos y flujo
 
-Directorio, archivo, ruta, nodo, padre, hijo, expansión. Navegar → expandir → seleccionar.
+Directorio, archivo, ruta, nodo, padre e hijo. Navegar → listar entradas → seleccionar.
 
 ## Reglas del dominio
 
@@ -20,7 +20,7 @@ Relaciones padre-hijo y rutas de un sistema de archivos. Datos ilustrativos.
 
 ## Qué representa este arquetipo
 
-Observa árbol y detalle de la selección.
+La jerarquía del sistema de archivos es conceptual. ExplorerApp muestra una ListView de las entradas inmediatas de la carpeta, no un árbol expandible ni un panel de metadatos. El doble clic en una carpeta navega hacia ella; Up navega al padre y Browse permite seleccionar otra carpeta. El listado se limita a 100 entradas; no realiza exploración recursiva ni modificación de archivos.
 
 ![Resultado real del arquetipo](resultado.png)
 

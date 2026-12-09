@@ -20,7 +20,7 @@ Relación entre tiempo, muestras e historial. La curva es ilustrativa, no una me
 
 ## Qué representa este arquetipo
 
-Observa actualización periódica y gráfico; no diagnostica equipos.
+Sample contiene un índice y un porcentaje sintético. SampleGenerator calcula `50 + 35 * sin(tick / 5.0)`, con valores entre 15 y 85. MonitorApp dibuja 30 muestras iniciales; Timeline añade nuevas muestras con un intervalo nominal de 500 ms al pulsar Start y conserva hasta 60. El eje X representa índices de muestra, no marcas de tiempo de mediciones reales. La curva conceptual del SVG no reproduce necesariamente esta función. No diagnostica equipos.
 
 ![Resultado real del arquetipo](resultado.png)
 

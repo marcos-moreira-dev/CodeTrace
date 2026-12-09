@@ -20,7 +20,7 @@ Sistema de coordenadas y representación rasterizada. Esquema conceptual, no cap
 
 ## Qué representa este arquetipo
 
-Observa el círculo y rectángulo iniciales, la barra de herramientas y la barra de estado. La analogía con un videojuego sirve para entender el renderizado, pero este arquetipo no es un juego.
+DrawingApp utiliza un Canvas de 650 × 360 y su GraphicsContext. Los eventos locales del puntero inician un camino y añaden segmentos; el color se toma al comenzar el gesto. Clear reemplaza el contenido por un fondo blanco. No conserva figuras editables como objetos ni historial de deshacer. El círculo y rectángulo iniciales ilustran comandos rasterizados.
 
 ![Resultado real del arquetipo](resultado.png)
 
