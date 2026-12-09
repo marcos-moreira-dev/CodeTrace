@@ -1,35 +1,55 @@
-# Observer — guía de construcción
+# Observer de eventos — Java 21
 
-**Objetivo:** Publicar un evento a varios interesados.
+## Concepto
 
-Evento lleva el mensaje. CentroEventos mantiene una lista de Observador y llama actualizar al publicar. La lambda del cliente implementa el contrato.
+El centro conserva una lista de observadores y publica un Evento de forma síncrona. No hay desuscripción, deduplicación ni persistencia. Observador es un contrato funcional.
 
-## Bottom-up — recomendado para una primera reconstrucción
+## Bottom-up
 
-1. `Evento.java`
-2. `Observador.java`
-3. `CentroEventos.java`
-4. `MainObserver.java`
+1. `Evento.java` — Definir record Evento.
+2. `Observador.java` — Declarar actualizar(Evento).
+3. `CentroEventos.java` — Implementar registrar y publicar.
+4. `MainObserver.java` — Registrar una lambda y publicar Nueva venta.
 
-## Top-down — bosquejar antes de implementar
+## Top-down
 
-1. `MainObserver.java`
-2. `CentroEventos.java`
-3. `Observador.java`
-4. `Evento.java`
+1. `MainObserver.java` — Bosquejar el uso y resultado: Registrar una lambda y publicar Nueva venta.
+2. `CentroEventos.java` — Implementar registrar y publicar.
+3. `Observador.java` — Declarar actualizar(Evento).
+4. `Evento.java` — Definir record Evento.
+5. `MainObserver.java` — Completar el cliente y comprobar.
 
-El cliente inicial es un boceto: puede no compilar hasta completar sus colaboradores. Vuelve al cliente para verificar el comportamiento.
+Los bocetos pueden no compilar hasta completar todos los contratos y clases requeridos. Conserva los tipos internos en su archivo original.
 
 ## Híbrido
 
-Crea Evento y un observador; implementa el registro y publicación; conecta un segundo observador.
+1. Reconstruir el contrato y un colaborador mínimo.
+2. Completar las restantes responsabilidades y comprobar un caso pequeño.
+3. Ejecutar el cliente original y contrastar su comportamiento.
 
-## Verificación
+## Comprobación
 
-Compila la unidad completa con el comando de sus cabeceras, en una copia. Ejecuta su cliente; conserva las salidas y las comprobaciones existentes.
+Desde PowerShell en una copia de esta unidad, con JDK 21:
 
-**Reto:** Registra dos observadores y verifica que ambos reciben el mismo evento.
+```powershell
+javac --release 21 -encoding UTF-8 -d out Evento.java Observador.java CentroEventos.java MainObserver.java
+java -cp out codetrace.observer.MainObserver
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+Nueva venta
+```
+
+## Reto
+
+Añadir otro suscriptor y distinguir Observer de la cadena de responsabilidad.
+
+Esta guía se consulta, no se mecanografía.
 
 ## Diagrama explicativo
 
-![Flujo del patrón](flujo.svg)
+![Flujo del ejemplo](flujo.svg)

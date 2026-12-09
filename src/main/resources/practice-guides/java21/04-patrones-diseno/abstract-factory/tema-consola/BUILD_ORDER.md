@@ -1,35 +1,56 @@
-# Abstract Factory — guía de construcción
+# Abstract Factory — Java 21
 
-**Objetivo:** Producir botones y diálogos de un mismo tema.
+## Concepto
 
-Las interfaces Boton y Dialogo describen los productos; Fabrica reúne ambos contratos. Las dos fábricas concretas producen variantes compatibles. El cliente pinta una pantalla sin elegir cada producto por separado.
+Una fábrica produce dos representaciones del mismo tema. Boton y Dialogo son interfaces funcionales; las fábricas concretas devuelven lambdas. No se crean controles gráficos.
 
-## Bottom-up — recomendado para una primera reconstrucción
+## Bottom-up
 
-1. `Boton.java`
-2. `Dialogo.java`
-3. `Fabrica.java`
-4. `FabricaClara.java`
-5. `FabricaOscura.java`
-6. `MainAbstractFactory.java`
+1. `Boton.java` — Declarar pintar de Boton.
+2. `Dialogo.java` — Declarar pintar de Dialogo.
+3. `Fabrica.java` — Definir los dos métodos de creación.
+4. `FabricaClara.java` — Implementar ambos productos claros.
+5. `FabricaOscura.java` — Implementar ambos productos oscuros.
+6. `MainAbstractFactory.java` — Consumir ambos productos mediante pantalla(Fabrica) y comparar familias.
 
-## Top-down — bosquejar antes de implementar
+## Top-down
 
-1. `MainAbstractFactory.java`
-2. `Fabrica.java`
-3. `Boton.java`
-4. `Dialogo.java`
-5. `FabricaClara.java`
-6. `FabricaOscura.java`
+1. `MainAbstractFactory.java` — Bosquejar el uso y resultado: Consumir ambos productos mediante pantalla(Fabrica) y comparar familias.
+2. `FabricaOscura.java` — Implementar ambos productos oscuros.
+3. `FabricaClara.java` — Implementar ambos productos claros.
+4. `Fabrica.java` — Definir los dos métodos de creación.
+5. `Dialogo.java` — Declarar pintar de Dialogo.
+6. `Boton.java` — Declarar pintar de Boton.
+7. `MainAbstractFactory.java` — Completar el cliente y comprobar.
 
-El cliente inicial es un boceto: puede no compilar hasta completar sus colaboradores. Vuelve al cliente para verificar el comportamiento.
+Los bocetos pueden no compilar hasta completar todos los contratos y clases requeridos. Conserva los tipos internos en su archivo original.
 
 ## Híbrido
 
-Primero define una familia de controles; implementa el tema claro, pruébalo en el cliente y agrega el tema oscuro.
+1. Reconstruir el contrato y un colaborador mínimo.
+2. Completar las restantes responsabilidades y comprobar un caso pequeño.
+3. Ejecutar el cliente original y contrastar su comportamiento.
 
-## Verificación
+## Comprobación
 
-Compila la unidad completa con el comando de sus cabeceras, en una copia. Ejecuta su cliente; conserva las salidas y las comprobaciones existentes.
+Desde PowerShell en una copia de esta unidad, con JDK 21:
 
-**Reto:** Añade otra familia y verifica que no mezclas estilos.
+```powershell
+javac --release 21 -encoding UTF-8 -d out Boton.java Dialogo.java Fabrica.java FabricaClara.java FabricaOscura.java MainAbstractFactory.java
+java -cp out codetrace.practica.patrones.abstractfactory.MainAbstractFactory
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+[ OK ] / Ventana clara
+< OK > / Ventana oscura
+```
+
+## Reto
+
+Añadir un tema en una copia sin modificar pantalla.
+
+Esta guía se consulta, no se mecanografía.

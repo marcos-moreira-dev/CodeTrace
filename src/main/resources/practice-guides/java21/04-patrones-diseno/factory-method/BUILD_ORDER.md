@@ -1,33 +1,53 @@
-# Factory Method — guía de construcción
+# Factory Method — Java 21
 
-**Objetivo:** Dejar que una subclase decida qué exportador crea.
+## Concepto
 
-Exportador define la operación. CreadorExportadores conserva preparar y delega la creación a CreadorTexto, que devuelve ExportadorTexto.
+El creador abstracto fija preparar y delega crear a una subclase. El producto concreto implementa Exportador. No equivale a una fábrica simple.
 
-## Bottom-up — recomendado para una primera reconstrucción
+## Bottom-up
 
-1. `Exportador.java`
-2. `ExportadorTexto.java`
-3. `CreadorExportadores.java`
-4. `CreadorTexto.java`
-5. `MainFactoryMethod.java`
+1. `Exportador.java` — Declarar exportar.
+2. `ExportadorTexto.java` — Implementar producto de texto.
+3. `CreadorExportadores.java` — Definir crear abstracto y preparar final.
+4. `CreadorTexto.java` — Implementar crear devolviendo ExportadorTexto.
+5. `MainFactoryMethod.java` — Invocar preparar de CreadorTexto con Factura 001.
 
-## Top-down — bosquejar antes de implementar
+## Top-down
 
-1. `MainFactoryMethod.java`
-2. `CreadorExportadores.java`
-3. `Exportador.java`
-4. `CreadorTexto.java`
-5. `ExportadorTexto.java`
+1. `MainFactoryMethod.java` — Bosquejar el uso y resultado: Invocar preparar de CreadorTexto con Factura 001.
+2. `CreadorTexto.java` — Implementar crear devolviendo ExportadorTexto.
+3. `CreadorExportadores.java` — Definir crear abstracto y preparar final.
+4. `ExportadorTexto.java` — Implementar producto de texto.
+5. `Exportador.java` — Declarar exportar.
+6. `MainFactoryMethod.java` — Completar el cliente y comprobar.
 
-El cliente inicial es un boceto: puede no compilar hasta completar sus colaboradores. Vuelve al cliente para verificar el comportamiento.
+Los bocetos pueden no compilar hasta completar todos los contratos y clases requeridos. Conserva los tipos internos en su archivo original.
 
 ## Híbrido
 
-Implementa el exportador de texto; agrega el creador abstracto que usa crear(); conecta su subclase.
+1. Reconstruir el contrato y un colaborador mínimo.
+2. Completar las restantes responsabilidades y comprobar un caso pequeño.
+3. Ejecutar el cliente original y contrastar su comportamiento.
 
-## Verificación
+## Comprobación
 
-Compila la unidad completa con el comando de sus cabeceras, en una copia. Ejecuta su cliente; conserva las salidas y las comprobaciones existentes.
+Desde PowerShell en una copia de esta unidad, con JDK 21:
 
-**Reto:** Agrega otro exportador y su creador sin tocar preparar.
+```powershell
+javac --release 21 -encoding UTF-8 -d out Exportador.java ExportadorTexto.java CreadorExportadores.java CreadorTexto.java MainFactoryMethod.java
+java -cp out codetrace.factorymethod.MainFactoryMethod
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+TEXTO: Factura 001
+```
+
+## Reto
+
+Añadir un producto y creador sin modificar preparar.
+
+Esta guía se consulta, no se mecanografía.

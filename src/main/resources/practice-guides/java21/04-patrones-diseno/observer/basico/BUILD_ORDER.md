@@ -1,29 +1,49 @@
-# Observer básico — guía de construcción
+# Observer con estado — Java 21
 
-**Objetivo:** Avisar a oyentes cuando cambia un valor.
+## Concepto
 
-Escucha declara alCambiar; Observador guarda el valor y avisa a cada oyente. El cliente registra dos lambdas.
+Observador es aquí el emisor que conserva un valor y una lista de callbacks Escucha. actualizar cambia el valor y notifica. No ofrece desuscripción.
 
-## Bottom-up — recomendado para una primera reconstrucción
+## Bottom-up
 
-1. `Escucha.java`
-2. `Observador.java`
-3. `MainObservadorBasico.java`
+1. `Escucha.java` — Declarar alCambiar.
+2. `Observador.java` — Implementar estado, suscripción y actualización.
+3. `MainObservadorBasico.java` — Registrar consola y log; actualizar a 42.
 
-## Top-down — bosquejar antes de implementar
+## Top-down
 
-1. `MainObservadorBasico.java`
-2. `Observador.java`
-3. `Escucha.java`
+1. `MainObservadorBasico.java` — Bosquejar el uso y resultado: Registrar consola y log; actualizar a 42.
+2. `Observador.java` — Implementar estado, suscripción y actualización.
+3. `Escucha.java` — Declarar alCambiar.
+4. `MainObservadorBasico.java` — Completar el cliente y comprobar.
 
-El cliente inicial es un boceto: puede no compilar hasta completar sus colaboradores. Vuelve al cliente para verificar el comportamiento.
+Los bocetos pueden no compilar hasta completar todos los contratos y clases requeridos. Conserva los tipos internos en su archivo original.
 
 ## Híbrido
 
-Crea el estado y una escucha; añade la lista de escuchas y notifica cuando cambie el valor.
+1. Reconstruir el contrato y un colaborador mínimo.
+2. Completar las restantes responsabilidades y comprobar un caso pequeño.
+3. Ejecutar el cliente original y contrastar su comportamiento.
 
-## Verificación
+## Comprobación
 
-Compila la unidad completa con el comando de sus cabeceras, en una copia. Ejecuta su cliente; conserva las salidas y las comprobaciones existentes.
+Desde PowerShell en una copia de esta unidad, con JDK 21:
 
-**Reto:** Actualiza dos veces y predice las notificaciones.
+```powershell
+javac --release 21 -encoding UTF-8 -d out Escucha.java Observador.java MainObservadorBasico.java
+java -cp out MainObservadorBasico
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+consola=42 log=42
+```
+
+## Reto
+
+Añadir un tercer callback en una copia.
+
+Esta guía se consulta, no se mecanografía.

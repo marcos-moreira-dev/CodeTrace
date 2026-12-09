@@ -1,29 +1,52 @@
-# Decorator — guía de construcción
+# Decorator funcional y con estado — Java 21
 
-**Objetivo:** Añadir comportamiento a un notificador sin cambiar su contrato.
+## Concepto
 
-Notificador es una interfaz funcional. Notificadores fabrica envoltorios que delegan al objeto interno; contar conserva un estado por envoltorio.
+Los envoltorios conservan Notificador.enviar. prefijar usa lambda; contar crea un objeto anónimo con contador propio, incrementado después de delegar. No hay herencia de clases concretas ni envío externo.
 
-## Bottom-up — recomendado para una primera reconstrucción
+## Bottom-up
 
-1. `Notificador.java`
-2. `Notificadores.java`
-3. `MainDecorator.java`
+1. `Notificador.java` — Declarar interfaz funcional.
+2. `Notificadores.java` — Definir consola, prefijar y contar.
+3. `MainDecorator.java` — Componer consola, prefijo [INFO] y contador; enviar dos mensajes.
 
-## Top-down — bosquejar antes de implementar
+## Top-down
 
-1. `MainDecorator.java`
-2. `Notificador.java`
-3. `Notificadores.java`
+1. `MainDecorator.java` — Bosquejar el uso y resultado: Componer consola, prefijo [INFO] y contador; enviar dos mensajes.
+2. `Notificadores.java` — Definir consola, prefijar y contar.
+3. `Notificador.java` — Declarar interfaz funcional.
+4. `MainDecorator.java` — Completar el cliente y comprobar.
 
-El cliente inicial es un boceto: puede no compilar hasta completar sus colaboradores. Vuelve al cliente para verificar el comportamiento.
+Los bocetos pueden no compilar hasta completar todos los contratos y clases requeridos. Conserva los tipos internos en su archivo original.
 
 ## Híbrido
 
-Implementa el notificador de consola, después el prefijo y por último el contador.
+1. Reconstruir el contrato y un colaborador mínimo.
+2. Completar las restantes responsabilidades y comprobar un caso pequeño.
+3. Ejecutar el cliente original y contrastar su comportamiento.
 
-## Verificación
+## Comprobación
 
-Compila la unidad completa con el comando de sus cabeceras, en una copia. Ejecuta su cliente; conserva las salidas y las comprobaciones existentes.
+Desde PowerShell en una copia de esta unidad, con JDK 21:
 
-**Reto:** Intercambia el orden de contar y prefijar y observa las salidas.
+```powershell
+javac --release 21 -encoding UTF-8 -d out Notificador.java Notificadores.java MainDecorator.java
+java -cp out codetrace.practica.decorator.MainDecorator
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+Enviado: [INFO] Servicio disponible
+Envíos acumulados: 1
+Enviado: [INFO] Proceso finalizado
+Envíos acumulados: 2
+```
+
+## Reto
+
+Invertir envoltorios y estudiar qué ocurre si el notificador interno falla.
+
+Esta guía se consulta, no se mecanografía.

@@ -1,37 +1,60 @@
-# Chain of Responsibility — guía de construcción
+# Chain of Responsibility — Java 21
 
-**Objetivo:** Derivar un evento ficticio al responsable que sabe atenderlo.
+## Concepto
 
-El enum clasifica, el record transporta datos y ManejadorEvento mantiene el siguiente eslabón. Cada clase concreta decide si procesa o delega.
+El evento tiene tipo y detalle válido. Cada eslabón responde si corresponde o delega al siguiente; una categoría sin responsable produce un mensaje explícito. No es difusión a todos los receptores.
 
-## Bottom-up — recomendado para una primera reconstrucción
+## Bottom-up
 
-1. `TipoEvento.java`
-2. `EventoPartida.java`
-3. `ManejadorEvento.java`
-4. `ManejadorObjetivo.java`
-5. `ManejadorReconocimiento.java`
-6. `ManejadorEquipamiento.java`
-7. `MainCadenaResponsabilidad.java`
+1. `TipoEvento.java` — Definir las cuatro categorías.
+2. `EventoPartida.java` — Definir record y validación.
+3. `ManejadorEvento.java` — Definir atender, enlazar y delegar.
+4. `ManejadorObjetivo.java` — Atender OBJETIVO.
+5. `ManejadorReconocimiento.java` — Atender ENEMIGO.
+6. `ManejadorEquipamiento.java` — Atender EQUIPAMIENTO.
+7. `MainCadenaResponsabilidad.java` — Enlazar los tres manejadores y verificar cuatro eventos.
 
-## Top-down — bosquejar antes de implementar
+## Top-down
 
-1. `MainCadenaResponsabilidad.java`
-2. `ManejadorEvento.java`
-3. `EventoPartida.java`
-4. `TipoEvento.java`
-5. `ManejadorObjetivo.java`
-6. `ManejadorReconocimiento.java`
-7. `ManejadorEquipamiento.java`
+1. `MainCadenaResponsabilidad.java` — Bosquejar el uso y resultado: Enlazar los tres manejadores y verificar cuatro eventos.
+2. `ManejadorEquipamiento.java` — Atender EQUIPAMIENTO.
+3. `ManejadorReconocimiento.java` — Atender ENEMIGO.
+4. `ManejadorObjetivo.java` — Atender OBJETIVO.
+5. `ManejadorEvento.java` — Definir atender, enlazar y delegar.
+6. `EventoPartida.java` — Definir record y validación.
+7. `TipoEvento.java` — Definir las cuatro categorías.
+8. `MainCadenaResponsabilidad.java` — Completar el cliente y comprobar.
 
-El cliente inicial es un boceto: puede no compilar hasta completar sus colaboradores. Vuelve al cliente para verificar el comportamiento.
+Los bocetos pueden no compilar hasta completar todos los contratos y clases requeridos. Conserva los tipos internos en su archivo original.
 
 ## Híbrido
 
-Crea un tipo de evento y un manejador; agrega la delegación; añade los otros dos manejadores y el caso sin responsable.
+1. Reconstruir el contrato y un colaborador mínimo.
+2. Completar las restantes responsabilidades y comprobar un caso pequeño.
+3. Ejecutar el cliente original y contrastar su comportamiento.
 
-## Verificación
+## Comprobación
 
-Compila la unidad completa con el comando de sus cabeceras, en una copia. Ejecuta su cliente; conserva las salidas y las comprobaciones existentes.
+Desde PowerShell en una copia de esta unidad, con JDK 21:
 
-**Reto:** Comprueba un evento OTRO y explica por qué termina sin responsable.
+```powershell
+javac --release 21 -encoding UTF-8 -d out TipoEvento.java EventoPartida.java ManejadorEvento.java ManejadorObjetivo.java ManejadorReconocimiento.java ManejadorEquipamiento.java MainCadenaResponsabilidad.java
+java -cp out codetrace.practica.patrones.cadena.MainCadenaResponsabilidad
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+Objetivo: rehén virtual rescatado
+Reconocimiento: rival visto en el minimapa
+Equipamiento: MP9 registrado en inventario virtual
+Sin responsable: señal desconocida
+```
+
+## Reto
+
+Trazar el paso del caso OTRO por los tres eslabones.
+
+Esta guía se consulta, no se mecanografía.

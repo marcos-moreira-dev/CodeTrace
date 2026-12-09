@@ -1,27 +1,47 @@
-# Builder — guía de construcción
+# Builder — Java 21
 
-**Objetivo:** Construir una solicitud HTTP ficticia con pasos opcionales.
+## Concepto
 
-Solicitud es un record. Builder permanece dentro de Solicitud porque solo construye ese tipo. No hay petición HTTP real.
+El record Solicitud contiene ruta, método y una copia no modificable de cabeceras. Builder acumula datos y valida ruta y método al construir. El constructor directo del record solo exige ruta y método no nulos, no todas las reglas del builder. No realiza HTTP.
 
-## Bottom-up — recomendado para una primera reconstrucción
+## Bottom-up
 
-1. `Solicitud.java`
-2. `MainBuilder.java`
+1. `Solicitud.java` — Definir record, constructor compacto y clase Builder interna con métodos fluidos.
+2. `MainBuilder.java` — Construir POST /facturas con una cabecera.
 
-## Top-down — bosquejar antes de implementar
+## Top-down
 
-1. `MainBuilder.java`
-2. `Solicitud.java`
+1. `MainBuilder.java` — Bosquejar el uso y resultado: Construir POST /facturas con una cabecera.
+2. `Solicitud.java` — Definir record, constructor compacto y clase Builder interna con métodos fluidos.
+3. `MainBuilder.java` — Completar el cliente y comprobar.
 
-El cliente inicial es un boceto: puede no compilar hasta completar sus colaboradores. Vuelve al cliente para verificar el comportamiento.
+Los bocetos pueden no compilar hasta completar todos los contratos y clases requeridos. Conserva los tipos internos en su archivo original.
 
 ## Híbrido
 
-Empieza con una solicitud mínima; agrega el Builder anidado, sus opciones y una validación final; comprueba el cliente.
+1. Reconstruir el contrato y un colaborador mínimo.
+2. Completar las restantes responsabilidades y comprobar un caso pequeño.
+3. Ejecutar el cliente original y contrastar su comportamiento.
 
-## Verificación
+## Comprobación
 
-Compila la unidad completa con el comando de sus cabeceras, en una copia. Ejecuta su cliente; conserva las salidas y las comprobaciones existentes.
+Desde PowerShell en una copia de esta unidad, con JDK 21:
 
-**Reto:** Construye una solicitud GET sin cabeceras y otra POST con una cabecera.
+```powershell
+javac --release 21 -encoding UTF-8 -d out Solicitud.java MainBuilder.java
+java -cp out codetrace.practica.patrones.builder.MainBuilder
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+POST /facturas (1 cabecera)
+```
+
+## Reto
+
+Probar una ruta inválida por medio del builder y comprobar que reutilizarlo no modifica el producto previo.
+
+Esta guía se consulta, no se mecanografía.

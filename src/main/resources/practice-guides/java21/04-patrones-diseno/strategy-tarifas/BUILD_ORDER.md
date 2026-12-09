@@ -1,29 +1,50 @@
-# Strategy: tarifas — guía de construcción
+# Strategy de tarifas — Java 21
 
-**Objetivo:** Cambiar la fórmula de cobro sin cambiar al cliente.
+## Concepto
 
-EstrategiaTarifa representa una fórmula. Tarifas crea las implementaciones mediante lambdas; cobrar recibe la estrategia. Los doubles son didácticos, no contabilidad real.
+EstrategiaTarifa es una interfaz funcional. Tarifas crea lambdas; descuento captura una fracción entre cero y uno, aunque no rechaza NaN. El cliente delega el cálculo; double no es una implementación fiscal.
 
-## Bottom-up — recomendado para una primera reconstrucción
+## Bottom-up
 
-1. `EstrategiaTarifa.java`
-2. `Tarifas.java`
-3. `MainTarifas.java`
+1. `EstrategiaTarifa.java` — Declarar total.
+2. `Tarifas.java` — Crear estrategias normal y descuento.
+3. `MainTarifas.java` — Comparar tarifa normal y descuento 15% sobre 100.
 
-## Top-down — bosquejar antes de implementar
+## Top-down
 
-1. `MainTarifas.java`
-2. `EstrategiaTarifa.java`
-3. `Tarifas.java`
+1. `MainTarifas.java` — Bosquejar el uso y resultado: Comparar tarifa normal y descuento 15% sobre 100.
+2. `Tarifas.java` — Crear estrategias normal y descuento.
+3. `EstrategiaTarifa.java` — Declarar total.
+4. `MainTarifas.java` — Completar el cliente y comprobar.
 
-El cliente inicial es un boceto: puede no compilar hasta completar sus colaboradores. Vuelve al cliente para verificar el comportamiento.
+Los bocetos pueden no compilar hasta completar todos los contratos y clases requeridos. Conserva los tipos internos en su archivo original.
 
 ## Híbrido
 
-Implementa primero la tarifa normal; introduce el contrato; agrega el descuento.
+1. Reconstruir el contrato y un colaborador mínimo.
+2. Completar las restantes responsabilidades y comprobar un caso pequeño.
+3. Ejecutar el cliente original y contrastar su comportamiento.
 
-## Verificación
+## Comprobación
 
-Compila la unidad completa con el comando de sus cabeceras, en una copia. Ejecuta su cliente; conserva las salidas y las comprobaciones existentes.
+Desde PowerShell en una copia de esta unidad, con JDK 21:
 
-**Reto:** Prueba un descuento de 0 y de 1; predice el total.
+```powershell
+javac --release 21 -encoding UTF-8 -d out EstrategiaTarifa.java Tarifas.java MainTarifas.java
+java -cp out codetrace.practica.tarifas.MainTarifas
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+100.0
+85.0
+```
+
+## Reto
+
+Probar fracción negativa y añadir otra estrategia.
+
+Esta guía se consulta, no se mecanografía.

@@ -1,35 +1,55 @@
-# Command — guía de construcción
+# Command — Java 21
 
-**Objetivo:** Representar una edición como objeto que puede ejecutarse y deshacerse.
+## Concepto
 
-Editor es el receptor. Comando declara ejecutar y deshacer. AgregarTexto guarda la longitud anterior; MainCommand conserva el historial LIFO. Solo se enseña deshacer en orden inverso.
+Editor es el receptor. AgregarTexto conserva la longitud previa, no una copia completa del texto; deshacer trunca a esa longitud. La secuencia LIFO del cliente hace coherente la restauración. No es un historial general de ediciones arbitrarias.
 
-## Bottom-up — recomendado para una primera reconstrucción
+## Bottom-up
 
-1. `Editor.java`
-2. `Comando.java`
-3. `AgregarTexto.java`
-4. `MainCommand.java`
+1. `Comando.java` — Declarar ejecutar y deshacer.
+2. `Editor.java` — Definir StringBuilder, agregar, longitud, borrarDesde y texto.
+3. `AgregarTexto.java` — Implementar estado de ejecución y restauración.
+4. `MainCommand.java` — Ejecutar dos comandos y deshacer el último mediante ArrayDeque.
 
-## Top-down — bosquejar antes de implementar
+## Top-down
 
-1. `MainCommand.java`
-2. `Comando.java`
-3. `Editor.java`
-4. `AgregarTexto.java`
+1. `MainCommand.java` — Bosquejar el uso y resultado: Ejecutar dos comandos y deshacer el último mediante ArrayDeque.
+2. `AgregarTexto.java` — Implementar estado de ejecución y restauración.
+3. `Editor.java` — Definir StringBuilder, agregar, longitud, borrarDesde y texto.
+4. `Comando.java` — Declarar ejecutar y deshacer.
+5. `MainCommand.java` — Completar el cliente y comprobar.
 
-El cliente inicial es un boceto: puede no compilar hasta completar sus colaboradores. Vuelve al cliente para verificar el comportamiento.
+Los bocetos pueden no compilar hasta completar todos los contratos y clases requeridos. Conserva los tipos internos en su archivo original.
 
 ## Híbrido
 
-Haz que Editor agregue texto, crea un comando, ejecútalo; luego guarda los comandos en una pila y deshaz el último.
+1. Reconstruir el contrato y un colaborador mínimo.
+2. Completar las restantes responsabilidades y comprobar un caso pequeño.
+3. Ejecutar el cliente original y contrastar su comportamiento.
 
-## Verificación
+## Comprobación
 
-Compila la unidad completa con el comando de sus cabeceras, en una copia. Ejecuta su cliente; conserva las salidas y las comprobaciones existentes.
+Desde PowerShell en una copia de esta unidad, con JDK 21:
 
-**Reto:** Agrega tres fragmentos y deshaz los dos últimos.
+```powershell
+javac --release 21 -encoding UTF-8 -d out Comando.java Editor.java AgregarTexto.java MainCommand.java
+java -cp out codetrace.practica.patrones.command.MainCommand
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+Hola
+```
+
+## Reto
+
+Deshacer también el primero en una copia, en orden inverso.
+
+Esta guía se consulta, no se mecanografía.
 
 ## Diagrama explicativo
 
-![Flujo del patrón](flujo.svg)
+![Flujo del ejemplo](flujo.svg)

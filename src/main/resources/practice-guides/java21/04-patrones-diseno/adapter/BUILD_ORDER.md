@@ -1,35 +1,55 @@
-# Adapter — guía de construcción
+# Adapter — Java 21
 
-**Objetivo:** Leer en Celsius un termómetro que entrega Fahrenheit.
+## Concepto
 
-SensorCelsius es lo que necesita el cliente; TermometroLegado es lo que ya existe. AdaptadorTemperatura traduce entre los dos, sin modificar el proveedor.
+El cliente depende del contrato SensorCelsius y el proveedor legado entrega Fahrenheit. El adaptador conserva el proveedor y traduce unidades por composición; la interfaz no ejecuta la conversión.
 
-## Bottom-up — recomendado para una primera reconstrucción
+## Bottom-up
 
-1. `SensorCelsius.java`
-2. `TermometroLegado.java`
-3. `AdaptadorTemperatura.java`
-4. `MainAdapter.java`
+1. `SensorCelsius.java` — Declarar leerCelsius.
+2. `TermometroLegado.java` — Definir el dato Fahrenheit y lecturaFahrenheit.
+3. `AdaptadorTemperatura.java` — Implementar SensorCelsius y la conversión.
+4. `MainAdapter.java` — Crear proveedor de 77 Fahrenheit, adaptarlo y pasar a mostrar.
 
-## Top-down — bosquejar antes de implementar
+## Top-down
 
-1. `MainAdapter.java`
-2. `SensorCelsius.java`
-3. `TermometroLegado.java`
-4. `AdaptadorTemperatura.java`
+1. `MainAdapter.java` — Bosquejar el uso y resultado: Crear proveedor de 77 Fahrenheit, adaptarlo y pasar a mostrar.
+2. `AdaptadorTemperatura.java` — Implementar SensorCelsius y la conversión.
+3. `TermometroLegado.java` — Definir el dato Fahrenheit y lecturaFahrenheit.
+4. `SensorCelsius.java` — Declarar leerCelsius.
+5. `MainAdapter.java` — Completar el cliente y comprobar.
 
-El cliente inicial es un boceto: puede no compilar hasta completar sus colaboradores. Vuelve al cliente para verificar el comportamiento.
+Los bocetos pueden no compilar hasta completar todos los contratos y clases requeridos. Conserva los tipos internos en su archivo original.
 
 ## Híbrido
 
-Esboza mostrar(sensor), crea el termómetro legado, implementa la conversión y conecta el cliente.
+1. Reconstruir el contrato y un colaborador mínimo.
+2. Completar las restantes responsabilidades y comprobar un caso pequeño.
+3. Ejecutar el cliente original y contrastar su comportamiento.
 
-## Verificación
+## Comprobación
 
-Compila la unidad completa con el comando de sus cabeceras, en una copia. Ejecuta su cliente; conserva las salidas y las comprobaciones existentes.
+Desde PowerShell en una copia de esta unidad, con JDK 21:
 
-**Reto:** Prueba 32 °F y 212 °F; deben corresponder a 0 °C y 100 °C.
+```powershell
+javac --release 21 -encoding UTF-8 -d out SensorCelsius.java TermometroLegado.java AdaptadorTemperatura.java MainAdapter.java
+java -cp out codetrace.practica.adapter.MainAdapter
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+Temperatura: 25.0 °C (el separador decimal depende de la configuración regional)
+```
+
+## Reto
+
+Trazar la llamada desde mostrar hasta el proveedor y el retorno convertido.
+
+Esta guía se consulta, no se mecanografía.
 
 ## Diagrama explicativo
 
-![Flujo del patrón](flujo.svg)
+![Flujo del ejemplo](flujo.svg)

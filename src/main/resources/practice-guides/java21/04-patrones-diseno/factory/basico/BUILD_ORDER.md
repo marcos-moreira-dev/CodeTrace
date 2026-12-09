@@ -1,31 +1,51 @@
-# Fábrica simple — guía de construcción
+# Fábrica simple — Java 21
 
-**Objetivo:** Centralizar la creación de un mensaje.
+## Concepto
 
-Factory es un método estático de creación; no es el Factory Method GoF basado en herencia. Correo simula enviar mediante un String.
+Factory.crear construye Correo y devuelve Mensaje. No hay jerarquía de creadores ni un correo realmente enviado.
 
-## Bottom-up — recomendado para una primera reconstrucción
+## Bottom-up
 
-1. `Mensaje.java`
-2. `Correo.java`
-3. `Factory.java`
-4. `MainFactoryBasica.java`
+1. `Mensaje.java` — Declarar enviar.
+2. `Correo.java` — Definir record Correo y resultado textual.
+3. `Factory.java` — Implementar crear(destino).
+4. `MainFactoryBasica.java` — Obtener el contrato Mensaje y mostrar el resultado.
 
-## Top-down — bosquejar antes de implementar
+## Top-down
 
-1. `MainFactoryBasica.java`
-2. `Factory.java`
-3. `Mensaje.java`
-4. `Correo.java`
+1. `MainFactoryBasica.java` — Bosquejar el uso y resultado: Obtener el contrato Mensaje y mostrar el resultado.
+2. `Factory.java` — Implementar crear(destino).
+3. `Correo.java` — Definir record Correo y resultado textual.
+4. `Mensaje.java` — Declarar enviar.
+5. `MainFactoryBasica.java` — Completar el cliente y comprobar.
 
-El cliente inicial es un boceto: puede no compilar hasta completar sus colaboradores. Vuelve al cliente para verificar el comportamiento.
+Los bocetos pueden no compilar hasta completar todos los contratos y clases requeridos. Conserva los tipos internos en su archivo original.
 
 ## Híbrido
 
-Crea el contrato y Correo; prueba su mensaje; mueve la construcción a Factory.
+1. Reconstruir el contrato y un colaborador mínimo.
+2. Completar las restantes responsabilidades y comprobar un caso pequeño.
+3. Ejecutar el cliente original y contrastar su comportamiento.
 
-## Verificación
+## Comprobación
 
-Compila la unidad completa con el comando de sus cabeceras, en una copia. Ejecuta su cliente; conserva las salidas y las comprobaciones existentes.
+Desde PowerShell en una copia de esta unidad, con JDK 21:
 
-**Reto:** Cambia el destinatario ficticio y verifica la salida.
+```powershell
+javac --release 21 -encoding UTF-8 -d out Mensaje.java Correo.java Factory.java MainFactoryBasica.java
+java -cp out MainFactoryBasica
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Resultado esperado:
+
+```text
+Correo a cliente@example.invalid
+```
+
+## Reto
+
+Contrastar con Factory Method.
+
+Esta guía se consulta, no se mecanografía.
