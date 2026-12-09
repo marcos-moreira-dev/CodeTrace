@@ -12,9 +12,9 @@
     <dependency><groupId>org.openjfx</groupId><artifactId>javafx-swing</artifactId><version>21.0.13</version></dependency>
   </dependencies>
   <build>
-    <!-- Flat study folder; Java packages and behavior are unchanged. -->
-    <sourceDirectory>${project.basedir}</sourceDirectory>
-    <resources><resource><directory>${project.basedir}</directory><includes><include>classic.css</include></includes></resource></resources>
+    <!-- Compact study project; Java packages and behavior are unchanged. -->
+    <sourceDirectory>${project.basedir}/src</sourceDirectory>
+    <resources><resource><directory>${project.basedir}/resources</directory><includes><include>classic.css</include></includes></resource></resources>
     <plugins>
       <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version><configuration><includes><include>*.java</include><include>_soporte/*.java</include></includes></configuration></plugin>
       <plugin><groupId>org.openjfx</groupId><artifactId>javafx-maven-plugin</artifactId><version>0.0.8</version><configuration><mainClass>labs.drawing.DrawingApp</mainClass></configuration></plugin>

@@ -22,7 +22,15 @@ class StudyLayoutTest {
             assertEquals("GUIA.md", library.entries(pack).getFirst());
             for (String name : library.entries(pack)) {
                 assertTrue(Files.isRegularFile(root.resolve(name)), name);
-                assertFalse(name.contains("/src/"), name);
+                if (pack.equals(BuiltInLibrary.JAVAFX) && name.contains("/")) {
+                    String relative = name.substring(name.indexOf('/') + 1);
+                    if (relative.endsWith(".java")) assertTrue(relative.startsWith("src/"), name);
+                    if (relative.endsWith(".md") || relative.endsWith(".png") || relative.endsWith(".svg"))
+                        assertTrue(relative.startsWith("docs/"), name);
+                    if (relative.endsWith(".css")) assertTrue(relative.startsWith("resources/"), name);
+                } else {
+                    assertFalse(name.contains("/src/"), name);
+                }
                 if (name.endsWith("/BUILD_ORDER.md"))
                     assertTrue(Files.readString(root.resolve(name)).contains("orden de construcción"), name);
             }
@@ -30,9 +38,18 @@ class StudyLayoutTest {
         Path fx = library.open(BuiltInLibrary.JAVAFX);
         Path old = library.open(BuiltInLibrary.LEARNING_LABS);
         assertArrayEquals(Files.readAllBytes(old.resolve("javaFX21/src/main/java/labs/inspector/InspectorApp.java")),
-                Files.readAllBytes(fx.resolve("01-inspector/InspectorApp.java")));
+                Files.readAllBytes(fx.resolve("01-inspector/src/InspectorApp.java")));
         assertArrayEquals(Files.readAllBytes(old.resolve("javaFX21/screenshots/01-inspector.png")),
-                Files.readAllBytes(fx.resolve("01-inspector/resultado.png")));
+                Files.readAllBytes(fx.resolve("01-inspector/docs/resultado.png")));
+        assertFalse(Files.exists(fx.resolve("02-workspace/WorkspaceApp.java")));
+        assertTrue(Files.isRegularFile(fx.resolve("02-workspace/src/WorkspaceApp.java")));
+        assertTrue(Files.isRegularFile(fx.resolve("02-workspace/resources/classic.css")));
+        assertTrue(Files.isRegularFile(fx.resolve("02-workspace/pom.xml")));
+        String workspaceGuide = Files.readString(fx.resolve("02-workspace/docs/BUILD_ORDER.md"));
+        assertTrue(workspaceGuide.contains("`src/WorkspaceApp.java`"));
+        assertTrue(workspaceGuide.contains("resources/classic.css"));
+        assertTrue(workspaceGuide.contains("src/_soporte/PreviewCapture.java"));
+        assertTrue(Files.isRegularFile(fx.resolve("01-inspector/demo-files/notes.txt")));
         Path java = library.open(library.packs().getFirst());
         assertTrue(Files.readString(java.resolve("02-estructuras-datos/arbol-avl/BUILD_ORDER.md"))
                 .contains("reconstruir el programa desde cero"));

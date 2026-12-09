@@ -65,7 +65,7 @@ final class StudyLayout {
     static String guide(String id, String text) {
         if (id.equals("javafx21")) {
             text = text.replace("El CSS y el pom.xml son compartidos.",
-                            "El CSS y el pom.xml pertenecen a esta carpeta.")
+                            "El CSS y el pom.xml pertenecen a este proyecto. Las rutas de reconstrucción se indican desde su raíz.")
                     .replace("PreviewCapture.java es una utilidad",
                             "_soporte/PreviewCapture.java es una utilidad")
                     .replace("## Ejecutar (desde javaFX21)", "## Ejecutar (desde esta carpeta)")
@@ -73,7 +73,10 @@ final class StudyLayout {
                     .replaceAll("\\.\\./\\.\\./\\.\\./\\.\\./\\.\\./\\.\\./diagramas/[^)]+\\.svg", "diagrama.svg")
                     .replaceAll("\\.\\./\\.\\./\\.\\./\\.\\./\\.\\./screenshots/[^)]+\\.png", "resultado.png")
                     .replace(" [Galería completa](../../../../../screenshots/README.md).", "")
-                    .replace("cuando se haya generado", "incluida aquí");
+                    .replace("cuando se haya generado", "incluida aquí")
+                    .replace("classic.css", "resources/classic.css")
+                    .replace("_soporte/PreviewCapture.java", "src/_soporte/PreviewCapture.java")
+                    .replaceAll("`([A-Za-z][A-Za-z0-9]*\\.java)`", "`src/$1`");
         } else if (id.equals("postgresql18")) {
             text = text.replace("../diagramas/postgresql-relaciones.svg", "relaciones.svg")
                     .replace("../diagramas/postgresql-transaccion.svg", "transaccion.svg")

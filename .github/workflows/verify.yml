@@ -41,6 +41,13 @@ jobs:
         run: python3 scripts/audit-study-css.py
       - name: Maven verify
         run: mvn --batch-mode --no-transfer-progress verify
+      - name: Compile compact JavaFX study projects
+        shell: bash
+        run: |
+          mvn -B -ntp -Dtest=StudyLayoutTest "-Dcodetrace.studyExport=$RUNNER_TEMP/study-layout" test
+          for pom in "$RUNNER_TEMP"/study-layout/javafx21/*/pom.xml; do
+            mvn -B -ntp -f "$pom" compile || exit 1
+          done
       - name: JavaFX graphical startup smoke test
         run: xvfb-run -a mvn --batch-mode --no-transfer-progress -Dtest=CodeTraceAppSmokeTest -Dcodetrace.guiSmoke=true test
       - name: Actual offline study guide and SQL integration
