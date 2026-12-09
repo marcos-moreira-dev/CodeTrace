@@ -11,6 +11,23 @@ class MarkdownRendererTest {
     @TempDir Path temp;
 
     @Test
+    void readingLayoutSeparatesHeadingsParagraphsAndOrderedSteps() {
+        String page = MarkdownRenderer.toHtmlPage(
+                "# Reconstrucción\n\nPrimer párrafo.\n\n## Bottom-up\n\n"
+                + "1. Modelo\n2. Servicio\n\n## Top-down\n\n"
+                + "1. Cliente\n2. Contrato\n\n```text\nresultado\n```");
+        assertTrue(page.contains("line-height:1.65"));
+        assertTrue(page.contains("h2{font-size:1.35em;margin:1.65em 0 0.65em}"));
+        assertTrue(page.contains("p{margin:0.8em 0 1em}"));
+        assertTrue(page.contains("li{margin:0.4em 0"));
+        assertTrue(page.contains("<ol>"));
+        assertTrue(page.contains("<li>Modelo</li>"));
+        assertTrue(page.contains("<li>Contrato</li>"));
+        assertTrue(page.contains("script-src 'none'"));
+        assertTrue(page.contains("a{color:#3c6b92;pointer-events:none"));
+    }
+
+    @Test
     void rendersHeadingsCodeTablesAndEmojiAliases() {
         String page = MarkdownRenderer.toHtmlPage(
                 "# Título :rocket:\n\n`x` and :white_check_mark:\n\n"
