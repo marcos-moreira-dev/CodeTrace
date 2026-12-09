@@ -1,19 +1,45 @@
-# documentos — TypeScript
+# Factory Method — TypeScript 5.9
 
-FactoryMethod.ts separa creación variable del flujo común.
+## Concepto
 
-Archivos: `FactoryMethod.ts`, `MainFactoryMethod.ts`.
+Creador fija preparar y delega crear en una subclase; el producto implementa Exportador. No equivale a una función de fábrica simple.
 
 ## Bottom-up
 
-Define producto → creador abstracto → variantes → cliente.
+1. `FactoryMethod.ts` — Definir Exportador, ExportadorTexto, Creador y CreadorTexto.
+2. `MainFactoryMethod.ts` — Preparar Factura 001 usando el tipo Creador.
 
 ## Top-down
 
-Bosqueja `MainFactoryMethod.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `FactoryMethod.ts`. Completa el cliente al final.
+1. `MainFactoryMethod.ts` — Bosquejar el uso y resultado: Preparar Factura 001 usando el tipo Creador.
+2. `FactoryMethod.ts` — Definir Exportador, ExportadorTexto, Creador y CreadorTexto.
+3. `MainFactoryMethod.ts` — Completar las importaciones y comprobar.
 
-## Híbrido y comprobación
+Los primeros bocetos pueden no compilar. Las clases, interfaces y funciones internas permanecen en el archivo original.
 
-Añade otro formato en una copia sin modificar el flujo común.
+## Híbrido
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+1. Reconstruir el contrato mínimo y un colaborador concreto.
+2. Completar las otras responsabilidades y probar un caso pequeño.
+3. Ejecutar el cliente completo y contrastar su comportamiento.
+
+## Comprobación
+
+Desde una copia de esta unidad, con TypeScript 5.9 y Node.js 24:
+
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist FactoryMethod.ts MainFactoryMethod.ts
+node dist/MainFactoryMethod.js
+```
+
+Resultado esperado:
+
+```text
+TXT: Factura 001
+```
+
+## Reto
+
+Añadir otro creador sin cambiar preparar.
+
+Esta guía se consulta, no se mecanografía.

@@ -1,19 +1,45 @@
-# notificaciones — TypeScript
+# Decorator — TypeScript 5.9
 
-Las funciones u objetos envoltorio conservan el contrato de notificación.
+## Concepto
 
-Archivos: `decorator_notificaciones.ts`, `MainDecorator.ts`.
+Prefijo mantiene el mismo contrato Notificador y delega al objeto interno. Es composición de objetos, no sintaxis de decoradores TypeScript.
 
 ## Bottom-up
 
-Define notificador base → un decorador → otro → cliente.
+1. `decorator_notificaciones.ts` — Declarar Notificador, Consola y Prefijo.
+2. `MainDecorator.ts` — Envolver Consola con [INFO] y enviar Servicio activo.
 
 ## Top-down
 
-Bosqueja `MainDecorator.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `decorator_notificaciones.ts`. Completa el cliente al final.
+1. `MainDecorator.ts` — Bosquejar el uso y resultado: Envolver Consola con [INFO] y enviar Servicio activo.
+2. `decorator_notificaciones.ts` — Declarar Notificador, Consola y Prefijo.
+3. `MainDecorator.ts` — Completar las importaciones y comprobar.
 
-## Híbrido y comprobación
+Los primeros bocetos pueden no compilar. Las clases, interfaces y funciones internas permanecen en el archivo original.
 
-Cambia el orden de envolturas y observa el resultado.
+## Híbrido
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+1. Reconstruir el contrato mínimo y un colaborador concreto.
+2. Completar las otras responsabilidades y probar un caso pequeño.
+3. Ejecutar el cliente completo y contrastar su comportamiento.
+
+## Comprobación
+
+Desde una copia de esta unidad, con TypeScript 5.9 y Node.js 24:
+
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist decorator_notificaciones.ts MainDecorator.ts
+node dist/MainDecorator.js
+```
+
+Resultado esperado:
+
+```text
+Enviado: [INFO] Servicio activo
+```
+
+## Reto
+
+Encadenar dos prefijos y predecir el orden.
+
+Esta guía se consulta, no se mecanografía.

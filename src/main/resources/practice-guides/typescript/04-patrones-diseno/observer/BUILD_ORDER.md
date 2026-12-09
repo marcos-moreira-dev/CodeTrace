@@ -1,19 +1,47 @@
-# observer — TypeScript
+# Observer con bus — TypeScript 5.9
 
-Evento.ts describe los datos; BusEventos.ts administra receptores.
+## Concepto
 
-Archivos: `BusEventos.ts`, `Evento.ts`, `MainObserver.ts`.
+Evento lleva tipo y detalle; Observador es una firma de callback. El bus notifica síncronamente a los registrados. No hay desuscripción, deduplicación ni persistencia.
 
 ## Bottom-up
 
-Evento.ts → BusEventos.ts → MainObserver.ts.
+1. `Evento.ts` — Declarar Evento y Observador.
+2. `BusEventos.ts` — Importar tipos y definir BusEventos.registrar y emitir.
+3. `MainObserver.ts` — Registrar un callback y emitir un evento venta con detalle Factura 001.
 
 ## Top-down
 
-Bosqueja `MainObserver.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `BusEventos.ts`, `Evento.ts`. Completa el cliente al final.
+1. `MainObserver.ts` — Bosquejar el uso y resultado: Registrar un callback y emitir un evento venta con detalle Factura 001.
+2. `BusEventos.ts` — Importar tipos y definir BusEventos.registrar y emitir.
+3. `Evento.ts` — Declarar Evento y Observador.
+4. `MainObserver.ts` — Completar las importaciones y comprobar.
 
-## Híbrido y comprobación
+Los primeros bocetos pueden no compilar. Las clases, interfaces y funciones internas permanecen en el archivo original.
 
-Suscribe dos receptores y prueba la cancelación según la API.
+## Híbrido
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+1. Reconstruir el contrato mínimo y un colaborador concreto.
+2. Completar las otras responsabilidades y probar un caso pequeño.
+3. Ejecutar el cliente completo y contrastar su comportamiento.
+
+## Comprobación
+
+Desde una copia de esta unidad, con TypeScript 5.9 y Node.js 24:
+
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist Evento.ts BusEventos.ts MainObserver.ts
+node dist/MainObserver.js
+```
+
+Resultado esperado:
+
+```text
+venta Factura 001
+```
+
+## Reto
+
+Registrar dos observadores y verificar ambos; no confundir con observer/basico.
+
+Esta guía se consulta, no se mecanografía.

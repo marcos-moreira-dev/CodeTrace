@@ -1,19 +1,45 @@
-# arbol-archivos — TypeScript
+# Composite — TypeScript 5.9
 
-Elementos.ts representa hojas y compuestos con un mismo contrato.
+## Concepto
 
-Archivos: `Elementos.ts`, `MainComposite.ts`.
+Archivo y Carpeta implementan bytes(); la carpeta agrega recursivamente los tamaños. Solo se rechaza el ciclo directo; se presupone un árbol acíclico. No consulta disco.
 
 ## Bottom-up
 
-Contrato → hoja → carpeta → cliente con anidación.
+1. `Elementos.ts` — Definir Elemento, Archivo y Carpeta; implementar agregar y bytes.
+2. `MainComposite.ts` — Construir proyecto/src con tamaños 120,80,20; sumar mediante Elemento.
 
 ## Top-down
 
-Bosqueja `MainComposite.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `Elementos.ts`. Completa el cliente al final.
+1. `MainComposite.ts` — Bosquejar el uso y resultado: Construir proyecto/src con tamaños 120,80,20; sumar mediante Elemento.
+2. `Elementos.ts` — Definir Elemento, Archivo y Carpeta; implementar agregar y bytes.
+3. `MainComposite.ts` — Completar las importaciones y comprobar.
 
-## Híbrido y comprobación
+Los primeros bocetos pueden no compilar. Las clases, interfaces y funciones internas permanecen en el archivo original.
 
-Calcula el tamaño recursivo sin introducir ciclos.
+## Híbrido
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+1. Reconstruir el contrato mínimo y un colaborador concreto.
+2. Completar las otras responsabilidades y probar un caso pequeño.
+3. Ejecutar el cliente completo y contrastar su comportamiento.
+
+## Comprobación
+
+Desde una copia de esta unidad, con TypeScript 5.9 y Node.js 24:
+
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist Elementos.ts MainComposite.ts
+node dist/MainComposite.js
+```
+
+Resultado esperado:
+
+```text
+Bytes: 220
+```
+
+## Reto
+
+Dibujar la jerarquía y explicar por qué un ciclo indirecto no está cubierto.
+
+Esta guía se consulta, no se mecanografía.

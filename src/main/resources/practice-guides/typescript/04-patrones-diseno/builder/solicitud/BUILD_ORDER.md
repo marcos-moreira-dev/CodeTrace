@@ -1,19 +1,45 @@
-# solicitud — TypeScript
+# Builder — TypeScript 5.9
 
-Solicitud.ts reúne los tipos y la construcción progresiva.
+## Concepto
 
-Archivos: `MainBuilder.ts`, `Solicitud.ts`.
+El builder mantiene estado mutable, valida ruta y método y entrega un objeto congelado con una copia congelada de cabeceras. readonly es una restricción de tipos, Object.freeze actúa en ejecución. No realiza HTTP.
 
 ## Bottom-up
 
-Define la solicitud → opciones → construir y validación → cliente.
+1. `Solicitud.ts` — Declarar Solicitud; implementar SolicitudBuilder y construir.
+2. `MainBuilder.ts` — Construir POST /facturas con una cabecera; comprobar campos.
 
 ## Top-down
 
-Bosqueja `MainBuilder.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `Solicitud.ts`. Completa el cliente al final.
+1. `MainBuilder.ts` — Bosquejar el uso y resultado: Construir POST /facturas con una cabecera; comprobar campos.
+2. `Solicitud.ts` — Declarar Solicitud; implementar SolicitudBuilder y construir.
+3. `MainBuilder.ts` — Completar las importaciones y comprobar.
 
-## Híbrido y comprobación
+Los primeros bocetos pueden no compilar. Las clases, interfaces y funciones internas permanecen en el archivo original.
 
-Construye primero la variante mínima y luego una con opciones.
+## Híbrido
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+1. Reconstruir el contrato mínimo y un colaborador concreto.
+2. Completar las otras responsabilidades y probar un caso pequeño.
+3. Ejecutar el cliente completo y contrastar su comportamiento.
+
+## Comprobación
+
+Desde una copia de esta unidad, con TypeScript 5.9 y Node.js 24:
+
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist Solicitud.ts MainBuilder.ts
+node dist/MainBuilder.js
+```
+
+Resultado esperado:
+
+```text
+POST /facturas (1 cabecera)
+```
+
+## Reto
+
+Probar una ruta sin barra inicial y modificar el builder después de construir.
+
+Esta guía se consulta, no se mecanografía.
