@@ -6,7 +6,9 @@ Un configurador permite combinar componentes para formar un producto. En un PC, 
 
 ## Conceptos y flujo
 
-Componente, opción, atributo, compatibilidad, selección, total. Elegir → comprobar → resolver incompatibilidad → revisar.
+Una opción representa un componente con identificador, nombre, precio y, cuando procede, plataforma. La compatibilidad es una restricción entre opciones; el total es el resultado de sumar sus precios.
+
+Elegir → comprobar → resolver incompatibilidad → revisar.
 
 ## Reglas del dominio
 
@@ -14,13 +16,15 @@ No basta que cada pieza sea válida por separado: la combinación debe serlo. Un
 
 ## Representación del concepto
 
-Restricciones de socket y tipo de memoria, con una alternativa incompatible. No es una recomendación de hardware.
+Compatibilidad de plataforma entre procesador y placa según el modelo del ejercicio. Las memorias ofrecidas son DDR5, pero su compatibilidad no se valida mediante una regla adicional.
 
 ![Restricciones de socket y tipo de memoria, con una alternativa incompatible. No es una recomendación de hardware.](concepto.svg)
 
 ## Qué representa este arquetipo
 
-Observa restricciones y estado derivado; no es una certificación de compatibilidad física.
+`compatibles()` compara exclusivamente la plataforma del procesador con la de la placa (AM5 o LGA1700). `precioTotal()` suma las opciones seleccionadas. El ejemplo CPU AM5 (220), placa AM5 (140) y memoria 16 GB DDR5 (55) totaliza 415.
+
+La memoria no tiene una plataforma en este modelo. No se validan tipos de memoria, firmware, consumo ni dimensiones. El ejercicio enseña restricciones y estado derivado; no es una certificación de compatibilidad física ni una recomendación de hardware.
 
 ![Resultado real del arquetipo](capturas/escritorio.png)
 
