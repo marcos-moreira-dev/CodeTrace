@@ -1,19 +1,45 @@
-# simple — TypeScript
+# Lista simple — TypeScript 5.9
 
-ListaSimple<T> solo inserta al inicio; el cliente no expone un recorrido.
+## Concepto
 
-Archivos: `lista_simple.ts`, `MainListaSimple.ts`.
+Insertar al inicio cambia la cabeza sin desplazar nodos. La implementación no ofrece recorrido, contador ni acceso indexado.
 
 ## Bottom-up
 
-Nodo → primero → insertarInicio → MainListaSimple.
+1. `lista_simple.ts` — Nodo<T>, primero e insertarInicio.
+2. `MainListaSimple.ts` — Insertar A y B; imprimir el mensaje del cliente.
 
 ## Top-down
 
-Bosqueja `MainListaSimple.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `lista_simple.ts`. Completa el cliente al final.
+1. `MainListaSimple.ts` — Bosquejar el cliente y resultado: Insertar A y B; imprimir el mensaje del cliente.
+2. `lista_simple.ts` — Definir e implementar el contrato requerido: Nodo<T>, primero e insertarInicio.
+3. `MainListaSimple.ts` — Completar la importación y comprobar el recorrido.
 
-## Híbrido y comprobación
+Los primeros bocetos pueden no compilar. Los tipos internos se conservan en su archivo real.
 
-Dibuja dos inserciones y explica por qué el nuevo nodo apunta al anterior.
+## Híbrido
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+1. Implementar una operación básica del módulo y probarla en una copia.
+2. Completar las demás operaciones y el cliente.
+3. Comprobar la salida y el reto.
+
+## Comprobación
+
+En una copia de esta carpeta, con TypeScript 5.9 y Node.js 24:
+
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist lista_simple.ts MainListaSimple.ts
+node dist/MainListaSimple.js
+```
+
+Salida esperada (el formato de arreglos puede variar):
+
+```text
+Lista con dos nodos insertados
+```
+
+## Reto
+
+El mensaje no inspecciona los enlaces; dibujar el resultado B→A→null y comprobarlo con instrumentación temporal.
+
+Esta guía se consulta, no se mecanografía.

@@ -1,19 +1,45 @@
-# heap-maximo — TypeScript
+# Heap máximo — TypeScript 5.9
 
-HeapMaximo conserva el mayor en la raíz.
+## Concepto
 
-Archivos: `HeapMaximo.ts`, `MainHeapMaximo.ts`.
+Cada padre es mayor o igual que sus hijos. No se ordena todo el arreglo. El índice padre se calcula solo cuando i>0.
 
 ## Bottom-up
 
-Arreglo → insertar y subir → extraer y hundir → cliente.
+1. `HeapMaximo.ts` — Arreglo, insertar con ascenso y extraer con descenso.
+2. `MainHeapMaximo.ts` — Insertar 4,1,9,7,2 y extraer 9,7,4,2,1.
 
 ## Top-down
 
-Bosqueja `MainHeapMaximo.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `HeapMaximo.ts`. Completa el cliente al final.
+1. `MainHeapMaximo.ts` — Bosquejar el cliente y resultado: Insertar 4,1,9,7,2 y extraer 9,7,4,2,1.
+2. `HeapMaximo.ts` — Definir e implementar el contrato requerido: Arreglo, insertar con ascenso y extraer con descenso.
+3. `MainHeapMaximo.ts` — Completar la importación y comprobar el recorrido.
 
-## Híbrido y comprobación
+Los primeros bocetos pueden no compilar. Los tipos internos se conservan en su archivo real.
 
-Inserta 3,8,5 y verifica que el máximo sea 8.
+## Híbrido
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+1. Implementar una operación básica del módulo y probarla en una copia.
+2. Completar las demás operaciones y el cliente.
+3. Comprobar la salida y el reto.
+
+## Comprobación
+
+En una copia de esta carpeta, con TypeScript 5.9 y Node.js 24:
+
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist HeapMaximo.ts MainHeapMaximo.ts
+node dist/MainHeapMaximo.js
+```
+
+Salida esperada (el formato de arreglos puede variar):
+
+```text
+Heap máximo OK
+```
+
+## Reto
+
+Dibujar el arreglo como árbol.
+
+Esta guía se consulta, no se mecanografía.

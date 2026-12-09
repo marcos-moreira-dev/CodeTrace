@@ -1,19 +1,45 @@
-# deque — TypeScript
+# Deque — TypeScript 5.9
 
-Cada nodo contiene anterior y siguiente; se inserta y extrae por los dos extremos.
+## Concepto
 
-Archivos: `DequeEnlazado.ts`, `MainDeque.ts`.
+Nodos dobles permiten insertar y quitar en ambos extremos en tiempo constante; no es una cola exclusivamente FIFO.
 
 ## Bottom-up
 
-Nodo → insertarPrimero/Ultimo → quitarPrimero/Ultimo → cliente.
+1. `DequeEnlazado.ts` — Nodo con dos enlaces, extremos, cuatro operaciones.
+2. `MainDeque.ts` — Insertar B, A al inicio y C al final; retirar A,C,B.
 
 ## Top-down
 
-Bosqueja `MainDeque.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `DequeEnlazado.ts`. Completa el cliente al final.
+1. `MainDeque.ts` — Bosquejar el cliente y resultado: Insertar B, A al inicio y C al final; retirar A,C,B.
+2. `DequeEnlazado.ts` — Definir e implementar el contrato requerido: Nodo con dos enlaces, extremos, cuatro operaciones.
+3. `MainDeque.ts` — Completar la importación y comprobar el recorrido.
 
-## Híbrido y comprobación
+Los primeros bocetos pueden no compilar. Los tipos internos se conservan en su archivo real.
 
-Inserta B, A al inicio, C al final; retira A,C,B.
+## Híbrido
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+1. Implementar una operación básica del módulo y probarla en una copia.
+2. Completar las demás operaciones y el cliente.
+3. Comprobar la salida y el reto.
+
+## Comprobación
+
+En una copia de esta carpeta, con TypeScript 5.9 y Node.js 24:
+
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist DequeEnlazado.ts MainDeque.ts
+node dist/MainDeque.js
+```
+
+Salida esperada (el formato de arreglos puede variar):
+
+```text
+Deque correcta
+```
+
+## Reto
+
+Identificar operaciones FIFO y LIFO.
+
+Esta guía se consulta, no se mecanografía.

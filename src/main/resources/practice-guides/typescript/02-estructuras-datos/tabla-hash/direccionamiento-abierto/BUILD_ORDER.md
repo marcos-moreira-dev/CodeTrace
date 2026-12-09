@@ -1,19 +1,45 @@
-# direccionamiento-abierto — TypeScript
+# Hash abierto — TypeScript 5.9
 
-El sondeo lineal busca otra posición cuando hay colisión; la tabla tiene capacidad fija.
+## Concepto
 
-Archivos: `HashAbierto.ts`, `MainHashAbierto.ts`.
+Sondeo lineal de capacidad fija. Actualizar no aumenta cantidad; sin borrado ni redimensionamiento. A y B no colisionan módulo 2; C sí empieza en la cubeta de A, pero la tabla está llena.
 
 ## Bottom-up
 
-Arreglos → hash inicial → insertar/actualizar → buscar → cliente.
+1. `HashAbierto.ts` — Entrada, capacidad, indice, poner y buscar.
+2. `MainHashAbierto.ts` — Insertar A,B, actualizar A y buscar Z; rechazar C.
 
 ## Top-down
 
-Bosqueja `MainHashAbierto.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `HashAbierto.ts`. Completa el cliente al final.
+1. `MainHashAbierto.ts` — Bosquejar el cliente y resultado: Insertar A,B, actualizar A y buscar Z; rechazar C.
+2. `HashAbierto.ts` — Definir e implementar el contrato requerido: Entrada, capacidad, indice, poner y buscar.
+3. `MainHashAbierto.ts` — Completar la importación y comprobar el recorrido.
 
-## Híbrido y comprobación
+Los primeros bocetos pueden no compilar. Los tipos internos se conservan en su archivo real.
 
-Comprueba claves distintas que colisionen y una búsqueda ausente.
+## Híbrido
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+1. Implementar una operación básica del módulo y probarla en una copia.
+2. Completar las demás operaciones y el cliente.
+3. Comprobar la salida y el reto.
+
+## Comprobación
+
+En una copia de esta carpeta, con TypeScript 5.9 y Node.js 24:
+
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist HashAbierto.ts MainHashAbierto.ts
+node dist/MainHashAbierto.js
+```
+
+Salida esperada (el formato de arreglos puede variar):
+
+```text
+Sondeo comprobado
+```
+
+## Reto
+
+En una copia, probar A y C en una tabla de capacidad dos inicialmente vacía.
+
+Esta guía se consulta, no se mecanografía.

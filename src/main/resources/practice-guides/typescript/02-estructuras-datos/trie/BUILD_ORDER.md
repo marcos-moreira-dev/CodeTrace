@@ -1,19 +1,45 @@
-# trie — TypeScript
+# Trie — TypeScript 5.9
 
-Los nodos almacenan hijos por carácter y una marca de palabra completa.
+## Concepto
 
-Archivos: `MainTrie.ts`, `Trie.ts`.
+Map de hijos por puntos de código Unicode; terminal diferencia palabra completa de prefijo.
 
 ## Bottom-up
 
-Nodo → insertar → recorrer prefijo → consultas → cliente.
+1. `Trie.ts` — Nodo, insertar, nodo, contiene y prefijo.
+2. `MainTrie.ts` — Insertar casa y casco; comprobar cas como prefijo, no palabra.
 
 ## Top-down
 
-Bosqueja `MainTrie.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `Trie.ts`. Completa el cliente al final.
+1. `MainTrie.ts` — Bosquejar el cliente y resultado: Insertar casa y casco; comprobar cas como prefijo, no palabra.
+2. `Trie.ts` — Definir e implementar el contrato requerido: Nodo, insertar, nodo, contiene y prefijo.
+3. `MainTrie.ts` — Completar la importación y comprobar el recorrido.
 
-## Híbrido y comprobación
+Los primeros bocetos pueden no compilar. Los tipos internos se conservan en su archivo real.
 
-Distingue una palabra registrada de su prefijo.
+## Híbrido
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+1. Implementar una operación básica del módulo y probarla en una copia.
+2. Completar las demás operaciones y el cliente.
+3. Comprobar la salida y el reto.
+
+## Comprobación
+
+En una copia de esta carpeta, con TypeScript 5.9 y Node.js 24:
+
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist Trie.ts MainTrie.ts
+node dist/MainTrie.js
+```
+
+Salida esperada (el formato de arreglos puede variar):
+
+```text
+Prefijos comprobados
+```
+
+## Reto
+
+Dibujar ramas compartidas.
+
+Esta guía se consulta, no se mecanografía.

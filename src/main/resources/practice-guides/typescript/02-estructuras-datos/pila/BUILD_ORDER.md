@@ -1,19 +1,45 @@
-# pila — TypeScript
+# Pila LIFO — TypeScript 5.9
 
-La pila devuelve primero el último elemento insertado.
+## Concepto
 
-Archivos: `MainPila.ts`, `pila.ts`.
+Arreglo con push/pop. desapilar devuelve T | undefined; el valor puede ser ambiguo si T admite undefined.
 
 ## Bottom-up
 
-Implementa almacenamiento, apilar y desapilar; después MainPila.
+1. `pila.ts` — Pila<T>, apilar, desapilar y size.
+2. `MainPila.ts` — Apilar A,B,C, extraer C,B y verificar tamaño uno.
 
 ## Top-down
 
-Bosqueja `MainPila.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `pila.ts`. Completa el cliente al final.
+1. `MainPila.ts` — Bosquejar el cliente y resultado: Apilar A,B,C, extraer C,B y verificar tamaño uno.
+2. `pila.ts` — Definir e implementar el contrato requerido: Pila<T>, apilar, desapilar y size.
+3. `MainPila.ts` — Completar la importación y comprobar el recorrido.
 
-## Híbrido y comprobación
+Los primeros bocetos pueden no compilar. Los tipos internos se conservan en su archivo real.
 
-Traza tres inserciones y dos extracciones.
+## Híbrido
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+1. Implementar una operación básica del módulo y probarla en una copia.
+2. Completar las demás operaciones y el cliente.
+3. Comprobar la salida y el reto.
+
+## Comprobación
+
+En una copia de esta carpeta, con TypeScript 5.9 y Node.js 24:
+
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist pila.ts MainPila.ts
+node dist/MainPila.js
+```
+
+Salida esperada (el formato de arreglos puede variar):
+
+```text
+Pila correcta
+```
+
+## Reto
+
+Retirar A y comprobar undefined al vaciar.
+
+Esta guía se consulta, no se mecanografía.

@@ -1,19 +1,45 @@
-# doble-circular — TypeScript
+# Lista doble circular — TypeScript 5.9
 
-El primero y el último se enlazan en los dos sentidos.
+## Concepto
 
-Archivos: `ListaDobleCircular.ts`, `MainListaDobleCircular.ts`.
+Anterior y siguiente cierran el anillo. Los recorridos se limitan a cantidad.
 
 ## Bottom-up
 
-Nodo → primer nodo → inserción en círculo → recorridos → cliente.
+1. `ListaDobleCircular.ts` — Nodo con ambos enlaces, agregar y valores(inverso).
+2. `MainListaDobleCircular.ts` — Agregar 2,3,5; comprobar directo e inverso.
 
 ## Top-down
 
-Bosqueja `MainListaDobleCircular.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `ListaDobleCircular.ts`. Completa el cliente al final.
+1. `MainListaDobleCircular.ts` — Bosquejar el cliente y resultado: Agregar 2,3,5; comprobar directo e inverso.
+2. `ListaDobleCircular.ts` — Definir e implementar el contrato requerido: Nodo con ambos enlaces, agregar y valores(inverso).
+3. `MainListaDobleCircular.ts` — Completar la importación y comprobar el recorrido.
 
-## Híbrido y comprobación
+Los primeros bocetos pueden no compilar. Los tipos internos se conservan en su archivo real.
 
-Recorre tres nodos en ambos sentidos sin repetir indefinidamente.
+## Híbrido
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+1. Implementar una operación básica del módulo y probarla en una copia.
+2. Completar las demás operaciones y el cliente.
+3. Comprobar la salida y el reto.
+
+## Comprobación
+
+En una copia de esta carpeta, con TypeScript 5.9 y Node.js 24:
+
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist ListaDobleCircular.ts MainListaDobleCircular.ts
+node dist/MainListaDobleCircular.js
+```
+
+Salida esperada (el formato de arreglos puede variar):
+
+```text
+[ 2, 3, 5 ]
+```
+
+## Reto
+
+Dibujar los enlaces al añadir un nuevo nodo.
+
+Esta guía se consulta, no se mecanografía.

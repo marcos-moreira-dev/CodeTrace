@@ -1,19 +1,45 @@
-# doble — TypeScript
+# Lista doble — TypeScript 5.9
 
-Cada nodo tiene anterior y siguiente; actualiza ambos extremos.
+## Concepto
 
-Archivos: `ListaDoble.ts`, `MainListaDoble.ts`.
+Dos enlaces por nodo permiten navegación bidireccional y retirar el último en O(1). No existe inserción al comienzo en esta API.
 
 ## Bottom-up
 
-Nodo → inserciones → recorrido/operaciones disponibles → cliente.
+1. `ListaDoble.ts` — Nodo, primero, ultimo, cantidad, agregarFinal, quitarFinal, adelante y atras.
+2. `MainListaDoble.ts` — Agregar A,B,C, comprobar ambos sentidos y retirar C.
 
 ## Top-down
 
-Bosqueja `MainListaDoble.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `ListaDoble.ts`. Completa el cliente al final.
+1. `MainListaDoble.ts` — Bosquejar el cliente y resultado: Agregar A,B,C, comprobar ambos sentidos y retirar C.
+2. `ListaDoble.ts` — Definir e implementar el contrato requerido: Nodo, primero, ultimo, cantidad, agregarFinal, quitarFinal, adelante y atras.
+3. `MainListaDoble.ts` — Completar la importación y comprobar el recorrido.
 
-## Híbrido y comprobación
+Los primeros bocetos pueden no compilar. Los tipos internos se conservan en su archivo real.
 
-Dibuja los enlaces de tres elementos y comprueba los extremos.
+## Híbrido
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+1. Implementar una operación básica del módulo y probarla en una copia.
+2. Completar las demás operaciones y el cliente.
+3. Comprobar la salida y el reto.
+
+## Comprobación
+
+En una copia de esta carpeta, con TypeScript 5.9 y Node.js 24:
+
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist ListaDoble.ts MainListaDoble.ts
+node dist/MainListaDoble.js
+```
+
+Salida esperada (el formato de arreglos puede variar):
+
+```text
+[ 'A', 'B' ]
+```
+
+## Reto
+
+Vaciar y volver a insertar en una copia.
+
+Esta guía se consulta, no se mecanografía.
