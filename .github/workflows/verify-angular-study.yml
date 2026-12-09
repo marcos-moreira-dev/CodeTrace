@@ -1,0 +1,61 @@
+name: Verify compact Angular study projects
+on:
+  push:
+    branches: [docs/alineacion-didactica-20261209, main]
+    paths:
+      - 'angular-labs/**'
+      - 'src/main/java/com/mmdev/codetrace/library/**'
+      - 'src/test/java/com/mmdev/codetrace/library/AngularLibraryTest.java'
+      - '.github/workflows/verify-angular-study.yml'
+  pull_request:
+    paths:
+      - 'angular-labs/**'
+      - 'src/main/java/com/mmdev/codetrace/library/**'
+      - '.github/workflows/verify-angular-study.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: angular-study-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Export exact offline learner projects
+        run: mvn -B -ntp -Dtest=AngularLibraryTest "-Dcodetrace.angularExport=target/compact-study" test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compact-angular-projects
+          path: target/compact-study/angular22/
+          include-hidden-files: true
+          retention-days: 7
+  verify:
+    needs: export
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [01-landing, 02-login, 03-catalogo, 04-dashboard, 05-crud, 06-cotizador, 07-agenda, 08-carrito, 09-pos, 10-kanban, 11-maestro-detalle, 12-portal, 13-reportes, 14-configurador, 15-portafolio, 16-configuracion]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact-angular-projects
+          path: compact-study
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+      - name: Build, unit tests and browser verification of the learner copy
+        working-directory: compact-study/${{ matrix.project }}
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npm test
+          npx playwright install --with-deps chromium
+          npm run test:browser

@@ -44,13 +44,13 @@ class AngularStudySmokeTest {
                 open.setAccessible(true);
                 var tabs = (TabPane) field("tabs").get(app);
                 var sessions = (Map<?, ?>) field("sessions").get(app);
-                open.invoke(app, root.resolve("01-landing/DISENO.md"));
+                open.invoke(app, root.resolve("01-landing/docs/DISENO.md"));
                 assertInstanceOf(ReadOnlyMarkdownPane.class, tabs.getSelectionModel().getSelectedItem().getContent());
                 assertTrue(sessions.isEmpty());
                 for (String extension : java.util.List.of("html", "css", "ts")) {
-                    open.invoke(app, root.resolve("01-landing/app." + extension));
+                    open.invoke(app, root.resolve("01-landing/src/app." + extension));
                     assertInstanceOf(TypingEditor.class, tabs.getSelectionModel().getSelectedItem().getContent());
-                    assertTrue(sessions.containsKey("01-landing/app." + extension));
+                    assertTrue(sessions.containsKey("01-landing/src/app." + extension));
                     capture(stage, "angular-" + extension + ".png");
                     if ("html".equals(extension)) {
                         var editor = (TypingEditor) tabs.getSelectionModel().getSelectedItem().getContent();
@@ -82,12 +82,12 @@ class AngularStudySmokeTest {
                 // in the practice editor, independently of Angular markers.
                 field("reference").set(app, fx);
                 field("practiceMode").set(app, com.mmdev.codetrace.practice.PracticeMode.DIRECT);
-                Path css = fx.resolve("01-inspector/classic.css");
+                Path css = fx.resolve("01-inspector/resources/classic.css");
                 String original = Files.readString(css);
                 open.invoke(app, css);
                 var editor = assertInstanceOf(TypingEditor.class,
                         tabs.getSelectionModel().getSelectedItem().getContent());
-                assertTrue(sessions.containsKey("01-inspector/classic.css"));
+                assertTrue(sessions.containsKey("01-inspector/resources/classic.css"));
                 editor.setTurboMode(false);
                 editor.setHighlightPending(false);
                 editor.setEditorAppearance(new EditorAppearance(EditorAppearance.Theme.NORD, true,

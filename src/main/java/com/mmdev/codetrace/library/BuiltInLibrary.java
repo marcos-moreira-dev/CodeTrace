@@ -25,8 +25,8 @@ import java.util.Set;
   * <p><strong>Engineering rationale.</strong> Practice packs are bundled, offline teaching content distinct from the user's selected reference folder. Extraction must use controlled destinations and paths, and loading a lesson should still enter the usual read-only reference and transcription workflow instead of creating a second editor.</p>
 */
 public final class BuiltInLibrary {
-    /** v23 introduces compact JavaFX, Spring Boot and SQL model study projects without rewriting earlier caches. */
-    public static final String CATALOG_VERSION = "v23";
+    /** v24 adds compact Angular study projects without rewriting earlier caches. */
+    public static final String CATALOG_VERSION = "v24";
 
     public record Pack(String id, String name, String extension) {
         public Pack {
@@ -117,7 +117,7 @@ public final class BuiltInLibrary {
 
     public List<String> entries(Pack pack) {
         validate(pack);
-        if (ANGULAR.equals(pack)) return angularEntries;
+        if (ANGULAR.equals(pack)) return angularEntries.stream().map(AngularStudyLayout::destination).toList();
         if (FACTURADOR.equals(pack)) return facturadorEntries;
         if (STUDY_PACKS.contains(pack))
             return studyLayouts.get(pack.id()).stream().map(StudyLayout.Resource::destination).toList();
@@ -157,7 +157,8 @@ public final class BuiltInLibrary {
         String prefix = LEARNING_LABS.equals(pack) ? "/learning-labs/"
                 : "/practice/" + pack.id() + "/";
         if (ANGULAR.equals(pack)) {
-            for (String name : entries(pack)) materialize(folder, "/angular-labs/" + name, name, null);
+            for (String name : angularEntries) materialize(folder, "/angular-labs/" + name,
+                    AngularStudyLayout.destination(name), ANGULAR.id());
         } else if (FACTURADOR.equals(pack)) {
             for (String name : entries(pack))
                 materialize(folder, "/facturador-ecuador/" + name, name, null);
@@ -202,7 +203,12 @@ public final class BuiltInLibrary {
         try (InputStream input = BuiltInLibrary.class.getResourceAsStream(resource)) {
             if (input == null) throw new IOException("Bundled resource missing: " + resource);
             byte[] original = input.readAllBytes();
-            if (studyId != null && name.endsWith("/BUILD_ORDER.md")) {
+            if (ANGULAR.id().equals(studyId)) {
+                String originalName = resource.substring("/angular-labs/".length());
+                if (AngularStudyLayout.requiresAdaptation(originalName))
+                    original = AngularStudyLayout.adapt(originalName, new String(original, StandardCharsets.UTF_8))
+                            .getBytes(StandardCharsets.UTF_8);
+            } else if (studyId != null && name.endsWith("/BUILD_ORDER.md")) {
                 original = StudyLayout.guide(studyId, new String(original, StandardCharsets.UTF_8))
                         .getBytes(StandardCharsets.UTF_8);
             }

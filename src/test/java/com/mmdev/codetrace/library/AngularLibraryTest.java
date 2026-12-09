@@ -25,28 +25,46 @@ class AngularLibraryTest {
             assertTrue(Files.isRegularFile(root.resolve(name)), name);
         for (String name : library.entries(pack)) {
             if (!name.endsWith("/BUILD_ORDER.md")) continue;
-            Path project = root.resolve(name).getParent();
-            for (String file : java.util.List.of("app.ts", "app.html", "app.css", "DISENO.md", "package.json"))
+            Path project = root.resolve(name).getParent().getParent();
+            for (String file : java.util.List.of("src/app.ts", "src/app.html", "src/app.css", "docs/DISENO.md", "package.json"))
                 assertTrue(Files.isRegularFile(project.resolve(file)), file);
-            assertTrue(PracticeEligibility.supports(project.resolve("app.ts")));
-            assertTrue(PracticeEligibility.supports(project.resolve("app.html")));
-            assertTrue(PracticeEligibility.supports(project.resolve("app.css")));
-            assertFalse(PracticeEligibility.supports(project.resolve("DISENO.md")));
+            assertTrue(PracticeEligibility.supports(project.resolve("src/app.ts")));
+            assertTrue(PracticeEligibility.supports(project.resolve("src/app.html")));
+            assertTrue(PracticeEligibility.supports(project.resolve("src/app.css")));
+            assertFalse(PracticeEligibility.supports(project.resolve("docs/DISENO.md")));
             assertFalse(PracticeEligibility.supports(project.resolve("package.json")));
+            assertFalse(Files.exists(project.resolve("app.ts")));
+            assertTrue(Files.isDirectory(project.resolve("tests")));
+            assertTrue(Files.isDirectory(project.resolve("resources")));
+            assertTrue(Files.isRegularFile(project.resolve("docs/capturas/escritorio.png")));
+            assertTrue(Files.readString(project.resolve("angular.json")).contains("\"src/main.ts\""));
+            assertTrue(Files.readString(project.resolve("angular.json")).contains("\"input\": \"resources\""));
+            assertTrue(Files.readString(project.resolve("tsconfig.json")).contains("\"src/main.ts\""));
+            assertTrue(Files.readString(project.resolve("docs/BUILD_ORDER.md")).contains("`src/app.ts`"));
+            assertFalse(Files.readString(project.resolve("docs/BUILD_ORDER.md")).contains("`src/vitest.config.ts`"));
+            assertTrue(Files.readString(project.resolve("playwright.config.ts")).contains("testDir: 'tests'"));
+            assertTrue(Files.readString(project.resolve("vitest.config.ts")).contains("tests/"));
         }
         var snapshot = ReferenceCatalogue.scan(root);
-        assertTrue(snapshot.files().get("01-landing/app.html").typeable());
-        assertTrue(snapshot.files().get("01-landing/app.css").typeable());
-        assertTrue(snapshot.files().get("01-landing/app.ts").typeable());
-        assertFalse(snapshot.files().get("01-landing/DISENO.md").typeable());
+        assertTrue(snapshot.files().get("01-landing/src/app.html").typeable());
+        assertTrue(snapshot.files().get("01-landing/src/app.css").typeable());
+        assertTrue(snapshot.files().get("01-landing/src/app.ts").typeable());
+        assertFalse(snapshot.files().get("01-landing/docs/DISENO.md").typeable());
         assertFalse(snapshot.files().get("01-landing/package.json").typeable());
-        assertTrue(snapshot.files().get("01-landing/app.css").typeableUnits()
-                > snapshot.files().get("01-landing/app.css").codeOnlyUnits());
+        assertTrue(snapshot.files().get("01-landing/src/app.css").typeableUnits()
+                > snapshot.files().get("01-landing/src/app.css").codeOnlyUnits());
         Path fx = library.open(BuiltInLibrary.JAVAFX);
         assertTrue(PracticeEligibility.supports(fx.resolve("01-inspector/resources/classic.css")));
         assertTrue(ReferenceCatalogue.scan(fx).files().get("01-inspector/resources/classic.css").typeable());
         assertTrue(PracticeEligibility.supports(temp.resolve("unrelated.html")));
-        assertTrue(PracticeEligibility.supports("app.css"));
+        assertTrue(PracticeEligibility.supports("src/app.css"));
+    }
+
+    @Test
+    void exportCompactAngularProjectsForCi() throws Exception {
+        String folder = System.getProperty("codetrace.angularExport");
+        org.junit.jupiter.api.Assumptions.assumeTrue(folder != null && !folder.isBlank());
+        new BuiltInLibrary(Path.of(folder)).open(BuiltInLibrary.ANGULAR);
     }
 
     @Test
