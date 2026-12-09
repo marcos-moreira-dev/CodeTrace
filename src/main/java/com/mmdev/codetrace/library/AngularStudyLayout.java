@@ -5,7 +5,7 @@ import java.util.Set;
 /** Compact, reproducible learner layout; the validated original Angular labs remain intact. */
 final class AngularStudyLayout {
     private static final Set<String> ROOT_CONFIG = Set.of("angular.json", "tsconfig.json",
-            "package.json", "package-lock.json", "vitest.config.ts", "playwright.config.ts");
+            "package.json", "package-lock.json", "vitest.config.ts", "playwright.config.ts", "proxy.conf.json");
 
     private AngularStudyLayout() {}
 

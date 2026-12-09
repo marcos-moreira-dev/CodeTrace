@@ -10,6 +10,12 @@ import static org.junit.jupiter.api.Assertions.*;
 class FacturadorLibraryTest {
     @TempDir Path temp;
 
+    @Test void exportFacturadorStudyCopy() throws Exception {
+        String folder = System.getProperty("codetrace.facturadorExport");
+        org.junit.jupiter.api.Assumptions.assumeTrue(folder != null && !folder.isBlank());
+        new BuiltInLibrary(Path.of(folder)).open(BuiltInLibrary.FACTURADOR);
+    }
+
     @Test void opensOneIntegratedProjectWithoutChangingOtherCollections() throws Exception {
         var library = new BuiltInLibrary(temp.resolve("v20"));
         var pack = BuiltInLibrary.FACTURADOR;
@@ -21,10 +27,26 @@ class FacturadorLibraryTest {
         assertTrue(library.entries(pack).size() >= 149);
         for (String name : library.entries(pack))
             assertTrue(Files.isRegularFile(root.resolve(name)), name);
+        assertTrue(Files.isRegularFile(root.resolve("01-postgresql/docs/BUILD_ORDER.md")));
+        assertTrue(Files.isRegularFile(root.resolve("02-spring-boot/docs/BUILD_ORDER.md")));
+        assertTrue(Files.isRegularFile(root.resolve("03-angular/docs/BUILD_ORDER.md")));
+        assertTrue(Files.isRegularFile(root.resolve("03-angular/proxy.conf.json")));
+        assertTrue(Files.isRegularFile(root.resolve("03-angular/docs/capturas/factura-practica.pdf")));
+        assertTrue(Files.readString(root.resolve("EJECUCION.md")).contains("01-postgresql/src/$archivo"));
+        assertTrue(Files.readString(root.resolve("03-angular/angular.json")).contains("\"src/main.ts\""));
+        assertTrue(Files.readString(root.resolve("03-angular/tests/modelos.test.ts")).contains("../src/modelos"));
+        assertFalse(Files.exists(root.resolve("03-angular/app.ts")));
+        for (String line : Files.readAllLines(root.resolve("EVIDENCIAS-SHA256.txt"))) {
+            if (line.isBlank()) continue;
+            String[] pair = line.split("\\s+", 2);
+            byte[] bytes = Files.readAllBytes(root.resolve(pair[1]));
+            assertEquals(pair[0], java.util.HexFormat.of().formatHex(
+                    java.security.MessageDigest.getInstance("SHA-256").digest(bytes)), pair[1]);
+        }
         var index = ReferenceCatalogue.scan(root);
-        for (String name : java.util.List.of("01-postgresql/01_schema.sql",
+        for (String name : java.util.List.of("01-postgresql/src/01_schema.sql",
                 "02-spring-boot/src/main/java/com/mmdev/facturador/dominio/CalculadoraFactura.java",
-                "03-angular/app.ts", "03-angular/app.html", "03-angular/app.css",
+                "03-angular/src/app.ts", "03-angular/src/app.html", "03-angular/src/app.css",
                 "06-pruebas/api-emision.py")) {
             assertTrue(PracticeEligibility.supports(root.resolve(name)), name);
             assertTrue(index.files().get(name).typeable(), name);

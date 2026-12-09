@@ -46,9 +46,9 @@ class FacturadorStudySmokeTest {
                 var tabs = (TabPane) field("tabs").get(app);
                 var sessions = (Map<?, ?>) field("sessions").get(app);
                 var tree = (com.mmdev.codetrace.ui.ReferenceTree) field("tree").get(app);
-                var names = java.util.List.of("01-postgresql/01_schema.sql",
+                var names = java.util.List.of("01-postgresql/src/01_schema.sql",
                         "02-spring-boot/src/main/java/com/mmdev/facturador/dominio/CalculadoraFactura.java",
-                        "03-angular/app.html", "03-angular/app.css", "03-angular/app.ts");
+                        "03-angular/src/app.html", "03-angular/src/app.css", "03-angular/src/app.ts");
                 // Separate opening from capture so JavaFX has a pulse to render the explorer.
                 var step = new java.util.concurrent.atomic.AtomicInteger(-2);
                 var poll = new javafx.animation.Timeline();

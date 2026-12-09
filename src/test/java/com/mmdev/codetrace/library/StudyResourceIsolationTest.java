@@ -65,7 +65,7 @@ class StudyResourceIsolationTest {
                         java.util.Map.of(relative, fingerprint)));
         var library = new BuiltInLibrary(base.resolve(BuiltInLibrary.CATALOG_VERSION));
         Path current = library.open(library.packs().getFirst());
-        assertTrue(current.startsWith(base.resolve("v25")));
+        assertTrue(current.startsWith(base.resolve("v26")));
         assertEquals("legacy reference with existing session fingerprint", Files.readString(legacy));
         assertTrue(Files.isRegularFile(current.resolve("01-fundamentos/sintaxis/Tipos.java")));
         var restored = com.mmdev.codetrace.progress.SessionArchive.load(archive);
@@ -84,7 +84,7 @@ class StudyResourceIsolationTest {
         Files.writeString(old, "SELECT 1;");
         var library = new BuiltInLibrary(base.resolve(BuiltInLibrary.CATALOG_VERSION));
         Path current = library.open(BuiltInLibrary.POSTGRESQL);
-        assertTrue(current.startsWith(base.resolve("v25")));
+        assertTrue(current.startsWith(base.resolve("v26")));
         assertTrue(Files.readString(current.resolve("01-modelo/src/03_queries.sql")).contains("COALESCE"));
         assertEquals("SELECT 1;", Files.readString(old));
     }

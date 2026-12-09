@@ -181,13 +181,13 @@ class PracticeCurriculumStructureAuditTest {
         }
         assertEquals(14, clients);
         String mainSource = Files.readString(root.resolve(
-                "05-patrones-diseno-counter-strike/MainCounterStrike.java"));
+                "05-patrones-diseno-counter-strike/src/MainCounterStrike.java"));
         assertTrue(mainSource.contains("new FachadaCounterStrike()"),
                 "The root client enters through Facade");
         assertFalse(mainSource.contains("new ControladorPartida("),
                 "Facade owns subsystem initialization");
         assertTrue(paths.contains(
-                "05-patrones-diseno-counter-strike/facade/FachadaCounterStrike.java"));
+                "05-patrones-diseno-counter-strike/src/facade/FachadaCounterStrike.java"));
 
     }
 

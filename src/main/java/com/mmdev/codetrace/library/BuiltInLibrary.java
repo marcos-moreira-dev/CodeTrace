@@ -25,8 +25,8 @@ import java.util.Set;
   * <p><strong>Engineering rationale.</strong> Practice packs are bundled, offline teaching content distinct from the user's selected reference folder. Extraction must use controlled destinations and paths, and loading a lesson should still enter the usual read-only reference and transcription workflow instead of creating a second editor.</p>
 */
 public final class BuiltInLibrary {
-    /** v25 separates integrated practice sources from documentation without rewriting earlier caches. */
-    public static final String CATALOG_VERSION = "v25";
+    /** v26 organizes the integrated invoice learner project without rewriting earlier caches. */
+    public static final String CATALOG_VERSION = "v26";
 
     public record Pack(String id, String name, String extension) {
         public Pack {
@@ -118,7 +118,7 @@ public final class BuiltInLibrary {
     public List<String> entries(Pack pack) {
         validate(pack);
         if (ANGULAR.equals(pack)) return angularEntries.stream().map(AngularStudyLayout::destination).toList();
-        if (FACTURADOR.equals(pack)) return facturadorEntries;
+        if (FACTURADOR.equals(pack)) return facturadorEntries.stream().map(FacturadorStudyLayout::destination).toList();
         if (STUDY_PACKS.contains(pack))
             return studyLayouts.get(pack.id()).stream().map(StudyLayout.Resource::destination).toList();
         return LEARNING_LABS.equals(pack) ? labEntries : catalog.get(pack.id()).stream()
@@ -162,8 +162,9 @@ public final class BuiltInLibrary {
             for (String name : angularEntries) materialize(folder, "/angular-labs/" + name,
                     AngularStudyLayout.destination(name), ANGULAR.id());
         } else if (FACTURADOR.equals(pack)) {
-            for (String name : entries(pack))
-                materialize(folder, "/facturador-ecuador/" + name, name, null);
+            for (String name : facturadorEntries)
+                materialize(folder, "/facturador-ecuador/" + name,
+                        FacturadorStudyLayout.destination(name), FACTURADOR.id());
         } else if (studyPack(pack)) {
             for (var resource : studyLayouts.get(pack.id())) {
                 materialize(folder, "/learning-labs/" + resource.source(),
@@ -212,6 +213,11 @@ public final class BuiltInLibrary {
                 String originalName = resource.substring("/angular-labs/".length());
                 if (AngularStudyLayout.requiresAdaptation(originalName))
                     original = AngularStudyLayout.adapt(originalName, new String(original, StandardCharsets.UTF_8))
+                            .getBytes(StandardCharsets.UTF_8);
+            } else if (FACTURADOR.id().equals(studyId)) {
+                String originalName = resource.substring("/facturador-ecuador/".length());
+                if (FacturadorStudyLayout.requiresAdaptation(originalName))
+                    original = FacturadorStudyLayout.adapt(originalName, new String(original, StandardCharsets.UTF_8))
                             .getBytes(StandardCharsets.UTF_8);
             } else if (studyId != null && name.endsWith("/BUILD_ORDER.md")) {
                 String guide = StudyLayout.guide(studyId, new String(original, StandardCharsets.UTF_8));

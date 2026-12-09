@@ -1,0 +1,136 @@
+name: Verify compact integrated invoice
+on:
+  push:
+    branches: [docs/alineacion-didactica-20261209, main]
+    paths:
+      - 'facturador-ecuador/**'
+      - 'src/main/java/com/mmdev/codetrace/library/FacturadorStudyLayout.java'
+      - 'src/main/java/com/mmdev/codetrace/library/AngularStudyLayout.java'
+      - 'src/main/java/com/mmdev/codetrace/library/BuiltInLibrary.java'
+      - 'src/test/java/com/mmdev/codetrace/library/FacturadorLibraryTest.java'
+      - '.github/workflows/verify-facturador-study.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: demo
+          POSTGRES_PASSWORD: demo-ci-only
+          POSTGRES_DB: facturador_test
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U demo -d facturador_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Materialize exact offline learner copy
+        run: mvn -B -ntp -Dtest=FacturadorLibraryTest "-Dcodetrace.facturadorExport=target/compact-invoice" test
+      - name: Apply schema and check constraints in disposable database
+        working-directory: target/compact-invoice/facturador-ecuador/01-postgresql/src
+        run: |
+          set -euo pipefail
+          container="${{ job.services.postgres.id }}"
+          for script in 01_schema.sql 02_seed.sql 03_consultas.sql 04_pruebas.sql 05_version_borrador.sql 06_simulador.sql 07_nota_credito_local.sql; do
+            docker exec -i "$container" psql -U demo -d facturador_test -v ON_ERROR_STOP=1 < "$script"
+          done
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE'")" = 17
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: target/compact-invoice/facturador-ecuador/02-spring-boot/pom.xml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build Angular and install Chromium
+        working-directory: target/compact-invoice/facturador-ecuador/03-angular
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+          npm run build
+          npm test
+          npx playwright install --with-deps chromium
+      - name: Run actual backend against PostgreSQL and test REST
+        working-directory: target/compact-invoice/facturador-ecuador
+        env:
+          FACTURADOR_DB_URL: jdbc:postgresql://127.0.0.1:${{ job.services.postgres.ports[5432] }}/facturador_test
+          FACTURADOR_DB_USER: demo
+          FACTURADOR_DB_PASSWORD: demo-ci-only
+          FACTURADOR_ADMIN_PASSWORD: demo-ci-admin-only-2026
+          FACTURADOR_OPERADOR_PASSWORD: demo-ci-operator-only-2026
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if mvn -f 02-spring-boot/pom.xml --batch-mode --no-transfer-progress package > maven-package.log 2>&1; then
+              cat maven-package.log
+              break
+            fi
+            cat maven-package.log
+            if [ "$attempt" = 3 ] || ! grep -Eq 'HTTP Status: 429|status code: 429' maven-package.log; then exit 1; fi
+            sleep 20
+          done
+          java -jar 02-spring-boot/target/facturador-ecuador-0.1.0-SNAPSHOT.jar > backend.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat backend.log' EXIT
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8080/api/sesion/csrf > /dev/null; then break; fi
+            sleep 1
+          done
+          python3 06-pruebas/api-seguridad.py
+          python3 06-pruebas/api-preview.py
+          container="${{ job.services.postgres.id }}"
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from factura')" = 0
+          python3 06-pruebas/api-borradores.py
+          python3 06-pruebas/carga-local.py
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from factura where estado='BORRADOR' and secuencial is null")" = 1
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from documento_electronico')" = 0
+          (cd 03-angular && npm run test:browser -- --grep-invert 'emision-ui|simulador-ui|cobros-ui|configuracion-ui')
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from factura where estado='BORRADOR' and secuencial is null")" = 2
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from documento_electronico')" = 0
+          python3 06-pruebas/api-emision.py
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from factura where estado='EMITIDO' and estado_sri='PENDIENTE'")" = 3
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from documento_electronico')" = 3
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from pago')" = 0
+          python3 06-pruebas/api-catalogos.py
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from factura where estado='EMITIDO'")" = 4
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from factura f join factura_detalle d on d.factura_id=f.id join producto p on p.id=d.producto_id where p.codigo='DEMO-NUEVO' and f.total=4.40 and d.precio=4 and p.precio=99 and f.comprador_snapshot->>'nombre'='Cliente ficticio B'")" = 1
+          (cd 03-angular && npm run test:browser -- --grep emision-ui)
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from factura where estado='EMITIDO'")" = 5
+          python3 06-pruebas/api-simulador.py
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from recepcion_demo')" = 3
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from evento_sri where operacion='CONSULTA' and resultado='AUTORIZADO'")" = 1
+          (cd 03-angular && npm run test:browser -- --grep simulador-ui)
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from recepcion_demo')" = 4
+          python3 06-pruebas/api-cobros.py
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from pago')" = 2
+          (cd 03-angular && npm run test:browser -- --grep cobros-ui)
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from pago')" = 3
+          python3 06-pruebas/api-correcciones.py
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc 'select count(*) from nota_credito')" = 1
+          test "$(docker exec "$container" psql -U demo -d facturador_test -Atc "select count(*) from factura where estado='RECTIFICADO'")" = 1
+          python3 06-pruebas/api-pdf.py
+          python3 06-pruebas/api-configuracion.py
+          (cd 03-angular && npm run test:browser -- --grep configuracion-ui)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compact-facturador-evidence
+          path: |
+            target/compact-invoice/facturador-ecuador/03-angular/docs/capturas/
+            target/compact-invoice/facturador-ecuador/03-angular/package-lock.json
+          if-no-files-found: error
+          retention-days: 14

@@ -21,7 +21,8 @@ class JavaIntegratedGuidesTest {
         for (String name : library.entries(pack)) {
             if (!name.startsWith("05-patrones-diseno-counter-strike/")) continue;
             Path source = root.resolve(name);
-            Path guide = source.getParent().resolve("BUILD_ORDER.md");
+            Path guide = root.resolve(name.replace(PracticeProjectLayout.TRACK + "src/",
+                    PracticeProjectLayout.TRACK + "docs/")).getParent().resolve("BUILD_ORDER.md");
             assertTrue(Files.isRegularFile(guide), guide.toString());
             assertTrue(Files.readString(guide).contains(source.getFileName().toString()), name);
             directories.add(source.getParent());

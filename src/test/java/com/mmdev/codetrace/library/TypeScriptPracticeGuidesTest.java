@@ -18,7 +18,8 @@ class TypeScriptPracticeGuidesTest {
         var directories = new HashSet<Path>();
         for (String source : library.entries(pack)) {
             Path path = root.resolve(source);
-            Path guide = path.getParent().resolve("BUILD_ORDER.md");
+            Path guide = root.resolve(source.replace(PracticeProjectLayout.TRACK + "src/",
+                    PracticeProjectLayout.TRACK + "docs/")).getParent().resolve("BUILD_ORDER.md");
             assertTrue(Files.isRegularFile(guide), guide.toString());
             assertTrue(Files.readString(guide).contains(path.getFileName().toString()), source);
             directories.add(path.getParent());
