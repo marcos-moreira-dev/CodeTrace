@@ -1,4 +1,5 @@
 GUIA.md	study-view/postgresql18/GUIA.md
+DOMINIO.md	study-view/postgresql18/DOMINIO.md
 01-modelo/01_schema.sql	postgresql18/01_schema.sql
 01-modelo/02_seed.sql	postgresql18/02_seed.sql
 01-modelo/03_queries.sql	postgresql18/03_queries.sql

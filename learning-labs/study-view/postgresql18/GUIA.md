@@ -2,7 +2,9 @@
 
 Una base ficticia de inventario y sucursales (Mercado Delta) sirve como hilo conductor. No depende de JavaFX ni de Spring Boot. Inicializa la base desechable con 01-modelo; después ejecuta las unidades 02 a 10. No uses una base real.
 
-## Proyectos de aprendizaje
+Consulta primero DOMINIO.md en el árbol de la colección: explica el modelo común y la diferencia entre una existencia cero y la ausencia de registros.
+
+## Unidades de aprendizaje
 
 1. [Modelo relacional](01-modelo/BUILD_ORDER.md)
 2. [Tablas y tipos](02-tables/BUILD_ORDER.md)
@@ -15,4 +17,4 @@ Una base ficticia de inventario y sucursales (Mercado Delta) sirve como hilo con
 9. [Transacciones](09-transactions/BUILD_ORDER.md)
 10. [Índices](10-indexes/BUILD_ORDER.md)
 
-En el árbol de la izquierda, abre primero BUILD_ORDER.md de la carpeta elegida: explica cómo reconstruir el programa desde una carpeta vacía. Para ejecutar las consultas de las unidades 02 a 10, conserva la misma base de prueba inicializada con 01-modelo. Las instrucciones de instalación y conexión están en 01-modelo/BUILD_ORDER.md. CodeTrace no incorpora un servidor PostgreSQL. Los archivos de la biblioteca son referencias inmutables; practica sobre una copia o en el espacio virtual de CodeTrace.
+En el árbol de la izquierda, abre DOMINIO.md y después BUILD_ORDER.md de la unidad elegida. Solo 01-modelo prepara la base desde cero; las demás unidades reconstruyen su ejercicio sobre esa base de prueba. Para ejecutar las consultas de las unidades 02 a 10, conserva la misma base de prueba inicializada con 01-modelo. Las instrucciones de instalación y conexión están en 01-modelo/BUILD_ORDER.md. CodeTrace no incorpora un servidor PostgreSQL. Los archivos de la biblioteca son referencias inmutables; practica sobre una copia o en el espacio virtual de CodeTrace.

@@ -1,5 +1,36 @@
 # SQL autónomo — Mercado Delta reducido
-La intención de negocio precede al SQL. Esboza qué quieres consultar antes de crear tablas, pero ejecuta en este orden: 01_schema.sql → 02_seed.sql → 03_queries.sql → 04_checks.sql. El primero establece identidades y restricciones, el segundo crea hechos ficticios, el tercero pregunta y el cuarto comprueba resultados e integridad. Primero intenta predecir cada tabla de salida; luego modifica el filtro o la agrupación. Ejecutar solo en una base desechable. No Spring Boot.
+
+## Objetivo
+
+Relacionar productos y sucursales mediante existencias, y comprobar consultas e integridad. Consulta DOMINIO.md en la raíz de la colección PostgreSQL de CodeTrace. El esquema y los datos son comunes a las diez unidades.
+
+## Bottom-up
+
+1. `01_schema.sql` — Definir product y branch, y después stock con sus claves y restricciones.
+2. `02_seed.sql` — Insertar productos y sucursales antes de las filas de stock.
+3. `03_queries.sql` — Formular las consultas y predecir sus resultados.
+4. `04_checks.sql` — Comprobar totales, restricciones y rollback.
+
+## Top-down
+
+1. `03_queries.sql` — Bosquejar qué preguntas de catálogo e inventario necesitas responder.
+2. `01_schema.sql` — Deducir tablas, columnas, relaciones y restricciones.
+3. `02_seed.sql` — Preparar hechos ficticios que permitan comprobar las preguntas.
+4. `03_queries.sql` — Completar las consultas según el esquema real.
+5. `04_checks.sql` — Verificar resultados e integridad.
+
+El bosquejo de consultas no se ejecuta hasta que existan las tablas y datos. El orden de ejecución siempre es esquema, datos, consultas y comprobaciones.
+
+## Híbrido
+
+1. Crear el esquema y cargar datos en una base desechable.
+2. Comprobar el catálogo y las existencias por sucursal.
+3. Incorporar agregaciones y comprobaciones de integridad.
+4. Estudiar la transferencia y su reversión.
+
+## Resultado esperado
+
+Consulta EXPECTED.md en esta carpeta. El total inicial es 16 unidades; Keyboard suma 8, Mouse 8 y Monitor no tiene filas de stock. El rollback conserva los datos iniciales.
 
 ## Preparación y ejecución independiente
 
@@ -13,7 +44,7 @@ psql -X -v ON_ERROR_STOP=1 -U postgres -d codetrace_practice -f 03_queries.sql
 psql -X -v ON_ERROR_STOP=1 -U postgres -d codetrace_practice -f 04_checks.sql
 ```
 
-Adapta el usuario, host y puerto a tu servidor local. Si la creación de la base falla porque ya existe, elige otro nombre antes de ejecutar SQL. No reinicialices ni borres una base existente. Usa ese mismo nombre y usuario al ejecutar exercise.sql en las unidades siguientes (sustituye practice en los comandos de ejemplo). Las cuatro primeras consultas se cargan en orden una sola vez por base. Si estudias solo la sintaxis, no necesitas instalar PostgreSQL todavía.
+Adapta el usuario, host y puerto a tu servidor local. Si la creación de la base falla porque ya existe, elige otro nombre antes de ejecutar SQL. No reinicialices ni borres una base existente. Usa ese mismo nombre y usuario al ejecutar exercise.sql en las unidades siguientes (sustituye practice en los comandos de ejemplo). El esquema y los datos iniciales se cargan una sola vez por base; las consultas y comprobaciones pueden repetirse. Si estudias solo la sintaxis, no necesitas instalar PostgreSQL todavía.
 
 ## Relaciones y transacciones
 
