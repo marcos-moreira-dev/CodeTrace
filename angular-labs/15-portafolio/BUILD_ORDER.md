@@ -1,23 +1,61 @@
 # 15 — Portafolio Meridiano
 
 ## Para qué sirve esta guía
-Reconstruye desde cero siguiendo un itinerario recomendado, no el orden de ejecución del navegador. Trabaja en una copia de la referencia.
+
+Consulta primero DOMINIO.md y, cuando necesites referencias visuales, DISENO.md en el árbol de CodeTrace. Elige un recorrido para reconstruir el proyecto en una copia; no es el orden de ejecución del navegador.
+
+## Preparación
+
+Copia `package.json`, `package-lock.json`, `angular.json`, `tsconfig.json`, `vitest.config.ts` y `playwright.config.ts`. Conserva los recursos locales incluidos en el proyecto (imágenes, iconos, datos y otros archivos, según corresponda). Estos archivos de configuración y recursos se pueden copiar antes de comenzar; no es necesario mecanografiarlos.
 
 ## Bottom-up
-1. proyectos.ts: modelo, datos y filtro.
-2. app.ts: estado, filtro y selección.
-3. app.html: galería y detalle.
-4. app.css y styles.css: grid y composición.
-5. main.ts, index.html y configuración.
+
+1. `proyectos.ts` — Definir casos, datos y filtro.
+2. `app.ts` — Gestionar filtro y selección de casos.
+3. `app.html` — Bosquejar hero, galería y ficha.
+4. `styles.css` — Preparar estilos globales y reglas de foco.
+5. `app.css` — Componer y adaptar la interfaz.
+6. `index.html` — Preparar el documento anfitrión.
+7. `main.ts` — Arrancar Angular con los proveedores de la referencia.
+8. `_pruebas/proyectos.test.ts` — Comprobar modelo o reglas.
+9. `_pruebas/app.spec.ts` — Comprobar la interacción en navegador.
 
 ## Top-down
-Bosqueja hero, galería y ficha; deriva el modelo de datos.
+
+1. `app.html` — Bosquejar hero, galería y ficha. Identificar los datos y eventos necesarios.
+2. `app.ts` — Bosquejar el contrato de la interfaz.
+3. `proyectos.ts` — Definir casos, datos y filtro.
+4. `app.ts` — Gestionar filtro y selección de casos.
+5. `app.html` — Completar enlaces, eventos y estados de la vista.
+6. `styles.css` — Preparar estilos globales y reglas de foco.
+7. `app.css` — Componer y adaptar la interfaz.
+8. `index.html` — Preparar el documento anfitrión.
+9. `main.ts` — Arrancar Angular con los proveedores de la referencia.
+10. `_pruebas/proyectos.test.ts` — Comprobar modelo o reglas.
+11. `_pruebas/app.spec.ts` — Comprobar la interacción en navegador.
+
+Los primeros bocetos pueden no compilar hasta completar las referencias.
 
 ## Híbrido
-Muestra tres casos, añade filtros, detalle y modo editorial.
+
+1. Mostrar tres casos.
+2. Conectar filtros, detalle y modo editorial.
+
+## Comprobación
+
+Comprobar filtrado y selección sin duplicar tarjetas.
 
 ## Ejecutar
-Node 24.15+ de la serie 24. Desde esta carpeta: npm install, npm run build, npm test, npm start. Para las capturas: npx playwright install chromium y npm run test:browser. La instalación inicial necesita Internet; la aplicación funciona localmente.
+
+Con Node.js 24.15 o posterior de la serie 24 y npm, desde la carpeta del proyecto:
+
+1. `npm ci` — instalar las dependencias según el lockfile.
+2. `npm run build` — comprobar la compilación.
+3. `npm test` — ejecutar pruebas unitarias.
+4. `npm start` — abrir la aplicación local.
+
+Para capturas y pruebas de navegador: `npx playwright install chromium` y `npm run test:browser`. La primera instalación requiere Internet. La aplicación usa recursos y datos locales, sin backend obligatorio.
 
 ## Reto
+
 Añade una categoría sin duplicar tarjetas.

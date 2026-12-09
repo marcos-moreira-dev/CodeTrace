@@ -1,23 +1,61 @@
 # 14 — Configurador Vector
 
 ## Para qué sirve esta guía
-Propone un orden recomendado para reconstruir el programa desde cero, no el orden en que se ejecuta. Trabaja sobre una copia de la referencia.
+
+Consulta primero DOMINIO.md y, cuando necesites referencias visuales, DISENO.md en el árbol de CodeTrace. Elige un recorrido para reconstruir el proyecto en una copia; no es el orden de ejecución del navegador.
+
+## Preparación
+
+Copia `package.json`, `package-lock.json`, `angular.json`, `tsconfig.json`, `vitest.config.ts` y `playwright.config.ts`. Conserva los recursos locales incluidos en el proyecto (imágenes, iconos, datos y otros archivos, según corresponda). Estos archivos de configuración y recursos se pueden copiar antes de comenzar; no es necesario mecanografiarlos.
 
 ## Bottom-up
-1. componentes.ts: opciones y regla de plataforma.
-2. app.ts: señales, compatibilidad y total.
-3. app.html: selección y estados.
-4. app.css y recurso SVG: composición.
-5. main.ts, index.html y configuración.
+
+1. `componentes.ts` — Definir opciones, comparación de plataforma y suma de precios.
+2. `app.ts` — Gestionar señales, compatibilidad y total derivados.
+3. `app.html` — Bosquejar tres grupos de selección y resumen.
+4. `styles.css` — Preparar estilos globales y reglas de foco.
+5. `app.css` — Componer y adaptar la interfaz.
+6. `index.html` — Preparar el documento anfitrión.
+7. `main.ts` — Arrancar Angular con los proveedores de la referencia.
+8. `_pruebas/componentes.test.ts` — Comprobar modelo o reglas.
+9. `_pruebas/app.spec.ts` — Comprobar la interacción en navegador.
 
 ## Top-down
-Bosqueja los tres grupos y resumen; identifica las reglas derivadas.
+
+1. `app.html` — Bosquejar tres grupos de selección y resumen. Identificar los datos y eventos necesarios.
+2. `app.ts` — Bosquejar el contrato de la interfaz.
+3. `componentes.ts` — Definir opciones, comparación de plataforma y suma de precios.
+4. `app.ts` — Gestionar señales, compatibilidad y total derivados.
+5. `app.html` — Completar enlaces, eventos y estados de la vista.
+6. `styles.css` — Preparar estilos globales y reglas de foco.
+7. `app.css` — Componer y adaptar la interfaz.
+8. `index.html` — Preparar el documento anfitrión.
+9. `main.ts` — Arrancar Angular con los proveedores de la referencia.
+10. `_pruebas/componentes.test.ts` — Comprobar modelo o reglas.
+11. `_pruebas/app.spec.ts` — Comprobar la interacción en navegador.
+
+Los primeros bocetos pueden no compilar hasta completar las referencias.
 
 ## Híbrido
-Selecciona CPU y placa, incorpora memoria y modo por etapas.
+
+1. Seleccionar CPU y placa.
+2. Añadir memoria y modo por etapas.
+
+## Comprobación
+
+Comprobar AM5 con AM5, incompatibilidad AM5 con LGA1700 y total; no se valida el tipo de memoria.
 
 ## Ejecutar
-Node 24.15+ de la serie 24. En esta carpeta: npm install, npm run build, npm test, npm start. Para capturas reales: npx playwright install chromium y npm run test:browser. La instalación inicial requiere Internet; no hay backend obligatorio. Todos los datos son ficticios.
+
+Con Node.js 24.15 o posterior de la serie 24 y npm, desde la carpeta del proyecto:
+
+1. `npm ci` — instalar las dependencias según el lockfile.
+2. `npm run build` — comprobar la compilación.
+3. `npm test` — ejecutar pruebas unitarias.
+4. `npm start` — abrir la aplicación local.
+
+Para capturas y pruebas de navegador: `npx playwright install chromium` y `npm run test:browser`. La primera instalación requiere Internet. La aplicación usa recursos y datos locales, sin backend obligatorio.
 
 ## Reto
+
 Añade una regla de memoria compatible y casos de prueba.

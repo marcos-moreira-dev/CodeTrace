@@ -1,25 +1,62 @@
 # 02 — Login Nexo
 
 ## Para qué sirve esta guía
-Reconstruye desde cero siguiendo un itinerario recomendado, no el orden de ejecución del navegador. Trabaja en una copia de la referencia.
+
+Consulta primero DOMINIO.md y, cuando necesites referencias visuales, DISENO.md en el árbol de CodeTrace. Elige un recorrido para reconstruir el proyecto en una copia; no es el orden de ejecución del navegador.
+
+## Preparación
+
+Copia `package.json`, `package-lock.json`, `angular.json`, `tsconfig.json`, `vitest.config.ts` y `playwright.config.ts`. Conserva los recursos locales incluidos en el proyecto (imágenes, iconos, datos y otros archivos, según corresponda). Estos archivos de configuración y recursos se pueden copiar antes de comenzar; no es necesario mecanografiarlos.
 
 ## Bottom-up
-1. auth-demo.ts: contrato de acceso ficticio.
-2. app.ts: modelo reactivo y estados.
-3. app.html: formulario y recuperación.
-4. styles.css y app.css: proporciones y estados.
-5. main.ts, index.html y configuración.
+
+1. `auth-demo.ts` — Definir el acceso ficticio y su validación.
+2. `app.ts` — Gestionar FormGroup, estados y recuperación local.
+3. `app.html` — Bosquejar formulario, recuperación y confirmación.
+4. `styles.css` — Preparar estilos globales y reglas de foco.
+5. `app.css` — Componer y adaptar la interfaz.
+6. `index.html` — Preparar el documento anfitrión.
+7. `main.ts` — Arrancar Angular con los proveedores de la referencia.
+8. `_pruebas/auth.test.ts` — Comprobar modelo o reglas.
+9. `_pruebas/app.spec.ts` — Comprobar la interacción en navegador.
 
 ## Top-down
-Bosqueja formulario, recuperación y confirmación; identifica eventos y campos.
+
+1. `app.html` — Bosquejar formulario, recuperación y confirmación. Identificar los datos y eventos necesarios.
+2. `app.ts` — Bosquejar el contrato de la interfaz.
+3. `auth-demo.ts` — Definir el acceso ficticio y su validación.
+4. `app.ts` — Gestionar FormGroup, estados y recuperación local.
+5. `app.html` — Completar enlaces, eventos y estados de la vista.
+6. `styles.css` — Preparar estilos globales y reglas de foco.
+7. `app.css` — Componer y adaptar la interfaz.
+8. `index.html` — Preparar el documento anfitrión.
+9. `main.ts` — Arrancar Angular con los proveedores de la referencia.
+10. `_pruebas/auth.test.ts` — Comprobar modelo o reglas.
+11. `_pruebas/app.spec.ts` — Comprobar la interacción en navegador.
+
+Los primeros bocetos pueden no compilar hasta completar las referencias.
 
 ## Híbrido
-Valida correo y clave; añade acceso local y recuperación.
+
+1. Validar correo y clave.
+2. Conectar acceso local.
+3. Añadir recuperación ficticia.
+
+## Comprobación
+
+Contrastar FormGroup del login con validación HTML nativa y referencia de plantilla en recuperación. No se envían correos.
 
 ## Ejecutar
-Node 24.15+ de la serie 24. Desde esta carpeta: npm install, npm run build, npm test, npm start. Para las capturas: npx playwright install chromium y npm run test:browser. La instalación inicial necesita Internet; la aplicación funciona localmente.
+
+Con Node.js 24.15 o posterior de la serie 24 y npm, desde la carpeta del proyecto:
+
+1. `npm ci` — instalar las dependencias según el lockfile.
+2. `npm run build` — comprobar la compilación.
+3. `npm test` — ejecutar pruebas unitarias.
+4. `npm start` — abrir la aplicación local.
+
+Para capturas y pruebas de navegador: `npx playwright install chromium` y `npm run test:browser`. La primera instalación requiere Internet. La aplicación usa recursos y datos locales, sin backend obligatorio.
 
 ## Reto
-Añade un indicador de longitud sin almacenar credenciales.
 
-La recuperación tiene un solo campo y usa la validación HTML nativa a través de una referencia de plantilla; el login conserva su FormGroup. Compara ambas estrategias. No se envían correos.
+Añade un indicador de longitud sin almacenar credenciales.
