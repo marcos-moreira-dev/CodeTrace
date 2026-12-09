@@ -1,19 +1,39 @@
-# readonly-e-inmutabilidad — TypeScript
+# Readonly e inmutabilidad — TypeScript 5.9
 
-Punto es Readonly en el sistema de tipos; trasladar devuelve otro objeto. No equivale a Object.freeze.
+## Concepto
 
-Archivos: `readonly_e_inmutabilidad.ts`.
+Readonly impide escrituras en el sistema de tipos, pero no congela objetos en JavaScript. trasladar devuelve un objeto nuevo.
 
 ## Bottom-up
 
-Define Punto, implementa trasladar y compara ambos valores.
+1. `readonly_e_inmutabilidad.ts`: definir Punto.
+2. Implementar trasladar sin modificar p.
+3. Crear el punto inicial y mostrar ambos valores.
 
 ## Top-down
 
-Esboza un ejemplo de entrada y salida y los tipos o funciones requeridos; implementa los pasos de la unidad. No inventes clases ni archivos para ejemplos autónomos.
+1. Bosquejar en `readonly_e_inmutabilidad.ts` una traslación de (5,10) a (7,7).
+2. Definir el contrato de Punto y trasladar.
+3. Completar la implementación y comparar ambos objetos.
+
+Son pasos internos de escritura o estudio; no se crean clases ni archivos adicionales. Los bocetos pueden estar incompletos hasta definir los tipos y funciones necesarios.
 
 ## Híbrido y comprobación
 
-(5,10) pasa a (7,7); inicial no cambia.
+Trabaja en una copia de esta carpeta con TypeScript 5.9 y Node.js 24. Compila con:
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+```powershell
+tsc --strict --target ES2022 --module commonjs --moduleDetection force --outDir dist readonly_e_inmutabilidad.ts
+```
+
+Ejecuta los JavaScript emitidos en dist con Node según la salida descrita. Si el archivo no tiene llamada propia, basta comprobar tipos o añadir un cliente temporal en una copia.
+
+Resultado esperado:
+
+```text
+{ x: 5, y: 10 } { x: 7, y: 7 }
+```
+
+## Reto
+
+En una copia, intentar modificar Punto y distinguir el error de tipos de Object.freeze.

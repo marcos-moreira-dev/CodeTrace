@@ -1,22 +1,42 @@
-# discriminated-unions — TypeScript
+# Uniones discriminadas y exhaustividad — TypeScript 5.9
 
-Estado es una unión discriminada por tipo; switch y never comprueban exhaustividad.
+## Concepto
 
-Archivos: `discriminated_unions.ts`.
+Estado tiene tres variantes discriminadas por tipo. switch permite estrechar el tipo; never comprueba exhaustividad durante la compilación, no valida entradas externas en ejecución.
 
 ## Bottom-up
 
-Define las variantes; escribe describir y cada caso; deja never para detectar una variante omitida; ejecuta el ejemplo.
+1. `discriminated_unions.ts`: declarar las tres variantes de Estado.
+2. En el mismo archivo, definir describir y sus tres casos; añadir default con never.
+3. Completar la llamada de ejemplo.
 
 ## Top-down
 
-Esboza un ejemplo de entrada y salida y los tipos o funciones requeridos; implementa los pasos de la unidad. No inventes clases ni archivos para ejemplos autónomos.
+1. Bosquejar en `discriminated_unions.ts` el mensaje esperado para reporte.pdf.
+2. Identificar los tres estados y sus atributos; declarar Estado.
+3. Completar describir con switch y never; ejecutar el ejemplo.
+
+Son pasos internos de escritura o estudio; no se crean clases ni archivos adicionales. Los bocetos pueden estar incompletos hasta definir los tipos y funciones necesarios.
 
 ## Híbrido y comprobación
 
-Agrega una variante en una copia y observa el error de exhaustividad.
+Trabaja en una copia de esta carpeta con TypeScript 5.9 y Node.js 24. Compila con:
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+```powershell
+tsc --strict --target ES2022 --module commonjs --moduleDetection force --outDir dist discriminated_unions.ts
+```
+
+Ejecuta los JavaScript emitidos en dist con Node según la salida descrita. Si el archivo no tiene llamada propia, basta comprobar tipos o añadir un cliente temporal en una copia.
+
+Resultado esperado:
+
+```text
+Archivo: reporte.pdf
+```
+
+## Reto
+
+En una copia añade un cuarto estado sin actualizar switch y observa el error de compilación.
 
 ## Diagrama explicativo
 

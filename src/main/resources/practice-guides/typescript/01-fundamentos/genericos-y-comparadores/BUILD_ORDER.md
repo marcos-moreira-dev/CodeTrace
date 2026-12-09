@@ -1,19 +1,39 @@
-# genericos-y-comparadores — TypeScript
+# Genéricos y comparadores — TypeScript 5.9
 
-Comparador<T> recibe dos T; ordenar crea una copia antes de sort.
+## Concepto
 
-Archivos: `genericos_y_comparadores.ts`.
+Comparador<T> recibe dos valores de T y devuelve un número. ordenar crea una copia superficial del arreglo antes de ordenar; los objetos siguen compartidos.
 
 ## Bottom-up
 
-Define Comparador y Producto; implementa ordenar y después el comparador por precio e id.
+1. `genericos_y_comparadores.ts`: declarar Comparador<T> y Producto.
+2. Implementar ordenar con copia y sort.
+3. Definir los datos y el comparador por precio e identificador.
 
 ## Top-down
 
-Esboza un ejemplo de entrada y salida y los tipos o funciones requeridos; implementa los pasos de la unidad. No inventes clases ni archivos para ejemplos autónomos.
+1. Bosquejar la llamada de ordenación en `genericos_y_comparadores.ts` y predecir C,A,B.
+2. Deducir los tipos Producto y Comparador<T>.
+3. Completar ordenar y el comparador.
+
+Son pasos internos de escritura o estudio; no se crean clases ni archivos adicionales. Los bocetos pueden estar incompletos hasta definir los tipos y funciones necesarios.
 
 ## Híbrido y comprobación
 
-Predice C,A,B; comprueba que el arreglo original conserva su orden.
+Trabaja en una copia de esta carpeta con TypeScript 5.9 y Node.js 24. Compila con:
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+```powershell
+tsc --strict --target ES2022 --module commonjs --moduleDetection force --outDir dist genericos_y_comparadores.ts
+```
+
+Ejecuta los JavaScript emitidos en dist con Node según la salida descrita. Si el archivo no tiene llamada propia, basta comprobar tipos o añadir un cliente temporal en una copia.
+
+Resultado esperado:
+
+```text
+Productos en orden C, A, B; el arreglo original permanece en orden B, A, C.
+```
+
+## Reto
+
+Añadir una comprobación del orden original en una copia.

@@ -1,19 +1,40 @@
-# uniones-y-narrowing — TypeScript
+# Uniones y narrowing — TypeScript 5.9
 
-Resultado tiene las variantes clase ok/error; informar accede a campos distintos tras la comparación.
+## Concepto
 
-Archivos: `uniones_y_narrowing.ts`.
+Resultado contiene dos variantes discriminadas por clase. informar accede a campos distintos según esa propiedad, sin casts.
 
 ## Bottom-up
 
-Define ambas variantes y luego informar; escribe los dos casos de uso.
+1. `uniones_y_narrowing.ts`: declarar las variantes ok y error.
+2. Implementar informar mediante la comparación de clase.
+3. Añadir ambas llamadas de ejemplo.
 
 ## Top-down
 
-Esboza un ejemplo de entrada y salida y los tipos o funciones requeridos; implementa los pasos de la unidad. No inventes clases ni archivos para ejemplos autónomos.
+1. Bosquejar en `uniones_y_narrowing.ts` los dos mensajes.
+2. Deducir los campos necesarios y declarar Resultado.
+3. Completar informar y las llamadas.
+
+Son pasos internos de escritura o estudio; no se crean clases ni archivos adicionales. Los bocetos pueden estar incompletos hasta definir los tipos y funciones necesarios.
 
 ## Híbrido y comprobación
 
-Predice Valor: 42 y Error: Sin datos.
+Trabaja en una copia de esta carpeta con TypeScript 5.9 y Node.js 24. Compila con:
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+```powershell
+tsc --strict --target ES2022 --module commonjs --moduleDetection force --outDir dist uniones_y_narrowing.ts
+```
+
+Ejecuta los JavaScript emitidos en dist con Node según la salida descrita. Si el archivo no tiene llamada propia, basta comprobar tipos o añadir un cliente temporal en una copia.
+
+Resultado esperado:
+
+```text
+Valor: 42
+Error: Sin datos
+```
+
+## Reto
+
+Intentar acceder a mensaje sin estrechar la unión en una copia.
