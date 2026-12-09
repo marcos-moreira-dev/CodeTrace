@@ -1,30 +1,51 @@
-# Lista simple
+# Lista simple — Java 21
 
-El nodo privado guarda dato y siguiente. La implementación mínima solo inserta al inicio y cuenta.
+## Concepto
 
-## Bottom-up (orden recomendado)
+Insertar en cabeza enlaza el primero anterior. La API expone inserción y tamaño, no recorrido ni acceso por índice.
 
-1. `ListaSimple.java`
-2. `MainListaSimple.java`
+## Bottom-up
 
-Dentro de la implementación: Nodo → primero y cantidad → insertarInicio → size → cliente..
+1. `ListaSimple.java` — Nodo, primero, cantidad, insertarInicio y size.
+2. `MainListaSimple.java` — Comprobar tamaño cero; insertar Matemática,Estructuras,Redes y comprobar tres.
 
 ## Top-down
 
-1. Bosqueja `MainListaSimple.java` con las operaciones que necesitas.
-2. Define e implementa `ListaSimple.java`.
-3. Completa y ejecuta el cliente. El boceto inicial no necesita compilar.
+1. `MainListaSimple.java` — Bosquejar el uso y resultado: Comprobar tamaño cero; insertar Matemática,Estructuras,Redes y comprobar tres.
+2. `ListaSimple.java` — Nodo, primero, cantidad, insertarInicio y size.
+3. `MainListaSimple.java` — Completar el cliente y verificar.
+
+Los bocetos pueden no compilar hasta completar dependencias. Los tipos internos permanecen en su archivo original.
 
 ## Híbrido
 
-Nodo → primero y cantidad → insertarInicio → size → cliente.. Prueba primero el caso más pequeño antes de añadir otra operación. Los nodos privados o records internos son parte de su clase, no archivos obligatorios.
+1. Reconstruir una operación mínima y probarla en una copia.
+2. Completar las operaciones e invariantes.
+3. Ejecutar el cliente original y contrastar los resultados.
 
-## Reto de comprensión
+## Comprobación
 
-Inserta Matemática, Estructuras, Redes; dibuja el orden de referencias aunque el cliente solo imprima el tamaño.
+Desde PowerShell en una copia de esta carpeta, con JDK 21:
 
-Compila la unidad y ejecuta el cliente con los comandos de sus cabeceras. Trabaja en una copia de la referencia.
+```powershell
+javac --release 21 -encoding UTF-8 -d out ListaSimple.java MainListaSimple.java
+java -cp out MainListaSimple
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Salida esperada:
+
+```text
+Elementos insertados: 3
+```
+
+## Reto
+
+Dibujar Redes→Estructuras→Matemática→null; el cliente no inspecciona los enlaces.
+
+Esta guía se consulta, no se mecanografía.
 
 ## Diagrama explicativo
 
-![Representación de la estructura](estructura.svg)
+![Estructura del ejemplo](estructura.svg)

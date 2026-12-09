@@ -1,32 +1,55 @@
-# Lista y matriz de adyacencia
+# Matriz y lista de adyacencia — Java 21
 
-Dos representaciones del mismo concepto: listas por vértice y matriz booleana. Ambas admiten orientación.
+## Concepto
 
-## Bottom-up (orden recomendado)
+Ambas representan grafos simples sin pesos, dirigidos o no. La matriz requiere O(V²) memoria y consulta O(1); la lista usa O(V+E) memoria y consulta O(grado). Son implementaciones independientes.
 
-1. `ListaAdyacencia.java`
-2. `MatrizAdyacencia.java`
-3. `MainRepresentaciones.java`
+## Bottom-up
 
-Dentro de la implementación: Una representación y sus pruebas → la otra con las mismas operaciones → comparar desde MainRepresentaciones..
+1. `ListaAdyacencia.java` — Definir lista, conectar, vecinos y tieneArista.
+2. `MatrizAdyacencia.java` — Definir matriz, conectar, tieneArista y vertices.
+3. `MainRepresentaciones.java` — Construir ambas representaciones con las aristas 0-1,0-2,2-3,3-4; comparar consultas.
 
 ## Top-down
 
-1. Bosqueja `MainRepresentaciones.java` con las operaciones que necesitas.
-2. Define e implementa `ListaAdyacencia.java`.
-3. Define e implementa `MatrizAdyacencia.java`.
-4. Completa y ejecuta el cliente. El boceto inicial no necesita compilar.
+1. `MainRepresentaciones.java` — Bosquejar el uso y resultado: Construir ambas representaciones con las aristas 0-1,0-2,2-3,3-4; comparar consultas.
+2. `MatrizAdyacencia.java` — Definir matriz, conectar, tieneArista y vertices.
+3. `ListaAdyacencia.java` — Definir lista, conectar, vecinos y tieneArista.
+4. `MainRepresentaciones.java` — Completar el cliente y verificar.
+
+Los bocetos pueden no compilar hasta completar dependencias. Los tipos internos permanecen en su archivo original.
 
 ## Híbrido
 
-Una representación y sus pruebas → la otra con las mismas operaciones → comparar desde MainRepresentaciones.. Prueba primero el caso más pequeño antes de añadir otra operación. Los nodos privados o records internos son parte de su clase, no archivos obligatorios.
+1. Reconstruir una operación mínima y probarla en una copia.
+2. Completar las operaciones e invariantes.
+3. Ejecutar el cliente original y contrastar los resultados.
 
-## Reto de comprensión
+## Comprobación
 
-Para 3 vértices y aristas no dirigidas 0–1 y 1–2, dibuja una matriz simétrica y las listas correspondientes.
+Desde PowerShell en una copia de esta carpeta, con JDK 21:
 
-Compila la unidad y ejecuta el cliente con los comandos de sus cabeceras. Trabaja en una copia de la referencia.
+```powershell
+javac --release 21 -encoding UTF-8 -d out ListaAdyacencia.java MatrizAdyacencia.java MainRepresentaciones.java
+java -cp out codetrace.practica.grafosrepresentaciones.MainRepresentaciones
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Salida esperada:
+
+```text
+Matriz 0-2: true
+Lista 0-2: true
+Vecinos de 2: [0, 3]
+```
+
+## Reto
+
+El diagrama usa un grafo ilustrativo de tres vértices, no la instancia de cinco vértices del cliente.
+
+Esta guía se consulta, no se mecanografía.
 
 ## Diagrama explicativo
 
-![Representación de la estructura](estructura.svg)
+![Estructura del ejemplo](estructura.svg)

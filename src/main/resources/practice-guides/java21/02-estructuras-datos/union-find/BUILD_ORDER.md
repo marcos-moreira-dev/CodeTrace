@@ -1,26 +1,47 @@
-# Conjuntos disjuntos
+# Union-Find — Java 21
 
-Los arreglos padre y tamanio representan componentes; representante comprime caminos y unir elige por tamaño.
+## Concepto
 
-## Bottom-up (orden recomendado)
+Compresión de caminos y unión por tamaño mantienen conjuntos disjuntos. No reconstruye rutas; presupone índices válidos.
 
-1. `UnionFind.java`
-2. `MainUnionFind.java`
+## Bottom-up
 
-Dentro de la implementación: Inicializar arreglos → representante → unir → conectados y componentes → cliente..
+1. `UnionFind.java` — Padres, tamaños, representante, unir, conectados y componentes.
+2. `MainUnionFind.java` — Unir 0-1 y 1-2; repetir 0-2 y comprobar tres componentes.
 
 ## Top-down
 
-1. Bosqueja `MainUnionFind.java` con las operaciones que necesitas.
-2. Define e implementa `UnionFind.java`.
-3. Completa y ejecuta el cliente. El boceto inicial no necesita compilar.
+1. `MainUnionFind.java` — Bosquejar el uso y resultado: Unir 0-1 y 1-2; repetir 0-2 y comprobar tres componentes.
+2. `UnionFind.java` — Padres, tamaños, representante, unir, conectados y componentes.
+3. `MainUnionFind.java` — Completar el cliente y verificar.
+
+Los bocetos pueden no compilar hasta completar dependencias. Los tipos internos permanecen en su archivo original.
 
 ## Híbrido
 
-Inicializar arreglos → representante → unir → conectados y componentes → cliente.. Prueba primero el caso más pequeño antes de añadir otra operación. Los nodos privados o records internos son parte de su clase, no archivos obligatorios.
+1. Reconstruir una operación mínima y probarla en una copia.
+2. Completar las operaciones e invariantes.
+3. Ejecutar el cliente original y contrastar los resultados.
 
-## Reto de comprensión
+## Comprobación
 
-Con 5 elementos une 0–1 y 1–2; la tercera unión 0–2 no cambia las tres componentes.
+Desde PowerShell en una copia de esta carpeta, con JDK 21:
 
-Compila la unidad y ejecuta el cliente con los comandos de sus cabeceras. Trabaja en una copia de la referencia.
+```powershell
+javac --release 21 -encoding UTF-8 -d out UnionFind.java MainUnionFind.java
+java -cp out codetrace.practica.estructuras.unionfind.MainUnionFind
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Salida esperada:
+
+```text
+Componentes: 3
+```
+
+## Reto
+
+Distinguir representantes de aristas del grafo.
+
+Esta guía se consulta, no se mecanografía.

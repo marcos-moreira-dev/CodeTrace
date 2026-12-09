@@ -1,30 +1,51 @@
-# Árbol de prefijos
+# Trie — Java 21
 
-Cada nodo contiene un mapa de caracteres a nodos y una marca de fin de palabra.
+## Concepto
 
-## Bottom-up (orden recomendado)
+Map<Character,Nodo> comparte prefijos por unidades UTF-16; fin distingue palabra completa de prefijo.
 
-1. `Trie.java`
-2. `MainTrie.java`
+## Bottom-up
 
-Dentro de la implementación: Nodo y raíz → insertar → nodo auxiliar → contiene y comienzaCon → cliente..
+1. `Trie.java` — Nodo, raíz, insertar, nodo, contiene y comienzaCon.
+2. `MainTrie.java` — Insertar casa y casco; comprobar cas como prefijo, no palabra.
 
 ## Top-down
 
-1. Bosqueja `MainTrie.java` con las operaciones que necesitas.
-2. Define e implementa `Trie.java`.
-3. Completa y ejecuta el cliente. El boceto inicial no necesita compilar.
+1. `MainTrie.java` — Bosquejar el uso y resultado: Insertar casa y casco; comprobar cas como prefijo, no palabra.
+2. `Trie.java` — Nodo, raíz, insertar, nodo, contiene y comienzaCon.
+3. `MainTrie.java` — Completar el cliente y verificar.
+
+Los bocetos pueden no compilar hasta completar dependencias. Los tipos internos permanecen en su archivo original.
 
 ## Híbrido
 
-Nodo y raíz → insertar → nodo auxiliar → contiene y comienzaCon → cliente.. Prueba primero el caso más pequeño antes de añadir otra operación. Los nodos privados o records internos son parte de su clase, no archivos obligatorios.
+1. Reconstruir una operación mínima y probarla en una copia.
+2. Completar las operaciones e invariantes.
+3. Ejecutar el cliente original y contrastar los resultados.
 
-## Reto de comprensión
+## Comprobación
 
-Inserta casa y casco. cas es prefijo, no palabra registrada.
+Desde PowerShell en una copia de esta carpeta, con JDK 21:
 
-Compila la unidad y ejecuta el cliente con los comandos de sus cabeceras. Trabaja en una copia de la referencia.
+```powershell
+javac --release 21 -encoding UTF-8 -d out Trie.java MainTrie.java
+java -cp out codetrace.practica.estructuras.trie.MainTrie
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Salida esperada:
+
+```text
+Prefijo 'cas': true
+```
+
+## Reto
+
+Dibujar las ramas compartidas y marcas terminales.
+
+Esta guía se consulta, no se mecanografía.
 
 ## Diagrama explicativo
 
-![Representación de la estructura](estructura.svg)
+![Estructura del ejemplo](estructura.svg)

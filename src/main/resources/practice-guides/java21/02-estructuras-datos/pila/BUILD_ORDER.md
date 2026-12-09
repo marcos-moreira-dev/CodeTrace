@@ -1,26 +1,47 @@
-# Pila LIFO
+# Pila LIFO — Java 21
 
-Arreglo Object[16] y contador. Desapilar libera la referencia y devuelve el último valor.
+## Concepto
 
-## Bottom-up (orden recomendado)
+Arreglo Object de capacidad fija 16. Apilar y desapilar son O(1); desapilar limpia la celda y convierte a T. No redimensiona.
 
-1. `Pila.java`
-2. `MainPila.java`
+## Bottom-up
 
-Dentro de la implementación: Arreglo y cantidad → apilar → desapilar → size → cliente..
+1. `Pila.java` — Datos, cantidad, apilar, desapilar y size.
+2. `MainPila.java` — Apilar A,B,C; extraer C y B; comprobar tamaño uno.
 
 ## Top-down
 
-1. Bosqueja `MainPila.java` con las operaciones que necesitas.
-2. Define e implementa `Pila.java`.
-3. Completa y ejecuta el cliente. El boceto inicial no necesita compilar.
+1. `MainPila.java` — Bosquejar el uso y resultado: Apilar A,B,C; extraer C y B; comprobar tamaño uno.
+2. `Pila.java` — Datos, cantidad, apilar, desapilar y size.
+3. `MainPila.java` — Completar el cliente y verificar.
+
+Los bocetos pueden no compilar hasta completar dependencias. Los tipos internos permanecen en su archivo original.
 
 ## Híbrido
 
-Arreglo y cantidad → apilar → desapilar → size → cliente.. Prueba primero el caso más pequeño antes de añadir otra operación. Los nodos privados o records internos son parte de su clase, no archivos obligatorios.
+1. Reconstruir una operación mínima y probarla en una copia.
+2. Completar las operaciones e invariantes.
+3. Ejecutar el cliente original y contrastar los resultados.
 
-## Reto de comprensión
+## Comprobación
 
-Apila A, B y C, extrae dos y comprueba que queda A.
+Desde PowerShell en una copia de esta carpeta, con JDK 21:
 
-Compila la unidad y ejecuta el cliente con los comandos de sus cabeceras. Trabaja en una copia de la referencia.
+```powershell
+javac --release 21 -encoding UTF-8 -d out Pila.java MainPila.java
+java -cp out MainPila
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Salida esperada:
+
+```text
+LIFO comprobado
+```
+
+## Reto
+
+Probar extracción vacía y saturación en una copia.
+
+Esta guía se consulta, no se mecanografía.

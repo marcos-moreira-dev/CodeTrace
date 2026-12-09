@@ -1,26 +1,49 @@
-# Arreglo dinámico
+# Arreglo dinámico — Java 21
 
-Separa cantidad de elementos de capacidad física. La capacidad inicial es 2 y se duplica.
+## Concepto
 
-## Bottom-up (orden recomendado)
+Tamaño lógico y capacidad son distintos. Duplicar capacidad da inserción O(1) amortizada; copiar cuesta O(n). obtener valida el índice lógico.
 
-1. `VectorEnteros.java`
-2. `MainVector.java`
+## Bottom-up
 
-Dentro de la implementación: Arreglo y cantidad → agregar y ampliar → obtener → tamaño y capacidad → cliente..
+1. `VectorEnteros.java` — Almacenamiento de tamaño 2, cantidad, agregar, obtener, tamaño y capacidad.
+2. `MainVector.java` — Agregar seis múltiplos de diez y leer el tercero.
 
 ## Top-down
 
-1. Bosqueja `MainVector.java` con las operaciones que necesitas.
-2. Define e implementa `VectorEnteros.java`.
-3. Completa y ejecuta el cliente. El boceto inicial no necesita compilar.
+1. `MainVector.java` — Bosquejar el uso y resultado: Agregar seis múltiplos de diez y leer el tercero.
+2. `VectorEnteros.java` — Almacenamiento de tamaño 2, cantidad, agregar, obtener, tamaño y capacidad.
+3. `MainVector.java` — Completar el cliente y verificar.
+
+Los bocetos pueden no compilar hasta completar dependencias. Los tipos internos permanecen en su archivo original.
 
 ## Híbrido
 
-Arreglo y cantidad → agregar y ampliar → obtener → tamaño y capacidad → cliente.. Prueba primero el caso más pequeño antes de añadir otra operación. Los nodos privados o records internos son parte de su clase, no archivos obligatorios.
+1. Reconstruir una operación mínima y probarla en una copia.
+2. Completar las operaciones e invariantes.
+3. Ejecutar el cliente original y contrastar los resultados.
 
-## Reto de comprensión
+## Comprobación
 
-Al agregar seis valores, espera capacidad 8; el tercero vale 30.
+Desde PowerShell en una copia de esta carpeta, con JDK 21:
 
-Compila la unidad y ejecuta el cliente con los comandos de sus cabeceras. Trabaja en una copia de la referencia.
+```powershell
+javac --release 21 -encoding UTF-8 -d out VectorEnteros.java MainVector.java
+java -cp out codetrace.practica.vector.MainVector
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Salida esperada:
+
+```text
+Elementos: 6
+Capacidad: 8
+Tercero: 30
+```
+
+## Reto
+
+Trazar capacidades 2→4→8.
+
+Esta guía se consulta, no se mecanografía.

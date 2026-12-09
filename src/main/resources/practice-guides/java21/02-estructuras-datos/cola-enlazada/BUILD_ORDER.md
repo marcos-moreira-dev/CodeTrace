@@ -1,26 +1,47 @@
-# Cola enlazada
+# Cola enlazada — Java 21
 
-Los nodos enlazan en una sola dirección. Al retirar el último se ponen ambos extremos en null.
+## Concepto
 
-## Bottom-up (orden recomendado)
+FIFO por nodos con extremos primero y ultimo. Al retirar el último nodo ambos vuelven a null.
 
-1. `ColaEnlazada.java`
-2. `MainColaEnlazada.java`
+## Bottom-up
 
-Dentro de la implementación: Nodo y referencias → encolar → desencolar → contador → cliente..
+1. `ColaEnlazada.java` — Nodo, extremos, encolar, desencolar y cantidad.
+2. `MainColaEnlazada.java` — Encolar A,B, vaciar y reutilizar con C.
 
 ## Top-down
 
-1. Bosqueja `MainColaEnlazada.java` con las operaciones que necesitas.
-2. Define e implementa `ColaEnlazada.java`.
-3. Completa y ejecuta el cliente. El boceto inicial no necesita compilar.
+1. `MainColaEnlazada.java` — Bosquejar el uso y resultado: Encolar A,B, vaciar y reutilizar con C.
+2. `ColaEnlazada.java` — Nodo, extremos, encolar, desencolar y cantidad.
+3. `MainColaEnlazada.java` — Completar el cliente y verificar.
+
+Los bocetos pueden no compilar hasta completar dependencias. Los tipos internos permanecen en su archivo original.
 
 ## Híbrido
 
-Nodo y referencias → encolar → desencolar → contador → cliente.. Prueba primero el caso más pequeño antes de añadir otra operación. Los nodos privados o records internos son parte de su clase, no archivos obligatorios.
+1. Reconstruir una operación mínima y probarla en una copia.
+2. Completar las operaciones e invariantes.
+3. Ejecutar el cliente original y contrastar los resultados.
 
-## Reto de comprensión
+## Comprobación
 
-Encola A y B, vacía la cola y vuelve a insertar C. Dibuja primero y ultimo.
+Desde PowerShell en una copia de esta carpeta, con JDK 21:
 
-Compila la unidad y ejecuta el cliente con los comandos de sus cabeceras. Trabaja en una copia de la referencia.
+```powershell
+javac --release 21 -encoding UTF-8 -d out ColaEnlazada.java MainColaEnlazada.java
+java -cp out codetrace.practica.estructuras.colaenlazada.MainColaEnlazada
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Salida esperada:
+
+```text
+FIFO enlazada OK
+```
+
+## Reto
+
+Comprobar extracción vacía.
+
+Esta guía se consulta, no se mecanografía.

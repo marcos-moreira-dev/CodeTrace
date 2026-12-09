@@ -1,30 +1,54 @@
-# Tabla hash con carga limitada
+# Tabla hash de carga limitada — Java 21
 
-Sondeo lineal con arreglos paralelos y límite del 70 %; no borra ni crece.
+## Concepto
 
-## Bottom-up (orden recomendado)
+Direccionamiento abierto con sondeo lineal; limita nuevas claves al 70% de ocupación. No hay borrado ni redimensionamiento. FB y Ea comparten hashCode 2236.
 
-1. `TablaHash.java`
-2. `MainHash.java`
+## Bottom-up
 
-Dentro de la implementación: Constructor → hash inicial → poner y resolver colisión → obtener → tamaño → cliente..
+1. `TablaHash.java` — Arreglos, cantidad, poner, obtener y tamaño.
+2. `MainHash.java` — Insertar FB=10 y Ea=20; actualizar FB=15 y buscar otro.
 
 ## Top-down
 
-1. Bosqueja `MainHash.java` con las operaciones que necesitas.
-2. Define e implementa `TablaHash.java`.
-3. Completa y ejecuta el cliente. El boceto inicial no necesita compilar.
+1. `MainHash.java` — Bosquejar el uso y resultado: Insertar FB=10 y Ea=20; actualizar FB=15 y buscar otro.
+2. `TablaHash.java` — Arreglos, cantidad, poner, obtener y tamaño.
+3. `MainHash.java` — Completar el cliente y verificar.
+
+Los bocetos pueden no compilar hasta completar dependencias. Los tipos internos permanecen en su archivo original.
 
 ## Híbrido
 
-Constructor → hash inicial → poner y resolver colisión → obtener → tamaño → cliente.. Prueba primero el caso más pequeño antes de añadir otra operación. Los nodos privados o records internos son parte de su clase, no archivos obligatorios.
+1. Reconstruir una operación mínima y probarla en una copia.
+2. Completar las operaciones e invariantes.
+3. Ejecutar el cliente original y contrastar los resultados.
 
-## Reto de comprensión
+## Comprobación
 
-FB y Ea tienen el mismo hashCode; actualiza FB a 15 y comprueba Ea=20.
+Desde PowerShell en una copia de esta carpeta, con JDK 21:
 
-Compila la unidad y ejecuta el cliente con los comandos de sus cabeceras. Trabaja en una copia de la referencia.
+```powershell
+javac --release 21 -encoding UTF-8 -d out TablaHash.java MainHash.java
+java -cp out codetrace.practica.hash.MainHash
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Salida esperada:
+
+```text
+FB=15
+Ea=20
+Ausente=null
+Claves distintas=2
+```
+
+## Reto
+
+Con capacidad ocho, trazar cubetas 4 y 5; comprobar límite de carga.
+
+Esta guía se consulta, no se mecanografía.
 
 ## Diagrama explicativo
 
-![Representación de la estructura](estructura.svg)
+![Estructura del ejemplo](estructura.svg)

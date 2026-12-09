@@ -1,26 +1,47 @@
-# Hash abierto hasta saturación
+# Hash abierto hasta saturación — Java 21
 
-Sondeo lineal con capacidad fija; permite llenar todas las celdas y comprueba saturación. No implementa encadenamiento ni borrado.
+## Concepto
 
-## Bottom-up (orden recomendado)
+Sondeo lineal de capacidad fija sin borrado ni límite previo del 70%. A y B ocupan índices distintos módulo dos; C colisiona con A pero no encuentra espacio.
 
-1. `HashAbierto.java`
-2. `MainHashAbierto.java`
+## Bottom-up
 
-Dentro de la implementación: Constructor → poner → actualizar clave → buscar → cantidad → cliente..
+1. `HashAbierto.java` — Arreglos de claves y valores, poner, buscar y cantidad.
+2. `MainHashAbierto.java` — Insertar A,B, actualizar A, buscar X y rechazar C.
 
 ## Top-down
 
-1. Bosqueja `MainHashAbierto.java` con las operaciones que necesitas.
-2. Define e implementa `HashAbierto.java`.
-3. Completa y ejecuta el cliente. El boceto inicial no necesita compilar.
+1. `MainHashAbierto.java` — Bosquejar el uso y resultado: Insertar A,B, actualizar A, buscar X y rechazar C.
+2. `HashAbierto.java` — Arreglos de claves y valores, poner, buscar y cantidad.
+3. `MainHashAbierto.java` — Completar el cliente y verificar.
+
+Los bocetos pueden no compilar hasta completar dependencias. Los tipos internos permanecen en su archivo original.
 
 ## Híbrido
 
-Constructor → poner → actualizar clave → buscar → cantidad → cliente.. Prueba primero el caso más pequeño antes de añadir otra operación. Los nodos privados o records internos son parte de su clase, no archivos obligatorios.
+1. Reconstruir una operación mínima y probarla en una copia.
+2. Completar las operaciones e invariantes.
+3. Ejecutar el cliente original y contrastar los resultados.
 
-## Reto de comprensión
+## Comprobación
 
-Con dos celdas, guarda A=1, B=2, actualiza A=3 y verifica que C no cabe.
+Desde PowerShell en una copia de esta carpeta, con JDK 21:
 
-Compila la unidad y ejecuta el cliente con los comandos de sus cabeceras. Trabaja en una copia de la referencia.
+```powershell
+javac --release 21 -encoding UTF-8 -d out HashAbierto.java MainHashAbierto.java
+java -cp out codetrace.practica.estructuras.hashabierto.MainHashAbierto
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Salida esperada:
+
+```text
+Tabla llena controlada
+```
+
+## Reto
+
+Probar A y C con la tabla inicialmente vacía para observar una colisión resuelta.
+
+Esta guía se consulta, no se mecanografía.

@@ -1,30 +1,52 @@
-# Lista doble
+# Lista doble — Java 21
 
-Primero y ultimo mantienen los extremos; cada nodo tiene dos referencias.
+## Concepto
 
-## Bottom-up (orden recomendado)
+Dos referencias por nodo permiten insertar por ambos extremos y retirar al final en O(1). No hay acceso aleatorio por índice.
 
-1. `ListaDoble.java`
-2. `MainListaDoble.java`
+## Bottom-up
 
-Dentro de la implementación: Nodo → agregarPrimero → agregarUltimo → quitarUltimo → adelante y atras → cliente..
+1. `ListaDoble.java` — Nodo, extremos, agregarPrimero, agregarUltimo, quitarUltimo, cantidad, adelante y atras.
+2. `MainListaDoble.java` — Agregar A y B al final y Z al inicio; comprobar ambos sentidos y retirar B.
 
 ## Top-down
 
-1. Bosqueja `MainListaDoble.java` con las operaciones que necesitas.
-2. Define e implementa `ListaDoble.java`.
-3. Completa y ejecuta el cliente. El boceto inicial no necesita compilar.
+1. `MainListaDoble.java` — Bosquejar el uso y resultado: Agregar A y B al final y Z al inicio; comprobar ambos sentidos y retirar B.
+2. `ListaDoble.java` — Nodo, extremos, agregarPrimero, agregarUltimo, quitarUltimo, cantidad, adelante y atras.
+3. `MainListaDoble.java` — Completar el cliente y verificar.
+
+Los bocetos pueden no compilar hasta completar dependencias. Los tipos internos permanecen en su archivo original.
 
 ## Híbrido
 
-Nodo → agregarPrimero → agregarUltimo → quitarUltimo → adelante y atras → cliente.. Prueba primero el caso más pequeño antes de añadir otra operación. Los nodos privados o records internos son parte de su clase, no archivos obligatorios.
+1. Reconstruir una operación mínima y probarla en una copia.
+2. Completar las operaciones e invariantes.
+3. Ejecutar el cliente original y contrastar los resultados.
 
-## Reto de comprensión
+## Comprobación
 
-Tras insertar A, B y Z al inicio, quita B y predice los recorridos Z,A y A,Z.
+Desde PowerShell en una copia de esta carpeta, con JDK 21:
 
-Compila la unidad y ejecuta el cliente con los comandos de sus cabeceras. Trabaja en una copia de la referencia.
+```powershell
+javac --release 21 -encoding UTF-8 -d out ListaDoble.java MainListaDoble.java
+java -cp out codetrace.practica.estructuras.listadoble.MainListaDoble
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Salida esperada:
+
+```text
+Adelante: [Z, A]
+Atrás: [A, Z]
+```
+
+## Reto
+
+En una copia vaciar completamente y volver a insertar; el cliente original no prueba esa transición.
+
+Esta guía se consulta, no se mecanografía.
 
 ## Diagrama explicativo
 
-![Representación de la estructura](estructura.svg)
+![Estructura del ejemplo](estructura.svg)

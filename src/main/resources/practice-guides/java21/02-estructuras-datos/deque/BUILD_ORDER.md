@@ -1,26 +1,47 @@
-# Cola de dos extremos
+# Deque — Java 21
 
-Cada nodo tiene previo y siguiente. Las cuatro operaciones mantienen primero, ultimo y cantidad.
+## Concepto
 
-## Bottom-up (orden recomendado)
+Una única secuencia con enlaces dobles permite operar en ambos extremos. No es una cola concurrente ni dos colas independientes.
 
-1. `DequeEnlazado.java`
-2. `MainDeque.java`
+## Bottom-up
 
-Dentro de la implementación: Nodo → insertarPrimero → insertarUltimo → quitarPrimero → quitarUltimo → cliente..
+1. `DequeEnlazado.java` — Nodo, extremos, cuatro operaciones y cantidad.
+2. `MainDeque.java` — Insertar B, A al inicio y C al final; retirar A,C,B.
 
 ## Top-down
 
-1. Bosqueja `MainDeque.java` con las operaciones que necesitas.
-2. Define e implementa `DequeEnlazado.java`.
-3. Completa y ejecuta el cliente. El boceto inicial no necesita compilar.
+1. `MainDeque.java` — Bosquejar el uso y resultado: Insertar B, A al inicio y C al final; retirar A,C,B.
+2. `DequeEnlazado.java` — Nodo, extremos, cuatro operaciones y cantidad.
+3. `MainDeque.java` — Completar el cliente y verificar.
+
+Los bocetos pueden no compilar hasta completar dependencias. Los tipos internos permanecen en su archivo original.
 
 ## Híbrido
 
-Nodo → insertarPrimero → insertarUltimo → quitarPrimero → quitarUltimo → cliente.. Prueba primero el caso más pequeño antes de añadir otra operación. Los nodos privados o records internos son parte de su clase, no archivos obligatorios.
+1. Reconstruir una operación mínima y probarla en una copia.
+2. Completar las operaciones e invariantes.
+3. Ejecutar el cliente original y contrastar los resultados.
 
-## Reto de comprensión
+## Comprobación
 
-Inserta B, A al inicio y C al final. Extrae A, C, B.
+Desde PowerShell en una copia de esta carpeta, con JDK 21:
 
-Compila la unidad y ejecuta el cliente con los comandos de sus cabeceras. Trabaja en una copia de la referencia.
+```powershell
+javac --release 21 -encoding UTF-8 -d out DequeEnlazado.java MainDeque.java
+java -cp out codetrace.practica.estructuras.deque.MainDeque
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Salida esperada:
+
+```text
+Operaciones en ambos extremos OK
+```
+
+## Reto
+
+Identificar operaciones FIFO y LIFO.
+
+Esta guía se consulta, no se mecanografía.

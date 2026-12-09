@@ -1,30 +1,51 @@
-# Árbol AVL
+# Árbol AVL — Java 21
 
-El nodo privado contiene valor, altura e hijos. La inserción actualiza alturas y aplica rotaciones para mantener el balance.
+## Concepto
 
-## Bottom-up (orden recomendado)
+El factor de balance es la altura izquierda menos la derecha. Las rotaciones restauran el rango [-1,1]; la referencia ofrece inserción, recorrido y validación, no búsqueda pública.
 
-1. `ArbolAVL.java`
-2. `MainArbolAVL.java`
+## Bottom-up
 
-Dentro de la implementación: Nodo y altura → inserción BST → rotaciones → balance → inorden y validar → cliente..
+1. `ArbolAVL.java` — Nodo, altura, actualizar, balance, giros, insertar, inorden y validar.
+2. `MainArbolAVL.java` — Insertar 1..15, comprobar orden, balance y altura.
 
 ## Top-down
 
-1. Bosqueja `MainArbolAVL.java` con las operaciones que necesitas.
-2. Define e implementa `ArbolAVL.java`.
-3. Completa y ejecuta el cliente. El boceto inicial no necesita compilar.
+1. `MainArbolAVL.java` — Bosquejar el uso y resultado: Insertar 1..15, comprobar orden, balance y altura.
+2. `ArbolAVL.java` — Nodo, altura, actualizar, balance, giros, insertar, inorden y validar.
+3. `MainArbolAVL.java` — Completar el cliente y verificar.
+
+Los bocetos pueden no compilar hasta completar dependencias. Los tipos internos permanecen en su archivo original.
 
 ## Híbrido
 
-Nodo y altura → inserción BST → rotaciones → balance → inorden y validar → cliente.. Prueba primero el caso más pequeño antes de añadir otra operación. Los nodos privados o records internos son parte de su clase, no archivos obligatorios.
+1. Reconstruir una operación mínima y probarla en una copia.
+2. Completar las operaciones e invariantes.
+3. Ejecutar el cliente original y contrastar los resultados.
 
-## Reto de comprensión
+## Comprobación
 
-Inserta 1, 2, 3; dibuja la rotación izquierda. El cliente inserta 1..15 y verifica altura 4.
+Desde PowerShell en una copia de esta carpeta, con JDK 21:
 
-Compila la unidad y ejecuta el cliente con los comandos de sus cabeceras. Trabaja en una copia de la referencia.
+```powershell
+javac --release 21 -encoding UTF-8 -d out ArbolAVL.java MainArbolAVL.java
+java -cp out codetrace.practica.estructuras.avl.MainArbolAVL
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Salida esperada:
+
+```text
+Altura del AVL: 4
+```
+
+## Reto
+
+Trazar la rotación izquierda al insertar 1,2,3.
+
+Esta guía se consulta, no se mecanografía.
 
 ## Diagrama explicativo
 
-![Representación de la estructura](estructura.svg)
+![Estructura del ejemplo](estructura.svg)

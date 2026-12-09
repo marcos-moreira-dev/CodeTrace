@@ -1,26 +1,48 @@
-# Grafo dirigido no ponderado
+# Grafo dirigido sin pesos — Java 21
 
-El mapa almacena vecinos salientes. Conectar no implica crear la arista inversa.
+## Concepto
 
-## Bottom-up (orden recomendado)
+LinkedHashMap de listas salientes conserva orden de inserción. No agrega inversas ni duplica aristas; permite lazos. vecinos devuelve una copia inmutable.
 
-1. `GrafoNoPonderado.java`
-2. `MainGrafo.java`
+## Bottom-up
 
-Dentro de la implementación: Mapa → agregarVertice → conectar → vecinos y contiene → cliente..
+1. `GrafoNoPonderado.java` — agregarVertice, conectar, vecinos y contiene.
+2. `MainGrafo.java` — Construir A→B, A→C y B→D; consultar vecinos.
 
 ## Top-down
 
-1. Bosqueja `MainGrafo.java` con las operaciones que necesitas.
-2. Define e implementa `GrafoNoPonderado.java`.
-3. Completa y ejecuta el cliente. El boceto inicial no necesita compilar.
+1. `MainGrafo.java` — Bosquejar el uso y resultado: Construir A→B, A→C y B→D; consultar vecinos.
+2. `GrafoNoPonderado.java` — agregarVertice, conectar, vecinos y contiene.
+3. `MainGrafo.java` — Completar el cliente y verificar.
+
+Los bocetos pueden no compilar hasta completar dependencias. Los tipos internos permanecen en su archivo original.
 
 ## Híbrido
 
-Mapa → agregarVertice → conectar → vecinos y contiene → cliente.. Prueba primero el caso más pequeño antes de añadir otra operación. Los nodos privados o records internos son parte de su clase, no archivos obligatorios.
+1. Reconstruir una operación mínima y probarla en una copia.
+2. Completar las operaciones e invariantes.
+3. Ejecutar el cliente original y contrastar los resultados.
 
-## Reto de comprensión
+## Comprobación
 
-Representa A→B, A→C y B→D; predice vecinos de A y B.
+Desde PowerShell en una copia de esta carpeta, con JDK 21:
 
-Compila la unidad y ejecuta el cliente con los comandos de sus cabeceras. Trabaja en una copia de la referencia.
+```powershell
+javac --release 21 -encoding UTF-8 -d out GrafoNoPonderado.java MainGrafo.java
+java -cp out codetrace.practica.grafo.MainGrafo
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Salida esperada:
+
+```text
+Vecinos de A: [B, C]
+Vecinos de B: [D]
+```
+
+## Reto
+
+Consultar D y distinguir representación de recorrido.
+
+Esta guía se consulta, no se mecanografía.

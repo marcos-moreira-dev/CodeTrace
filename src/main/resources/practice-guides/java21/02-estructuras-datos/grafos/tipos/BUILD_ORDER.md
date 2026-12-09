@@ -1,28 +1,53 @@
-# Tipos de grafos
+# Tipos de grafos — Java 21
 
-Orientacion expresa dirección; Grafo combina mapas, pesos y consultas estructurales. BFS y DFS internos tienen propósitos concretos.
+## Concepto
 
-## Bottom-up (orden recomendado)
+Orientación y ponderación son propiedades independientes. El grafo simple permite un peso por pareja y no admite lazos. DAG usa DFS de tres estados; componentes, bipartición y árbol se evalúan para no dirigidos.
 
-1. `Orientacion.java`
-2. `Grafo.java`
-3. `MainTiposGrafo.java`
+## Bottom-up
 
-Dentro de la implementación: Orientacion → vértices y aristas → contadores → conectividad → bipartición → ciclos/DAG → cliente por etapas..
+1. `Orientacion.java` — Declarar DIRIGIDO y NO_DIRIGIDO.
+2. `Grafo.java` — Definir adyacencias, validación, conteos, componentes, conexo, bipartito, completo, dag y arbol.
+3. `MainTiposGrafo.java` — Construir DAG, introducir ciclo, construir árbol, añadir aislado y evaluar triángulo ponderado.
 
 ## Top-down
 
-1. Bosqueja `MainTiposGrafo.java` con las operaciones que necesitas.
-2. Define e implementa `Orientacion.java`.
-3. Define e implementa `Grafo.java`.
-4. Completa y ejecuta el cliente. El boceto inicial no necesita compilar.
+1. `MainTiposGrafo.java` — Bosquejar el uso y resultado: Construir DAG, introducir ciclo, construir árbol, añadir aislado y evaluar triángulo ponderado.
+2. `Grafo.java` — Definir adyacencias, validación, conteos, componentes, conexo, bipartito, completo, dag y arbol.
+3. `Orientacion.java` — Declarar DIRIGIDO y NO_DIRIGIDO.
+4. `MainTiposGrafo.java` — Completar el cliente y verificar.
+
+Los bocetos pueden no compilar hasta completar dependencias. Los tipos internos permanecen en su archivo original.
 
 ## Híbrido
 
-Orientacion → vértices y aristas → contadores → conectividad → bipartición → ciclos/DAG → cliente por etapas.. Prueba primero el caso más pequeño antes de añadir otra operación. Los nodos privados o records internos son parte de su clase, no archivos obligatorios.
+1. Reconstruir una operación mínima y probarla en una copia.
+2. Completar las operaciones e invariantes.
+3. Ejecutar el cliente original y contrastar los resultados.
 
-## Reto de comprensión
+## Comprobación
 
-Diferencia un camino sin orientación de un DAG. Recorre el conjunto de vistos y los tres estados de DFS por separado.
+Desde PowerShell en una copia de esta carpeta, con JDK 21:
 
-Compila la unidad y ejecuta el cliente con los comandos de sus cabeceras. Trabaja en una copia de la referencia.
+```powershell
+javac --release 21 -encoding UTF-8 -d out Orientacion.java Grafo.java MainTiposGrafo.java
+java -cp out codetrace.practica.grafostipos.MainTiposGrafo
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Salida esperada:
+
+```text
+Dirigido acíclico (DAG): true
+Después de introducir un ciclo: false
+Árbol=true, bipartito=true, componentes=1
+Tras agregar un vértice aislado, componentes=2
+Triángulo completo=true, bipartito=false
+```
+
+## Reto
+
+Distinguir DAG, árbol y conectividad fuerte.
+
+Esta guía se consulta, no se mecanografía.

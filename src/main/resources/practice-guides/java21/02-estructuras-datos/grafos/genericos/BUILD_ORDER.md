@@ -1,28 +1,50 @@
-# Grafo genérico
+# Grafo genérico — Java 21
 
-Vertice identifica por id, no por dato; GrafoGenerico almacena mapas de destinos y pesos. El record Servidor del cliente es contextual.
+## Concepto
 
-## Bottom-up (orden recomendado)
+Vertice<T> tiene identidad por id estable, independiente del dato. El grafo dirigido ponderado usa mapas de mapas y rechaza lazos y pesos no finitos. Admite pesos negativos; no calcula caminos.
 
-1. `Vertice.java`
-2. `GrafoGenerico.java`
-3. `MainGrafoGenerico.java`
+## Bottom-up
 
-Dentro de la implementación: Vertice e igualdad → mapa de adyacencia → conectar → consultas → cliente..
+1. `Vertice.java` — Definir identidad, equals y hashCode de Vertice.
+2. `GrafoGenerico.java` — Definir adyacencias, conectar, vecinos, vertices y aristas.
+3. `MainGrafoGenerico.java` — Modelar tres servidores de una CDN y comprobar identidad con otro objeto de igual id.
 
 ## Top-down
 
-1. Bosqueja `MainGrafoGenerico.java` con las operaciones que necesitas.
-2. Define e implementa `Vertice.java`.
-3. Define e implementa `GrafoGenerico.java`.
-4. Completa y ejecuta el cliente. El boceto inicial no necesita compilar.
+1. `MainGrafoGenerico.java` — Bosquejar el uso y resultado: Modelar tres servidores de una CDN y comprobar identidad con otro objeto de igual id.
+2. `GrafoGenerico.java` — Definir adyacencias, conectar, vecinos, vertices y aristas.
+3. `Vertice.java` — Definir identidad, equals y hashCode de Vertice.
+4. `MainGrafoGenerico.java` — Completar el cliente y verificar.
+
+Los bocetos pueden no compilar hasta completar dependencias. Los tipos internos permanecen en su archivo original.
 
 ## Híbrido
 
-Vertice e igualdad → mapa de adyacencia → conectar → consultas → cliente.. Prueba primero el caso más pequeño antes de añadir otra operación. Los nodos privados o records internos son parte de su clase, no archivos obligatorios.
+1. Reconstruir una operación mínima y probarla en una copia.
+2. Completar las operaciones e invariantes.
+3. Ejecutar el cliente original y contrastar los resultados.
 
-## Reto de comprensión
+## Comprobación
 
-Construye GYE→UIO (12), GYE→CUE (18), UIO→CUE (8). Un segundo objeto con id GYE identifica al mismo vértice.
+Desde PowerShell en una copia de esta carpeta, con JDK 21:
 
-Compila la unidad y ejecuta el cliente con los comandos de sus cabeceras. Trabaja en una copia de la referencia.
+```powershell
+javac --release 21 -encoding UTF-8 -d out Vertice.java GrafoGenerico.java MainGrafoGenerico.java
+java -cp out codetrace.practica.grafosgenericos.MainGrafoGenerico
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Salida esperada:
+
+```text
+Vértices: 3
+Latencias desde GYE: {UIO [Servidor[region=Quito, ip=10.0.0.2]]=12.0, CUE [Servidor[region=Cuenca, ip=10.0.0.3]]=18.0}
+```
+
+## Reto
+
+Explicar por qué cambia el dato sin cambiar la identidad lógica.
+
+Esta guía se consulta, no se mecanografía.

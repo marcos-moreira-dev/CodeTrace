@@ -1,26 +1,49 @@
-# Árbol binario de búsqueda
+# Árbol binario de búsqueda — Java 21
 
-Cada nodo conserva un dato, izquierda y derecha. Los duplicados se ignoran; no se balancea.
+## Concepto
 
-## Bottom-up (orden recomendado)
+Los menores van a la izquierda y los mayores a la derecha. Ignora duplicados; ofrece búsqueda e inorden, sin balanceo. El costo depende de la altura.
 
-1. `ArbolBusqueda.java`
-2. `MainArbol.java`
+## Bottom-up
 
-Dentro de la implementación: Nodo → insertar → contiene → recorrido inorden → cliente..
+1. `ArbolBusqueda.java` — Nodo, insertar recursivo, contiene y recorridoInorden.
+2. `MainArbol.java` — Insertar 8,3,10,1,6,14,4,7 y consultar 6 y 2.
 
 ## Top-down
 
-1. Bosqueja `MainArbol.java` con las operaciones que necesitas.
-2. Define e implementa `ArbolBusqueda.java`.
-3. Completa y ejecuta el cliente. El boceto inicial no necesita compilar.
+1. `MainArbol.java` — Bosquejar el uso y resultado: Insertar 8,3,10,1,6,14,4,7 y consultar 6 y 2.
+2. `ArbolBusqueda.java` — Nodo, insertar recursivo, contiene y recorridoInorden.
+3. `MainArbol.java` — Completar el cliente y verificar.
+
+Los bocetos pueden no compilar hasta completar dependencias. Los tipos internos permanecen en su archivo original.
 
 ## Híbrido
 
-Nodo → insertar → contiene → recorrido inorden → cliente.. Prueba primero el caso más pequeño antes de añadir otra operación. Los nodos privados o records internos son parte de su clase, no archivos obligatorios.
+1. Reconstruir una operación mínima y probarla en una copia.
+2. Completar las operaciones e invariantes.
+3. Ejecutar el cliente original y contrastar los resultados.
 
-## Reto de comprensión
+## Comprobación
 
-Con los datos 8, 3, 10, 1, 6, 14, 4, 7 predice el recorrido y si existe 2.
+Desde PowerShell en una copia de esta carpeta, con JDK 21:
 
-Compila la unidad y ejecuta el cliente con los comandos de sus cabeceras. Trabaja en una copia de la referencia.
+```powershell
+javac --release 21 -encoding UTF-8 -d out ArbolBusqueda.java MainArbol.java
+java -cp out codetrace.practica.bst.MainArbol
+```
+
+Si falla javac, no ejecutes el cliente.
+
+Salida esperada:
+
+```text
+[1, 3, 4, 6, 7, 8, 10, 14]
+Existe 6: true
+Existe 2: false
+```
+
+## Reto
+
+Comparar inserciones ascendentes con AVL.
+
+Esta guía se consulta, no se mecanografía.
