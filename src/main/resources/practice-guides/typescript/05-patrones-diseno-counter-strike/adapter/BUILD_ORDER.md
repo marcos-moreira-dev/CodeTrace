@@ -1,19 +1,39 @@
-# adapter — TypeScript
+# Adapter — TypeScript 5.9
 
-Ping.ts contiene proveedor en microsegundos y adaptador a milisegundos.
+## Concepto y papel en el integrador
 
-Archivos: `MainPing.ts`, `Ping.ts`.
+TelemetriaLegada devuelve un valor ficticio de 42000 microsegundos. AdaptadorPing lo traduce a milisegundos enteros con Math.floor; no mide una red real.
+
+El módulo es utilizado por la partida principal. Su Main local es una demostración autónoma y no es importado por la fachada.
 
 ## Bottom-up
 
-Proveedor → VistaPing → AdaptadorPing → MainPing.
+1. `Ping.ts` — TelemetriaLegada, VistaPing y AdaptadorPing.
+2. `MainPing.ts` — Consumir mostrar a través de VistaPing.
 
 ## Top-down
 
-Bosqueja `MainPing.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `Ping.ts`. Completa el cliente al final.
+1. `MainPing.ts` — Bosquejar el resultado: Consumir mostrar a través de VistaPing.
+2. `Ping.ts` — Deducir el contrato e implementar: TelemetriaLegada, VistaPing y AdaptadorPing.
+3. `MainPing.ts` — Completar importación y verificar.
 
 ## Híbrido y comprobación
 
-42000 microsegundos se muestran como 42 ms.
+Reconstruye el módulo y verifica una operación antes de ejecutar el cliente. Desde una copia de esta subcarpeta, con TypeScript 5.9 y Node.js 24:
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist Ping.ts MainPing.ts
+node dist/MainPing.js
+```
+
+Resultado esperado:
+
+```text
+Ping: 42 ms
+```
+
+## Reto
+
+Distinguir la unidad original de la representación.
+
+Esta guía se consulta, no se mecanografía.

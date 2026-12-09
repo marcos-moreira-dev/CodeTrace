@@ -1,19 +1,39 @@
-# decorator — TypeScript
+# Decorator funcional — TypeScript 5.9
 
-AvisoEquipo es una función; urgente y deRonda devuelven nuevas funciones.
+## Concepto y papel en el integrador
 
-Archivos: `Avisos.ts`, `MainAvisos.ts`.
+urgente y deRonda devuelven funciones que envuelven otra función del mismo tipo y prefijan su resultado. No ejecutan el aviso hasta invocar la función devuelta.
+
+Es una demostración adicional; la partida principal no importa este módulo.
 
 ## Bottom-up
 
-Tipo → urgente → deRonda → MainAvisos.
+1. `Avisos.ts` — AvisoEquipo, urgente y deRonda.
+2. `MainAvisos.ts` — Componer prefijos y llamar mensaje.
 
 ## Top-down
 
-Bosqueja `MainAvisos.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `Avisos.ts`. Completa el cliente al final.
+1. `MainAvisos.ts` — Bosquejar el resultado: Componer prefijos y llamar mensaje.
+2. `Avisos.ts` — Deducir el contrato e implementar: AvisoEquipo, urgente y deRonda.
+3. `MainAvisos.ts` — Completar importación y verificar.
 
 ## Híbrido y comprobación
 
-Cambia el orden y predice los prefijos.
+Reconstruye el módulo y verifica una operación antes de ejecutar el cliente. Desde una copia de esta subcarpeta, con TypeScript 5.9 y Node.js 24:
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist Avisos.ts MainAvisos.ts
+node dist/MainAvisos.js
+```
+
+Resultado esperado:
+
+```text
+[RONDA 12] [URGENTE] Rehén virtual rescatado
+```
+
+## Reto
+
+Invertir la composición y predecir los prefijos.
+
+Esta guía se consulta, no se mecanografía.

@@ -1,19 +1,39 @@
-# builder — TypeScript
+# Builder — TypeScript 5.9
 
-Configurador acumula opciones y devuelve Sala readonly.
+## Concepto y papel en el integrador
 
-Archivos: `MainSala.ts`, `Sala.ts`.
+Configurador acumula opciones, valida mapa no vacío y rondas enteras positivas; construir entrega una copia congelada. No abre un servidor.
+
+El módulo es utilizado por la partida principal. Su Main local es una demostración autónoma y no es importado por la fachada.
 
 ## Bottom-up
 
-Sala → opciones iniciales → métodos que retornan this → construir → MainSala.
+1. `Sala.ts` — Sala, opciones, mapa, rondas, rescate y construir.
+2. `MainSala.ts` — Construir cs_office con 12 rondas y rescate activo.
 
 ## Top-down
 
-Bosqueja `MainSala.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `Sala.ts`. Completa el cliente al final.
+1. `MainSala.ts` — Bosquejar el resultado: Construir cs_office con 12 rondas y rescate activo.
+2. `Sala.ts` — Deducir el contrato e implementar: Sala, opciones, mapa, rondas, rescate y construir.
+3. `MainSala.ts` — Completar importación y verificar.
 
 ## Híbrido y comprobación
 
-Cambia rondas y comprueba la validación.
+Reconstruye el módulo y verifica una operación antes de ejecutar el cliente. Desde una copia de esta subcarpeta, con TypeScript 5.9 y Node.js 24:
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist Sala.ts MainSala.ts
+node dist/MainSala.js
+```
+
+Resultado esperado:
+
+```text
+Sala: cs_office, rondas=12, rehenes=true
+```
+
+## Reto
+
+Probar cero rondas y reutilizar el builder.
+
+Esta guía se consulta, no se mecanografía.

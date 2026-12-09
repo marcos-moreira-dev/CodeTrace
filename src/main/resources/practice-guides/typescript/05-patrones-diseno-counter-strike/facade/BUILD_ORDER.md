@@ -1,19 +1,25 @@
-# facade — TypeScript
+# Facade — TypeScript
 
-La fachada crea ControladorPartida y admite VistaPartida sustituible. Su cliente está en ../MainCounterStrike.ts.
-
-Archivos: `FachadaCounterStrike.ts`.
+FachadaCounterStrike ofrece jugarPartida(vista?) y devuelve Partida. Si no recibe vista, crea VistaConsola. No existe un Main local de Facade; la entrada está en ../MainCounterStrike.ts.
 
 ## Bottom-up
 
-Modelo y vista → controlador → FachadaCounterStrike.ts → cliente raíz.
+1. `../infraestructura/Partida.ts` — preparar el modelo y sus colaboradores.
+2. `../infraestructura/VistaConsola.ts` — preparar VistaPartida y VistaConsola.
+3. `../infraestructura/ControladorPartida.ts` — preparar la coordinación y los patrones importados.
+4. `FachadaCounterStrike.ts` — componer controlador con la vista.
+5. `../MainCounterStrike.ts` — invocar la fachada.
 
 ## Top-down
 
-Esboza un ejemplo de entrada y salida y los tipos o funciones requeridos; implementa los pasos de la unidad. No inventes clases ni archivos para ejemplos autónomos.
+1. `../MainCounterStrike.ts` — bosquejar el uso de jugarPartida().
+2. `FachadaCounterStrike.ts` — definir el contrato de entrada y salida.
+3. `../infraestructura/ControladorPartida.ts` — definir simular.
+4. `../infraestructura/VistaConsola.ts` — definir el contrato sustituible.
+5. `../infraestructura/Partida.ts` — completar el modelo según la guía de infraestructura.
+6. `FachadaCounterStrike.ts` — completar la composición.
+7. `../MainCounterStrike.ts` — ejecutar.
 
 ## Híbrido y comprobación
 
-Describe cómo pasar una vista de prueba sin tocar el modelo.
-
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+Ejecuta el cliente raíz conforme a su BUILD_ORDER.md. En una copia, proporciona una VistaPartida que almacene eventos en lugar de imprimirlos; verificar que jugarPartida devuelve el modelo con marcador 2–1. Los bocetos pueden no compilar hasta completar dependencias.

@@ -1,19 +1,40 @@
-# strategy-puntuacion — TypeScript
+# Strategy de puntuación — TypeScript 5.9
 
-Regla es una función y puntos delega en ella; los multiplicadores son ficticios.
+## Concepto y papel en el integrador
 
-Archivos: `MainReglas.ts`, `Reglas.ts`.
+Regla es una función y puntos delega en ella. Los multiplicadores dos y tres son didácticos, no reglas oficiales ni el marcador de la partida.
+
+Es una demostración adicional; la partida principal no importa este módulo.
 
 ## Bottom-up
 
-Tipo → funciones casual y competitiva → puntos → MainReglas.
+1. `Reglas.ts` — Regla, casual, competitiva y puntos.
+2. `MainReglas.ts` — Calcular puntos para dos victorias.
 
 ## Top-down
 
-Bosqueja `MainReglas.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `Reglas.ts`. Completa el cliente al final.
+1. `MainReglas.ts` — Bosquejar el resultado: Calcular puntos para dos victorias.
+2. `Reglas.ts` — Deducir el contrato e implementar: Regla, casual, competitiva y puntos.
+3. `MainReglas.ts` — Completar importación y verificar.
 
 ## Híbrido y comprobación
 
-Dos victorias producen 4 y 6.
+Reconstruye el módulo y verifica una operación antes de ejecutar el cliente. Desde una copia de esta subcarpeta, con TypeScript 5.9 y Node.js 24:
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist Reglas.ts MainReglas.ts
+node dist/MainReglas.js
+```
+
+Resultado esperado:
+
+```text
+Casual: 4 puntos
+Competitivo: 6 puntos
+```
+
+## Reto
+
+Añadir otra función en una copia.
+
+Esta guía se consulta, no se mecanografía.

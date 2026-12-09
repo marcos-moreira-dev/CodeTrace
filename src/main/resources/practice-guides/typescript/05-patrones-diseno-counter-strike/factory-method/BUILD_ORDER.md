@@ -1,19 +1,40 @@
-# factory-method — TypeScript
+# Factory Method — TypeScript 5.9
 
-CreadorReporte fija publicar y delega crear; los productos son objetos con exportar.
+## Concepto y papel en el integrador
 
-Archivos: `Exportadores.ts`, `MainExportadores.ts`.
+CreadorReporte fija publicar y delega crear a subclases; cada producto es un objeto con exportar. El formato CSV es una representación simplificada en una sola línea, no un archivo generado.
+
+El módulo es utilizado por la partida principal. Su Main local es una demostración autónoma y no es importado por la fachada.
 
 ## Bottom-up
 
-Exportador → CreadorReporte → CreadorTexto y CreadorCsv → MainExportadores.
+1. `Exportadores.ts` — Exportador, CreadorReporte, CreadorTexto y CreadorCsv.
+2. `MainExportadores.ts` — Publicar siete puntos en ambos formatos.
 
 ## Top-down
 
-Bosqueja `MainExportadores.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `Exportadores.ts`. Completa el cliente al final.
+1. `MainExportadores.ts` — Bosquejar el resultado: Publicar siete puntos en ambos formatos.
+2. `Exportadores.ts` — Deducir el contrato e implementar: Exportador, CreadorReporte, CreadorTexto y CreadorCsv.
+3. `MainExportadores.ts` — Completar importación y verificar.
 
 ## Híbrido y comprobación
 
-Compara los dos formatos con siete puntos.
+Reconstruye el módulo y verifica una operación antes de ejecutar el cliente. Desde una copia de esta subcarpeta, con TypeScript 5.9 y Node.js 24:
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist Exportadores.ts MainExportadores.ts
+node dist/MainExportadores.js
+```
+
+Resultado esperado:
+
+```text
+Texto: CT=7
+CSV: equipo,rondas;CT,7
+```
+
+## Reto
+
+Añadir otro creador sin modificar publicar.
+
+Esta guía se consulta, no se mecanografía.

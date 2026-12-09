@@ -1,19 +1,39 @@
-# composite — TypeScript
+# Composite — TypeScript 5.9
 
-ArchivoMapa cuenta uno; CarpetaMapa suma el resultado de hijos.
+## Concepto y papel en el integrador
 
-Archivos: `MainRecursos.ts`, `Recursos.ts`.
+ArchivoMapa cuenta uno; CarpetaMapa agrega los resultados de sus hijos. La estructura presupone un árbol acíclico. No enumera archivos del disco.
+
+El módulo es utilizado por la partida principal. Su Main local es una demostración autónoma y no es importado por la fachada.
 
 ## Bottom-up
 
-Recurso → ArchivoMapa → CarpetaMapa → MainRecursos.
+1. `Recursos.ts` — Recurso, ArchivoMapa y CarpetaMapa.
+2. `MainRecursos.ts` — Construir la raíz maps con tres hojas.
 
 ## Top-down
 
-Bosqueja `MainRecursos.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `Recursos.ts`. Completa el cliente al final.
+1. `MainRecursos.ts` — Bosquejar el resultado: Construir la raíz maps con tres hojas.
+2. `Recursos.ts` — Deducir el contrato e implementar: Recurso, ArchivoMapa y CarpetaMapa.
+3. `MainRecursos.ts` — Completar importación y verificar.
 
 ## Híbrido y comprobación
 
-Calcula tres recursos en el árbol del cliente.
+Reconstruye el módulo y verifica una operación antes de ejecutar el cliente. Desde una copia de esta subcarpeta, con TypeScript 5.9 y Node.js 24:
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist Recursos.ts MainRecursos.ts
+node dist/MainRecursos.js
+```
+
+Resultado esperado:
+
+```text
+Mapas registrados: 3
+```
+
+## Reto
+
+Comparar con el árbol de dos mapas de la partida principal.
+
+Esta guía se consulta, no se mecanografía.

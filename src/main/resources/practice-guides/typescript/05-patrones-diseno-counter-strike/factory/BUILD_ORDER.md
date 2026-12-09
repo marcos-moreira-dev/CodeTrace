@@ -1,19 +1,39 @@
-# factory — TypeScript
+# Fábrica simple — TypeScript 5.9
 
-crearAviso devuelve MensajeSala; MensajeChat queda oculto al consumidor.
+## Concepto y papel en el integrador
 
-Archivos: `Chat.ts`, `MainChat.ts`.
+crearAviso oculta la construcción de MensajeChat y devuelve MensajeSala. No hay jerarquía de creadores ni transmisión de mensajes por red.
+
+Es una demostración adicional; la partida principal no importa este módulo.
 
 ## Bottom-up
 
-Contrato → clase interna → función de fábrica → MainChat.
+1. `Chat.ts` — MensajeSala, MensajeChat y crearAviso.
+2. `MainChat.ts` — Crear un aviso y mostrarlo.
 
 ## Top-down
 
-Bosqueja `MainChat.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `Chat.ts`. Completa el cliente al final.
+1. `MainChat.ts` — Bosquejar el resultado: Crear un aviso y mostrarlo.
+2. `Chat.ts` — Deducir el contrato e implementar: MensajeSala, MensajeChat y crearAviso.
+3. `MainChat.ts` — Completar importación y verificar.
 
 ## Híbrido y comprobación
 
-Cambia el texto del mensaje.
+Reconstruye el módulo y verifica una operación antes de ejecutar el cliente. Desde una copia de esta subcarpeta, con TypeScript 5.9 y Node.js 24:
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist Chat.ts MainChat.ts
+node dist/MainChat.js
+```
+
+Resultado esperado:
+
+```text
+Chat de equipo: Ronda iniciada
+```
+
+## Reto
+
+Cambiar el texto y contrastar con Factory Method.
+
+Esta guía se consulta, no se mecanografía.
