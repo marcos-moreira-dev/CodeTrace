@@ -18,7 +18,7 @@ El mapa agrupa las 17 tablas por responsabilidad; no sustituye el DDL, ni preten
 ## Estados
 ![Dimensiones de estado](estados.svg)
 
-El cobro total puede pasar directamente de PENDIENTE a PAGADO. La rectificación local sin pagos se representa por separado en la aplicación. BORRADOR tiene resultado NO_ENVIADO; la transición a PENDIENTE ocurre con la emisión.
+El diagrama separa estado documental (factura.estado), resultado simulado (factura.estado_sri), estado de tarea (documento_electronico.estado_tarea) y saldo derivado por CobrosService. No forman una sola máquina de estados. BORRADOR tiene resultado NO_ENVIADO; la emisión crea una tarea PENDIENTE. Una respuesta perdida deja el resultado INCIERTO mientras la tarea continúa PROCESANDO. La consulta del resultado existente recupera la autorización simulada. El cobro completo puede pasar directamente de PENDIENTE a PAGADO. RECTIFICADO es un resultado de cobro separado, no sinónimo de PAGADO.
 
 ## Recuperación
 ![Consulta antes de retransmisión](recuperacion.svg)

@@ -1,6 +1,6 @@
 # Facturador electrónico — Ecuador
 
-Proyecto integral de CodeTrace 0.6.0, con Delta Informática como empresa ficticia. Aprende a reconstruir una aplicación completa desde sus reglas de negocio. Abre BUILD_ORDER.md y 00-dominio/DOMINIO.md antes del código.
+Proyecto integral de CodeTrace 0.6.0, con Delta Informática como empresa ficticia. Aprende a reconstruir una aplicación completa desde sus reglas de negocio. Abre primero 00-dominio/DOMINIO.md y consulta el glosario, los casos de uso y las reglas pertinentes; después elige un recorrido en BUILD_ORDER.md antes del código.
 
 ## Mira primero el resultado
 
