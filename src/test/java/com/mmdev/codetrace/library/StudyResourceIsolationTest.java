@@ -25,7 +25,7 @@ class StudyResourceIsolationTest {
                 java.util.Map.entry("powershell", 1), java.util.Map.entry("shell", 1),
                 java.util.Map.entry("cmd", 1), java.util.Map.entry("python", 36),
                 java.util.Map.entry("kotlin", 32), java.util.Map.entry("javascript", 27),
-                java.util.Map.entry("ruby", 30), java.util.Map.entry("csharp", 34));
+                java.util.Map.entry("ruby", 30), java.util.Map.entry("csharp", 34), java.util.Map.entry("cpp", 28));
         assertEquals(1037, library.packs().stream().mapToInt(library::size).sum());
         for (var pack : library.packs()) {
             assertEquals(expectedCounts.getOrDefault(pack.id(), 0).intValue(),
