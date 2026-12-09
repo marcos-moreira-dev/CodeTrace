@@ -1,19 +1,40 @@
-# topologico — TypeScript
+# Orden topológico de Kahn — TypeScript 5.9
 
-Kahn usa grados de entrada y detecta ciclos por cantidad de vértices procesados.
+## Concepto
 
-Archivos: `kahn.ts`.
+Una arista A→B significa que A debe preceder a B. Se cuentan grados de entrada, se procesan ceros y se detecta ciclo si faltan vértices. Puede existir más de un orden válido.
 
 ## Bottom-up
 
-Construye grados → cola de fuentes → elimina dependencias → comprueba ciclo → cliente.
+1. `kahn.ts` — Crear mapa grados; contar entradas; inicializar cola de ceros; reducir grados al procesar; detectar ciclo; construir fases.
+2. En el mismo archivo o una copia temporal, comprobar: Comprobar que Fuentes precede a Compilar y que Pruebas y Empaquetar preceden a Desplegar.
 
 ## Top-down
 
-Esboza un ejemplo de entrada y salida y los tipos o funciones requeridos; implementa los pasos de la unidad. No inventes clases ni archivos para ejemplos autónomos.
+1. `kahn.ts` — Partir del caso esperado: Comprobar que Fuentes precede a Compilar y que Pruebas y Empaquetar preceden a Desplegar.
+2. Deducir entradas, salida y precondiciones; completar el algoritmo: Crear mapa grados; contar entradas; inicializar cola de ceros; reducir grados al procesar; detectar ciclo; construir fases.
+
+Es una fuente autónoma; no es necesario crear archivos adicionales para la referencia.
 
 ## Híbrido y comprobación
 
-Dibuja una tarea con dos requisitos y explica cuándo se libera.
+Trabaja en una copia de esta unidad. Comprueba primero un caso pequeño y luego el caso original. Con TypeScript 5.9 y Node.js 24:
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist kahn.ts
+node dist/kahn.js
+```
+
+Verifica también las aserciones presentes en la referencia.
+
+Resultado esperado:
+
+```text
+Orden permitido: [ 'Fuentes', 'Compilar', 'Pruebas', 'Empaquetar', 'Desplegar' ]
+```
+
+## Reto
+
+Intercambiar el orden de vecinos y comprobar otra ordenación válida; añadir ciclo en una copia.
+
+Esta guía se consulta, no se mecanografía.

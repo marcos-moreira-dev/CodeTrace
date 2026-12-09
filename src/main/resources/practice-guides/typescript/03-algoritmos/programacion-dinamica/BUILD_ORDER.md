@@ -1,19 +1,41 @@
-# programacion-dinamica — TypeScript
+# Cambio mínimo de monedas — TypeScript 5.9
 
-minimo calcula dp por montos y usa un centinela para imposibles; no contiene una estrategia voraz.
+## Concepto
 
-Archivos: `MainMonedas.ts`, `Monedas.ts`.
+DP calcula el mínimo número de monedas para cada monto anterior; permite reutilizar denominaciones positivas. Devuelve -1 si no hay solución. El cliente no implementa el voraz, solo lo contrasta conceptualmente.
 
 ## Bottom-up
 
-Valida denominaciones → dp[0] → transición → retorno → MainMonedas.
+1. `Monedas.ts` — Validar entrada; definir centinela, dp[0], bucles y retorno de minimo.
+2. `MainMonedas.ts` — Calcular mínimo con monedas 1,3,4 y monto 6.
 
 ## Top-down
 
-Bosqueja `MainMonedas.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `Monedas.ts`. Completa el cliente al final.
+1. `MainMonedas.ts` — Bosquejar el resultado: Calcular mínimo con monedas 1,3,4 y monto 6.
+2. `Monedas.ts` — Deducir e implementar el contrato: Validar entrada; definir centinela, dp[0], bucles y retorno de minimo.
+3. `MainMonedas.ts` — Completar importaciones y verificar.
+
+El boceto del cliente puede no compilar hasta completar el módulo.
 
 ## Híbrido y comprobación
 
-Para monedas 1,3,4 y monto 6 el mínimo es 2.
+Trabaja en una copia de esta unidad. Comprueba primero un caso pequeño y luego el caso original. Con TypeScript 5.9 y Node.js 24:
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist Monedas.ts MainMonedas.ts
+node dist/MainMonedas.js
+```
+
+Verifica también las aserciones presentes en la referencia.
+
+Resultado esperado:
+
+```text
+Mínimo: 2
+```
+
+## Reto
+
+Comparar 3+3 con 4+1+1 y probar un monto imposible.
+
+Esta guía se consulta, no se mecanografía.

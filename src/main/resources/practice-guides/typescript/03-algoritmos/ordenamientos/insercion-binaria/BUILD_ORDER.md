@@ -1,19 +1,41 @@
-# insercion-binaria — TypeScript
+# Inserción binaria — TypeScript 5.9
 
-Busca la posición de inserción en el prefijo ordenado; aún hay desplazamientos.
+## Concepto
 
-Archivos: `InsercionBinaria.ts`, `MainInsercionBinaria.ts`.
+Busca límite superior en el prefijo ordenado; los desplazamientos siguen siendo cuadráticos en peor caso. Elegir después de iguales conserva estabilidad.
 
 ## Bottom-up
 
-Guarda clave → búsqueda binaria → desplazamientos → inserción → cliente.
+1. `InsercionBinaria.ts` — Definir ordenar; buscar posición en [0,i); desplazar e insertar.
+2. `MainInsercionBinaria.ts` — Ordenar 5,1,3,3,2; verificar vacío.
 
 ## Top-down
 
-Bosqueja `MainInsercionBinaria.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `InsercionBinaria.ts`. Completa el cliente al final.
+1. `MainInsercionBinaria.ts` — Bosquejar el resultado: Ordenar 5,1,3,3,2; verificar vacío.
+2. `InsercionBinaria.ts` — Deducir e implementar el contrato: Definir ordenar; buscar posición en [0,i); desplazar e insertar.
+3. `MainInsercionBinaria.ts` — Completar importaciones y verificar.
+
+El boceto del cliente puede no compilar hasta completar el módulo.
 
 ## Híbrido y comprobación
 
-Traza [1,3,5,3]; elige posición después del primer 3.
+Trabaja en una copia de esta unidad. Comprueba primero un caso pequeño y luego el caso original. Con TypeScript 5.9 y Node.js 24:
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist InsercionBinaria.ts MainInsercionBinaria.ts
+node dist/MainInsercionBinaria.js
+```
+
+Verifica también las aserciones presentes en la referencia.
+
+Resultado esperado:
+
+```text
+Insercion binaria: [1, 2, 3, 3, 5]
+```
+
+## Reto
+
+Comparar número de comparaciones y desplazamientos.
+
+Esta guía se consulta, no se mecanografía.

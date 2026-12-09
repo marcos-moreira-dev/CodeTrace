@@ -31,7 +31,7 @@ Ejecuta los JavaScript emitidos en dist con Node según la salida descrita. Si e
 Resultado esperado:
 
 ```text
-Total: 23 (la representación de punto flotante puede mostrar 23 o 23.0 según el contexto).
+Total: 23 (aproximadamente 23; el ejemplo no redondea la aritmética de punto flotante).
 ```
 
 ## Reto

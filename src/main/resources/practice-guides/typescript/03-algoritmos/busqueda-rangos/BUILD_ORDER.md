@@ -1,19 +1,42 @@
-# busqueda-rangos — TypeScript
+# Búsqueda de rangos — TypeScript 5.9
 
-Lower y upper bound devuelven posiciones de inserción, no necesariamente una coincidencia.
+## Concepto
 
-Archivos: `LimitesOrdenados.ts`, `MainLimitesOrdenados.ts`.
+lowerBound encuentra la primera posición con valor >= x; upperBound la primera con valor > x. Ambos requieren arreglo ascendente y devuelven una posición entre cero y longitud.
 
 ## Bottom-up
 
-Implementa primero el límite inferior y adapta la comparación para el superior; después el cliente.
+1. `LimitesOrdenados.ts` — Definir lowerBound y upperBound usando el intervalo semiabierto [lo, hi).
+2. `MainLimitesOrdenados.ts` — Buscar 3 y 4 en [1,3,3,3,5,9] y verificar límites.
 
 ## Top-down
 
-Bosqueja `MainLimitesOrdenados.ts` con el resultado deseado; identifica las operaciones y escribe sus colaboradores reales: `LimitesOrdenados.ts`. Completa el cliente al final.
+1. `MainLimitesOrdenados.ts` — Bosquejar el resultado: Buscar 3 y 4 en [1,3,3,3,5,9] y verificar límites.
+2. `LimitesOrdenados.ts` — Deducir e implementar el contrato: Definir lowerBound y upperBound usando el intervalo semiabierto [lo, hi).
+3. `MainLimitesOrdenados.ts` — Completar importaciones y verificar.
+
+El boceto del cliente puede no compilar hasta completar el módulo.
 
 ## Híbrido y comprobación
 
-En [1,3,3,3,5], el rango de 3 es [1,4).
+Trabaja en una copia de esta unidad. Comprueba primero un caso pequeño y luego el caso original. Con TypeScript 5.9 y Node.js 24:
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist LimitesOrdenados.ts MainLimitesOrdenados.ts
+node dist/MainLimitesOrdenados.js
+```
+
+Verifica también las aserciones presentes en la referencia.
+
+Resultado esperado:
+
+```text
+Valor 3: [1, 4)
+Insertar 4 en indice: 4
+```
+
+## Reto
+
+Probar arreglo vacío y clave mayor que todos.
+
+Esta guía se consulta, no se mecanografía.

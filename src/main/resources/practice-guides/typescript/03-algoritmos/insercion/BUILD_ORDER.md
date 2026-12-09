@@ -1,19 +1,39 @@
-# insercion — TypeScript
+# Ordenamiento por inserción — TypeScript 5.9
 
-insercion modifica el arreglo in-place; es un módulo exportado.
+## Concepto
 
-Archivos: `insercion.ts`.
+Ordena el mismo arreglo manteniendo un prefijo ascendente. Solo desplaza valores estrictamente mayores; conserva el orden relativo de iguales.
 
 ## Bottom-up
 
-Bucle exterior → guarda clave → desplaza mayores → coloca clave; prueba desde otro archivo.
+1. `insercion.ts` — Firma insercion; bucle desde índice uno; guardar actual; desplazar mayores; colocar actual.
+2. En el mismo archivo o una copia temporal, comprobar: Añadir en una copia un cliente para [5,1,3,3,2] y un arreglo vacío.
 
 ## Top-down
 
-Esboza un ejemplo de entrada y salida y los tipos o funciones requeridos; implementa los pasos de la unidad. No inventes clases ni archivos para ejemplos autónomos.
+1. `insercion.ts` — Partir del caso esperado: Añadir en una copia un cliente para [5,1,3,3,2] y un arreglo vacío.
+2. Deducir entradas, salida y precondiciones; completar el algoritmo: Firma insercion; bucle desde índice uno; guardar actual; desplazar mayores; colocar actual.
+
+Es una fuente autónoma; no es necesario crear archivos adicionales para la referencia.
 
 ## Híbrido y comprobación
 
-Ordena [3,1,2,1]; predice cada prefijo.
+Trabaja en una copia de esta unidad. Comprueba primero un caso pequeño y luego el caso original. Con TypeScript 5.9 y Node.js 24:
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+```powershell
+tsc --strict --target ES2022 --module commonjs --noEmit insercion.ts
+```
+
+Este archivo exporta una función sin invocarla. Para ejecutarla, usa un cliente temporal en una copia.
+
+Resultado esperado:
+
+```text
+Sin salida propia. El arreglo del cliente temporal debe quedar [1,2,3,3,5].
+```
+
+## Reto
+
+Contar desplazamientos con entrada descendente.
+
+Esta guía se consulta, no se mecanografía.

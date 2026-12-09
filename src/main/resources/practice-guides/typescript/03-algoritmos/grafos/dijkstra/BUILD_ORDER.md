@@ -1,19 +1,40 @@
-# dijkstra — TypeScript
+# Dijkstra sobre mapas — TypeScript 5.9
 
-La variante cuadrática usa Map por vértice y Set para visitados; valida todos los pesos.
+## Concepto
 
-Archivos: `cuadratico.ts`.
+Grafo dirigido como Map de Map. Incorpora destinos aunque no sean claves; rechaza pesos no finitos y negativos. Selecciona el mínimo por barrido, no mediante heap. Devuelve distancias, no predecesores.
 
 ## Bottom-up
 
-Normaliza los vértices → inicializa distancias → elige mínimo → relaja → ejecuta la red de ejemplo.
+1. `cuadratico.ts` — Tipo Grafo; validar origen y reunir vértices; inicializar dist y visto; seleccionar mínimo; relajar; construir red y comprobar costo.
+2. En el mismo archivo o una copia temporal, comprobar: Obtener distancia A→E=7 mediante la red de ejemplo.
 
 ## Top-down
 
-Esboza un ejemplo de entrada y salida y los tipos o funciones requeridos; implementa los pasos de la unidad. No inventes clases ni archivos para ejemplos autónomos.
+1. `cuadratico.ts` — Partir del caso esperado: Obtener distancia A→E=7 mediante la red de ejemplo.
+2. Deducir entradas, salida y precondiciones; completar el algoritmo: Tipo Grafo; validar origen y reunir vértices; inicializar dist y visto; seleccionar mínimo; relajar; construir red y comprobar costo.
+
+Es una fuente autónoma; no es necesario crear archivos adicionales para la referencia.
 
 ## Híbrido y comprobación
 
-A→E cuesta 7; explica por qué no necesita una cola de prioridad.
+Trabaja en una copia de esta unidad. Comprueba primero un caso pequeño y luego el caso original. Con TypeScript 5.9 y Node.js 24:
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist cuadratico.ts
+node dist/cuadratico.js
+```
+
+Verifica también las aserciones presentes en la referencia.
+
+Resultado esperado:
+
+```text
+A->E = 7
+```
+
+## Reto
+
+Trazar A,C,B,D,E y verificar pesos 1+2+1+3.
+
+Esta guía se consulta, no se mecanografía.

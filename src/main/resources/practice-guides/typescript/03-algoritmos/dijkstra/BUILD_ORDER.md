@@ -1,19 +1,40 @@
-# dijkstra — TypeScript
+# Dijkstra sobre índices — TypeScript 5.9
 
-La versión básica busca linealmente el vértice de menor distancia; exige pesos finitos no negativos y destinos válidos.
+## Concepto
 
-Archivos: `dijkstra.ts`.
+Representa aristas dirigidas mediante arreglos y costos finitos no negativos. Valida todos los destinos y pesos, incluso componentes inaccesibles. Selecciona el vértice pendiente con menor distancia mediante barrido O(V²+E); no reconstruye rutas.
 
 ## Bottom-up
 
-Valida grafo y origen → inicializa distancias → selecciona mínimo → relaja aristas → cliente.
+1. `dijkstra.ts` — Declarar Arista; validar origen y toda arista; inicializar distancia y visitado; seleccionar mínimo; relajar; completar cliente y prueba de peso negativo.
+2. En el mismo archivo o una copia temporal, comprobar: Comprobar distancia de 0 a 1 con costo 2 y rechazo del peso negativo en un componente aislado.
 
 ## Top-down
 
-Esboza un ejemplo de entrada y salida y los tipos o funciones requeridos; implementa los pasos de la unidad. No inventes clases ni archivos para ejemplos autónomos.
+1. `dijkstra.ts` — Partir del caso esperado: Comprobar distancia de 0 a 1 con costo 2 y rechazo del peso negativo en un componente aislado.
+2. Deducir entradas, salida y precondiciones; completar el algoritmo: Declarar Arista; validar origen y toda arista; inicializar distancia y visitado; seleccionar mínimo; relajar; completar cliente y prueba de peso negativo.
+
+Es una fuente autónoma; no es necesario crear archivos adicionales para la referencia.
 
 ## Híbrido y comprobación
 
-El ejemplo devuelve [0,2]; prueba un peso negativo en un componente inaccesible.
+Trabaja en una copia de esta unidad. Comprueba primero un caso pequeño y luego el caso original. Con TypeScript 5.9 y Node.js 24:
 
-Trabaja en una copia. Usa las cabeceras de los archivos para compilar la unidad con `tsc --strict --target ES2022 --module commonjs`. Para comprobar conjuntamente todos los ejemplos independientes, añade `--moduleDetection force` (evita compartir ámbito global). Ejecuta los clientes existentes con Node; si el archivo no tiene ejecución propia, usa un cliente temporal. No se necesita un framework.
+```powershell
+tsc --strict --target ES2022 --module commonjs --outDir dist dijkstra.ts
+node dist/dijkstra.js
+```
+
+Verifica también las aserciones presentes en la referencia.
+
+Resultado esperado:
+
+```text
+[ 0, 2 ]
+```
+
+## Reto
+
+Añadir un vértice inaccesible y comprobar Infinity. No confundir con grafos/dijkstra/cuadratico.ts.
+
+Esta guía se consulta, no se mecanografía.
