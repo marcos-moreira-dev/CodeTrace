@@ -3,7 +3,7 @@ name: Windows portable package
 on:
   workflow_dispatch:
   push:
-    branches: [main, feat/learning-archetypes-20261203]
+    branches: [main, feat/learning-archetypes-20261203, docs/alineacion-didactica-20261209]
   pull_request:
     paths:
       - "src/**"
