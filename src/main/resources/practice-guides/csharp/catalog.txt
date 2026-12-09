@@ -30,3 +30,6 @@
 04-patrones-diseno/observer/eventos/BUILD_ORDER.md
 04-patrones-diseno/strategy/tarifas/BUILD_ORDER.md
 04-patrones-diseno/template-method/reportes/BUILD_ORDER.md
+05-patrones-diseno-counter-strike/BUILD_ORDER.md
+05-patrones-diseno-counter-strike/DOMINIO.md
+05-patrones-diseno-counter-strike/arquitectura.svg
