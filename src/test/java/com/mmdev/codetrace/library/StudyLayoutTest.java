@@ -28,6 +28,12 @@ class StudyLayoutTest {
                     if (relative.endsWith(".md") || relative.endsWith(".png") || relative.endsWith(".svg"))
                         assertTrue(relative.startsWith("docs/"), name);
                     if (relative.endsWith(".css")) assertTrue(relative.startsWith("resources/"), name);
+                } else if (pack.equals(BuiltInLibrary.SPRING_BOOT) && name.contains("/")) {
+                    String relative = name.substring(name.indexOf('/') + 1);
+                    if (relative.endsWith(".java"))
+                        assertTrue(relative.startsWith("src/") || relative.startsWith("tests/"), name);
+                    if (relative.endsWith(".md") || relative.endsWith(".svg"))
+                        assertTrue(relative.startsWith("docs/"), name);
                 } else {
                     assertFalse(name.contains("/src/"), name);
                 }
@@ -53,8 +59,13 @@ class StudyLayoutTest {
         Path java = library.open(library.packs().getFirst());
         assertTrue(Files.readString(java.resolve("02-estructuras-datos/arbol-avl/BUILD_ORDER.md"))
                 .contains("reconstruir el programa desde cero"));
-        assertTrue(Files.isRegularFile(library.open(BuiltInLibrary.SPRING_BOOT)
-                .resolve("06-modular-monolith/inventory/Inventory.java")));
+        Path spring = library.open(BuiltInLibrary.SPRING_BOOT);
+        assertTrue(Files.isRegularFile(spring.resolve("06-modular-monolith/src/inventory/Inventory.java")));
+        assertTrue(Files.isRegularFile(spring.resolve("06-modular-monolith/tests/ShopTest.java")));
+        String springGuide = Files.readString(spring.resolve("06-modular-monolith/docs/BUILD_ORDER.md"));
+        assertTrue(springGuide.contains("`src/inventory/Inventory.java`"));
+        assertTrue(springGuide.contains("`tests/ShopTest.java`"));
+        assertFalse(Files.exists(spring.resolve("06-modular-monolith/inventory/Inventory.java")));
     }
 
     @Test

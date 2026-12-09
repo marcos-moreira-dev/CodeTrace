@@ -10,8 +10,8 @@
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-webmvc-test</artifactId><scope>test</scope></dependency>
   </dependencies>
   <build>
-    <sourceDirectory>${project.basedir}</sourceDirectory>
-    <testSourceDirectory>${project.basedir}/_pruebas</testSourceDirectory>
+    <sourceDirectory>${project.basedir}/src</sourceDirectory>
+    <testSourceDirectory>${project.basedir}/tests</testSourceDirectory>
     <plugins>
       <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><configuration><includes><include>*.java</include><include>inventory/*.java</include><include>orders/*.java</include></includes></configuration></plugin>
       <plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId><configuration><mainClass>labs.partner.PartnerApp</mainClass></configuration></plugin>

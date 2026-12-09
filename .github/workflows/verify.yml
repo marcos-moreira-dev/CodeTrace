@@ -48,6 +48,12 @@ jobs:
           for pom in "$RUNNER_TEMP"/study-layout/javafx21/*/pom.xml; do
             mvn -B -ntp -f "$pom" compile || exit 1
           done
+      - name: Test compact Spring Boot study projects
+        shell: bash
+        run: |
+          for pom in "$RUNNER_TEMP"/study-layout/spring-boot4/*/pom.xml; do
+            mvn -B -ntp -f "$pom" test || exit 1
+          done
       - name: JavaFX graphical startup smoke test
         run: xvfb-run -a mvn --batch-mode --no-transfer-progress -Dtest=CodeTraceAppSmokeTest -Dcodetrace.guiSmoke=true test
       - name: Actual offline study guide and SQL integration

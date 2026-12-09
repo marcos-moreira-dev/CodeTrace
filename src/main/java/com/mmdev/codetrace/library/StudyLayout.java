@@ -68,7 +68,7 @@ final class StudyLayout {
                             "El CSS y el pom.xml pertenecen a este proyecto. Las rutas de reconstrucción se indican desde su raíz.")
                     .replace("PreviewCapture.java es una utilidad",
                             "_soporte/PreviewCapture.java es una utilidad")
-                    .replace("## Ejecutar (desde javaFX21)", "## Ejecutar (desde esta carpeta)")
+                    .replace("## Ejecutar (desde javaFX21)", "## Ejecutar (desde la raíz del proyecto, junto a pom.xml)")
                     .replaceAll("mvn \"-Dmain\\.class=[^\"]+\" javafx:run", "mvn javafx:run")
                     .replaceAll("\\.\\./\\.\\./\\.\\./\\.\\./\\.\\./\\.\\./diagramas/[^)]+\\.svg", "diagrama.svg")
                     .replaceAll("\\.\\./\\.\\./\\.\\./\\.\\./\\.\\./screenshots/[^)]+\\.png", "resultado.png")
@@ -85,7 +85,11 @@ final class StudyLayout {
                     .replace("../../02_seed.sql", "../01-modelo/02_seed.sql");
         } else if (id.equals("spring-boot4")) {
             text = text.replace("../diagramas/spring-peticion.svg", "flujo.svg")
-                    .replace("](projects/", "](../");
+                    .replace("](projects/", "](../")
+                    .replace("Los nombres de abajo corresponden a la vista de estudio de CodeTrace;",
+                            "Las rutas de abajo son relativas a la raíz del proyecto de estudio de CodeTrace;")
+                    .replace("`_pruebas/", "`tests/")
+                    .replaceAll("`((?:inventory/|orders/)?[A-Za-z][A-Za-z0-9]*\\.java)`", "`src/$1`");
         }
         return explain(text);
     }

@@ -43,8 +43,8 @@ class AngularLibraryTest {
         assertTrue(snapshot.files().get("01-landing/app.css").typeableUnits()
                 > snapshot.files().get("01-landing/app.css").codeOnlyUnits());
         Path fx = library.open(BuiltInLibrary.JAVAFX);
-        assertTrue(PracticeEligibility.supports(fx.resolve("01-inspector/classic.css")));
-        assertTrue(ReferenceCatalogue.scan(fx).files().get("01-inspector/classic.css").typeable());
+        assertTrue(PracticeEligibility.supports(fx.resolve("01-inspector/resources/classic.css")));
+        assertTrue(ReferenceCatalogue.scan(fx).files().get("01-inspector/resources/classic.css").typeable());
         assertTrue(PracticeEligibility.supports(temp.resolve("unrelated.html")));
         assertTrue(PracticeEligibility.supports("app.css"));
     }
