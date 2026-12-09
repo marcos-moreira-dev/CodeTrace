@@ -1,8 +1,90 @@
 # Reconstrucción Angular — cortes verticales
 
-La guía explica el orden didáctico. La aplicación distribuida contiene todas las etapas.
+## Preparación de la versión distribuida
 
-Este es el orden recomendado para escribir archivos, no su orden de ejecución.
+Copia package.json, package-lock.json, angular.json, tsconfig.json, proxy.conf.json, playwright.config.ts y vitest.config.ts como configuración. Los archivos se encuentran en la raíz del módulo; conserva sus rutas. npm ci usa el archivo de bloqueo para resolver dependencias. Ejecuta el backend local con el esquema y las cuentas de práctica preparados según EJECUCION.md.
+
+## Bottom-up — reconstrucción actual
+
+### Contratos y servicios
+
+1. `modelos.ts`
+2. `sesion.service.ts`
+3. `facturacion.service.ts`
+4. `catalogos.service.ts`
+
+### Paneles de hojas
+
+1. `clientes-panel.ts`
+2. `clientes-panel.html`
+3. `productos-panel.ts`
+4. `productos-panel.html`
+5. `catalogos.css`
+6. `simulador-panel.ts`
+7. `simulador-panel.html`
+8. `simulador-panel.css`
+9. `cobros-panel.ts`
+10. `cobros-panel.html`
+11. `cobros-panel.css`
+12. `correccion-panel.ts`
+13. `correccion-panel.html`
+14. `monitor-panel.ts`
+15. `monitor-panel.html`
+16. `monitor-panel.css`
+17. `configuracion-panel.ts`
+18. `configuracion-panel.html`
+19. `configuracion-panel.css`
+
+### Historial y composición
+
+1. `historial-panel.ts`
+2. `historial-panel.html`
+3. `historial-panel.css`
+4. `app.ts`
+5. `app.html`
+6. `app.css`
+7. `sesion-app.ts`
+8. `sesion-app.html`
+9. `sesion-app.css`
+
+### Arranque y estilo global
+
+1. `styles.css`
+2. `index.html`
+3. `main.ts`
+
+correccion-panel.ts reutiliza cobros-panel.css; no existe una hoja correccion-panel.css independiente. Los paneles se componen en el historial y en App; SesionApp contiene el acceso y App. main.ts arranca SesionApp y registra el interceptor HTTP.
+
+## Top-down — reconstrucción actual
+
+1. `index.html` — bosquejar el punto de montaje.
+2. `main.ts` — bosquejar arranque de SesionApp y registro del interceptor.
+3. `sesion-app.html` — bosquejar el acceso y el área de trabajo.
+4. `sesion-app.ts` — deducir identidad, login y composición de App.
+5. `app.html` — bosquejar factura, navegación y acciones.
+6. `app.ts` — deducir formulario, selección de módulos y datos requeridos.
+7. `historial-panel.html` — bosquejar consulta de documento y operaciones asociadas.
+8. `historial-panel.ts` — deducir los paneles de simulación, cobro y corrección.
+9. `clientes-panel.html` y `productos-panel.html` — bosquejar gestión de maestros.
+10. `simulador-panel.html`, `cobros-panel.html`, `correccion-panel.html`, `monitor-panel.html` y `configuracion-panel.html` — bosquejar contratos de pantalla.
+11. `modelos.ts` — concretar los tipos que exigen los formularios y las respuestas.
+12. `sesion.service.ts`, `facturacion.service.ts` y `catalogos.service.ts` — concretar comunicación y manejo de sesión.
+13. Implementar cada archivo de componente y estilo enumerado en Bottom-up; completar primero los paneles de hojas y luego la composición.
+14. Completar `main.ts` y verificar las rutas, plantillas y estilos.
+
+Top-down comienza por responsabilidades y contratos; no supone que las plantillas incompletas se ejecuten. La lista Bottom-up identifica las fuentes reales que deben completarse. No hay cálculo fiscal autoritativo en Angular.
+
+## Híbrido y comprobación de la versión actual
+
+1. Verificar modelos y contratos.
+2. Reconstruir el acceso y un corte vertical de catálogo y vista previa.
+3. Incorporar borradores, emisión e historial.
+4. Completar los paneles restantes, sin omitir seguridad ni CSRF.
+5. Seguir EJECUCION.md para iniciar el sistema completo y 06-pruebas para las comprobaciones con backend real.
+
+Las pruebas existentes bajo _pruebas son modelos.test.ts, app.spec.ts, seguridad.spec.ts, emision.spec.ts, simulador.spec.ts, cobros.spec.ts y configuracion.spec.ts. Las capturas son material de consulta, no fuentes a mecanografiar. La versión final contiene todas las funcionalidades descritas, no una serie de aplicaciones independientes.
+
+## Historial didáctico de incorporación de responsabilidades
 
 1. modelos.ts: contrato con la API y validación superficial de entrada.
 2. facturacion.service.ts: HttpClient y operaciones REST.
