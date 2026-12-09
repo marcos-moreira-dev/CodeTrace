@@ -30,4 +30,4 @@ Este laboratorio es SQL autónomo. No hay usuarios, ventas, compras, auditoría 
 
 ## Cómo estudiarlo
 
-Consulta 01-modelo/BUILD_ORDER.md en el árbol de CodeTrace para preparar el esquema y los datos. Después selecciona una unidad de la guía general. No ejecutes las prácticas sobre una base real.
+Consulta 01-modelo/docs/BUILD_ORDER.md en el árbol de CodeTrace para preparar el esquema y los datos. Después selecciona una unidad de la guía general. No ejecutes las prácticas sobre una base real.

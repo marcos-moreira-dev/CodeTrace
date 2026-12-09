@@ -1,11 +1,11 @@
 GUIA.md	study-view/postgresql18/GUIA.md
 DOMINIO.md	study-view/postgresql18/DOMINIO.md
-01-modelo/01_schema.sql	postgresql18/01_schema.sql
-01-modelo/02_seed.sql	postgresql18/02_seed.sql
-01-modelo/03_queries.sql	postgresql18/03_queries.sql
-01-modelo/04_checks.sql	postgresql18/04_checks.sql
-01-modelo/BUILD_ORDER.md	postgresql18/BUILD_ORDER.md
-01-modelo/EXPECTED.md	postgresql18/EXPECTED.md
+01-modelo/src/01_schema.sql	postgresql18/01_schema.sql
+01-modelo/src/02_seed.sql	postgresql18/02_seed.sql
+01-modelo/src/03_queries.sql	postgresql18/03_queries.sql
+01-modelo/src/04_checks.sql	postgresql18/04_checks.sql
+01-modelo/docs/BUILD_ORDER.md	postgresql18/BUILD_ORDER.md
+01-modelo/docs/EXPECTED.md	postgresql18/EXPECTED.md
 02-tables/exercise.sql	postgresql18/units/02-tables/exercise.sql
 02-tables/BUILD_ORDER.md	postgresql18/units/02-tables/BUILD_ORDER.md
 03-constraints/exercise.sql	postgresql18/units/03-constraints/exercise.sql
@@ -26,5 +26,5 @@ DOMINIO.md	study-view/postgresql18/DOMINIO.md
 10-indexes/BUILD_ORDER.md	postgresql18/units/10-indexes/BUILD_ORDER.md
 06-joins/join.svg	postgresql18/units/06-joins/join.svg
 09-transactions/savepoint.svg	postgresql18/units/09-transactions/savepoint.svg
-01-modelo/relaciones.svg	diagramas/postgresql-relaciones.svg
-01-modelo/transaccion.svg	diagramas/postgresql-transaccion.svg
+01-modelo/docs/relaciones.svg	diagramas/postgresql-relaciones.svg
+01-modelo/docs/transaccion.svg	diagramas/postgresql-transaccion.svg

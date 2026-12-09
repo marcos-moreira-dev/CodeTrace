@@ -78,11 +78,18 @@ final class StudyLayout {
                     .replace("_soporte/PreviewCapture.java", "src/_soporte/PreviewCapture.java")
                     .replaceAll("`([A-Za-z][A-Za-z0-9]*\\.java)`", "`src/$1`");
         } else if (id.equals("postgresql18")) {
+            boolean model = text.contains("](units/");
             text = text.replace("../diagramas/postgresql-relaciones.svg", "relaciones.svg")
                     .replace("../diagramas/postgresql-transaccion.svg", "transaccion.svg")
-                    .replace("](units/", "](../")
-                    .replace("../../01_schema.sql", "../01-modelo/01_schema.sql")
-                    .replace("../../02_seed.sql", "../01-modelo/02_seed.sql");
+                    .replace("../../01_schema.sql", "../01-modelo/src/01_schema.sql")
+                    .replace("../../02_seed.sql", "../01-modelo/src/02_seed.sql");
+            if (model) {
+                text = text.replace("](units/", "](../../")
+                        .replaceAll("]\\((0[1-4]_[a-z]+\\.sql)\\)", "](../src/$1)")
+                        .replaceAll("`(0[1-4]_[a-z]+\\.sql)`", "`src/$1`")
+                        .replace("En una terminal de la carpeta que contiene 01_schema.sql",
+                                "En una terminal de la carpeta src/ del proyecto, que contiene 01_schema.sql");
+            }
         } else if (id.equals("spring-boot4")) {
             text = text.replace("../diagramas/spring-peticion.svg", "flujo.svg")
                     .replace("](projects/", "](../")

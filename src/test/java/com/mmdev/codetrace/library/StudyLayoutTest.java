@@ -34,6 +34,9 @@ class StudyLayoutTest {
                         assertTrue(relative.startsWith("src/") || relative.startsWith("tests/"), name);
                     if (relative.endsWith(".md") || relative.endsWith(".svg"))
                         assertTrue(relative.startsWith("docs/"), name);
+                } else if (pack.equals(BuiltInLibrary.POSTGRESQL) && name.startsWith("01-modelo/")) {
+                    if (name.endsWith(".sql")) assertTrue(name.startsWith("01-modelo/src/"), name);
+                    else assertTrue(name.startsWith("01-modelo/docs/"), name);
                 } else {
                     assertFalse(name.contains("/src/"), name);
                 }
@@ -59,6 +62,16 @@ class StudyLayoutTest {
         Path java = library.open(library.packs().getFirst());
         assertTrue(Files.readString(java.resolve("02-estructuras-datos/arbol-avl/BUILD_ORDER.md"))
                 .contains("reconstruir el programa desde cero"));
+        Path sql = library.open(BuiltInLibrary.POSTGRESQL);
+        assertTrue(Files.isRegularFile(sql.resolve("01-modelo/src/01_schema.sql")));
+        assertTrue(Files.isRegularFile(sql.resolve("01-modelo/docs/EXPECTED.md")));
+        assertTrue(Files.isRegularFile(sql.resolve("06-joins/exercise.sql")));
+        String sqlGuide = Files.readString(sql.resolve("01-modelo/docs/BUILD_ORDER.md"));
+        assertTrue(sqlGuide.contains("`src/01_schema.sql`"));
+        assertTrue(sqlGuide.contains("](../src/01_schema.sql)"));
+        assertTrue(sqlGuide.contains("](../../06-joins/BUILD_ORDER.md)"));
+        assertTrue(Files.readString(sql.resolve("06-joins/BUILD_ORDER.md"))
+                .contains("../01-modelo/src/01_schema.sql"));
         Path spring = library.open(BuiltInLibrary.SPRING_BOOT);
         assertTrue(Files.isRegularFile(spring.resolve("06-modular-monolith/src/inventory/Inventory.java")));
         assertTrue(Files.isRegularFile(spring.resolve("06-modular-monolith/tests/ShopTest.java")));
