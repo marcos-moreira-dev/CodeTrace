@@ -25,8 +25,8 @@ import java.util.Set;
   * <p><strong>Engineering rationale.</strong> Practice packs are bundled, offline teaching content distinct from the user's selected reference folder. Extraction must use controlled destinations and paths, and loading a lesson should still enter the usual read-only reference and transcription workflow instead of creating a second editor.</p>
 */
 public final class BuiltInLibrary {
-    /** v24 adds compact Angular study projects without rewriting earlier caches. */
-    public static final String CATALOG_VERSION = "v24";
+    /** v25 separates integrated practice sources from documentation without rewriting earlier caches. */
+    public static final String CATALOG_VERSION = "v25";
 
     public record Pack(String id, String name, String extension) {
         public Pack {
@@ -121,7 +121,8 @@ public final class BuiltInLibrary {
         if (FACTURADOR.equals(pack)) return facturadorEntries;
         if (STUDY_PACKS.contains(pack))
             return studyLayouts.get(pack.id()).stream().map(StudyLayout.Resource::destination).toList();
-        return LEARNING_LABS.equals(pack) ? labEntries : catalog.get(pack.id());
+        return LEARNING_LABS.equals(pack) ? labEntries : catalog.get(pack.id()).stream()
+                .map(PracticeProjectLayout::source).toList();
     }
 
     public boolean studyPack(Pack pack) {
@@ -137,7 +138,8 @@ public final class BuiltInLibrary {
     /** Supplemental assets are deliberately counted separately from source files. */
     public List<String> guideEntries(Pack pack) {
         validate(pack);
-        return guides.getOrDefault(pack.id(), List.of());
+        return guides.getOrDefault(pack.id(), List.of()).stream()
+                .map(PracticeProjectLayout::guide).toList();
     }
 
     public int guideCount(Pack pack) {
@@ -167,11 +169,14 @@ public final class BuiltInLibrary {
                 materialize(folder, "/learning-labs/" + resource.source(),
                         resource.destination(), pack.id());
             }
+        } else if (LEARNING_LABS.equals(pack)) {
+            for (String name : labEntries) materialize(folder, prefix + name, name, null);
         } else {
-            for (String name : entries(pack)) materialize(folder, prefix + name, name, null);
-            for (String name : guideEntries(pack))
+            for (String name : catalog.get(pack.id()))
+                materialize(folder, prefix + name, PracticeProjectLayout.source(name), null);
+            for (String name : guides.getOrDefault(pack.id(), List.of()))
                 materialize(folder, "/practice-guides/" + pack.id() + "/" + name,
-                        name, pack.id());
+                        PracticeProjectLayout.guide(name), pack.id());
         }
         return folder;
     }
@@ -209,8 +214,12 @@ public final class BuiltInLibrary {
                     original = AngularStudyLayout.adapt(originalName, new String(original, StandardCharsets.UTF_8))
                             .getBytes(StandardCharsets.UTF_8);
             } else if (studyId != null && name.endsWith("/BUILD_ORDER.md")) {
-                original = StudyLayout.guide(studyId, new String(original, StandardCharsets.UTF_8))
-                        .getBytes(StandardCharsets.UTF_8);
+                String guide = StudyLayout.guide(studyId, new String(original, StandardCharsets.UTF_8));
+                if (resource.startsWith("/practice-guides/")) {
+                    String originalName = resource.substring(("/practice-guides/" + studyId + "/").length());
+                    guide = PracticeProjectLayout.adaptGuide(originalName, guide);
+                }
+                original = guide.getBytes(StandardCharsets.UTF_8);
             }
             if (!Files.exists(file) || !Arrays.equals(original, Files.readAllBytes(file)))
                 Files.write(file, original);

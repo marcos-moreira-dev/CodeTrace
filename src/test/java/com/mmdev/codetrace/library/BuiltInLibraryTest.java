@@ -110,17 +110,17 @@ class BuiltInLibraryTest {
     @Test
     void allFourCurriculumPurposesAndDocumentedJavaClientsArePresent() throws Exception {
         var library = new BuiltInLibrary(temp.resolve("curriculum"));
-        assertEquals("v24", BuiltInLibrary.CATALOG_VERSION);
+        assertEquals("v25", BuiltInLibrary.CATALOG_VERSION);
         assertEquals(1037, library.packs().stream().mapToInt(library::size).sum());
         for (var pack : library.packs()) {
             var entries = library.entries(pack);
             assertTrue(entries.stream().allMatch(x -> x.split("/").length >= 3
                     || x.equals(java.util.Map.of(
-                        "java21", "05-patrones-diseno-counter-strike/MainCounterStrike.java",
-                        "python", "05-patrones-diseno-counter-strike/main.py",
-                        "csharp", "05-patrones-diseno-counter-strike/MainCounterStrike.cs",
-                        "cpp", "05-patrones-diseno-counter-strike/main.cpp",
-                        "typescript", "05-patrones-diseno-counter-strike/MainCounterStrike.ts"
+                        "java21", "05-patrones-diseno-counter-strike/src/MainCounterStrike.java",
+                        "python", "05-patrones-diseno-counter-strike/src/main.py",
+                        "csharp", "05-patrones-diseno-counter-strike/src/MainCounterStrike.cs",
+                        "cpp", "05-patrones-diseno-counter-strike/src/main.cpp",
+                        "typescript", "05-patrones-diseno-counter-strike/src/MainCounterStrike.ts"
                     ).get(pack.id()))),
                     "Every reference is in an exercise directory except the documented integrator: "
                             + pack.id());
@@ -148,8 +148,8 @@ class BuiltInLibraryTest {
                         && path.substring(path.lastIndexOf('/') + 1).startsWith("Main"))
                 .count(), "One runnable client for each Counter-Strike pattern");
         assertTrue(library.entries(javaPack).contains(
-                "05-patrones-diseno-counter-strike/MainCounterStrike.java"),
-                "The MVC integration client lives at the Counter-Strike track root");
+                "05-patrones-diseno-counter-strike/src/MainCounterStrike.java"),
+                "The MVC integration client lives at the source root");
         assertTrue(library.entries(javaPack).contains("02-estructuras-datos/arbol-bst/MainArbol.java"));
         assertTrue(library.entries(javaPack).contains("02-estructuras-datos/tabla-hash/MainHash.java"));
         assertTrue(library.entries(javaPack).contains("03-algoritmos/backtracking/CuatroReinas.java"));

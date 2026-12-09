@@ -13,6 +13,13 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 PRACTICE = ROOT / "src/main/resources/practice"
 TRACK = "05-patrones-diseno-counter-strike"
+
+
+def source_root(lang):
+    exported = os.environ.get("CODETRACE_PRACTICE_EXPORT")
+    if exported:
+        return Path(exported).resolve() / lang / TRACK / "src"
+    return PRACTICE / lang / TRACK
 MANIFEST = json.loads((ROOT / "scripts/salidas_practica.json").read_text(encoding="utf-8"))
 PATTERNS = [
     ("abstract-factory", "abstract_factory/familias.py", "abstract-factory/FamiliasHud.cs", "abstract-factory/FamiliasHud.hpp"),
@@ -50,11 +57,11 @@ def main():
     env["DOTNET_NOLOGO"] = "1"
     with tempfile.TemporaryDirectory(prefix="ct-counter-strike-") as temp:
         tmp = Path(temp)
-        cpp_root = PRACTICE / "cpp" / TRACK
+        cpp_root = source_root("cpp")
         binary = tmp / ("counter-strike.exe" if os.name == "nt" else "counter-strike")
         execute(["g++", "-std=c++20", "-Wall", "-Wextra", "-Werror",
                  *sorted(cpp_root.rglob("*.cpp")), "-o", binary])
-        cs_root = PRACTICE / "csharp" / TRACK
+        cs_root = source_root("csharp")
         project = tmp / "CounterStrike"
         execute(["dotnet", "new", "console", "-f", "net8.0", "-o", project])
         (project / "Program.cs").unlink()
@@ -63,12 +70,12 @@ def main():
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(file, target)
         execute(["dotnet", "build", project, "--nologo", "-o", tmp / "out"])
-        ts_root = PRACTICE / "typescript" / TRACK
+        ts_root = source_root("typescript")
         ts_out = tmp / "ts"
         execute(["tsc", "--strict", "--target", "ES2022", "--module", "commonjs",
                  "--rootDir", ts_root, "--outDir", ts_out, *sorted(ts_root.rglob("*.ts"))])
         commands = {
-            "python": [sys.executable, "-B", PRACTICE / "python" / TRACK / "main.py"],
+            "python": [sys.executable, "-B", source_root("python") / "main.py"],
             "csharp": ["dotnet", tmp / "out" / "CounterStrike.dll"],
             "cpp": [binary],
         }

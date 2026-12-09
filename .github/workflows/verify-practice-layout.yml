@@ -1,0 +1,46 @@
+name: Verify compact integrated practice projects
+on:
+  push:
+    branches: [docs/alineacion-didactica-20261209, main]
+    paths:
+      - 'src/main/java/com/mmdev/codetrace/library/PracticeProjectLayout.java'
+      - 'src/main/java/com/mmdev/codetrace/library/BuiltInLibrary.java'
+      - 'src/main/resources/practice/**'
+      - 'src/main/resources/practice-guides/**'
+      - 'scripts/verificar-counter-strike.py'
+      - '.github/workflows/verify-practice-layout.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Install TypeScript compiler
+        run: npm install --global typescript@5.9.3
+      - name: Materialize actual study projects
+        run: mvn -B -ntp -Dtest=PracticeProjectLayoutTest "-Dcodetrace.practiceExport=$RUNNER_TEMP/practice" test
+      - name: Compile and execute the exact Java integration copy
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/practice/java21/05-patrones-diseno-counter-strike/src"
+          mkdir -p "$RUNNER_TEMP/java-out"
+          find "$src" -name '*.java' -print0 | xargs -0 javac --release 21 -encoding UTF-8 -d "$RUNNER_TEMP/java-out"
+          java -cp "$RUNNER_TEMP/java-out" codetrace.practica.counterstrike.MainCounterStrike
+      - name: Compare 56 runs from exact exported copies
+        run: CODETRACE_PRACTICE_EXPORT="$RUNNER_TEMP/practice" python3 scripts/verificar-counter-strike.py
