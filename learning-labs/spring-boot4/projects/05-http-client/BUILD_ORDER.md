@@ -1,35 +1,57 @@
-# Cliente HTTP local
+# Cliente HTTP local — Spring Boot 4
 
 ## Objetivo
 
-Distinguir un controlador que recibe HTTP de un adaptador que realiza HTTP saliente. Se utiliza RestClient y un servidor HTTP de prueba local, sin consumir Internet.
+Una integración entre sistemas utiliza un contrato de comunicación para solicitar información a otro proceso. Una aplicación puede actuar como servidor ante su cliente y, durante la misma petición, como cliente de un proveedor. En la biblioteca de CodeTrace, consulta primero DOMINIO.md de este proyecto.
+
+## Preparación
+
+Trabaja en una copia independiente. Copia `pom.xml` como configuración; no es necesario mecanografiarlo. Utiliza Java 21 y Maven. La primera resolución de dependencias puede requerir Internet. Los nombres de abajo corresponden a la vista de estudio de CodeTrace; en el repositorio Maven original las fuentes y las pruebas están bajo src/main/java y src/test/java, respectivamente.
 
 ## Bottom-up
 
-LocalPartner.java (contrato /status) → PartnerClient.java → PartnerController.java → PartnerApp.java → PartnerTest.java.
+1. `LocalPartner.java` — Comprender el contrato de prueba /status.
+2. `PartnerClient.java` — Implementar el adaptador HTTP saliente.
+3. `PartnerController.java` — Exponer el contrato HTTP entrante y traducir fallos.
+4. `PartnerApp.java` — Arrancar Spring.
+5. `_pruebas/PartnerTest.java` — Comprobar respuesta y fallo con su propio stub.
 
 ## Top-down
 
-Esboza GET /partner-status; define qué devuelve el servidor externo simulado y el método status del adaptador.
+1. `PartnerController.java` — Bosquejar GET /partner-status.
+2. `PartnerClient.java` — Definir status() y el contrato saliente.
+3. `LocalPartner.java` — Implementar el proveedor auxiliar manual.
+4. `PartnerClient.java` — Completar configuración y timeouts.
+5. `PartnerApp.java` — Preparar arranque.
+6. `_pruebas/PartnerTest.java` — Verificar ambos resultados.
+
+El boceto inicial puede no compilar. Completa todos los colaboradores antes de la comprobación integral.
 
 ## Híbrido
 
-Prueba primero el socio local, después la llamada mediante RestClient y finalmente la ruta de entrada. La prueba arranca su propio servidor en un puerto libre y lo detiene.
+1. Ejecutar el socio local y comprobar READY.
+2. Conectar RestClient y comprobar el contrato saliente.
+3. Añadir controlador y comprobar respuesta normal y error.
 
-## Ejecución manual
+## Resultado esperado
 
-Ejecuta `mvn compile` y, en otra terminal, `java -cp target/classes labs.partner.LocalPartner`. En la terminal del proyecto ejecuta `mvn spring-boot:run -Dspring-boot.run.main-class=labs.partner.PartnerApp`. Consulta http://localhost:8080/partner-status. Detén ambos procesos con Ctrl+C.
-
-## Reto
-
-El socio responde READY. Si no está disponible, la ruta traduce el fallo a 502. Este ejemplo limita la dirección a localhost y no estudia reintentos, políticas adaptativas de timeout, autenticación ni tolerancia a fallos.
+GET /partner-status devuelve HTTP 200 con JSON {"upstream":"READY"} cuando el socio funciona. Los fallos del socio se traducen a 502.
 
 ## Ejecución
 
-Desde esta carpeta, `mvn test` y después `mvn spring-boot:run`. Las pruebas HTTP usan puerto aleatorio; detén la ejecución manual con Ctrl+C. Ningún proyecto necesita PostgreSQL. Trabaja en una copia.
+### Pruebas automatizadas
+
+`mvn test` inicia el stub de prueba en un puerto libre; no necesita LocalPartner manual.
+
+### Demostración manual
+
+1. Ejecuta `mvn compile` desde la raíz del proyecto.
+2. En una terminal, ejecuta `java -cp target/classes labs.partner.LocalPartner` (puerto 8099).
+3. En otra terminal, ejecuta `mvn spring-boot:run -Dspring-boot.run.main-class=labs.partner.PartnerApp` (puerto 8080 por defecto).
+4. Consulta http://localhost:8080/partner-status. Detén el socio para comprobar el fallo 502. Detén ambos procesos con Ctrl+C.
+
+No necesita PostgreSQL ni JavaFX.
 
 ## Diagrama explicativo
 
-![http](http.svg)
-
-El adaptador limita conexión y lectura a tres segundos para que un socio local defectuoso no bloquee indefinidamente la demostración.
+![Cliente HTTP local](http.svg)

@@ -1,33 +1,50 @@
-# CRUD en memoria
+# CRUD en memoria — Spring Boot 4
 
 ## Objetivo
 
-Comprender GET, POST, PUT y DELETE, cuerpos JSON, código 201 y Location, 204, 400 y 404. Los datos se pierden al cerrar el proceso; no hay persistencia.
+Un gestor de registros administra entidades durante su ciclo de vida: crear, consultar, actualizar y eliminar (CRUD). En una API REST estas operaciones se expresan mediante recursos identificados y peticiones HTTP, no mediante una interfaz gráfica. En la biblioteca de CodeTrace, consulta primero DOMINIO.md de este proyecto.
+
+## Preparación
+
+Trabaja en una copia independiente. Copia `pom.xml` como configuración; no es necesario mecanografiarlo. Utiliza Java 21 y Maven. La primera resolución de dependencias puede requerir Internet. Los nombres de abajo corresponden a la vista de estudio de CodeTrace; en el repositorio Maven original las fuentes y las pruebas están bajo src/main/java y src/test/java, respectivamente.
 
 ## Bottom-up
 
-1. Item.java y ItemInput.java: datos almacenados y datos recibidos.
-2. ItemStore.java: crear, leer, reemplazar y borrar.
-3. ItemController.java: contrato HTTP y validación.
-4. CrudApp.java: arranque Spring.
-5. CrudTest.java: recorrido HTTP completo.
+1. `Item.java` — Definir el registro.
+2. `ItemInput.java` — Definir la entrada.
+3. `ItemStore.java` — Implementar las operaciones en memoria.
+4. `ItemController.java` — Traducir operaciones a HTTP y validar.
+5. `CrudApp.java` — Configurar el arranque.
+6. `_pruebas/CrudTest.java` — Comprobar el ciclo HTTP.
 
 ## Top-down
 
-Bosqueja las rutas del controlador y sus códigos de estado. Implementa los records y el almacén para cumplir el contrato.
+1. `ItemController.java` — Bosquejar GET, POST, PUT y DELETE.
+2. `ItemInput.java` — Definir el cuerpo recibido.
+3. `Item.java` — Definir el resultado almacenado.
+4. `ItemStore.java` — Implementar la persistencia temporal.
+5. `CrudApp.java` — Preparar el arranque.
+6. `ItemController.java` — Completar estados y validación.
+7. `_pruebas/CrudTest.java` — Verificar el contrato.
+
+El boceto inicial puede no compilar. Completa todos los colaboradores antes de la comprobación integral.
 
 ## Híbrido
 
-Empieza por GET y POST; agrega PUT y DELETE después de comprobar una creación. El almacén sincroniza sus operaciones; no pretende reemplazar una base real.
+1. Implementar creación y consulta con los records, almacén y controlador.
+2. Comprobar POST y GET; agregar reemplazo y eliminación.
+3. Verificar entradas inválidas y consulta posterior a DELETE.
 
-## Reto
+## Resultado esperado
 
-Crea Cable con cantidad 3; actualízala a 7; elimina y verifica 404. Rechaza nombres vacíos y cantidades negativas.
+Crear Cable con cantidad 3; actualizar a 7; eliminar y verificar 404. Rechazar nombres vacíos y cantidades negativas.
 
 ## Ejecución
 
-Desde esta carpeta, `mvn test` y después `mvn spring-boot:run`. Las pruebas HTTP usan puerto aleatorio; detén la ejecución manual con Ctrl+C. Ningún proyecto necesita PostgreSQL. Trabaja en una copia.
+Ejecuta `mvn test` desde la raíz del proyecto. Para explorar manualmente, ejecuta `mvn spring-boot:run`; detén con Ctrl+C. Las pruebas HTTP emplean puerto aleatorio.
+
+No necesita PostgreSQL ni JavaFX.
 
 ## Diagrama explicativo
 
-![crud](crud.svg)
+![CRUD en memoria](crud.svg)
