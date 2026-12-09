@@ -1,0 +1,17 @@
+02-estructuras-datos/arbol-avl/BUILD_ORDER.md
+02-estructuras-datos/arbol-bst/BUILD_ORDER.md
+02-estructuras-datos/cola-circular/BUILD_ORDER.md
+02-estructuras-datos/cola-enlazada/BUILD_ORDER.md
+02-estructuras-datos/deque/BUILD_ORDER.md
+02-estructuras-datos/grafos/ponderados/BUILD_ORDER.md
+02-estructuras-datos/grafos/tipos/BUILD_ORDER.md
+02-estructuras-datos/heap-maximo/BUILD_ORDER.md
+02-estructuras-datos/heaps-y-prioridades/BUILD_ORDER.md
+02-estructuras-datos/linked-list/circular/BUILD_ORDER.md
+02-estructuras-datos/linked-list/doble-circular/BUILD_ORDER.md
+02-estructuras-datos/linked-list/doble/BUILD_ORDER.md
+02-estructuras-datos/linked-list/simple/BUILD_ORDER.md
+02-estructuras-datos/pila/BUILD_ORDER.md
+02-estructuras-datos/tabla-hash/direccionamiento-abierto/BUILD_ORDER.md
+02-estructuras-datos/trie/BUILD_ORDER.md
+02-estructuras-datos/union-find/BUILD_ORDER.md
