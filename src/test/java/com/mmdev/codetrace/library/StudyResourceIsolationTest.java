@@ -19,8 +19,13 @@ class StudyResourceIsolationTest {
         assertEquals(86, library.guideCount(javaPack));
         assertEquals(125, library.size(tsPack));
         assertEquals(69, library.guideCount(tsPack));
-        var expectedCounts = java.util.Map.of("java21", 86, "typescript", 69,
-                "c", 3, "go", 1, "powershell", 1, "shell", 1, "cmd", 1, "python", 36, "kotlin", 32, "javascript", 27);
+        var expectedCounts = java.util.Map.ofEntries(
+                java.util.Map.entry("java21", 86), java.util.Map.entry("typescript", 69),
+                java.util.Map.entry("c", 3), java.util.Map.entry("go", 1),
+                java.util.Map.entry("powershell", 1), java.util.Map.entry("shell", 1),
+                java.util.Map.entry("cmd", 1), java.util.Map.entry("python", 36),
+                java.util.Map.entry("kotlin", 32), java.util.Map.entry("javascript", 27),
+                java.util.Map.entry("ruby", 30));
         assertEquals(1037, library.packs().stream().mapToInt(library::size).sum());
         for (var pack : library.packs()) {
             assertEquals(expectedCounts.getOrDefault(pack.id(), 0).intValue(),
