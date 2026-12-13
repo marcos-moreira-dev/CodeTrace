@@ -130,6 +130,9 @@ public final class CodeTraceApp extends Application {
     private final MenuButton progressFilter = new MenuButton("Reglas de práctica");
     private final ToggleButton highlightPending = new ToggleButton("Pendientes",
             ToolbarIcons.feather("edit-3", 15));
+    private final CheckBox highlightTypedCharacters =
+            com.mmdev.codetrace.ui.AppControls.checkBox("Resaltar caracteres mecanografiados",
+                    "Muestra las marcas de práctica; desactiva para leer con colores de sintaxis.");
     private final SplitPane split = new SplitPane();
     private final SplitPane workspaceSplit = new SplitPane();
     private double consoleDivider = 0.73;
@@ -392,8 +395,15 @@ public final class CodeTraceApp extends Application {
         tabsActions.setGraphic(ToolbarIcons.feather("copy", 15));
         tabsActions.setTooltip(new Tooltip("Administrar pestañas abiertas"));
         installTabActions();
+        highlightTypedCharacters.setSelected(true);
+        highlightTypedCharacters.selectedProperty().addListener((observable, oldValue, enabled) -> {
+            for (Tab tab : tabs.getTabs()) {
+                TypingEditor editor = editorIn(tab);
+                if (editor != null) editor.setHighlightTypedCharacters(enabled);
+            }
+        });
         ToolBar toolbar = new ToolBar(openButton, openProjectButton, saveButton,
-                new Separator(Orientation.VERTICAL), progressFilter, highlightPending, symbols,
+                new Separator(Orientation.VERTICAL), progressFilter, highlightPending, highlightTypedCharacters, symbols,
                 new Separator(Orientation.VERTICAL), tabsActions, consoleButton);
         top.getChildren().addAll(menu, toolbar);
         root.setTop(top);
@@ -970,6 +980,7 @@ public final class CodeTraceApp extends Application {
                         }
                     });
             activeEditor.set(editor);
+            editor.setHighlightTypedCharacters(highlightTypedCharacters.isSelected());
             editor.setOnPracticePolicyChanged(() -> completion.update(current.finishedExercise()));
             editor.setOnNotice(this::setStatus);
             editor.setPracticePermission(
