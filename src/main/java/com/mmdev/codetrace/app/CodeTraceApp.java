@@ -332,9 +332,11 @@ public final class CodeTraceApp extends Application {
         MenuItem dependencyMap = new MenuItem("Mapa de estructura y dependencias...");
         dependencyMap.setGraphic(new FontIcon("fth-map"));
         dependencyMap.setOnAction(event -> openDependencyGraphForSelectedFolder());
+        MenuItem temporaryInventory = new MenuItem("Diagnóstico de temporales...");
+        temporaryInventory.setOnAction(event -> inspectTemporaryResources());
         Menu toolsMenu = new Menu("Herramientas", null, findCurrent, findProject,
                 new javafx.scene.control.SeparatorMenuItem(), dependencyMap,
-                new javafx.scene.control.SeparatorMenuItem(), preferences);
+                new javafx.scene.control.SeparatorMenuItem(), temporaryInventory, preferences);
 
         MenuBar menu = new MenuBar(
                 fileMenu, practiceMenu, viewMenu, toolsMenu, helpMenu);
@@ -738,6 +740,27 @@ public final class CodeTraceApp extends Application {
         if (chosen != null) {
             activateReference(chosen.toPath().toAbsolutePath().normalize());
         }
+    }
+
+    private void inspectTemporaryResources() {
+        setStatus("Consultando recursos temporales...");
+        Task<com.mmdev.codetrace.lifecycle.RuntimeRecoveryInventory.Report> inspect = new Task<>() {
+            @Override protected com.mmdev.codetrace.lifecycle.RuntimeRecoveryInventory.Report call()
+                    throws Exception {
+                return com.mmdev.codetrace.lifecycle.RuntimeRecoveryInventory.inspect(
+                        Path.of(System.getProperty("java.io.tmpdir")));
+            }
+        };
+        inspect.setOnSucceeded(event -> {
+            ProductDialogs.information(stage, "Diagnóstico de temporales",
+                    inspect.getValue().describe());
+            setStatus("Diagnóstico completado. No se eliminaron archivos.");
+        });
+        inspect.setOnFailed(event -> showFailure("Diagnóstico de temporales",
+                "No se pudo completar el diagnóstico. No se eliminaron archivos."));
+        Thread worker = new Thread(inspect, "codetrace-runtime-inventory");
+        worker.setDaemon(true);
+        worker.start();
     }
 
     private void inspectLibraryVersions() {
