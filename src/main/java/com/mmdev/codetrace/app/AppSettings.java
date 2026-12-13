@@ -10,7 +10,31 @@ public record AppSettings(String fontFamily, int fontSize, boolean showExplorer,
                           int templateOpacity, boolean turboMode,
                           boolean completionSound, boolean completionDialog,
                           boolean readOnlyNotice, GraphLayoutEngine.Mode graphLayoutMode,
-                          EditorAppearance editorAppearance) {
+                          EditorAppearance editorAppearance, boolean errorTypingSound) {
+    /** Former canonical constructor: the old switch governed both typing cues. */
+    public AppSettings(String fontFamily, int fontSize, boolean showExplorer,
+                       String keyboardLayout, boolean typingSounds, int templateOpacity,
+                       boolean turboMode, boolean completionSound, boolean completionDialog,
+                       boolean readOnlyNotice, GraphLayoutEngine.Mode graphLayoutMode,
+                       EditorAppearance editorAppearance) {
+        this(fontFamily, fontSize, showExplorer, keyboardLayout, typingSounds,
+                templateOpacity, turboMode, completionSound, completionDialog,
+                readOnlyNotice, graphLayoutMode, editorAppearance, typingSounds);
+    }
+
+    /** The legacy typingSounds accessor now denotes the correct-character cue. */
+    public boolean correctTypingSound() { return typingSounds; }
+
+    public boolean permitsTypingSound(boolean correct) {
+        return correct ? correctTypingSound() : errorTypingSound;
+    }
+
+    public AppSettings withTypingSounds(boolean correct, boolean error) {
+        return new AppSettings(fontFamily, fontSize, showExplorer, keyboardLayout,
+                correct, templateOpacity, turboMode, completionSound, completionDialog,
+                readOnlyNotice, graphLayoutMode, editorAppearance, error);
+    }
+
     /** Compatibility for clients created before editor appearance settings. */
     public AppSettings(String fontFamily, int fontSize, boolean showExplorer,
                        String keyboardLayout, boolean typingSounds, int templateOpacity,
@@ -89,28 +113,32 @@ public record AppSettings(String fontFamily, int fontSize, boolean showExplorer,
         }
     }
 
-    public static AppSettings load() {
-        String family = STORE.get("editor.font", FontResources.codeFamily());
-        int size = Math.max(10, Math.min(36, STORE.getInt("editor.size", 16)));
-        String layout = STORE.get("keyboard.layout", "LATAM");
+    public static AppSettings load() { return load(STORE); }
+
+    static AppSettings load(Preferences store) {
+        String family = store.get("editor.font", FontResources.codeFamily());
+        int size = Math.max(10, Math.min(36, store.getInt("editor.size", 16)));
+        String layout = store.get("keyboard.layout", "LATAM");
         if (!layout.equals("LATAM") && !layout.equals("US")) {
             layout = "LATAM";
         }
+        boolean legacyTypingSound = store.getBoolean("practice.typingSounds", false);
         return new AppSettings(family, size,
-                STORE.getBoolean("explorer.visible", true),
-                layout, STORE.getBoolean("practice.typingSounds", false),
-                Math.max(20, Math.min(100, STORE.getInt("editor.opacity", 70))),
-                STORE.getBoolean("practice.turbo", false),
-                STORE.getBoolean("practice.completionSound", true),
-                STORE.getBoolean("practice.completionDialog", true),
-                STORE.getBoolean("notice.readOnlyConsultation.v2", true),
-                storedGraphMode(), EditorAppearance.load(STORE));
+                store.getBoolean("explorer.visible", true),
+                layout, store.getBoolean("practice.correctTypingSound", legacyTypingSound),
+                Math.max(20, Math.min(100, store.getInt("editor.opacity", 70))),
+                store.getBoolean("practice.turbo", false),
+                store.getBoolean("practice.completionSound", true),
+                store.getBoolean("practice.completionDialog", true),
+                store.getBoolean("notice.readOnlyConsultation.v2", true),
+                storedGraphMode(store), EditorAppearance.load(store),
+                store.getBoolean("practice.errorTypingSound", legacyTypingSound));
     }
 
-    private static GraphLayoutEngine.Mode storedGraphMode() {
+    private static GraphLayoutEngine.Mode storedGraphMode(Preferences store) {
         try {
             return GraphLayoutEngine.Mode.valueOf(
-                    STORE.get("graph.layout.v2", DEFAULT_GRAPH_MODE.name()));
+                    store.get("graph.layout.v2", DEFAULT_GRAPH_MODE.name()));
         } catch (IllegalArgumentException invalid) {
             return DEFAULT_GRAPH_MODE;
         }
@@ -119,47 +147,52 @@ public record AppSettings(String fontFamily, int fontSize, boolean showExplorer,
     public AppSettings withGraphLayoutMode(GraphLayoutEngine.Mode mode) {
         return new AppSettings(fontFamily, fontSize, showExplorer,
                 keyboardLayout, typingSounds, templateOpacity, turboMode,
-                completionSound, completionDialog, readOnlyNotice, mode, editorAppearance);
+                completionSound, completionDialog, readOnlyNotice, mode, editorAppearance, errorTypingSound);
     }
 
     public AppSettings withLayout(String layout) {
         return new AppSettings(fontFamily, fontSize, showExplorer, layout,
                 typingSounds, templateOpacity, turboMode, completionSound,
-                completionDialog, readOnlyNotice, graphLayoutMode, editorAppearance);
+                completionDialog, readOnlyNotice, graphLayoutMode, editorAppearance, errorTypingSound);
     }
 
     public AppSettings withTurbo(boolean enabled) {
         return new AppSettings(fontFamily, fontSize, showExplorer,
                 keyboardLayout, typingSounds, templateOpacity, enabled,
-                completionSound, completionDialog, readOnlyNotice, graphLayoutMode, editorAppearance);
+                completionSound, completionDialog, readOnlyNotice, graphLayoutMode, editorAppearance, errorTypingSound);
     }
 
     public AppSettings withCompletionDialog(boolean visible) {
         return new AppSettings(fontFamily, fontSize, showExplorer, keyboardLayout,
                 typingSounds, templateOpacity, turboMode, completionSound,
-                visible, readOnlyNotice, graphLayoutMode, editorAppearance);
+                visible, readOnlyNotice, graphLayoutMode, editorAppearance, errorTypingSound);
     }
 
     public AppSettings withReadOnlyNotice(boolean enabled) {
         return new AppSettings(fontFamily, fontSize, showExplorer, keyboardLayout,
                 typingSounds, templateOpacity, turboMode, completionSound,
-                completionDialog, enabled, graphLayoutMode, editorAppearance);
+                completionDialog, enabled, graphLayoutMode, editorAppearance, errorTypingSound);
     }
 
-    public void save() {
-        STORE.put("editor.font", fontFamily);
-        STORE.putInt("editor.size", fontSize);
-        STORE.putBoolean("explorer.visible", showExplorer);
-        STORE.put("keyboard.layout", keyboardLayout);
-        STORE.putBoolean("practice.typingSounds", typingSounds);
-        STORE.putInt("editor.opacity", templateOpacity);
-        STORE.putBoolean("practice.turbo", turboMode);
-        STORE.putBoolean("practice.completionSound", completionSound);
-        STORE.putBoolean("practice.completionDialog", completionDialog);
-        STORE.putBoolean("notice.readOnlyConsultation.v2", readOnlyNotice);
+    public void save() { save(STORE); }
+
+    void save(Preferences store) {
+        store.put("editor.font", fontFamily);
+        store.putInt("editor.size", fontSize);
+        store.putBoolean("explorer.visible", showExplorer);
+        store.put("keyboard.layout", keyboardLayout);
+        // A downgrade cannot represent mixed preferences; prefer silence.
+        store.putBoolean("practice.typingSounds", typingSounds && errorTypingSound);
+        store.putBoolean("practice.correctTypingSound", typingSounds);
+        store.putBoolean("practice.errorTypingSound", errorTypingSound);
+        store.putInt("editor.opacity", templateOpacity);
+        store.putBoolean("practice.turbo", turboMode);
+        store.putBoolean("practice.completionSound", completionSound);
+        store.putBoolean("practice.completionDialog", completionDialog);
+        store.putBoolean("notice.readOnlyConsultation.v2", readOnlyNotice);
         // v2 intentionally does not inherit the older experimental GRID choice.
         // New and migrated installations start organized until explicitly changed.
-        STORE.put("graph.layout.v2", graphLayoutMode.name());
-        editorAppearance.save(STORE);
+        store.put("graph.layout.v2", graphLayoutMode.name());
+        editorAppearance.save(store);
     }
 }

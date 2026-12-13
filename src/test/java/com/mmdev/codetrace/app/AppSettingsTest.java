@@ -5,6 +5,45 @@ import org.junit.jupiter.api.Test;
 
 class AppSettingsTest {
     @Test
+    void independentTypingCuesSurviveCopiesAndLegacyPreferences() throws Exception {
+        var store = java.util.prefs.Preferences.userRoot().node(
+                "codetrace-test-" + java.util.UUID.randomUUID());
+        try {
+            var fresh = AppSettings.load(store);
+            assertFalse(fresh.correctTypingSound());
+            assertFalse(fresh.errorTypingSound());
+            assertTrue(fresh.completionSound());
+            store.putBoolean("practice.typingSounds", true);
+            var migrated = AppSettings.load(store);
+            assertTrue(migrated.correctTypingSound());
+            assertTrue(migrated.errorTypingSound());
+            store.putBoolean("practice.typingSounds", false);
+            var quiet = AppSettings.load(store);
+            assertFalse(quiet.correctTypingSound());
+            assertFalse(quiet.errorTypingSound());
+            for (boolean correct : new boolean[]{false, true}) {
+                for (boolean error : new boolean[]{false, true}) {
+                    var mixed = migrated.withTypingSounds(correct, error);
+                    var copied = mixed.withLayout("US").withTurbo(true)
+                            .withCompletionDialog(false).withReadOnlyNotice(false)
+                            .withGraphLayoutMode(com.mmdev.codetrace.reference.GraphLayoutEngine.Mode.GRID);
+                    assertEquals(correct, copied.permitsTypingSound(true));
+                    assertEquals(error, copied.permitsTypingSound(false));
+                    assertTrue(copied.completionSound());
+                    copied.save(store);
+                    var restored = AppSettings.load(store);
+                    assertEquals(correct, restored.correctTypingSound());
+                    assertEquals(error, restored.errorTypingSound());
+                    assertEquals(copied, restored);
+                }
+            }
+        } finally {
+            store.removeNode();
+            java.util.prefs.Preferences.userRoot().flush();
+        }
+    }
+
+    @Test
     void completionSoundCanBeDisabledWithoutChangingTypingSounds() {
         AppSettings options = new AppSettings(
                 "Consolas", 16, true, "LATAM", false, 70, false, false);

@@ -670,8 +670,12 @@ class CodeTraceAppSmokeTest {
                 assertNull(stage.getScene().getRoot().lookup(".sound-toggle"),
                         "Sound control is in Preferences, not the main toolbar");
 
+                AtomicInteger completionPreviews = new AtomicInteger();
                 Stage preferences = PreferencesWindow.create(stage, AppSettings.load(),
-                        next -> {}, correct -> true);
+                        next -> {}, correct -> true, () -> {
+                            completionPreviews.incrementAndGet();
+                            return true;
+                        }, null, null, () -> {});
                 preferences.show();
                 preferences.getScene().getRoot().applyCss();
                 preferences.getScene().getRoot().layout();
@@ -715,6 +719,24 @@ class CodeTraceAppSmokeTest {
                 assertTrue(selectedCategory.getGraphic() instanceof FontIcon);
                 assertEquals(javafx.scene.paint.Color.WHITE,
                         ((FontIcon) selectedCategory.getGraphic()).getIconColor());
+                preferencesNavigation.getSelectionModel().select("Sonido");
+                preferences.getScene().getRoot().applyCss();
+                preferences.getScene().getRoot().layout();
+                CheckBox correctSound = (CheckBox) preferences.getScene().getRoot()
+                        .lookup(".prefs-correct-sound");
+                CheckBox errorSound = (CheckBox) preferences.getScene().getRoot()
+                        .lookup(".prefs-error-sound");
+                assertNotNull(correctSound);
+                assertNotNull(errorSound);
+                correctSound.setSelected(false);
+                errorSound.setSelected(true);
+                assertFalse(correctSound.isSelected());
+                assertTrue(errorSound.isSelected());
+                Button completionSample = (Button) preferences.getScene().getRoot()
+                        .lookup(".prefs-completion-sample");
+                assertNotNull(completionSample);
+                completionSample.fire();
+                assertEquals(1, completionPreviews.get());
                 preferencesNavigation.getSelectionModel().select("Avisos");
                 preferences.getScene().getRoot().applyCss();
                 preferences.getScene().getRoot().layout();

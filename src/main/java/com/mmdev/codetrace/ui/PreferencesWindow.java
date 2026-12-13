@@ -11,6 +11,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.function.BooleanSupplier;
 import java.util.function.Function;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
@@ -56,7 +57,16 @@ public final class PreferencesWindow {
                             Function<Boolean, Boolean> previewSound,
                             Path projectRoot, ProjectCommandStore store,
                             Runnable onCommandsChanged) {
-        create(owner, current, onApply, previewSound,
+        open(owner, current, onApply, previewSound, null,
+                projectRoot, store, onCommandsChanged);
+    }
+
+    public static void open(Window owner, AppSettings current,
+                            Consumer<AppSettings> onApply,
+                            Function<Boolean, Boolean> previewSound, BooleanSupplier previewCompletion,
+                            Path projectRoot, ProjectCommandStore store,
+                            Runnable onCommandsChanged) {
+        create(owner, current, onApply, previewSound, previewCompletion,
                 projectRoot, store, onCommandsChanged).showAndWait();
     }
 
@@ -66,7 +76,16 @@ public final class PreferencesWindow {
                                     Function<Boolean, Boolean> previewSound,
                                     Path projectRoot, ProjectCommandStore store,
                                     Runnable onCommandsChanged) {
-        Stage dialog = create(owner, current, onApply, previewSound,
+        openCommands(owner, current, onApply, previewSound, null,
+                projectRoot, store, onCommandsChanged);
+    }
+
+    public static void openCommands(Window owner, AppSettings current,
+                                    Consumer<AppSettings> onApply,
+                                    Function<Boolean, Boolean> previewSound, BooleanSupplier previewCompletion,
+                                    Path projectRoot, ProjectCommandStore store,
+                                    Runnable onCommandsChanged) {
+        Stage dialog = create(owner, current, onApply, previewSound, previewCompletion,
                 projectRoot, store, onCommandsChanged);
         @SuppressWarnings("unchecked")
         ListView<String> navigation = (ListView<String>)
@@ -88,6 +107,15 @@ public final class PreferencesWindow {
     public static Stage create(Window owner, AppSettings current,
                                Consumer<AppSettings> onApply,
                                Function<Boolean, Boolean> previewSound,
+                               Path projectRoot, ProjectCommandStore store,
+                               Runnable onCommandsChanged) {
+        return create(owner, current, onApply, previewSound, null,
+                projectRoot, store, onCommandsChanged);
+    }
+
+    public static Stage create(Window owner, AppSettings current,
+                               Consumer<AppSettings> onApply,
+                               Function<Boolean, Boolean> previewSound, BooleanSupplier previewCompletion,
                                Path projectRoot, ProjectCommandStore store,
                                Runnable onCommandsChanged) {
         Stage dialog = new Stage();
@@ -295,8 +323,12 @@ public final class PreferencesWindow {
                 groupHeading("Distribución inicial"), graphLayout,
                 graphExplanation);
 
-        CheckBox sounds = AppControls.checkBox("Reproducir sonidos al escribir");
-        sounds.setSelected(current.typingSounds());
+        CheckBox sounds = AppControls.checkBox("Reproducir sonido de acierto");
+        sounds.getStyleClass().add("prefs-correct-sound");
+        sounds.setSelected(current.correctTypingSound());
+        CheckBox errorSound = AppControls.checkBox("Reproducir sonido de error");
+        errorSound.getStyleClass().add("prefs-error-sound");
+        errorSound.setSelected(current.errorTypingSound());
         CheckBox completionSound = AppControls.checkBox(
                 "Reproducir sonido al terminar un archivo");
         completionSound.setSelected(current.completionSound());
@@ -308,6 +340,9 @@ public final class PreferencesWindow {
                 + "un ejercicio de mecanografía; no afecta a los multimedia."));
         Button sampleCorrect = new Button("Probar acierto");
         Button sampleError = new Button("Probar error");
+        Button sampleCompletion = new Button("Probar finalización");
+        sampleCompletion.getStyleClass().add("prefs-completion-sample");
+        sampleCompletion.setDisable(previewCompletion == null);
         Label sampleStatus = new Label();
         sampleStatus.getStyleClass().add("prefs-feedback");
         sampleStatus.setWrapText(true);
@@ -319,13 +354,17 @@ public final class PreferencesWindow {
         sampleError.setOnAction(event -> sampleStatus.setText(
                 previewSound.apply(false) ? "Reproducción solicitada."
                         : "No se pudo reproducir el sonido."));
+        sampleCompletion.setOnAction(event -> sampleStatus.setText(
+                previewCompletion != null && previewCompletion.getAsBoolean()
+                        ? "Reproducción solicitada." : "No se pudo reproducir el sonido."));
         HBox previews = new HBox(9, sampleCorrect, sampleError);
+        HBox completionPreview = new HBox(9, sampleCompletion);
         VBox soundPanel = section("Sonido");
         soundPanel.getChildren().addAll(
-                groupHeading("Mecanografía"), sounds,
+                groupHeading("Mecanografía"), sounds, errorSound,
                 groupHeading("Finalización de archivos"), completionSound,
                 completionDialog,
-                groupHeading("Escuchar muestras"), previews, sampleStatus);
+                groupHeading("Escuchar muestras"), previews, completionPreview, sampleStatus);
 
         CommandSettingsPane commandEditor = null;
         javafx.scene.Node commandsPage;
@@ -419,7 +458,7 @@ public final class PreferencesWindow {
                     readOnlyNotice.isSelected(), graphLayout.selected(),
                     new EditorAppearance(theme.getValue(), delimiters.isSelected(),
                             delimiterMode.getValue(), accent.getValue(),
-                            (int) Math.round(commentOpacity.getValue()))));
+                            (int) Math.round(commentOpacity.getValue())), errorSound.isSelected()));
             return true;
         };
         Button accept = new Button("Aceptar");

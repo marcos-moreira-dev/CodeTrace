@@ -208,7 +208,9 @@ public final class CodeTraceApp extends Application {
     private EditorZoomControl zoom;
     private MediaZoomControl mediaZoom;
     private ProjectSearchWindow searchWindow;
-    private boolean soundProblemReported;
+    private boolean correctSoundProblemReported;
+    private boolean errorSoundProblemReported;
+    private boolean completionSoundProblemReported;
     private final TypingSounds typingSounds = new TypingSounds();
     private final CompletionSound completionSound = new CompletionSound();
     private boolean dirty;
@@ -313,7 +315,7 @@ public final class CodeTraceApp extends Application {
         Menu helpMenu = new Menu("Ayuda", null, about);
         MenuItem preferences = new MenuItem("Preferencias...");
         preferences.setOnAction(event -> PreferencesWindow.open(
-                stage, settings, this::applySettings, typingSounds::preview,
+                stage, settings, this::applySettings, typingSounds::preview, completionSound::play,
                 reference, commandStore, this::refreshCommandPresets));
         MenuItem findCurrent = new MenuItem("Buscar en archivo...");
         findCurrent.setAccelerator(new KeyCodeCombination(
@@ -652,6 +654,7 @@ public final class CodeTraceApp extends Application {
                 sessionLoader.cancel();
                 tree.cancelPendingWork();
                 stopwatch.dispose();
+                closeAudio();
             }
         });
         refreshMetrics();
@@ -668,9 +671,19 @@ public final class CodeTraceApp extends Application {
                         .ifPresent(this::openSession));
     }
 
+    @Override
+    public void stop() {
+        closeAudio();
+    }
+
+    private void closeAudio() {
+        typingSounds.close();
+        completionSound.close();
+    }
+
     private void openCommandPreferences() {
         PreferencesWindow.openCommands(stage, settings, this::applySettings,
-                typingSounds::preview, reference, commandStore,
+                typingSounds::preview, completionSound::play, reference, commandStore,
                 this::refreshCommandPresets);
     }
 
@@ -961,8 +974,8 @@ public final class CodeTraceApp extends Application {
                                 || documents.find(relative) == null
                                 || !current.finishedExercise()) return;
                         if (settings.completionSound() && !completionSound.play()
-                                && !soundProblemReported) {
-                            soundProblemReported = true;
+                                && !completionSoundProblemReported) {
+                            completionSoundProblemReported = true;
                             setStatus("No se pudo reproducir el sonido de finalización.");
                         }
                         if (settings.completionDialog()) {
@@ -977,10 +990,14 @@ public final class CodeTraceApp extends Application {
                 }
             }, file.getFileName().toString(), settings.fontFamily(), settings.fontSize(),
                     matched -> {
-                        if (settings.typingSounds() && !typingSounds.play(matched)
-                                && !soundProblemReported) {
-                            soundProblemReported = true;
-                            setStatus("Sonidos no disponibles en este dispositivo.");
+                        if (settings.permitsTypingSound(matched) && !typingSounds.play(matched)) {
+                            if (matched && !correctSoundProblemReported) {
+                                correctSoundProblemReported = true;
+                                setStatus("No se pudo reproducir el sonido de acierto.");
+                            } else if (!matched && !errorSoundProblemReported) {
+                                errorSoundProblemReported = true;
+                                setStatus("No se pudo reproducir el sonido de error.");
+                            }
                         }
                     });
             activeEditor.set(editor);
@@ -2007,7 +2024,8 @@ public final class CodeTraceApp extends Application {
                 settings.showExplorer(), settings.keyboardLayout(), settings.typingSounds(),
                 settings.templateOpacity(), settings.turboMode(),
                 settings.completionSound(), settings.completionDialog(),
-                settings.readOnlyNotice(), settings.graphLayoutMode(), settings.editorAppearance());
+                settings.readOnlyNotice(), settings.graphLayoutMode(), settings.editorAppearance(),
+                settings.errorTypingSound());
         settings.save();
         for (Tab tab : tabs.getTabs()) {
             if (tab.getContent() instanceof TypingEditor editor) {
@@ -2027,7 +2045,8 @@ public final class CodeTraceApp extends Application {
         settings = new AppSettings(next.fontFamily(), next.fontSize(),
                 next.showExplorer(), settings.keyboardLayout(), next.typingSounds(),
                 next.templateOpacity(), next.turboMode(), next.completionSound(),
-                next.completionDialog(), next.readOnlyNotice(), next.graphLayoutMode(), next.editorAppearance());
+                next.completionDialog(), next.readOnlyNotice(), next.graphLayoutMode(), next.editorAppearance(),
+                next.errorTypingSound());
         settings.save();
         consolePane.resetExecutionAcknowledgement();
         turboToggle.setSelected(settings.turboMode());

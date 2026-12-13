@@ -22,57 +22,97 @@ import javafx.scene.media.AudioClip;
  * a missing audio device interfere with typing.
   * <p><strong>Engineering rationale.</strong> Keystroke feedback belongs to a disposable UI/audio service rather than to the Unicode comparison algorithm. The application can disable sound or fall back gracefully without altering which graphemes count as correct.</p>
 */
-public final class TypingSounds {
+public final class TypingSounds implements AutoCloseable {
     private static final long MIN_GAP_NANOS = 55_000_000L;
-    private AudioClip correct;
-    private AudioClip wrong;
+    private final Cue correct = new Cue("tecla-correcta.wav.gz", 7.0, 0.9);
+    private final Cue wrong = new Cue("tecla-error.wav.gz", 3.5, 0.8);
     private String failure;
-    private boolean initialized;
-    private long lastPlay;
 
     public synchronized boolean play(boolean succeeded) {
         return play(succeeded, false);
     }
 
-    /** Play a sample immediately, even if two previews occur quickly. */
+    /** Explicit previews do not change the live typing throttle. */
     public synchronized boolean preview(boolean succeeded) {
         return play(succeeded, true);
     }
 
-    public synchronized String failureReason() {
-        return failure;
-    }
+    public synchronized String failureReason() { return failure; }
 
     private boolean play(boolean succeeded, boolean preview) {
+        Cue cue = succeeded ? correct : wrong;
+        if (!cue.initialize()) {
+            failure = cue.failure;
+            return false;
+        }
         long now = System.nanoTime();
-        if (!preview && now - lastPlay < MIN_GAP_NANOS) return true;
-        lastPlay = now;
-        initialize();
-        AudioClip selected = succeeded ? correct : wrong;
-        if (selected == null) return false;
+        if (!preview && cue.played && now - cue.lastPlay < MIN_GAP_NANOS) return true;
         try {
-            selected.play();
+            cue.clip.play();
+            if (!preview) {
+                cue.lastPlay = now;
+                cue.played = true;
+            }
             return true;
-        } catch (RuntimeException audioProblem) {
-            failure = audioProblem.getMessage();
+        } catch (RuntimeException problem) {
+            failure = problem.getMessage();
             return false;
         }
     }
 
-    private void initialize() {
-        if (initialized) return;
-        initialized = true;
-        try {
-            correct = new AudioClip(normalizedWav("tecla-correcta.wav.gz", 7.0)
-                    .toUri().toString());
-            wrong = new AudioClip(normalizedWav("tecla-error.wav.gz", 3.5)
-                    .toUri().toString());
-            correct.setVolume(0.9);
-            wrong.setVolume(0.8);
-        } catch (IOException | UnsupportedAudioFileException | RuntimeException issue) {
-            failure = issue.getMessage();
-            correct = null;
-            wrong = null;
+    @Override
+    public synchronized void close() {
+        correct.close();
+        wrong.close();
+    }
+
+    private static final class Cue {
+        final String resource;
+        final double gain;
+        final double volume;
+        AudioClip clip;
+        Path temporary;
+        String failure;
+        boolean initialized;
+        boolean played;
+        long lastPlay;
+
+        Cue(String resource, double gain, double volume) {
+            this.resource = resource;
+            this.gain = gain;
+            this.volume = volume;
+        }
+
+        boolean initialize() {
+            if (initialized) return clip != null;
+            initialized = true;
+            try {
+                temporary = normalizedWav(resource, gain);
+                clip = new AudioClip(temporary.toUri().toString());
+                clip.setVolume(volume);
+                return true;
+            } catch (IOException | UnsupportedAudioFileException | RuntimeException issue) {
+                failure = issue.getMessage();
+                close();
+                return false;
+            }
+        }
+
+        void close() {
+            if (clip != null) {
+                try { clip.stop(); }
+                catch (RuntimeException issue) { failure = issue.getMessage(); }
+                clip = null;
+            }
+            if (temporary != null) {
+                try {
+                    Files.deleteIfExists(temporary);
+                    temporary = null;
+                } catch (IOException | RuntimeException issue) {
+                    // deleteOnExit remains the fallback for a native decoder lock.
+                    failure = issue.getMessage();
+                }
+            }
         }
     }
 
