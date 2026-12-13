@@ -1,5 +1,6 @@
 package com.mmdev.codetrace.media;
 
+import com.mmdev.codetrace.lifecycle.RuntimeTempFiles;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
@@ -8,7 +9,6 @@ import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.security.SecureRandom;
 import java.time.Duration;
 import java.util.HexFormat;
@@ -41,7 +41,11 @@ public final class OnDemandHlsVideo implements AutoCloseable {
     private static final SecureRandom RANDOM = new SecureRandom();
 
     private final Path source;
-    private final Path tempDir;
+    private final RuntimeTempFiles temporary = new RuntimeTempFiles(
+            Path.of(System.getProperty("java.io.tmpdir")));
+    private final java.util.Set<Path> allocated = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private final java.util.Set<Path> unsafe = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private final CompletableFuture<Boolean> cleanup = new CompletableFuture<>();
     private final double durationSeconds;
     private final int count;
     private final String secret;
@@ -64,13 +68,11 @@ public final class OnDemandHlsVideo implements AutoCloseable {
         this.durationSeconds = durationSeconds;
         count = total;
         secret = token();
-        tempDir = Files.createTempDirectory("codetrace-hls-");
         HttpServer created;
         try {
             created = HttpServer.create(new InetSocketAddress(
                     InetAddress.getByName("127.0.0.1"), 0), 4);
         } catch (IOException problem) {
-            deleteDirectory(tempDir);
             throw problem;
         }
         server = created;
@@ -225,22 +227,25 @@ public final class OnDemandHlsVideo implements AutoCloseable {
             if (oldest.getKey() == current) break;
             Path obsolete = oldest.getValue();
             iterator.remove();
-            MediaTranscoder.deleteTemporary(obsolete);
+            releaseSegment(obsolete);
         }
     }
 
     private Path encode(int index) throws IOException {
         if (closed.get()) throw new IOException("Vídeo cerrado.");
-        Path part = tempDir.resolve(String.format(Locale.ROOT, "%06d.part.ts", index));
-        Path dest = tempDir.resolve(String.format(Locale.ROOT, "%06d.ts", index));
-        List<String> command = segmentCommand(source, part, index, durationSeconds);
-        Process process = new ProcessBuilder(command)
-                .redirectInput(ProcessBuilder.Redirect.PIPE)
-                .redirectOutput(ProcessBuilder.Redirect.DISCARD)
-                .redirectError(ProcessBuilder.Redirect.DISCARD)
-                .start();
-        conversionProcess = process;
+        Path part = temporary.create("segment-", ".ts");
+        allocated.add(part);
+        Process process = null;
+        boolean complete = false;
         try {
+            if (closed.get()) throw new IOException("Vídeo cerrado.");
+            List<String> command = segmentCommand(source, part, index, durationSeconds);
+            process = new ProcessBuilder(command)
+                    .redirectInput(ProcessBuilder.Redirect.PIPE)
+                    .redirectOutput(ProcessBuilder.Redirect.DISCARD)
+                    .redirectError(ProcessBuilder.Redirect.DISCARD)
+                    .start();
+            conversionProcess = process;
             long deadline = System.nanoTime()
                     + TimeUnit.SECONDS.toNanos(MAX_ENCODE_SECONDS);
             while (!process.waitFor(150, TimeUnit.MILLISECONDS)) {
@@ -255,15 +260,18 @@ public final class OnDemandHlsVideo implements AutoCloseable {
             if (closed.get() || process.exitValue() != 0 || !Files.isRegularFile(part)
                     || Files.size(part) == 0 || Files.size(part) > MAX_SEGMENT_BYTES)
                 throw new IOException("FFmpeg no pudo preparar el fragmento.");
-            Files.move(part, dest, StandardCopyOption.REPLACE_EXISTING);
-            return dest;
+            // Only publish a completed segment to the ready map. No rename
+            // or replacement of the registered file identity is necessary.
+            complete = true;
+            return part;
         } catch (InterruptedException interrupted) {
             Thread.currentThread().interrupt();
             throw new IOException("Preparación cancelada.", interrupted);
         } finally {
-            if (process.isAlive()) process.destroyForcibly();
+            boolean stopped = OwnedMediaProcess.stopAndWait(process);
             conversionProcess = null;
-            MediaTranscoder.deleteTemporary(part);
+            if (!stopped) unsafe.add(part);
+            else if (!complete) releaseSegment(part);
         }
     }
 
@@ -365,21 +373,21 @@ public final class OnDemandHlsVideo implements AutoCloseable {
         return thread;
     }
 
-    private static void deleteDirectory(Path folder) {
-        if (folder == null) return;
-        try (var files = Files.list(folder)) {
-            files.forEach(MediaTranscoder::deleteTemporary);
-        } catch (IOException ignored) { }
-        MediaTranscoder.deleteTemporary(folder);
+    private void releaseSegment(Path path) {
+        if (unsafe.contains(path)) return;
+        try {
+            temporary.release(path);
+            allocated.remove(path);
+        } catch (IOException failure) {
+            System.err.println("[CodeTrace/HLS] Segment retained: " + failure.getMessage());
+        }
     }
 
     @Override public void close() {
         if (!closed.compareAndSet(false, true)) return;
+        // Close network access immediately; never wait for encoders on JavaFX.
         Process process = conversionProcess;
-        if (process != null && process.isAlive()) {
-            process.descendants().forEach(child -> child.destroyForcibly());
-            process.destroyForcibly();
-        }
+        if (process != null) OwnedMediaProcess.requestStop(process);
         server.stop(0);
         encoder.shutdownNow();
         handlers.shutdownNow();
@@ -389,6 +397,28 @@ public final class OnDemandHlsVideo implements AutoCloseable {
             pending.clear();
             ready.clear();
         }
-        deleteDirectory(tempDir);
+        Thread release = new Thread(() -> {
+            boolean clean = false;
+            try {
+                boolean encoderDone = encoder.awaitTermination(6, TimeUnit.SECONDS);
+                boolean handlersDone = handlers.awaitTermination(6, TimeUnit.SECONDS);
+                if (encoderDone && handlersDone) {
+                    for (Path path : List.copyOf(allocated)) releaseSegment(path);
+                    clean = temporary.closeIfEmpty();
+                }
+            } catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt();
+            } catch (IOException | RuntimeException failure) {
+                System.err.println("[CodeTrace/HLS] Cleanup: " + failure.getMessage());
+            } finally {
+                if (!clean) System.err.println("[CodeTrace/HLS] Resources retained: active or unverified.");
+                cleanup.complete(clean);
+            }
+        }, "codetrace-hls-cleanup");
+        // Bounded wait permits orderly application exit without blocking the UI.
+        release.setDaemon(false);
+        release.start();
     }
+
+    CompletableFuture<Boolean> cleanupResult() { return cleanup; }
 }

@@ -86,6 +86,11 @@ class OnDemandHlsVideoTest {
             assertArrayEquals(originalHash, MessageDigest.getInstance("SHA-256")
                     .digest(Files.readAllBytes(original)));
             assertTrue(playlist.getHost().equals("127.0.0.1"));
+            video.close();
+            assertTrue(video.cleanupResult().get(15, TimeUnit.SECONDS),
+                    "Owned segments must be released after workers and HTTP readers stop");
+            assertArrayEquals(originalHash, MessageDigest.getInstance("SHA-256")
+                    .digest(Files.readAllBytes(original)));
         }
     }
 }

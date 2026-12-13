@@ -1,5 +1,6 @@
 package com.mmdev.codetrace.media;
 
+import com.mmdev.codetrace.lifecycle.RuntimeTempFiles;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -92,7 +93,7 @@ public final class MediaTranscoder {
                 byte[] data = process.getInputStream().readNBytes(80);
                 return outputForVideoCodec(new String(data, StandardCharsets.UTF_8));
             } finally {
-                if (process.isAlive()) process.destroyForcibly();
+                OwnedMediaProcess.stopAndWait(process);
             }
         } catch (IOException | SecurityException unavailable) {
             return Output.VIDEO_REMUX;
@@ -126,7 +127,7 @@ public final class MediaTranscoder {
         if (cancelled.getAsBoolean() || Thread.currentThread().isInterrupted())
             throw new IOException("Conversión cancelada.");
 
-        Path temporary = Files.createTempFile("codetrace-fullmedia-",
+        Path temporary = RuntimeTempFiles.shared().create("fullmedia-",
                 output == Output.AUDIO ? ".mp3" : ".mp4");
         Path errorLog = null;
         Process process = null;
@@ -141,7 +142,7 @@ public final class MediaTranscoder {
                 throw new IOException("Espacio temporal insuficiente para el vídeo completo. "
                         + "Puedes abrir el original con el reproductor externo.");
 
-            errorLog = Files.createTempFile("codetrace-ffmpeg-errors-", ".txt");
+            errorLog = RuntimeTempFiles.shared().create("ffmpeg-errors-", ".txt");
             process = new ProcessBuilder(conversionCommand(source, temporary, output))
                     .redirectInput(ProcessBuilder.Redirect.PIPE)
                     .redirectOutput(ProcessBuilder.Redirect.DISCARD)
@@ -180,13 +181,12 @@ public final class MediaTranscoder {
                         + "con -Dcodetrace.ffmpeg=ruta.", problem);
             throw problem;
         } finally {
-            if (process != null && process.isAlive()) {
-                // Terminate process descendants as well as FFmpeg itself.
-                process.descendants().forEach(child -> child.destroyForcibly());
-                process.destroyForcibly();
+            if (OwnedMediaProcess.stopAndWait(process)) {
+                if (!success) deleteTemporary(temporary);
+                deleteTemporary(errorLog);
+            } else {
+                System.err.println("[CodeTrace/media] Conversion resources retained: process still running.");
             }
-            if (!success) deleteTemporary(temporary);
-            deleteTemporary(errorLog);
         }
     }
 
@@ -235,10 +235,11 @@ public final class MediaTranscoder {
     public static void deleteTemporary(Path temporary) {
         if (temporary == null) return;
         try {
-            Files.deleteIfExists(temporary);
+            RuntimeTempFiles.shared().release(temporary);
+            RuntimeTempFiles.shared().closeIfEmpty();
         } catch (IOException blocked) {
-            // JavaFX on Windows can briefly retain the native file handle.
-            temporary.toFile().deleteOnExit();
+            // Never delete an unregistered path, even if its name looks temporary.
+            System.err.println("[CodeTrace/media] Temporary retained: " + blocked.getMessage());
         }
     }
 }

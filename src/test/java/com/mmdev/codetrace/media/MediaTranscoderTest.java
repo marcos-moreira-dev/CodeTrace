@@ -86,7 +86,12 @@ class MediaTranscoderTest {
     }
 
     @Test void deletingGeneratedPreviewIsIdempotent() throws Exception {
-        Path preview = Files.writeString(temp.resolve("preview.mp3"), "temporary");
+        var scope = com.mmdev.codetrace.lifecycle.RuntimeTempFiles.shared();
+        Path preview = scope.create("preview-", ".mp3");
+        Files.writeString(preview, "temporary");
+        Path original = Files.writeString(temp.resolve("codetrace-fullmedia-personal.mp3"), "keep");
+        MediaTranscoder.deleteTemporary(original);
+        assertEquals("keep", Files.readString(original));
         MediaTranscoder.deleteTemporary(preview);
         MediaTranscoder.deleteTemporary(preview);
         assertFalse(Files.exists(preview));
