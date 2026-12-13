@@ -306,10 +306,12 @@ public final class CodeTraceApp extends Application {
         practiceModeMenu.setDisable(true);
         MenuItem bundledLibrary = new MenuItem("Biblioteca de práctica...");
         bundledLibrary.setOnAction(event -> openPracticeLibrary());
+        MenuItem libraryInventory = new MenuItem("Inventario de bibliotecas...");
+        libraryInventory.setOnAction(event -> inspectLibraryVersions());
         Menu practiceMenu = new Menu("Práctica", null,
                 skipImportsMenu, turboMenu,
                 new javafx.scene.control.SeparatorMenuItem(), practiceModeMenu,
-                bundledLibrary);
+                bundledLibrary, libraryInventory);
         MenuItem about = new MenuItem("Acerca de CodeTrace");
         about.setOnAction(event -> showAbout());
         Menu helpMenu = new Menu("Ayuda", null, about);
@@ -736,6 +738,31 @@ public final class CodeTraceApp extends Application {
         if (chosen != null) {
             activateReference(chosen.toPath().toAbsolutePath().normalize());
         }
+    }
+
+    private void inspectLibraryVersions() {
+        Path active = reference;
+        Path root = Path.of(System.getProperty("user.home"), ".codetrace", "practice-library");
+        setStatus("Consultando bibliotecas almacenadas...");
+        Task<com.mmdev.codetrace.library.LibraryRetirementPlan.Report> inspect = new Task<>() {
+            @Override protected com.mmdev.codetrace.library.LibraryRetirementPlan.Report call()
+                    throws Exception {
+                return com.mmdev.codetrace.library.LibraryRetirementPlan.inspect(root,
+                        active == null ? java.util.List.of() : java.util.List.of(active),
+                        path -> commandStore.hasStoredConfiguration(path)
+                                || ProgressExclusions.hasStoredConfiguration(path));
+            }
+        };
+        inspect.setOnSucceeded(event -> {
+            ProductDialogs.information(stage, "Inventario de bibliotecas",
+                    inspect.getValue().describe());
+            setStatus("Inventario de bibliotecas consultado. No se eliminaron archivos.");
+        });
+        inspect.setOnFailed(event -> showFailure("Inventario de bibliotecas",
+                "No se pudo completar la consulta. No se eliminaron archivos."));
+        Thread worker = new Thread(inspect, "codetrace-library-inventory");
+        worker.setDaemon(true);
+        worker.start();
     }
 
     private void openPracticeLibrary() {

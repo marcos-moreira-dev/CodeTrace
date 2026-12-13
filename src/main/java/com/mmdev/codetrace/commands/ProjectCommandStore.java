@@ -156,6 +156,11 @@ public final class ProjectCommandStore {
         return target;
     }
 
+    /** Positive hint only. An inaccessible store does not prove absence. */
+    public boolean hasStoredConfiguration(Path projectRoot) {
+        return !Files.notExists(storagePath(projectRoot), java.nio.file.LinkOption.NOFOLLOW_LINKS);
+    }
+
     private Path storagePath(Path projectRoot) {
         Path absolute = Objects.requireNonNull(projectRoot).toAbsolutePath().normalize();
         String path = absolute.toString();

@@ -67,6 +67,11 @@ public record ProgressExclusions(Set<String> folders) {
             throw new IllegalArgumentException("Too many excluded folders");
         STORE.put(key(root), serialized);
     }
+    /** Positive hint only; hashed paths cannot enumerate all historical roots. */
+    public static boolean hasStoredConfiguration(Path root) {
+        return root != null && STORE.get(key(root), null) != null;
+    }
+
     private static String key(Path root) {
         try {
             byte[] digest = MessageDigest.getInstance("SHA-256").digest(
