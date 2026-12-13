@@ -156,30 +156,58 @@ public final class BuiltInLibrary {
                 ? "learning-labs-v2" : pack.id()).toAbsolutePath().normalize();
         Files.createDirectories(folder.getParent());
         ensureDirectory(folder);
+        visitPack(pack, (resource, name, studyId) ->
+                materialize(folder, resource, name, studyId));
+        return folder;
+    }
+
+    /** Expected bytes come from the same resource/adaptation path as open(). */
+    public LibraryContentManifest expectedManifest(Pack pack) throws IOException {
+        validate(pack);
+        var entries = new java.util.TreeMap<String, LibraryContentManifest.Entry>();
+        visitPack(pack, (resource, name, studyId) -> {
+            byte[] bytes = materializedBytes(resource, name, studyId);
+            if (entries.putIfAbsent(name, LibraryContentManifest.Entry.of(bytes)) != null)
+                throw new IOException("Duplicate destination: " + name);
+        });
+        return new LibraryContentManifest(CATALOG_VERSION, pack.id(), entries);
+    }
+
+    public LibraryContentManifest.Inspection inspect(Pack pack) throws IOException {
+        Path folder = cacheRoot.resolve(LEARNING_LABS.equals(pack)
+                ? "learning-labs-v2" : pack.id()).toAbsolutePath().normalize();
+        return expectedManifest(pack).inspect(folder);
+    }
+
+    @FunctionalInterface
+    private interface PackVisitor {
+        void accept(String resource, String name, String studyId) throws IOException;
+    }
+
+    private void visitPack(Pack pack, PackVisitor visitor) throws IOException {
         String prefix = LEARNING_LABS.equals(pack) ? "/learning-labs/"
                 : "/practice/" + pack.id() + "/";
         if (ANGULAR.equals(pack)) {
-            for (String name : angularEntries) materialize(folder, "/angular-labs/" + name,
+            for (String name : angularEntries) visitor.accept("/angular-labs/" + name,
                     AngularStudyLayout.destination(name), ANGULAR.id());
         } else if (FACTURADOR.equals(pack)) {
             for (String name : facturadorEntries)
-                materialize(folder, "/facturador-ecuador/" + name,
+                visitor.accept("/facturador-ecuador/" + name,
                         FacturadorStudyLayout.destination(name), FACTURADOR.id());
         } else if (studyPack(pack)) {
             for (var resource : studyLayouts.get(pack.id())) {
-                materialize(folder, "/learning-labs/" + resource.source(),
+                visitor.accept("/learning-labs/" + resource.source(),
                         resource.destination(), pack.id());
             }
         } else if (LEARNING_LABS.equals(pack)) {
-            for (String name : labEntries) materialize(folder, prefix + name, name, null);
+            for (String name : labEntries) visitor.accept(prefix + name, name, null);
         } else {
             for (String name : catalog.get(pack.id()))
-                materialize(folder, prefix + name, PracticeProjectLayout.source(name), null);
+                visitor.accept(prefix + name, PracticeProjectLayout.source(name), null);
             for (String name : guides.getOrDefault(pack.id(), List.of()))
-                materialize(folder, "/practice-guides/" + pack.id() + "/" + name,
+                visitor.accept("/practice-guides/" + pack.id() + "/" + name,
                         PracticeProjectLayout.guide(name), pack.id());
         }
-        return folder;
     }
 
     /** Refuse symbolic links in an extracted pack rather than following them. */
@@ -206,6 +234,13 @@ public final class BuiltInLibrary {
                 && !Files.isRegularFile(file, LinkOption.NOFOLLOW_LINKS)) {
             throw new IOException("Unsafe library file: " + file);
         }
+        byte[] original = materializedBytes(resource, name, studyId);
+        if (!Files.exists(file) || !Arrays.equals(original, Files.readAllBytes(file)))
+            Files.write(file, original);
+    }
+
+    private static byte[] materializedBytes(String resource, String name, String studyId)
+            throws IOException {
         try (InputStream input = BuiltInLibrary.class.getResourceAsStream(resource)) {
             if (input == null) throw new IOException("Bundled resource missing: " + resource);
             byte[] original = input.readAllBytes();
@@ -227,8 +262,7 @@ public final class BuiltInLibrary {
                 }
                 original = guide.getBytes(StandardCharsets.UTF_8);
             }
-            if (!Files.exists(file) || !Arrays.equals(original, Files.readAllBytes(file)))
-                Files.write(file, original);
+            return original;
         }
     }
 
