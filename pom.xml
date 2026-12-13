@@ -79,7 +79,17 @@
          Maven resource warnings and preserves the version resource. -->
     <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-resources-plugin</artifactId><version>3.4.0</version><configuration><encoding>UTF-8</encoding><propertiesEncoding>UTF-8</propertiesEncoding></configuration></plugin>
     <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.16.0</version><configuration><release>21</release></configuration></plugin>
-    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.6.1</version><configuration><useModulePath>false</useModulePath></configuration></plugin>
+    <!-- QA runs in a fork, never against the real user's Java Preferences
+         or default CodeTrace home. target exists before the test phase and
+         remains inspectable on failure; Maven clean handles build outputs. -->
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.6.1</version>
+      <configuration>
+        <useModulePath>false</useModulePath>
+        <forkCount>1</forkCount>
+        <reuseForks>true</reuseForks>
+        <argLine>-Djava.util.prefs.PreferencesFactory=com.mmdev.codetrace.qa.MemoryPreferencesFactory "-Duser.home=${project.build.directory}" "-Djava.io.tmpdir=${project.build.directory}" "-Dcodetrace.qa.root=${project.build.directory}"</argLine>
+      </configuration>
+    </plugin>
     <!-- The public API documentation is an optional development artifact.
          Run mvn javadoc:javadoc; failures from invalid links/HTML are retained. -->
     <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-javadoc-plugin</artifactId><version>3.11.2</version>
