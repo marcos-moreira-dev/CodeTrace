@@ -25,3 +25,8 @@ Pendiente antes de publicar un instalador corregido:
 Checkbox transversal AppControls en toolbar: «Resaltar caracteres mecanografiados», activado al abrir la aplicación. Al desactivarlo se presentan los colores de sintaxis sin fondos de estados ni marcas pendientes/caret de práctica. Se mantienen el texto de referencia, el progreso, la sesión, las estadísticas y la búsqueda; los delimitadores continúan como ayuda visual según sus ajustes. Aplica a editores abiertos y nuevos, incluyendo pestañas Markdown de práctica. Al reactivar, reaparecen las marcas existentes.
 
 QA: cubrir correctos, incorrectos, omitidos, pendientes, comentarios, tema claro/oscuro, varias pestañas, Markdown y sesión guardada; comprobar que alternar no cambia estado ni métricas. Revisar espacio de toolbar con ventanas estrechas.
+
+## Diseño CV01/CV02 (2026-12-13)
+- [Inventario de recursos y límites](CV01-INVENTARIO-RECURSOS.md).
+- [Contratos y criterios de aceptación](CV02-CONTRATOS-CICLO-DE-VIDA.md).
+El inventario estático y el diseño no autorizan borrado ni certifican un instalador. La validación dinámica Windows queda abierta. Las sesiones externas requieren protección aun cuando no se encuentren referencias locales.
