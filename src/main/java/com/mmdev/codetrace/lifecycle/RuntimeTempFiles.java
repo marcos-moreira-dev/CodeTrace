@@ -95,6 +95,7 @@ public final class RuntimeTempFiles {
      */
     public synchronized void release(Path file) throws IOException {
         if (file == null) return;
+        if (journalFaulted) throw new IOException("Temporary ownership journal faulted; file retained");
         Path path = file.toAbsolutePath().normalize();
         BasicFileAttributes original = owned.get(path);
         if (original == null) throw new IOException("Unowned temporary: " + path);

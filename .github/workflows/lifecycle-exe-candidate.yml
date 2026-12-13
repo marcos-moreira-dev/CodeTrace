@@ -25,7 +25,14 @@ jobs:
           cache: maven
       - name: Build EXE candidate and portable
         shell: pwsh
-        run: ./scripts/package-windows.ps1 -Installer -LifecycleExeCandidate
+        run: |
+          [xml]$pom = Get-Content pom.xml -Raw
+          $version = $pom.SelectSingleNode("/*[local-name()='project']/*[local-name()='version']").InnerText.Trim()
+          if ($version -match '-SNAPSHOT$') {
+            ./scripts/package-windows.ps1 -Installer -LifecycleExeCandidate
+          } else {
+            ./scripts/package-windows.ps1 -Installer
+          }
       - name: Verify portable
         shell: pwsh
         run: ./scripts/verificar-paquete.ps1

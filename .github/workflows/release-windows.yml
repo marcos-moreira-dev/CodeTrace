@@ -62,6 +62,12 @@ jobs:
           if (-not $run -or $run.status -ne 'completed' -or $run.conclusion -ne 'success') {
             throw "Exact main commit must pass lifecycle-msi-candidate.yml before publication"
           }
+          $json = gh run list --workflow lifecycle-exe-candidate.yml --branch main --commit $env:GITHUB_SHA --limit 20 --json status,conclusion,databaseId
+          if ($LASTEXITCODE -ne 0) { throw "Cannot inspect lifecycle EXE verification" }
+          $run = @($json | ConvertFrom-Json) | Select-Object -First 1
+          if (-not $run -or $run.status -ne 'completed' -or $run.conclusion -ne 'success') {
+            throw "Exact main commit must pass lifecycle-exe-candidate.yml before publication"
+          }
           gh release view "v$v" --json tagName 2>$null
           if ($LASTEXITCODE -eq 0) { throw "Release v$v already exists; refusing to overwrite" }
           "RELEASE_VERSION=$v" >> $env:GITHUB_ENV
