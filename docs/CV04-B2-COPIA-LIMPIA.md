@@ -1,0 +1,10 @@
+# CV04-B2 — recuperación mediante copia limpia explícita
+Baseline: 30cd5435de879e6a9f85b9949440e9f6ed2e4d6a.
+- El conflicto de contenido se diferencia de un fallo genérico mediante LibraryConflictException. La apertura normal mantiene el preflight y no repara sobre archivos modificados.
+- En el diálogo de conflicto, el propietario puede cancelar o elegir Crear copia limpia. El DirectoryChooser solicita una carpeta personal fuera de la biblioteca administrada; se verifica antes de escribir.
+- exportCleanCopy crea una carpeta nueva de nombre único en ese destino, reconstruye exclusivamente contenido empaquetado mediante el mismo materializador y comprueba el manifiesto SHA-256 completo. No copia los cambios del usuario, no los sobrescribe ni los mueve: permanecen en la ruta original. No añade metadata administrativa al nuevo árbol.
+- Solo cuando la copia está verificada se abre como referencia de un nuevo proyecto. Se comprueba confirmDiscard otra vez antes de iniciar el nuevo trabajo. No se reescriben sesiones existentes, rutas absolutas ni configuraciones por raíz.
+- No se trata la exportación personal como caché regenerable; no se incorpora al plan de limpieza de bibliotecas. Si falla o se interrumpe, se conserva la carpeta parcial y se informa la ruta; no se ejecuta borrado recursivo en un destino elegido por el usuario.
+- No es una reparación in situ ni una migración automática. El usuario conserva la referencia anterior y dispone de una nueva para practicar; una sesión anterior no se migra a la copia. Si necesita restaurar la ubicación anterior, deberá resolver los cambios de forma explícita; no se autoriza sustituirla por defecto.
+- Pruebas de servicio: copia íntegra, preservación de original alterado, centinela externo, repetición sin sobrescritura y rechazo del destino administrado. Pendiente prueba gráfica manual del diálogo y evidencia Windows de rutas/reparse points.
+- CV04-C: inventario y plan de retirada estrictamente conservador; no declarar versiones históricas eliminables por ausencia de referencias conocidas.

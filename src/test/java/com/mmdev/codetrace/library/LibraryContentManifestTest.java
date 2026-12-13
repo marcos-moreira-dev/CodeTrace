@@ -78,6 +78,27 @@ class LibraryContentManifestTest {
         assertTrue(first.inspect(pack).matchesExpected());
     }
 
+    @Test void cleanCopyKeepsModifiedOriginalAndExistingPersonalFiles() throws Exception {
+        Path cache = temp.toRealPath().resolve("v26");
+        Path destination = Files.createDirectory(temp.resolve("personal"));
+        var library = new BuiltInLibrary(cache);
+        var pack = library.packs().getFirst();
+        Path original = library.open(pack);
+        Path modified = original.resolve(library.entries(pack).getFirst());
+        Files.writeString(modified, "modified personal content");
+        Path existing = Files.writeString(destination.resolve("personal.ctrace"), "keep");
+        assertThrows(BuiltInLibrary.LibraryConflictException.class, () -> library.open(pack));
+        Path copy = library.exportCleanCopy(pack, destination);
+        assertEquals(destination, copy.getParent());
+        assertTrue(library.expectedManifest(pack).inspect(copy).matchesExpected());
+        assertEquals("modified personal content", Files.readString(modified));
+        assertEquals("keep", Files.readString(existing));
+        assertFalse(Files.exists(copy.resolve(".codetrace-metadata")));
+        assertNotEquals(copy, library.exportCleanCopy(pack, destination));
+        assertThrows(java.io.IOException.class,
+                () -> library.exportCleanCopy(pack, original));
+    }
+
     @Test void versionNamesNeverGrantDeletionAuthority() throws Exception {
         Path root = temp.toRealPath();
         Files.createDirectory(root.resolve("v26"));

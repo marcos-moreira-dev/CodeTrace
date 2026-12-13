@@ -160,8 +160,7 @@ public final class BuiltInLibrary {
             if (!before.complete() || before.files().values().stream().anyMatch(
                     status -> status != LibraryContentManifest.Status.MATCH
                             && status != LibraryContentManifest.Status.MISSING))
-                throw new IOException("La biblioteca contiene archivos modificados o inseguros. "
-                        + "Se conservaron sin cambios. Resguarda los archivos antes de reparar: " + folder);
+                throw new LibraryConflictException(folder);
             LibraryMaterialization.ensureDirectories(folder);
             visitPack(pack, (resource, name, studyId) ->
                     materialize(folder, resource, name, studyId));
@@ -172,6 +171,54 @@ public final class BuiltInLibrary {
             LibraryMaterialization.persistExpected(metadata, manifest);
             return folder;
         });
+    }
+
+    /** A conflict is distinct from a generic I/O failure; the UI may offer
+     * an explicitly requested independent copy without changing the original.
+     */
+    public static final class LibraryConflictException extends IOException {
+        public LibraryConflictException(Path folder) {
+            super("La biblioteca contiene archivos modificados o inseguros. "
+                    + "Se conservaron sin cambios: " + folder);
+        }
+    }
+
+    /**
+     * Export a verified clean reference into a newly allocated user-owned
+     * directory. Never overwrite, relocate or delete the original pack;
+     * existing sessions keep their exact reference paths. The copy is a
+     * personal reference, not another version of the managed cache.
+     */
+    public Path exportCleanCopy(Pack pack, Path selectedParent) throws IOException {
+        validate(pack);
+        Path destinationParent = Objects.requireNonNull(selectedParent)
+                .toAbsolutePath().normalize();
+        Path managed = Path.of(System.getProperty("user.home"), ".codetrace",
+                "practice-library").toAbsolutePath().normalize();
+        if (destinationParent.startsWith(cacheRoot.toAbsolutePath().normalize())
+                || destinationParent.startsWith(managed))
+            throw new IOException("Elige una carpeta fuera de la biblioteca administrada.");
+        if (LibraryContentManifest.pathStatus(destinationParent, true)
+                != LibraryContentManifest.Status.MATCH)
+            throw new IOException("La carpeta de destino no se puede verificar.");
+        LibraryContentManifest manifest = expectedManifest(pack);
+        Path copy = Files.createTempDirectory(destinationParent,
+                "CodeTrace-" + CATALOG_VERSION + "-" + pack.id() + "-");
+        try {
+            visitPack(pack, (resource, name, studyId) -> {
+                if (Thread.currentThread().isInterrupted())
+                    throw new IOException("Copia cancelada.");
+                materialize(copy, resource, name, studyId);
+            });
+            if (!manifest.inspect(copy).matchesExpected())
+                throw new IOException("No se pudo verificar la copia completa.");
+            return copy;
+        } catch (IOException | RuntimeException failure) {
+            // No recursive cleanup of a user-selected location. Keep any
+            // partially exported data visible and identify its exact folder.
+            throw new IOException("No se completó la copia. La carpeta parcial se conserva: "
+                    + copy, failure);
+        }
     }
 
     /** Expected bytes come from the same resource/adaptation path as open(). */

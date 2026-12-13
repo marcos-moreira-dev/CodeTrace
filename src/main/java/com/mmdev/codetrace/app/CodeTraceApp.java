@@ -748,13 +748,20 @@ public final class CodeTraceApp extends Application {
         }
         var selection = PracticeLibraryDialog.choose(stage, library);
         if (selection.isEmpty() || !confirmDiscard()) return;
-        BuiltInLibrary.Pack selectedPack = selection.get();
+        preparePracticeLibrary(library, selection.get(), null);
+    }
+
+    private void preparePracticeLibrary(BuiltInLibrary library,
+                                        BuiltInLibrary.Pack selectedPack,
+                                        Path exportParent) {
         long requestId = ++referenceRequest;
-        setStatus("Abriendo biblioteca " + selectedPack.name() + "...");
+        setStatus(exportParent == null ? "Abriendo biblioteca " + selectedPack.name() + "..."
+                : "Creando copia limpia de " + selectedPack.name() + "...");
         Task<Path> prepare = new Task<>() {
             @Override
             protected Path call() throws Exception {
-                return library.open(selectedPack);
+                return exportParent == null ? library.open(selectedPack)
+                        : library.exportCleanCopy(selectedPack, exportParent);
             }
         };
         prepare.setOnSucceeded(event -> {
@@ -765,13 +772,31 @@ public final class CodeTraceApp extends Application {
             // without an extra file-picker step or an external download.
             String first = library.entries(selectedPack).getFirst();
             openForPractice(root.resolve(first));
-            setStatus("Biblioteca de práctica · " + selectedPack.name());
+            setStatus(exportParent == null ? "Biblioteca de práctica · " + selectedPack.name()
+                    : "Copia limpia · " + root);
         });
         prepare.setOnFailed(event -> {
-            if (requestId == referenceRequest) {
+            if (requestId != referenceRequest) return;
+            Throwable failure = prepare.getException();
+            if (exportParent == null && failure instanceof BuiltInLibrary.LibraryConflictException) {
+                ButtonType copy = new ButtonType("Crear copia limpia",
+                        javafx.scene.control.ButtonBar.ButtonData.OK_DONE);
+                ButtonType answer = ProductDialogs.confirm(stage, "Biblioteca modificada",
+                        failure.getMessage() + "\n\nPuedes crear una referencia limpia en una "
+                                + "carpeta de tu elección y abrirla como un proyecto nuevo. "
+                                + "No se moverán ni borrarán los archivos anteriores, ni se "
+                                + "cambiarán las rutas de los proyectos guardados.",
+                        copy, ButtonType.CANCEL);
+                if (answer != copy || requestId != referenceRequest) return;
+                DirectoryChooser chooser = new DirectoryChooser();
+                chooser.setTitle("Elegir dónde guardar la copia limpia");
+                java.io.File folder = chooser.showDialog(stage);
+                if (folder != null && requestId == referenceRequest && confirmDiscard())
+                    preparePracticeLibrary(library, selectedPack, folder.toPath());
+            } else {
                 showFailure("Biblioteca de práctica",
-                        "No se pudo preparar la biblioteca interna: "
-                                + prepare.getException().getMessage());
+                        "No se pudo preparar la biblioteca: "
+                                + (failure == null ? "Error desconocido." : failure.getMessage()));
             }
         });
         Thread loader = new Thread(prepare, "codetrace-practice-library-loader");
