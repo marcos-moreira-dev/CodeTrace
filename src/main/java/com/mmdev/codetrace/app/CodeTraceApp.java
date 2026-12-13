@@ -338,10 +338,14 @@ public final class CodeTraceApp extends Application {
         resetPreferences.setOnAction(event -> maintainPreferences(false));
         MenuItem restorePreferences = new MenuItem("Restaurar respaldo de preferencias y salir...");
         restorePreferences.setOnAction(event -> maintainPreferences(true));
+        MenuItem backupProfile = new MenuItem("Respaldar biblioteca o comandos...");
+        backupProfile.setOnAction(event -> maintainProfileArchive(false));
+        MenuItem restoreProfile = new MenuItem("Restaurar biblioteca o comandos...");
+        restoreProfile.setOnAction(event -> maintainProfileArchive(true));
         Menu toolsMenu = new Menu("Herramientas", null, findCurrent, findProject,
                 new javafx.scene.control.SeparatorMenuItem(), dependencyMap,
                 new javafx.scene.control.SeparatorMenuItem(), temporaryInventory, preferences,
-                resetPreferences, restorePreferences);
+                resetPreferences, restorePreferences, backupProfile, restoreProfile);
 
         MenuBar menu = new MenuBar(
                 fileMenu, practiceMenu, viewMenu, toolsMenu, helpMenu);
@@ -745,6 +749,56 @@ public final class CodeTraceApp extends Application {
         if (chosen != null) {
             activateReference(chosen.toPath().toAbsolutePath().normalize());
         }
+    }
+
+    private void maintainProfileArchive(boolean restore) {
+        if (reference != null || dirty) {
+            ProductDialogs.warning(stage, "Respaldo de datos",
+                    "Guarda tu proyecto y vuelve a abrir CodeTrace sin ningún proyecto activo.");
+            return;
+        }
+        var archive = com.mmdev.codetrace.library.ProfileDataArchive.current();
+        ButtonType proceed = new ButtonType(restore ? "Restaurar archivos faltantes" : "Crear respaldo",
+                javafx.scene.control.ButtonBar.ButtonData.OK_DONE);
+        if (ProductDialogs.confirm(stage, "Respaldo de datos de CodeTrace",
+                "Cierra primero las otras instancias de CodeTrace. "
+                        + (restore ? "La restauración solo completa archivos faltantes en su ruta original. "
+                                + "No se sobrescriben archivos distintos."
+                                : "Selecciona una versión de practice-library o la carpeta commands. "
+                                + "El respaldo se verifica y no elimina el original."),
+                proceed, ButtonType.CANCEL) != proceed) return;
+        DirectoryChooser chooser = new DirectoryChooser();
+        chooser.setTitle(restore ? "Seleccionar carpeta del respaldo" : "Seleccionar versión o carpeta commands");
+        java.io.File first = chooser.showDialog(stage);
+        if (first == null) return;
+        Path destination = null;
+        if (!restore) {
+            chooser.setTitle("Elegir destino externo a .codetrace");
+            java.io.File selected = chooser.showDialog(stage);
+            if (selected == null) return;
+            destination = selected.toPath();
+        }
+        final Path backupDestination = destination;
+        // Keep the UI responsive while preventing changes in this instance.
+        stage.getScene().getRoot().setDisable(true);
+        Task<Path> work = new Task<>() {
+            @Override protected Path call() throws Exception {
+                return restore ? archive.restore(first.toPath())
+                        : archive.backup(first.toPath(), backupDestination);
+            }
+        };
+        work.setOnSucceeded(event -> {
+            stage.getScene().getRoot().setDisable(false);
+            ProductDialogs.information(stage, "Respaldo de datos",
+                    (restore ? "Restauración verificada: " : "Respaldo verificado: ") + work.getValue());
+        });
+        work.setOnFailed(event -> {
+            stage.getScene().getRoot().setDisable(false);
+            showFailure("Respaldo de datos", work.getException().getMessage());
+        });
+        Thread worker = new Thread(work, "codetrace-profile-archive");
+        worker.setDaemon(false);
+        worker.start();
     }
 
     private void maintainPreferences(boolean restore) {
