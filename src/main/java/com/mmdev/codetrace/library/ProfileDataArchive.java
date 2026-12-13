@@ -195,14 +195,41 @@ public final class ProfileDataArchive {
             }
             if (status != LibraryContentManifest.Status.MISSING || !safe(from, false))
                 throw new IOException("Ruta no verificable.");
-            // CREATE_NEW: no overwrite. A failed partial restore remains
-            // visible for explicit review, never removed by wildcard.
-            try (var in = Files.newInputStream(from, LinkOption.NOFOLLOW_LINKS);
-                 var out = Files.newOutputStream(to, StandardOpenOption.CREATE_NEW,
-                         StandardOpenOption.WRITE, LinkOption.NOFOLLOW_LINKS)) {
-                in.transferTo(out);
+            // Stage on the destination volume; never publish incomplete bytes
+            // to the restored reference. No REPLACE_EXISTING/ATOMIC_MOVE.
+            Path stage = Files.createTempFile(to.getParent(), ".codetrace-restore-", ".tmp");
+            BasicFileAttributes identity = Files.readAttributes(stage, BasicFileAttributes.class,
+                    LinkOption.NOFOLLOW_LINKS);
+            try {
+                try (var in = Files.newInputStream(from, LinkOption.NOFOLLOW_LINKS);
+                     var out = java.nio.channels.FileChannel.open(stage,
+                             StandardOpenOption.WRITE, LinkOption.NOFOLLOW_LINKS)) {
+                    byte[] buffer = new byte[65536];
+                    for (int n; (n = in.read(buffer)) != -1;) {
+                        if (Thread.currentThread().isInterrupted())
+                            throw new IOException("Operación cancelada.");
+                        var bytes = java.nio.ByteBuffer.wrap(buffer, 0, n);
+                        while (bytes.hasRemaining()) out.write(bytes);
+                    }
+                    out.force(true);
+                }
+                if (!fingerprint(stage).equals(expected)
+                        || !safe(to.getParent(), true)
+                        || LibraryContentManifest.pathStatus(to, false)
+                                != LibraryContentManifest.Status.MISSING)
+                    throw new IOException("Copia incompleta o destino ocupado: " + to);
+                Files.move(stage, to);
+                if (!fingerprint(to).equals(expected))
+                    throw new IOException("No se pudo verificar el archivo publicado: " + to);
+            } finally {
+                if (safe(stage, false)) {
+                    var now = Files.readAttributes(stage, BasicFileAttributes.class,
+                            LinkOption.NOFOLLOW_LINKS);
+                    if (identity.fileKey() != null && identity.fileKey().equals(now.fileKey())
+                            && identity.creationTime().equals(now.creationTime()))
+                        Files.delete(stage);
+                }
             }
-            if (!fingerprint(to).equals(expected)) throw new IOException("Copia incompleta: " + to);
         }
     }
 
@@ -221,7 +248,12 @@ public final class ProfileDataArchive {
         if (!safe(manifest, false) || Files.size(manifest) > MAX_MANIFEST)
             throw new IOException("Manifiesto inválido.");
         try {
-            String text = Files.readString(manifest, StandardCharsets.UTF_8);
+            String text;
+            try (var in = Files.newInputStream(manifest, LinkOption.NOFOLLOW_LINKS)) {
+                byte[] bytes = in.readNBytes((int) MAX_MANIFEST + 1);
+                if (bytes.length > MAX_MANIFEST) throw new IOException("Manifiesto demasiado grande.");
+                text = StandardCharsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(bytes)).toString();
+            }
             if (!text.endsWith("\n")) throw new IOException("Manifiesto incompleto.");
             String[] lines = text.split("\n", -1);
             String[] header = lines[0].split("\t", -1);

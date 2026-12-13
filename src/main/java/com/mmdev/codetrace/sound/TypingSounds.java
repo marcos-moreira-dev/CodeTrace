@@ -28,6 +28,7 @@ public final class TypingSounds implements AutoCloseable {
     private final Cue correct = new Cue("tecla-correcta.wav.gz", 7.0, 0.9);
     private final Cue wrong = new Cue("tecla-error.wav.gz", 3.5, 0.8);
     private String failure;
+    private boolean closed;
 
     public synchronized boolean play(boolean succeeded) {
         return play(succeeded, false);
@@ -41,6 +42,7 @@ public final class TypingSounds implements AutoCloseable {
     public synchronized String failureReason() { return failure; }
 
     private boolean play(boolean succeeded, boolean preview) {
+        if (closed) return false;
         Cue cue = succeeded ? correct : wrong;
         if (!cue.initialize()) {
             failure = cue.failure;
@@ -63,6 +65,7 @@ public final class TypingSounds implements AutoCloseable {
 
     @Override
     public synchronized void close() {
+        closed = true;
         correct.close();
         wrong.close();
     }
@@ -102,7 +105,10 @@ public final class TypingSounds implements AutoCloseable {
         void close() {
             if (clip != null) {
                 try { clip.stop(); }
-                catch (RuntimeException issue) { failure = issue.getMessage(); }
+                catch (RuntimeException issue) {
+                    failure = issue.getMessage();
+                    return; // decoder release is unconfirmed; keep file and clip
+                }
                 clip = null;
             }
             if (temporary != null) {

@@ -16,9 +16,11 @@ public final class CompletionSound implements AutoCloseable {
     private AudioClip clip;
     private Path temporary;
     private boolean initialized;
+    private boolean closed;
     private String failure;
 
     public synchronized boolean play() {
+        if (closed) return false;
         if (!initialized) initialize();
         if (clip == null) return false;
         try {
@@ -36,9 +38,13 @@ public final class CompletionSound implements AutoCloseable {
 
     @Override
     public synchronized void close() {
+        closed = true;
         if (clip != null) {
             try { clip.stop(); }
-            catch (RuntimeException problem) { failure = problem.getMessage(); }
+            catch (RuntimeException problem) {
+                failure = problem.getMessage();
+                return; // do not delete a file if stopping its consumer failed
+            }
             clip = null;
         }
         if (temporary != null) {

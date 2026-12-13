@@ -199,6 +199,8 @@ public final class CodeTraceApp extends Application {
             new LatestTaskRunner<>();
     private Path reference;
     private long referenceRequest;
+    private boolean closing;
+    private boolean profileMaintenanceRunning;
     private Path sessionFile;
     private AppSettings settings;
     private CheckMenuItem explorerToggle;
@@ -658,17 +660,14 @@ public final class CodeTraceApp extends Application {
         scene.getAccelerators().put(new KeyCodeCombination(KeyCode.F3,
                 KeyCombination.SHIFT_DOWN), () -> navigateSearch(true));
         stage.setOnCloseRequest(event -> {
+            if (profileMaintenanceRunning) {
+                event.consume();
+                return;
+            }
             if (!confirmDiscard()) {
                 event.consume();
             } else {
-                consolePane.stop();
-                referenceChecks.cancel();
-                catalogueScanner.cancel();
-                sessionLoader.cancel();
-                tree.cancelPendingWork();
-                stopwatch.dispose();
-                closeAllTabs();
-                closeAudio();
+                shutdownResources();
             }
         });
         refreshMetrics();
@@ -687,6 +686,21 @@ public final class CodeTraceApp extends Application {
 
     @Override
     public void stop() {
+        shutdownResources();
+    }
+
+    private void shutdownResources() {
+        if (!closing) {
+            closing = true;
+            referenceRequest++;
+            consolePane.stop();
+            referenceChecks.cancel();
+            catalogueScanner.cancel();
+            sessionLoader.cancel();
+            tree.cancelPendingWork();
+            stopwatch.dispose();
+            closeAllTabs();
+        }
         closeAudio();
     }
 
@@ -779,6 +793,8 @@ public final class CodeTraceApp extends Application {
             destination = selected.toPath();
         }
         final Path backupDestination = destination;
+        if (closing || profileMaintenanceRunning) return;
+        profileMaintenanceRunning = true;
         // Keep the UI responsive while preventing changes in this instance.
         stage.getScene().getRoot().setDisable(true);
         Task<Path> work = new Task<>() {
@@ -788,11 +804,13 @@ public final class CodeTraceApp extends Application {
             }
         };
         work.setOnSucceeded(event -> {
+            profileMaintenanceRunning = false;
             stage.getScene().getRoot().setDisable(false);
             ProductDialogs.information(stage, "Respaldo de datos",
                     (restore ? "Restauración verificada: " : "Respaldo verificado: ") + work.getValue());
         });
         work.setOnFailed(event -> {
+            profileMaintenanceRunning = false;
             stage.getScene().getRoot().setDisable(false);
             showFailure("Respaldo de datos", work.getException().getMessage());
         });
@@ -838,14 +856,7 @@ public final class CodeTraceApp extends Application {
                         "Respaldo verificado: " + backup);
             }
             // No project is active. Do not reapply old settings in this JVM.
-            referenceRequest++;
-            consolePane.stop();
-            referenceChecks.cancel();
-            catalogueScanner.cancel();
-            sessionLoader.cancel();
-            tree.cancelPendingWork();
-            stopwatch.dispose();
-            closeAllTabs();
+            shutdownResources();
             javafx.application.Platform.exit();
         } catch (IOException | java.util.prefs.BackingStoreException | RuntimeException failure) {
             showFailure("Preferencias", failure.getMessage());

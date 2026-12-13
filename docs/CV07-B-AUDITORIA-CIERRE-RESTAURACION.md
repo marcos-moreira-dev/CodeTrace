@@ -1,0 +1,7 @@
+# CV07-B — auditoría de cierre, restauración y junction Windows
+Baseline d56fd18b462776d0d3666ca971de53b7b10b365b: Verify 49127338714 y portable 49127338649 exitosos; EXE 49125964129 exitoso en dd740ec.
+- Audio: close impide reinicialización tardía; si stop del clip falla, conserva consumidor y archivo, permite reintento de cierre. Prueba sin dispositivo. No cambia el motor de práctica.
+- Cierre JavaFX unificado, invalida referencia pendiente, cancela tareas y evita cierre normal durante respaldo/restauración; stop() sigue liberando recursos. No garantiza cierre ante terminación del proceso por SO.
+- Restauración: archivos nuevos pasan por staging en mismo directorio, fsync y verificación SHA-256 antes de publicación sin REPLACE_EXISTING, conserva respaldo, limita lectura de manifiesto y valida UTF-8. No promete atomicidad total de árbol ni protección frente a sustitución hostil concurrente; staging abandonado puede conservarse si no hay identidad fuerte.
+- Prueba Windows crea una junction hacia carpeta externa de fixture, exige rechazo de respaldo y retirada y verifica centinela; rmdir sin /S exclusivamente para retirar fixture. No certifica todos los tipos de reparse point. 
+- Pendientes: limpieza de payload huérfano con autoridad, retiro completo de datos persistentes, WebView, instancia antigua concurrente, prueba EXE de versión comercial previa y aceptación visual. No publicar todavía.

@@ -57,6 +57,35 @@ class ProfileDataArchiveTest {
         assertEquals("personal", Files.readString(session));
     }
 
+    @Test
+    @org.junit.jupiter.api.condition.EnabledOnOs(org.junit.jupiter.api.condition.OS.WINDOWS)
+    void windowsJunctionDoesNotGrantAuthorityOverExternalDirectory() throws Exception {
+        Path base = temp.toRealPath();
+        Path profile = base.resolve(".codetrace");
+        Path source = Files.createDirectories(profile.resolve("practice-library/v1"));
+        Path outside = Files.createDirectory(base.resolve("proyecto externo"));
+        Path sentinel = Files.writeString(outside.resolve("personal.ctrace"), "keep");
+        Path junction = source.resolve("junction");
+        // cmd.exe fixture only; neither production code nor cleanup follows the link.
+        Process create = new ProcessBuilder("cmd.exe", "/d", "/c", "mklink", "/J",
+                junction.toString(), outside.toString()).redirectErrorStream(true).start();
+        assertTrue(create.waitFor(20, java.util.concurrent.TimeUnit.SECONDS));
+        assertEquals(0, create.exitValue(), new String(create.getInputStream().readAllBytes()));
+        try {
+            var service = new ProfileDataArchive(profile);
+            assertThrows(java.io.IOException.class, () -> service.backup(source, base));
+            assertThrows(java.io.IOException.class, () -> service.retireHistorical(source, base));
+            assertEquals("keep", Files.readString(sentinel));
+        } finally {
+            // rmdir without /S removes only the exact fixture junction.
+            Process remove = new ProcessBuilder("cmd.exe", "/d", "/c", "rmdir",
+                    junction.toString()).redirectErrorStream(true).start();
+            assertTrue(remove.waitFor(20, java.util.concurrent.TimeUnit.SECONDS));
+            assertEquals(0, remove.exitValue());
+        }
+        assertEquals("keep", Files.readString(sentinel));
+    }
+
     @Test void tamperedArchiveAndUnknownScopeCannotRestore() throws Exception {
         Path base = temp.toRealPath();
         Path profile = base.resolve(".codetrace");
