@@ -33,6 +33,7 @@ public final class RuntimeTempFiles {
     private FileChannel journalChannel;
     private FileLock lease;
     private boolean sealed;
+    private final java.util.Set<UUID> externalConsumers = new java.util.HashSet<>();
 
     public RuntimeTempFiles(Path base) {
         this.base = Objects.requireNonNull(base).toAbsolutePath().normalize();
@@ -59,6 +60,32 @@ public final class RuntimeTempFiles {
                 + token(identity.creationTime().toString()) + " "
                 + token(String.valueOf(identity.fileKey())));
         return file;
+    }
+
+    /** Persist the intent before spawning a native consumer. A crash between
+     * spawn and PID registration still leaves an unresolved intent. */
+    public synchronized UUID beginExternalConsumer() throws IOException {
+        verifyDirectory();
+        verifyLease();
+        if (sealed) throw new IOException("Temporary scope sealed");
+        UUID id = UUID.randomUUID();
+        append("EXTERNAL_BEGIN " + id);
+        externalConsumers.add(id);
+        return id;
+    }
+
+    public synchronized void externalConsumerStarted(UUID id, Process process) throws IOException {
+        if (!externalConsumers.contains(id)) throw new IOException("Unknown consumer");
+        append("EXTERNAL_PID " + id + " " + process.pid() + " "
+                + token(process.info().startInstant().map(Object::toString).orElse("unknown")));
+    }
+
+    /** Call only after bounded reaping, or if starting the process failed. */
+    public synchronized void endExternalConsumer(UUID id) throws IOException {
+        if (id == null) return;
+        if (!externalConsumers.contains(id)) throw new IOException("Unknown consumer");
+        append("EXTERNAL_END " + id);
+        externalConsumers.remove(id);
     }
 
     /**
@@ -91,7 +118,7 @@ public final class RuntimeTempFiles {
      */
     public synchronized boolean closeIfEmpty() throws IOException {
         if (directory == null) return true;
-        if (!owned.isEmpty()) return false;
+        if (!owned.isEmpty() || !externalConsumers.isEmpty()) return false;
         verifyDirectory();
         try (var children = Files.list(directory)) {
             if (children.anyMatch(path -> !path.equals(journal))) return false;
@@ -154,10 +181,17 @@ public final class RuntimeTempFiles {
 
     private void append(String line) throws IOException {
         verifyLease();
-        ByteBuffer bytes = StandardCharsets.UTF_8.encode(line + "\n");
-        journalChannel.position(journalChannel.size());
-        while (bytes.hasRemaining()) journalChannel.write(bytes);
-        journalChannel.force(true);
+        // A worker interrupted during cancellation must still be able to
+        // record a completed reap; restore the interruption for its caller.
+        boolean interrupted = Thread.interrupted();
+        try {
+            ByteBuffer bytes = StandardCharsets.UTF_8.encode(line + "\n");
+            journalChannel.position(journalChannel.size());
+            while (bytes.hasRemaining()) journalChannel.write(bytes);
+            journalChannel.force(true);
+        } finally {
+            if (interrupted) Thread.currentThread().interrupt();
+        }
     }
 
     private void closeLease() throws IOException {

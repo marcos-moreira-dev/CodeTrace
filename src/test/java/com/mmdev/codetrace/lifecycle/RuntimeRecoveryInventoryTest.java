@@ -62,6 +62,68 @@ class RuntimeRecoveryInventoryTest {
         }
     }
 
+    @Test void externalIntentSurvivesBeforePidAndPreventsClose() throws Exception {
+        var scope = new RuntimeTempFiles(temp);
+        Path file = scope.create("cue-", ".wav");
+        UUID consumer = scope.beginExternalConsumer();
+        scope.release(file);
+        assertFalse(scope.closeIfEmpty());
+        scope.endExternalConsumer(consumer);
+        assertTrue(scope.closeIfEmpty());
+
+        String pending = header() + "EXTERNAL_BEGIN " + consumer + "\n";
+        assertEquals(0L, RuntimeRecoveryInventory.parse(pending).external().get(consumer));
+        assertThrows(IllegalArgumentException.class,
+                () -> RuntimeRecoveryInventory.parse(pending + "CLOSE\n"));
+        assertTrue(RuntimeRecoveryInventory.parse(pending + "EXTERNAL_END "
+                + consumer + "\nCLOSE\n").closed());
+    }
+
+    @Test void actualAbruptJvmExitReleasesLockButDoesNotAuthorizeDeletion() throws Exception {
+        Path base = temp.toRealPath();
+        Path marker = base.resolve("ready.txt");
+        String executable = Path.of(System.getProperty("java.home"), "bin",
+                System.getProperty("os.name").toLowerCase(java.util.Locale.ROOT).contains("win")
+                        ? "java.exe" : "java").toString();
+        String cp = Path.of(CrashFixture.class.getProtectionDomain().getCodeSource().getLocation().toURI())
+                + java.io.File.pathSeparator
+                + Path.of(RuntimeTempFiles.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+        Process child = new ProcessBuilder(executable, "-cp", cp,
+                CrashFixture.class.getName(), base.toString(), marker.toString())
+                .redirectOutput(ProcessBuilder.Redirect.DISCARD)
+                .redirectError(ProcessBuilder.Redirect.DISCARD).start();
+        try {
+            long deadline = System.nanoTime() + java.util.concurrent.TimeUnit.SECONDS.toNanos(20);
+            while (!Files.exists(marker) && child.isAlive() && System.nanoTime() < deadline)
+                Thread.sleep(25);
+            assertTrue(Files.exists(marker), "Child JVM must publish its fixture");
+            assertTrue(child.waitFor(20, java.util.concurrent.TimeUnit.SECONDS));
+            assertEquals(17, child.exitValue());
+            var report = RuntimeRecoveryInventory.inspect(base);
+            assertEquals(1, report.scopes().size());
+            assertEquals(RuntimeRecoveryInventory.Status.EXTERNAL_CONSUMER_UNRESOLVED,
+                    report.scopes().getFirst().status());
+            assertEquals("keep", Files.readString(base.resolve("personal.ctrace")));
+        } finally {
+            if (child.isAlive()) {
+                child.destroyForcibly();
+                child.waitFor(5, java.util.concurrent.TimeUnit.SECONDS);
+            }
+        }
+    }
+
+    public static final class CrashFixture {
+        public static void main(String[] args) throws Exception {
+            Path base = Path.of(args[0]);
+            var scope = new RuntimeTempFiles(base);
+            Files.writeString(scope.create("fullmedia-", ".mp4"), "partial");
+            scope.beginExternalConsumer();
+            Files.writeString(base.resolve("personal.ctrace"), "keep");
+            Files.writeString(Path.of(args[1]), "ready");
+            Runtime.getRuntime().halt(17);
+        }
+    }
+
     @Test void unlockedJournalWithPresentOwnerIsNotAnOrphan() throws Exception {
         Path folder = Files.createDirectory(temp.resolve("codetrace-runtime-present"));
         Path journal = Files.writeString(folder.resolve(RuntimeTempFiles.JOURNAL_NAME), header());

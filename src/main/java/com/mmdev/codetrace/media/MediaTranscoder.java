@@ -131,6 +131,7 @@ public final class MediaTranscoder {
                 output == Output.AUDIO ? ".mp3" : ".mp4");
         Path errorLog = null;
         Process process = null;
+        java.util.UUID consumer = null;
         boolean success = false;
         try {
             long usable = Files.getFileStore(temporary).getUsableSpace();
@@ -143,11 +144,13 @@ public final class MediaTranscoder {
                         + "Puedes abrir el original con el reproductor externo.");
 
             errorLog = RuntimeTempFiles.shared().create("ffmpeg-errors-", ".txt");
+            consumer = RuntimeTempFiles.shared().beginExternalConsumer();
             process = new ProcessBuilder(conversionCommand(source, temporary, output))
                     .redirectInput(ProcessBuilder.Redirect.PIPE)
                     .redirectOutput(ProcessBuilder.Redirect.DISCARD)
                     .redirectError(errorLog.toFile())
                     .start();
+            RuntimeTempFiles.shared().externalConsumerStarted(consumer, process);
             long seconds = switch (output) {
                 case AUDIO -> MAX_AUDIO_SECONDS;
                 case VIDEO_REMUX -> MAX_VIDEO_REMUX_SECONDS;
@@ -182,8 +185,16 @@ public final class MediaTranscoder {
             throw problem;
         } finally {
             if (OwnedMediaProcess.stopAndWait(process)) {
-                if (!success) deleteTemporary(temporary);
-                deleteTemporary(errorLog);
+                boolean recorded = true;
+                try { RuntimeTempFiles.shared().endExternalConsumer(consumer); }
+                catch (IOException | RuntimeException failure) {
+                    recorded = false;
+                    System.err.println("[CodeTrace/media] External consumer not resolved.");
+                }
+                if (recorded) {
+                    if (!success) deleteTemporary(temporary);
+                    deleteTemporary(errorLog);
+                }
             } else {
                 System.err.println("[CodeTrace/media] Conversion resources retained: process still running.");
             }

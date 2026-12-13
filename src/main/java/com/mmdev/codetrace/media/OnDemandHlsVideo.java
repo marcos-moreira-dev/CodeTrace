@@ -236,16 +236,19 @@ public final class OnDemandHlsVideo implements AutoCloseable {
         Path part = temporary.create("segment-", ".ts");
         allocated.add(part);
         Process process = null;
+        java.util.UUID consumer = null;
         boolean complete = false;
         try {
             if (closed.get()) throw new IOException("Vídeo cerrado.");
             List<String> command = segmentCommand(source, part, index, durationSeconds);
+            consumer = temporary.beginExternalConsumer();
             process = new ProcessBuilder(command)
                     .redirectInput(ProcessBuilder.Redirect.PIPE)
                     .redirectOutput(ProcessBuilder.Redirect.DISCARD)
                     .redirectError(ProcessBuilder.Redirect.DISCARD)
                     .start();
             conversionProcess = process;
+            temporary.externalConsumerStarted(consumer, process);
             long deadline = System.nanoTime()
                     + TimeUnit.SECONDS.toNanos(MAX_ENCODE_SECONDS);
             while (!process.waitFor(150, TimeUnit.MILLISECONDS)) {
@@ -269,6 +272,13 @@ public final class OnDemandHlsVideo implements AutoCloseable {
             throw new IOException("Preparación cancelada.", interrupted);
         } finally {
             boolean stopped = OwnedMediaProcess.stopAndWait(process);
+            if (stopped) {
+                try { temporary.endExternalConsumer(consumer); }
+                catch (IOException | RuntimeException failure) {
+                    stopped = false;
+                    System.err.println("[CodeTrace/HLS] External consumer not resolved.");
+                }
+            }
             conversionProcess = null;
             if (!stopped) unsafe.add(part);
             else if (!complete) releaseSegment(part);

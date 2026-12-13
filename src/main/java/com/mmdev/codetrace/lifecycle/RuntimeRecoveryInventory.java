@@ -30,7 +30,7 @@ public final class RuntimeRecoveryInventory {
     static final int MAX_SCOPES = 256;
     public enum Status {
         ACTIVE_OR_LOCKED, OWNER_PROCESS_PRESENT, OWNER_NOT_OBSERVED,
-        CLOSED_EMPTY, INCONSISTENT, UNVERIFIED
+        CLOSED_EMPTY, EXTERNAL_CONSUMER_UNRESOLVED, INCONSISTENT, UNVERIFIED
     }
     public record Scope(String name, Status status, long observedBytes) {}
     public record Report(List<Scope> scopes, boolean complete) {
@@ -46,6 +46,7 @@ public final class RuntimeRecoveryInventory {
                             case OWNER_PROCESS_PRESENT -> "Proceso propietario presente";
                             case OWNER_NOT_OBSERVED -> "Posible huérfano; conservar";
                             case CLOSED_EMPTY -> "Cierre registrado; sin archivos pendientes";
+                            case EXTERNAL_CONSUMER_UNRESOLVED -> "Consumidor externo no resuelto; conservar";
                             case INCONSISTENT -> "Registro o contenido inconsistente";
                             case UNVERIFIED -> "No verificable";
                         }).append(" · ")
@@ -99,6 +100,8 @@ public final class RuntimeRecoveryInventory {
                     var parsed = parse(StandardCharsets.UTF_8.newDecoder().decode(buffer).toString());
                     if (ProcessHandle.of(parsed.pid()).filter(ProcessHandle::isAlive).isPresent())
                         return new Scope(name, Status.OWNER_PROCESS_PRESENT, 0);
+                    if (!parsed.external().isEmpty())
+                        return new Scope(name, Status.EXTERNAL_CONSUMER_UNRESOLVED, 0);
                     return inspectContents(directory, parsed, name);
                 } catch (OverlappingFileLockException live) {
                     return new Scope(name, Status.ACTIVE_OR_LOCKED, 0);
@@ -141,7 +144,8 @@ public final class RuntimeRecoveryInventory {
     }
 
     record Identity(String creation, String key) {}
-    record Journal(long pid, Map<String, Identity> active, boolean closed) {}
+    record Journal(long pid, Map<String, Identity> active, boolean closed,
+                   Map<UUID, Long> external) {}
 
     static Journal parse(String text) {
         if (!text.endsWith("\n")) throw new IllegalArgumentException("Partial journal");
@@ -159,6 +163,7 @@ public final class RuntimeRecoveryInventory {
         }
         var active = new HashMap<String, Identity>();
         boolean closed = false;
+        var external = new HashMap<UUID, Long>();
         for (int i = 1; i < lines.length - 1; i++) {
             if (closed) throw new IllegalArgumentException("Record after close");
             String[] record = lines[i].split(" ", -1);
@@ -177,15 +182,37 @@ public final class RuntimeRecoveryInventory {
                     if (record.length != 2 || active.remove(filename(record[1])) == null)
                         throw new IllegalArgumentException("Unregistered release");
                 }
+                case "EXTERNAL_BEGIN" -> {
+                    if (record.length != 2 || external.size() >= MAX_FILES
+                            || external.putIfAbsent(UUID.fromString(record[1]), 0L) != null)
+                        throw new IllegalArgumentException("Invalid external intent");
+                }
+                case "EXTERNAL_PID" -> {
+                    if (record.length != 4) throw new IllegalArgumentException("Invalid external PID");
+                    UUID id = UUID.fromString(record[1]);
+                    long child = Long.parseLong(record[2]);
+                    if (child <= 0 || !Long.valueOf(0).equals(external.get(id)))
+                        throw new IllegalArgumentException("Invalid external PID");
+                    String startTime = decode(record[3]);
+                    if (!startTime.equals("unknown")) {
+                        try { Instant.parse(startTime); }
+                        catch (java.time.DateTimeException bad) { throw new IllegalArgumentException(bad); }
+                    }
+                    external.put(id, child);
+                }
+                case "EXTERNAL_END" -> {
+                    if (record.length != 2 || external.remove(UUID.fromString(record[1])) == null)
+                        throw new IllegalArgumentException("Unknown external consumer");
+                }
                 case "CLOSE" -> {
-                    if (record.length != 1 || !active.isEmpty())
+                    if (record.length != 1 || !active.isEmpty() || !external.isEmpty())
                         throw new IllegalArgumentException("Invalid close");
                     closed = true;
                 }
                 default -> throw new IllegalArgumentException("Unknown record");
             }
         }
-        return new Journal(pid, Map.copyOf(active), closed);
+        return new Journal(pid, Map.copyOf(active), closed, Map.copyOf(external));
     }
 
     private static String filename(String token) {

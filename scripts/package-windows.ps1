@@ -1,6 +1,6 @@
 #Requires -Version 5.1
 [CmdletBinding()]
-param([switch]$Installer, [switch]$IncludeFfmpeg)
+param([switch]$Installer, [switch]$IncludeFfmpeg, [switch]$LifecycleMsiCandidate)
 
 $ErrorActionPreference = "Stop"
 $root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
@@ -160,7 +160,7 @@ $checksumFile = "$zip.sha256"
         [Text.Encoding]::ASCII)
 Write-Host "Portable listo: $zip"
 Write-Host "SHA-256: $checksumFile"
-if ($Installer) {
+if ($Installer -or $LifecycleMsiCandidate) {
     Write-Host "Creando instalador EXE (requiere WiX Toolset compatible)..."
     # The currently supported session format is .ctrace (never .ctsession).
     # jpackage registers its distinct icon and passes the selected file path.
@@ -185,8 +185,16 @@ if ($Installer) {
         "--copyright", "Copyright (c) 2026 Marcos Moreira",
         "--description", "CodeTrace - practica y estudio de codigo",
         "--win-menu", "--win-shortcut", "--file-associations", $association)
-    & $jpackage @installerArgs
-    if ($LASTEXITCODE -ne 0) { throw "No se creó el instalador EXE; verifica WiX." }
+    if ($Installer) {
+        & $jpackage @installerArgs
+        if ($LASTEXITCODE -ne 0) { throw "No se creó el instalador EXE; verifica WiX." }
+    }
+    if ($LifecycleMsiCandidate) {
+        # QA only. Do not publish as a stable installer or change upgrade identity.
+        $installerArgs[1] = "msi"
+        & $jpackage @installerArgs
+        if ($LASTEXITCODE -ne 0) { throw "No se creó el MSI de validación." }
+    }
 }
 Write-Host "Prueba CodeTrace.exe en un equipo Windows limpio antes de distribuir."
 } finally {
