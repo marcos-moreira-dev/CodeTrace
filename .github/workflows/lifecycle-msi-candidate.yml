@@ -16,8 +16,6 @@ jobs:
   lifecycle:
     runs-on: windows-latest
     timeout-minutes: 45
-    env:
-      CODETRACE_QA_HOSTED: ${{ runner.environment }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -33,6 +31,8 @@ jobs:
         shell: pwsh
         run: ./scripts/verificar-paquete.ps1
       - name: Install and uninstall exact candidate with personal-data sentinels
+        env:
+          CODETRACE_QA_HOSTED: ${{ runner.environment }}
         shell: pwsh
         run: |
           $candidate = @(Get-ChildItem -LiteralPath dist -Filter 'CodeTrace-*.msi' -File)
