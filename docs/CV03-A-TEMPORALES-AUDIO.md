@@ -1,0 +1,8 @@
+# CV03-A — temporales de audio y cierre
+Baseline CV02: 9544c35b6c14303242516fddcc1ce35c04dfbbb1.
+- RuntimeTempFiles crea una raíz nueva bajo el TEMP efectivo por ámbito vivo, registra cada archivo creado, comprueba tipo/ruta/identidad y solo elimina archivos registrados. No recorre árboles, no adopta archivos, no barre prefijos. Un directorio con contenido desconocido se conserva.
+- Se migra audio de acierto/error/finalización. Se evita reemplazar la identidad del archivo MP3 al copiar el recurso. Se retira el deleteOnExit por nombre para estos recursos; un archivo bloqueado queda registrado y se informa cuando no se puede cerrar el ámbito.
+- Cierre de ventana aceptado: se cierran pestañas para liberar multimedia antes de cerrar audio; cancelar el cierre conserva el estado. El empaquetador elimina su XML temporal en finally.
+- Pruebas: ámbitos concurrentes, centinelas externos, archivos desconocidos, sustitución por directorio, normalización WAV. Requieren ejecución CI.
+- Límite: esta fase solo registra recursos de la ejecución actual. La identidad por creationTime si el proveedor no da fileKey no demuestra seguridad frente a carreras maliciosas; no habilita recuperación histórica. Marcador persistente, bloqueo, comprobaciones Windows nativas y recuperación quedan para CV03-B/CV05. La ruta de TEMP se resuelve al destino efectivo del sistema; no se autoriza limpiar TEMP global.
+- Pendientes: migración de MediaTranscoder y HLS con terminación/espera de trabajadores; perfil WebView; aislamiento de toda la suite de pruebas, fallos abruptos y auditoría dinámica Windows. No se modifican bibliotecas, formatos de sesión, motor de práctica ni desinstalador.

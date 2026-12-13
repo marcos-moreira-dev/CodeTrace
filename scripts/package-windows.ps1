@@ -27,6 +27,7 @@ $input = Join-Path $target "package-input"
 $dist = Join-Path $root "dist"
 New-Item -ItemType Directory -Force -Path $target | Out-Null
 $toolchains = Join-Path $env:TEMP ("codetrace-toolchains-" + [guid]::NewGuid().ToString("N") + ".xml")
+try {
 $escapedJdk = [Security.SecurityElement]::Escape($jdk)
 $xml = @"
 <?xml version="1.0" encoding="UTF-8"?>
@@ -187,5 +188,9 @@ if ($Installer) {
     & $jpackage @installerArgs
     if ($LASTEXITCODE -ne 0) { throw "No se creó el instalador EXE; verifica WiX." }
 }
-Remove-Item -LiteralPath $toolchains -Force -ErrorAction SilentlyContinue
 Write-Host "Prueba CodeTrace.exe en un equipo Windows limpio antes de distribuir."
+} finally {
+    if (Test-Path -LiteralPath $toolchains -PathType Leaf) {
+        Remove-Item -LiteralPath $toolchains -Force -ErrorAction Continue
+    }
+}

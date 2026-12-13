@@ -654,6 +654,7 @@ public final class CodeTraceApp extends Application {
                 sessionLoader.cancel();
                 tree.cancelPendingWork();
                 stopwatch.dispose();
+                closeAllTabs();
                 closeAudio();
             }
         });
@@ -679,6 +680,12 @@ public final class CodeTraceApp extends Application {
     private void closeAudio() {
         typingSounds.close();
         completionSound.close();
+        try {
+            if (!com.mmdev.codetrace.lifecycle.RuntimeTempFiles.shared().closeIfEmpty())
+                System.err.println("[CodeTrace/lifecycle] Temporary resources retained: outstanding or unknown files.");
+        } catch (IOException issue) {
+            System.err.println("[CodeTrace/lifecycle] Temporary directory retained: " + issue.getMessage());
+        }
     }
 
     private void openCommandPreferences() {

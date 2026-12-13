@@ -1,10 +1,10 @@
 package com.mmdev.codetrace.sound;
 
+import com.mmdev.codetrace.lifecycle.RuntimeTempFiles;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import javafx.scene.media.AudioClip;
 
 /**
@@ -43,10 +43,10 @@ public final class CompletionSound implements AutoCloseable {
         }
         if (temporary != null) {
             try {
-                Files.deleteIfExists(temporary);
+                RuntimeTempFiles.shared().release(temporary);
                 temporary = null;
             } catch (IOException | RuntimeException problem) {
-                // deleteOnExit remains a fallback if the decoder holds the file.
+                // Preserve the creation record if the decoder holds the file.
                 failure = problem.getMessage();
             }
         }
@@ -56,10 +56,12 @@ public final class CompletionSound implements AutoCloseable {
         initialized = true;
         try (InputStream source = getClass().getResourceAsStream("/sounds/success.mp3")) {
             if (source == null) throw new IOException("Missing completion sound");
-            temporary = Files.createTempFile("codetrace-success-", ".mp3");
-            temporary.toFile().deleteOnExit();
+            temporary = RuntimeTempFiles.shared().create("success-", ".mp3");
             try {
-                Files.copy(source, temporary, StandardCopyOption.REPLACE_EXISTING);
+                // Write into the exact registered file; do not replace its identity.
+                try (var output = Files.newOutputStream(temporary)) {
+                    source.transferTo(output);
+                }
                 clip = new AudioClip(temporary.toUri().toString());
                 clip.setVolume(0.9);
             } catch (IOException | RuntimeException problem) {

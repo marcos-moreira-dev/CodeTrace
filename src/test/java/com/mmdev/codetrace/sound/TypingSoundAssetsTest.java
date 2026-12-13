@@ -22,7 +22,8 @@ class TypingSoundAssetsTest {
             }
             assertTrue(peak > 9000, "Cues must no longer be nearly silent");
         } finally {
-            Files.deleteIfExists(file);
+            com.mmdev.codetrace.lifecycle.RuntimeTempFiles.shared().release(file);
+            assertTrue(com.mmdev.codetrace.lifecycle.RuntimeTempFiles.shared().closeIfEmpty());
         }
     }
 

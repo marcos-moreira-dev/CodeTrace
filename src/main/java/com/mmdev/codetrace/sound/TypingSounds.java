@@ -1,5 +1,6 @@
 package com.mmdev.codetrace.sound;
 
+import com.mmdev.codetrace.lifecycle.RuntimeTempFiles;
 import java.io.BufferedInputStream;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -106,10 +107,10 @@ public final class TypingSounds implements AutoCloseable {
             }
             if (temporary != null) {
                 try {
-                    Files.deleteIfExists(temporary);
+                    RuntimeTempFiles.shared().release(temporary);
                     temporary = null;
                 } catch (IOException | RuntimeException issue) {
-                    // deleteOnExit remains the fallback for a native decoder lock.
+                    // Preserve the creation record for a later explicit retry.
                     failure = issue.getMessage();
                 }
             }
@@ -152,14 +153,14 @@ public final class TypingSounds implements AutoCloseable {
         AudioFormat outputFormat = new AudioFormat(
                 AudioFormat.Encoding.PCM_SIGNED, sampleRate, 16, 1,
                 2, sampleRate, false);
-        Path destination = Files.createTempFile("codetrace-cue-", ".wav");
-        destination.toFile().deleteOnExit();
+        Path destination = RuntimeTempFiles.shared().create("cue-", ".wav");
         try (AudioInputStream sound = new AudioInputStream(
                 new ByteArrayInputStream(pcm16), outputFormat, pcm8.length)) {
             AudioSystem.write(sound, AudioFileFormat.Type.WAVE, destination.toFile());
             return destination;
         } catch (IOException issue) {
-            Files.deleteIfExists(destination);
+            try { RuntimeTempFiles.shared().release(destination); }
+            catch (IOException cleanup) { issue.addSuppressed(cleanup); }
             throw issue;
         }
     }
