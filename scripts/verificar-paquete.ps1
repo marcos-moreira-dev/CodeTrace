@@ -31,6 +31,20 @@ foreach ($required in @($executable, $runtime, $app, $zip)) {
 }
 $jar = @(Get-ChildItem -LiteralPath $app -Filter "codetrace-*.jar" -File)
 if ($jar.Count -ne 1) { throw "Se esperaba exactamente un JAR de CodeTrace." }
+[xml]$pom = Get-Content -LiteralPath (Join-Path $root "pom.xml") -Raw
+$expectedVersion = $pom.SelectSingleNode("/*[local-name()='project']/*[local-name()='version']").InnerText.Trim()
+if ($jar[0].Name -ne "codetrace-$expectedVersion.jar") {
+    throw "El nombre del JAR no coincide con el POM."
+}
+# For a release candidate, compare the native PE version with the same POM.
+# SNAPSHOT builds may use a separate numeric QA packaging version.
+if ($expectedVersion -match '^\d+\.\d+\.\d+$') {
+    $native = [Diagnostics.FileVersionInfo]::GetVersionInfo($executable)
+    $nativeVersion = "$($native.FileMajorPart).$($native.FileMinorPart).$($native.FileBuildPart)"
+    if ($nativeVersion -ne $expectedVersion) {
+        throw "Version EXE ($nativeVersion) differs from POM ($expectedVersion)"
+    }
+}
 if (-not (Test-Path -LiteralPath (Join-Path $app "json-20260814.jar"))) {
     throw "Falta JSON-java actualizado (20260814) en la distribución."
 }
@@ -51,6 +65,17 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 # Verify the actual packaged JAR, not only the checkout.
 $jarArchive = [IO.Compression.ZipFile]::OpenRead($jar[0].FullName)
 try {
+    foreach ($versionEntry in @("codetrace-version.properties", "META-INF/maven/com.mmdev/codetrace/pom.properties")) {
+        $entry = $jarArchive.GetEntry($versionEntry)
+        if ($null -eq $entry) { throw "Missing version metadata: $versionEntry" }
+        $reader = [IO.StreamReader]::new($entry.Open())
+        try { $content = $reader.ReadToEnd() } finally { $reader.Dispose() }
+        $versionLines = @($content -split '\r?\n' | Where-Object { $_ -match '^version=' })
+        if ($versionLines.Count -ne 1 -or $versionLines[0] -ne "version=$expectedVersion") {
+            throw "Packaged version metadata differs from POM: $versionEntry"
+        }
+    }
+    Write-Host "Verified JAR version metadata: $expectedVersion"
     foreach ($asset in @(
         'practice/catalog.tsv',
         'practice-guides/java21/catalog.txt',

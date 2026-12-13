@@ -105,6 +105,17 @@ try {
     $expectedHash = (Get-FileHash -LiteralPath (Join-Path $image "CodeTrace.exe") -Algorithm SHA256).Hash
     $installedHash = (Get-FileHash -LiteralPath (Join-Path $install "CodeTrace.exe") -Algorithm SHA256).Hash
     if ($expectedHash -ne $installedHash) { throw "Installed launcher differs from packaged image" }
+    # The installed application must contain the exact validated packaged JAR.
+    $imageJars = @(Get-ChildItem -LiteralPath (Join-Path $image "app") -Filter "codetrace-*.jar" -File)
+    $installedJars = @(Get-ChildItem -LiteralPath (Join-Path $install "app") -Filter "codetrace-*.jar" -File)
+    if ($imageJars.Count -ne 1 -or $installedJars.Count -ne 1 -or
+        $imageJars[0].Name -ne $installedJars[0].Name -or
+        (Get-FileHash -LiteralPath $imageJars[0].FullName -Algorithm SHA256).Hash -ne
+        (Get-FileHash -LiteralPath $installedJars[0].FullName -Algorithm SHA256).Hash) {
+        throw "Installed application JAR differs from verified image"
+    }
+    $evidence.installedJar = $installedJars[0].Name
+    $evidence.installedJarSha256 = (Get-FileHash -LiteralPath $installedJars[0].FullName -Algorithm SHA256).Hash
     $evidence.installedImageMatches = $true
     $evidence.association = @(Get-Association)
     $evidence.associationInstalled = $evidence.association.Count -gt 0
