@@ -2,6 +2,9 @@ package com.mmdev.codetrace.lifecycle;
 
 import static org.junit.jupiter.api.Assertions.*;
 import java.io.IOException;
+import java.nio.channels.FileChannel;
+import java.nio.channels.OverlappingFileLockException;
+import java.nio.file.StandardOpenOption;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
@@ -30,6 +33,22 @@ class RuntimeTempFilesTest {
         assertTrue(second.closeIfEmpty());
     }
 
+    @Test void liveScopeHasJournalAndExclusiveLease() throws Exception {
+        var scope = new RuntimeTempFiles(base);
+        Path file = scope.create("cue-", ".wav");
+        Path journal = file.getParent().resolve(RuntimeTempFiles.JOURNAL_NAME);
+        // Read the contents after releasing the lock: Windows may enforce
+        // mandatory locking on the journal during the lifetime of the scope.
+        try (FileChannel competitor = FileChannel.open(journal,
+                StandardOpenOption.READ, StandardOpenOption.WRITE)) {
+            assertThrows(OverlappingFileLockException.class, competitor::tryLock);
+        }
+        scope.release(file);
+        assertTrue(Files.exists(journal));
+        assertTrue(scope.closeIfEmpty());
+        assertFalse(Files.exists(journal));
+    }
+
     @Test void unknownContentsPreventDirectoryRemoval() throws Exception {
         var scope = new RuntimeTempFiles(base);
         Path a = scope.create("cue-", ".wav");
@@ -51,5 +70,10 @@ class RuntimeTempFilesTest {
         assertThrows(IOException.class, () -> scope.release(a));
         assertFalse(scope.closeIfEmpty());
         assertEquals("keep", Files.readString(child));
+        // The test owns its fixture and must not leave a live lease open.
+        Files.delete(child);
+        Files.delete(a);
+        scope.release(a);
+        assertTrue(scope.closeIfEmpty());
     }
 }

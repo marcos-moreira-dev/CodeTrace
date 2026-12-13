@@ -1,6 +1,13 @@
 package com.mmdev.codetrace.lifecycle;
 
 import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
+import java.nio.channels.FileLock;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.StandardOpenOption;
+import java.util.Base64;
+import java.util.UUID;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
@@ -13,13 +20,19 @@ import java.util.Objects;
  * Owns only files created by this live scope. No discovery, glob deletion,
  * recursive traversal or adoption of pre-existing files is permitted.
  * A unique directory separates simultaneous JVMs. Recovery after a crash,
- * Windows native reparse checks and persistent leases are separate work.
+ * Windows native reparse checks and recovery of previous scopes are separate work.
  */
 public final class RuntimeTempFiles {
     private final Path base;
     private Path directory;
     private BasicFileAttributes directoryIdentity;
     private final Map<Path, BasicFileAttributes> owned = new HashMap<>();
+    static final String JOURNAL_NAME = ".codetrace-owner-v1";
+    private Path journal;
+    private BasicFileAttributes journalIdentity;
+    private FileChannel journalChannel;
+    private FileLock lease;
+    private boolean sealed;
 
     public RuntimeTempFiles(Path base) {
         this.base = Objects.requireNonNull(base).toAbsolutePath().normalize();
@@ -33,14 +46,18 @@ public final class RuntimeTempFiles {
     public static RuntimeTempFiles shared() { return Shared.INSTANCE; }
 
     public synchronized Path create(String prefix, String suffix) throws IOException {
-        if (directory == null) {
-            Path realBase = base.toRealPath();
-            directory = Files.createTempDirectory(realBase, "codetrace-runtime-");
-            directoryIdentity = ordinary(directory, true);
-        }
+        if (directory == null) initialize();
         verifyDirectory();
+        if (sealed) throw new IOException("Temporary scope sealed");
+        verifyLease();
         Path file = Files.createTempFile(directory, prefix, suffix);
-        owned.put(file, ordinary(file, false));
+        BasicFileAttributes identity = ordinary(file, false);
+        owned.put(file, identity);
+        // An incomplete journal never grants authority to a later recovery.
+        // If writing fails, leave the file registered rather than guessing.
+        append("CREATE " + token(file.getFileName().toString()) + " "
+                + token(identity.creationTime().toString()) + " "
+                + token(String.valueOf(identity.fileKey())));
         return file;
     }
 
@@ -54,6 +71,7 @@ public final class RuntimeTempFiles {
         BasicFileAttributes original = owned.get(path);
         if (original == null) throw new IOException("Unowned temporary: " + path);
         verifyDirectory();
+        verifyLease();
         try {
             BasicFileAttributes current = ordinary(path, false);
             if (!sameIdentity(original, current))
@@ -63,16 +81,32 @@ public final class RuntimeTempFiles {
             // A missing registered file needs no deletion.
         }
         owned.remove(path);
+        append("RELEASE " + token(path.getFileName().toString()));
     }
 
     /**
-     * Remove only an empty, still-identifiable directory. Unknown contents and
-     * outstanding tasks are retained, never recursively deleted.
+     * Remove only this scope's journal and empty directory. Unknown entries
+     * and outstanding tasks are retained. CV05 must not adopt this journal
+     * format for deletion without a separately verified recovery protocol.
      */
     public synchronized boolean closeIfEmpty() throws IOException {
         if (directory == null) return true;
         if (!owned.isEmpty()) return false;
         verifyDirectory();
+        try (var children = Files.list(directory)) {
+            if (children.anyMatch(path -> !path.equals(journal))) return false;
+        }
+        if (!sealed) {
+            verifyLease();
+            append("CLOSE");
+            sealed = true;
+            closeLease();
+        }
+        if (journal != null && Files.exists(journal, LinkOption.NOFOLLOW_LINKS)) {
+            if (!sameIdentity(journalIdentity, ordinary(journal, false)))
+                throw new IOException("Temporary journal identity changed");
+            Files.delete(journal);
+        }
         try {
             Files.delete(directory);
         } catch (java.nio.file.DirectoryNotEmptyException unknown) {
@@ -80,7 +114,67 @@ public final class RuntimeTempFiles {
         }
         directory = null;
         directoryIdentity = null;
+        journal = null;
+        journalIdentity = null;
+        sealed = false;
         return true;
+    }
+
+    private void initialize() throws IOException {
+        Path realBase = base.toRealPath();
+        directory = Files.createTempDirectory(realBase, "codetrace-runtime-");
+        directoryIdentity = ordinary(directory, true);
+        journal = directory.resolve(JOURNAL_NAME);
+        try {
+            journalChannel = FileChannel.open(journal, StandardOpenOption.CREATE_NEW,
+                    StandardOpenOption.READ, StandardOpenOption.WRITE, LinkOption.NOFOLLOW_LINKS);
+            journalIdentity = ordinary(journal, false);
+            lease = journalChannel.tryLock();
+            if (lease == null) throw new IOException("Temporary scope already leased");
+            append("CODETRACE_RUNTIME_V1 " + UUID.randomUUID() + " "
+                    + ProcessHandle.current().pid() + " "
+                    + token(ProcessHandle.current().info().startInstant()
+                            .map(Object::toString).orElse("unknown")));
+        } catch (IOException | RuntimeException failure) {
+            // A partial initialization is not a recoverable scope. Keep it
+            // for inspection rather than removing unidentified contents.
+            sealed = true;
+            try { closeLease(); }
+            catch (IOException cleanup) { failure.addSuppressed(cleanup); }
+            throw failure;
+        }
+    }
+
+    private void verifyLease() throws IOException {
+        if (lease == null || !lease.isValid() || journalChannel == null
+                || !journalChannel.isOpen()
+                || !sameIdentity(journalIdentity, ordinary(journal, false)))
+            throw new IOException("Temporary ownership journal or lease unavailable");
+    }
+
+    private void append(String line) throws IOException {
+        verifyLease();
+        ByteBuffer bytes = StandardCharsets.UTF_8.encode(line + "\n");
+        journalChannel.position(journalChannel.size());
+        while (bytes.hasRemaining()) journalChannel.write(bytes);
+        journalChannel.force(true);
+    }
+
+    private void closeLease() throws IOException {
+        try {
+            if (lease != null) lease.release();
+        } finally {
+            lease = null;
+            if (journalChannel != null) {
+                try { journalChannel.close(); }
+                finally { journalChannel = null; }
+            }
+        }
+    }
+
+    private static String token(String value) {
+        return Base64.getUrlEncoder().withoutPadding()
+                .encodeToString(value.getBytes(StandardCharsets.UTF_8));
     }
 
     private void verifyDirectory() throws IOException {

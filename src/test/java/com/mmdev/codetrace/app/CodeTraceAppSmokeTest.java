@@ -69,7 +69,7 @@ import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 @EnabledIfSystemProperty(named = "codetrace.guiSmoke", matches = "true")
 class CodeTraceAppSmokeTest {
     @Test
-    void launchesAndShowsTheMainWindow() throws Exception {
+    void launchesAndShowsTheMainWindow(@org.junit.jupiter.api.io.TempDir Path fixture) throws Exception {
         CountDownLatch finished = new CountDownLatch(1);
         AtomicReference<Throwable> failure = new AtomicReference<>();
         Platform.startup(() -> {
@@ -122,7 +122,7 @@ class CodeTraceAppSmokeTest {
 
                 // Regression: double-clicked reference files must open even
                 // before their virtual path has been manually created.
-                Path root = Files.createTempDirectory("codetrace-smoke-");
+                Path root = Files.createDirectory(fixture.resolve("reference"));
                 Path src = Files.createDirectory(root.resolve("src"));
                 Path file = src.resolve("Main.java");
                 Files.writeString(file, "class Main {}");
