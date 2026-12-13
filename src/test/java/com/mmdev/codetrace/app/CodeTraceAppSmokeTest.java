@@ -854,6 +854,26 @@ class CodeTraceAppSmokeTest {
                         "Expected a green-background correct-character tile");
                 assertTrue(editor.lookupAll(".trace-incorrect").size() >= 1,
                         "Expected a red-background incorrect-character tile");
+                CheckBox readingHighlight = (CheckBox) stage.getScene().getRoot()
+                        .lookup(".reading-highlight-checkbox");
+                assertNotNull(readingHighlight, "Reading switch must remain visible");
+                assertTrue(readingHighlight.isSelected(), "Practice highlighting defaults to enabled");
+                int correctBefore = editor.session().correctCount();
+                int caretBefore = editor.session().caret();
+                readingHighlight.setSelected(false);
+                stage.getScene().getRoot().applyCss();
+                stage.getScene().getRoot().layout();
+                assertTrue(editor.lookupAll(".trace-correct").isEmpty());
+                assertTrue(editor.lookupAll(".trace-incorrect").isEmpty());
+                assertEquals(TypingSession.State.INCORRECT, editor.session().state(1));
+                assertEquals(correctBefore, editor.session().correctCount());
+                assertEquals(caretBefore, editor.session().caret());
+                assertEquals(untouched, editor.visibleLineText(0));
+                readingHighlight.setSelected(true);
+                stage.getScene().getRoot().applyCss();
+                stage.getScene().getRoot().layout();
+                assertFalse(editor.lookupAll(".trace-correct").isEmpty());
+                assertFalse(editor.lookupAll(".trace-incorrect").isEmpty());
                 editor.selectLine(0);
                 assertEquals(0, editor.session().caret());
                 assertEquals(0, editor.activeLineNumber());
