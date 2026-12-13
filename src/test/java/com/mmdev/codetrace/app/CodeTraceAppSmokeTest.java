@@ -94,6 +94,9 @@ class CodeTraceAppSmokeTest {
                 javafx.scene.control.ToolBar toolbar = (javafx.scene.control.ToolBar)
                         stage.getScene().getRoot().lookup(".tool-bar");
                 assertNotNull(toolbar);
+                assertEquals(1L, ((VBox) toolbar.getParent()).getChildren().stream()
+                        .filter(javafx.scene.control.ToolBar.class::isInstance).count(),
+                        "Main actions must share one toolbar row to preserve workspace height");
                 assertFalse(toolbar.getItems().stream()
                         .filter(javafx.scene.control.Button.class::isInstance)
                         .map(javafx.scene.control.Button.class::cast)
@@ -104,8 +107,9 @@ class CodeTraceAppSmokeTest {
                         .map(javafx.scene.control.Button.class::cast)
                         .anyMatch(button -> "Abrir proyecto".equals(button.getText())));
                 // Verify the compact gallery is present and copies without typing.
-                SymbolPalette palette = (SymbolPalette) stage.getScene().getRoot()
-                        .lookup(".symbol-menu-button");
+                SymbolPalette palette = toolbar.getItems().stream()
+                        .filter(SymbolPalette.class::isInstance)
+                        .map(SymbolPalette.class::cast).findFirst().orElse(null);
                 assertNotNull(palette);
                 VBox gallery = (VBox) ((CustomMenuItem) palette.getItems().getFirst())
                         .getContent();
@@ -854,9 +858,11 @@ class CodeTraceAppSmokeTest {
                         "Expected a green-background correct-character tile");
                 assertTrue(editor.lookupAll(".trace-incorrect").size() >= 1,
                         "Expected a red-background incorrect-character tile");
-                CheckBox readingHighlight = (CheckBox) stage.getScene().getRoot()
-                        .lookup(".reading-highlight-checkbox");
-                assertNotNull(readingHighlight, "Reading switch must remain visible");
+                CheckBox readingHighlight = toolbar.getItems().stream()
+                        .filter(CheckBox.class::isInstance).map(CheckBox.class::cast)
+                        .filter(node -> node.getStyleClass().contains("reading-highlight-checkbox"))
+                        .findFirst().orElse(null);
+                assertNotNull(readingHighlight, "Reading switch belongs to the main toolbar, including native overflow");
                 assertTrue(readingHighlight.isSelected(), "Practice highlighting defaults to enabled");
                 int correctBefore = editor.session().correctCount();
                 int caretBefore = editor.session().caret();
@@ -914,7 +920,9 @@ class CodeTraceAppSmokeTest {
                 assertNotNull(fileTree);
                 assertNotNull(stage.getScene().getRoot().lookup(".tree-name-search"));
                 assertNotNull(stage.getScene().getRoot().lookup(".tree-exclude-checkbox"));
-                assertNotNull(stage.getScene().getRoot().lookup(".tabs-actions"));
+                assertTrue(toolbar.getItems().stream()
+                        .anyMatch(node -> node.getStyleClass().contains("tabs-actions")),
+                        "Tabs action must remain in the toolbar even when overflowed");
                 // Regression: the virtual status must be a real vector icon,
                 // not a Label whose text can collapse into an ellipsis.
                 StackPane createdBadge = ReconstructionStateIcons.forCreated(true);
@@ -1159,8 +1167,10 @@ class CodeTraceAppSmokeTest {
                         .lookup(".console-configure").isVisible());
                 toggleConsole.invoke(application, false);
                 assertEquals(1, workspaceLayout.getItems().size());
-                MenuButton filter = (MenuButton) stage.getScene().getRoot()
-                        .lookup(".practice-rules-button");
+                MenuButton filter = toolbar.getItems().stream()
+                        .filter(MenuButton.class::isInstance).map(MenuButton.class::cast)
+                        .filter(node -> node.getStyleClass().contains("practice-rules-button"))
+                        .findFirst().orElse(null);
                 assertNotNull(filter);
                 CustomMenuItem filterPanel = (CustomMenuItem) filter.getItems().getFirst();
                 assertFalse(filterPanel.isHideOnClick(),
