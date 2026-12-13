@@ -56,6 +56,47 @@ public final class ProfileDataArchive {
         }
     }
 
+    /**
+     * Explicit reversible retirement by same-volume atomic directory rename.
+     * No copy-and-delete fallback. Moves the original filesystem object.
+     * This does not free disk space; it removes a tree from the managed profile.
+     * Not wired to the UI until Windows acceptance and explicit consent design.
+     */
+    public Path retireHistorical(Path selected, Path destination) throws IOException {
+        Path source = selected.toAbsolutePath().normalize();
+        String scope = validateScope(source);
+        if (!scope.startsWith("practice-library/") || scope.equals(
+                "practice-library/" + BuiltInLibrary.CATALOG_VERSION))
+            throw new IOException("Solo se pueden trasladar versiones históricas, no el catálogo vigente.");
+        Path parent = destination.toAbsolutePath().normalize();
+        if (parent.startsWith(profile) || !safe(parent, true) || !safe(source, true)
+                || !Files.getFileStore(source).equals(Files.getFileStore(parent)))
+            throw new IOException("Elige una carpeta verificable del mismo volumen, fuera de .codetrace.");
+        Snapshot original = new Snapshot(scope, scan(source));
+        if (original.entries().keySet().stream().anyMatch(name ->
+                name.toLowerCase(java.util.Locale.ROOT).endsWith(".ctrace")))
+            throw new IOException("La versión contiene sesiones personales; se conserva en su lugar.");
+        Path archive = Files.createTempDirectory(parent, "CodeTrace-retirada-");
+        Path payload = archive.resolve("payload");
+        try {
+            LibraryMaterialization.publishNew(archive.resolve("manifest.tsv"), encode(original));
+            LibraryMaterialization.publishNew(archive.resolve("retirement.marker"),
+                    "CODETRACE_ATOMIC_RETIREMENT_V1\n".getBytes(StandardCharsets.UTF_8));
+            if (!read(archive).equals(original) || !scan(source).equals(original.entries())
+                    || !safe(archive, true) || !safe(source, true)
+                    || LibraryContentManifest.pathStatus(payload, true) != LibraryContentManifest.Status.MISSING)
+                throw new IOException("El origen o el destino cambiaron.");
+            Files.move(source, payload, java.nio.file.StandardCopyOption.ATOMIC_MOVE);
+            if (!scan(payload).equals(original.entries())
+                    || !Files.notExists(source, LinkOption.NOFOLLOW_LINKS))
+                throw new IOException("El traslado requiere revisión.");
+            return archive;
+        } catch (IOException | RuntimeException failure) {
+            throw new IOException("No se certificó la retirada. Revisa el origen y la carpeta "
+                    + archive + "; no se ejecutó borrado recursivo.", failure);
+        }
+    }
+
     public Path restore(Path selectedArchive) throws IOException {
         Path archive = selectedArchive.toAbsolutePath().normalize();
         if (archive.startsWith(profile) || !safe(archive, true))

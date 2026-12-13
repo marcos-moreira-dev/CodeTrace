@@ -29,6 +29,34 @@ class ProfileDataArchiveTest {
         assertEquals("keep", Files.readString(sentinel));
         assertThrows(java.io.IOException.class, () -> service.backup(version, profile));
     }
+    @Test void historicalRetirementPreservesOriginalTreeAndAllowsExactPathRecovery() throws Exception {
+        Path base = temp.toRealPath();
+        Path profile = base.resolve(".codetrace");
+        Path version = Files.createDirectories(profile.resolve("practice-library/v1"));
+        Path file = Files.writeString(version.resolve("custom.java"), "personal edit");
+        Path sentinel = Files.writeString(base.resolve("outside.ctrace"), "keep");
+        var service = new ProfileDataArchive(profile);
+        Path retirement = service.retireHistorical(version, base);
+        assertFalse(Files.exists(version));
+        assertEquals("personal edit", Files.readString(retirement.resolve("payload/custom.java")));
+        assertEquals(version, service.restore(retirement));
+        assertEquals("personal edit", Files.readString(file));
+        assertEquals("keep", Files.readString(sentinel));
+        assertTrue(Files.exists(retirement.resolve("payload")));
+    }
+
+    @Test void currentCatalogAndEmbeddedSessionsCannotBeRetired() throws Exception {
+        Path base = temp.toRealPath();
+        Path profile = base.resolve(".codetrace");
+        Path current = Files.createDirectories(profile.resolve("practice-library/" + BuiltInLibrary.CATALOG_VERSION));
+        Path historical = Files.createDirectories(profile.resolve("practice-library/v1"));
+        Path session = Files.writeString(historical.resolve("my.ctrace"), "personal");
+        var service = new ProfileDataArchive(profile);
+        assertThrows(java.io.IOException.class, () -> service.retireHistorical(current, base));
+        assertThrows(java.io.IOException.class, () -> service.retireHistorical(historical, base));
+        assertEquals("personal", Files.readString(session));
+    }
+
     @Test void tamperedArchiveAndUnknownScopeCannotRestore() throws Exception {
         Path base = temp.toRealPath();
         Path profile = base.resolve(".codetrace");
