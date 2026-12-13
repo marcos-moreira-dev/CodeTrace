@@ -1,0 +1,3 @@
+# CV07 — actualización sintética del paquete MSI
+Baseline: e3db7ea0af02937b12f7d9d997eb5e08d970fdff. Verify y portable superados; MSI normal 79089d4 superado en run 49081168191.
+El workflow MSI construye dos paquetes con versión MSI consecutiva y la misma imagen de aplicación. Verifica ProductCode diferente, UpgradeCode igual y versión ascendente, instalación, actualización que sustituye registro previo, desinstalación y centinelas. No modifica pom.xml ni identidad comercial. Es prueba sintética de jpackage/WiX, no upgrade real desde una distribución histórica ni prueba del EXE. No publicar antes de confirmar las pruebas.

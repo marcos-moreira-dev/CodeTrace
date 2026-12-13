@@ -1,8 +1,11 @@
 #Requires -Version 5.1
 [CmdletBinding()]
-param([switch]$Installer, [switch]$IncludeFfmpeg, [switch]$LifecycleMsiCandidate)
+param([switch]$Installer, [switch]$IncludeFfmpeg, [switch]$LifecycleMsiCandidate, [switch]$LifecycleUpgradeCandidate)
 
 $ErrorActionPreference = "Stop"
+if ($LifecycleUpgradeCandidate -and (-not $LifecycleMsiCandidate -or $Installer)) {
+    throw "LifecycleUpgradeCandidate requires QA-only MSI mode."
+}
 $root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 Set-Location -LiteralPath $root
 
@@ -194,6 +197,15 @@ if ($Installer -or $LifecycleMsiCandidate) {
         $installerArgs[1] = "msi"
         & $jpackage @installerArgs
         if ($LASTEXITCODE -ne 0) { throw "No se creó el MSI de validación." }
+        if ($LifecycleUpgradeCandidate) {
+            $second = [version]$appVersion
+            $qaVersion = "$($second.Major).$($second.Minor).$([Math]::Max(0, $second.Build) + 1)"
+            $index = [Array]::IndexOf($installerArgs, "--app-version")
+            if ($index -lt 0) { throw "Missing package version" }
+            $installerArgs[$index + 1] = $qaVersion
+            & $jpackage @installerArgs
+            if ($LASTEXITCODE -ne 0) { throw "No se creó el MSI de actualización QA." }
+        }
     }
 }
 Write-Host "Prueba CodeTrace.exe en un equipo Windows limpio antes de distribuir."

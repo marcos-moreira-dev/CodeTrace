@@ -26,7 +26,7 @@ jobs:
           cache: maven
       - name: Build QA-only MSI and portable image
         shell: pwsh
-        run: ./scripts/package-windows.ps1 -LifecycleMsiCandidate
+        run: ./scripts/package-windows.ps1 -LifecycleMsiCandidate -LifecycleUpgradeCandidate
       - name: Verify portable distribution
         shell: pwsh
         run: ./scripts/verificar-paquete.ps1
@@ -35,9 +35,10 @@ jobs:
           CODETRACE_QA_HOSTED: ${{ runner.environment }}
         shell: pwsh
         run: |
-          $candidate = @(Get-ChildItem -LiteralPath dist -Filter 'CodeTrace-*.msi' -File)
-          if ($candidate.Count -ne 1) { throw "Expected exactly one QA MSI" }
-          ./scripts/qa-ciclo-vida-msi.ps1 -MsiPath $candidate[0].FullName
+          $candidate = @(Get-ChildItem -LiteralPath dist -Filter 'CodeTrace-*.msi' -File |
+            Sort-Object { [version]($_.BaseName -replace '^CodeTrace-', '') })
+          if ($candidate.Count -ne 2) { throw "Expected exactly two consecutive QA MSI packages" }
+          ./scripts/qa-ciclo-vida-msi.ps1 -MsiPath $candidate[0].FullName -UpgradeMsiPath $candidate[1].FullName
       - name: Preserve lifecycle evidence even on failure
         if: always()
         uses: actions/upload-artifact@v4
