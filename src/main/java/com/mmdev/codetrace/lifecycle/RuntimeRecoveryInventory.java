@@ -175,6 +175,15 @@ public final class RuntimeRecoveryInventory {
     }
 
     private static Scope inspectScope(Path directory) {
+        synchronized (RuntimeTempFiles.JOURNAL_MONITOR) {
+            Path journal = directory.resolve(RuntimeTempFiles.JOURNAL_NAME);
+            if (RuntimeTempFiles.hasLocalJournal(journal))
+                return new Scope(directory.getFileName().toString(), Status.ACTIVE_OR_LOCKED, 0);
+            return inspectExternalScope(directory);
+        }
+    }
+
+    private static Scope inspectExternalScope(Path directory) {
         String name = directory.getFileName().toString();
         Path journal = directory.resolve(RuntimeTempFiles.JOURNAL_NAME);
         try {

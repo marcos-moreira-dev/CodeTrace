@@ -28,6 +28,16 @@ public final class RuntimeTempFiles {
     private BasicFileAttributes directoryIdentity;
     private final Map<Path, BasicFileAttributes> owned = new HashMap<>();
     static final String JOURNAL_NAME = ".codetrace-owner-v1";
+    // On POSIX, closing another channel to the same inode can release
+    // process-associated file locks. Never probe a locally owned journal.
+    static final Object JOURNAL_MONITOR = new Object();
+    private static final java.util.Set<Path> LIVE_JOURNALS = new java.util.HashSet<>();
+
+    static boolean hasLocalJournal(Path journal) {
+        synchronized (JOURNAL_MONITOR) {
+            return LIVE_JOURNALS.contains(journal);
+        }
+    }
     private Path journal;
     private BasicFileAttributes journalIdentity;
     private FileChannel journalChannel;
@@ -155,10 +165,17 @@ public final class RuntimeTempFiles {
     }
 
     private void initialize() throws IOException {
+        synchronized (JOURNAL_MONITOR) {
+            initializeWithMonitor();
+        }
+    }
+
+    private void initializeWithMonitor() throws IOException {
         Path realBase = base.toRealPath();
         directory = Files.createTempDirectory(realBase, "codetrace-runtime-");
         directoryIdentity = ordinary(directory, true);
         journal = directory.resolve(JOURNAL_NAME);
+        LIVE_JOURNALS.add(journal);
         try {
             journalChannel = FileChannel.open(journal, StandardOpenOption.CREATE_NEW,
                     StandardOpenOption.READ, StandardOpenOption.WRITE, LinkOption.NOFOLLOW_LINKS);
@@ -207,14 +224,19 @@ public final class RuntimeTempFiles {
     }
 
     private void closeLease() throws IOException {
-        try {
-            if (lease != null) lease.release();
-        } finally {
-            lease = null;
-            if (journalChannel != null) {
-                try { journalChannel.close(); }
-                finally { journalChannel = null; }
+        synchronized (JOURNAL_MONITOR) {
+            try {
+                if (lease != null) lease.release();
+            } finally {
+                lease = null;
+                if (journalChannel != null) {
+                    try { journalChannel.close(); }
+                    finally { journalChannel = null; }
+                }
             }
+            // If closing raised an exception, keep the registry entry and
+            // leave subsequent inspection conservative.
+            LIVE_JOURNALS.remove(journal);
         }
     }
 

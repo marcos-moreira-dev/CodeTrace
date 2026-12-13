@@ -7,6 +7,7 @@ on:
       - 'scripts/package-windows.ps1'
       - 'scripts/qa-ciclo-vida-exe.ps1'
       - '.github/workflows/lifecycle-exe-candidate.yml'
+      - 'docs/ACEPTACION-CODETRACE-0.6.1.md'
 permissions:
   contents: read
 concurrency:

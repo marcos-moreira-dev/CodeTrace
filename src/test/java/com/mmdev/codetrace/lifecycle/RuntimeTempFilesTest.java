@@ -37,16 +37,46 @@ class RuntimeTempFilesTest {
         var scope = new RuntimeTempFiles(base);
         Path file = scope.create("cue-", ".wav");
         Path journal = file.getParent().resolve(RuntimeTempFiles.JOURNAL_NAME);
-        // Read the contents after releasing the lock: Windows may enforce
-        // mandatory locking on the journal during the lifetime of the scope.
-        try (FileChannel competitor = FileChannel.open(journal,
-                StandardOpenOption.READ, StandardOpenOption.WRITE)) {
-            assertThrows(OverlappingFileLockException.class, competitor::tryLock);
+        // Use a separate process for the lock probe. A second channel in
+        // the same JVM is not a reliable POSIX file-lock isolation test.
+        assertTrue(RuntimeTempFiles.hasLocalJournal(journal));
+        assertEquals(RuntimeRecoveryInventory.Status.ACTIVE_OR_LOCKED,
+                RuntimeRecoveryInventory.inspect(base).scopes().getFirst().status());
+        Path output = base.resolve("probe-output.txt");
+        String exe = Path.of(System.getProperty("java.home"), "bin",
+                System.getProperty("os.name").toLowerCase(java.util.Locale.ROOT).contains("win")
+                        ? "java.exe" : "java").toString();
+        String cp = Path.of(LeaseProbe.class.getProtectionDomain().getCodeSource().getLocation().toURI()).toString();
+        Process probe = new ProcessBuilder(exe, "-cp", cp, LeaseProbe.class.getName(),
+                journal.toString()).redirectErrorStream(true).redirectOutput(output.toFile()).start();
+        try {
+            assertTrue(probe.waitFor(15, java.util.concurrent.TimeUnit.SECONDS));
+            assertEquals(0, probe.exitValue(), Files.readString(output));
+        } finally {
+            if (probe.isAlive()) {
+                probe.destroyForcibly();
+                probe.waitFor(5, java.util.concurrent.TimeUnit.SECONDS);
+            }
         }
         scope.release(file);
         assertTrue(Files.exists(journal));
         assertTrue(scope.closeIfEmpty());
         assertFalse(Files.exists(journal));
+        assertFalse(RuntimeTempFiles.hasLocalJournal(journal));
+    }
+
+    public static final class LeaseProbe {
+        public static void main(String[] args) throws Exception {
+            try (FileChannel channel = FileChannel.open(Path.of(args[0]),
+                    StandardOpenOption.READ, StandardOpenOption.WRITE)) {
+                try (var lock = channel.tryLock()) {
+                    if (lock != null) throw new AssertionError("Live journal was not exclusively leased");
+                }
+            } catch (IOException denied) {
+                // Mandatory sharing/locking restrictions also protect it.
+                System.out.println("Journal could not be opened or locked: " + denied);
+            }
+        }
     }
 
     @Test void unknownContentsPreventDirectoryRemoval() throws Exception {
