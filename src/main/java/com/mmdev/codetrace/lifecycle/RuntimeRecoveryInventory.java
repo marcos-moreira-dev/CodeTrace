@@ -76,6 +76,104 @@ public final class RuntimeRecoveryInventory {
         return new Report(scopes, complete);
     }
 
+    public record CleanupReport(int removed, List<String> retained) {
+        public CleanupReport { retained = List.copyOf(retained); }
+        public String describe() {
+            return "Registros de cierre y carpetas vacías retirados: " + removed
+                    + "\nÁmbitos conservados o no verificables: " + retained.size()
+                    + (retained.isEmpty() ? "" : "\n" + String.join("\n", retained))
+                    + "\nNo se eliminaron archivos de trabajo ni bibliotecas.";
+        }
+    }
+
+    /**
+     * Explicit maintenance of selected CLOSED_EMPTY scopes only. It never
+     * deletes a payload, adopts an orphan, or descends into a directory.
+     * Strong filesystem identity and current-user ownership are mandatory.
+     * Providers without fileKey retain the scope, rather than guessing.
+     */
+    public static CleanupReport cleanClosedScopes(Path tempBase,
+                                                    java.util.Collection<String> selected)
+            throws IOException {
+        Path base = tempBase.toRealPath();
+        if (!ordinary(base, true) || selected.size() > MAX_SCOPES)
+            throw new IOException("Ámbito de limpieza inválido.");
+        var names = new java.util.LinkedHashSet<>(selected);
+        for (String name : names) {
+            if (name == null || !name.matches("codetrace-runtime-[A-Za-z0-9_-]+"))
+                throw new IOException("Identificador de ámbito inválido.");
+        }
+        if (names.isEmpty()) return new CleanupReport(0, List.of());
+        // A fresh private fixture establishes the effective OS principal
+        // without guessing from user.name, an environment string or elevation.
+        Path probe = Files.createTempDirectory(base, "codetrace-owner-check-");
+        java.nio.file.attribute.UserPrincipal owner;
+        try {
+            owner = Files.getOwner(probe, LinkOption.NOFOLLOW_LINKS);
+        } finally {
+            Files.delete(probe); // exact empty newly created directory only
+        }
+        int removed = 0;
+        var retained = new ArrayList<String>();
+        for (String name : names) {
+            if (Thread.currentThread().isInterrupted()) throw new IOException("Limpieza cancelada.");
+            Path directory = base.resolve(name);
+            try {
+                if (cleanClosedScope(directory, owner)) removed++;
+                else retained.add(name);
+            } catch (IOException | RuntimeException unavailable) {
+                retained.add(name);
+            }
+        }
+        return new CleanupReport(removed, retained);
+    }
+
+    private static boolean cleanClosedScope(Path directory,
+            java.nio.file.attribute.UserPrincipal owner) throws IOException {
+        Path journal = directory.resolve(RuntimeTempFiles.JOURNAL_NAME);
+        if (!ordinary(directory, true) || !ordinary(journal, false)
+                || !owner.equals(Files.getOwner(directory, LinkOption.NOFOLLOW_LINKS))
+                || !owner.equals(Files.getOwner(journal, LinkOption.NOFOLLOW_LINKS)))
+            return false;
+        var dirIdentity = attributes(directory);
+        var logIdentity = attributes(journal);
+        if (dirIdentity.fileKey() == null || logIdentity.fileKey() == null) return false;
+        if (inspectScope(directory).status() != Status.CLOSED_EMPTY) return false;
+        // Inspect again immediately before removing only the exact journal.
+        // A closed scope is not reopened by cooperating CodeTrace instances.
+        if (!sameIdentity(dirIdentity, directory, true)
+                || !sameIdentity(logIdentity, journal, false)
+                || !owner.equals(Files.getOwner(directory, LinkOption.NOFOLLOW_LINKS))
+                || !owner.equals(Files.getOwner(journal, LinkOption.NOFOLLOW_LINKS)))
+            return false;
+        try (var children = Files.newDirectoryStream(directory)) {
+            var iterator = children.iterator();
+            if (!iterator.hasNext() || !iterator.next().equals(journal) || iterator.hasNext())
+                return false;
+        }
+        if (inspectScope(directory).status() != Status.CLOSED_EMPTY
+                || !sameIdentity(dirIdentity, directory, true)
+                || !sameIdentity(logIdentity, journal, false))
+            return false;
+        Files.delete(journal);
+        // Nonrecursive. If new or unknown entries appear, preserve them.
+        if (!sameIdentity(dirIdentity, directory, true)) return false;
+        Files.delete(directory);
+        return true;
+    }
+
+    private static BasicFileAttributes attributes(Path path) throws IOException {
+        return Files.readAttributes(path, BasicFileAttributes.class, LinkOption.NOFOLLOW_LINKS);
+    }
+
+    private static boolean sameIdentity(BasicFileAttributes expected, Path path,
+                                        boolean directory) throws IOException {
+        if (!ordinary(path, directory)) return false;
+        var now = attributes(path);
+        return expected.fileKey() != null && expected.fileKey().equals(now.fileKey())
+                && expected.creationTime().equals(now.creationTime());
+    }
+
     private static Scope inspectScope(Path directory) {
         String name = directory.getFileName().toString();
         Path journal = directory.resolve(RuntimeTempFiles.JOURNAL_NAME);

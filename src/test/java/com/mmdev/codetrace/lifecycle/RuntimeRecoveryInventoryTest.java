@@ -135,6 +135,42 @@ class RuntimeRecoveryInventoryTest {
         }
     }
 
+    @Test void cleanupOnlyRemovesClosedEmptyScopesWithStrongIdentity() throws Exception {
+        Path base = temp.toRealPath();
+        String exe = Path.of(System.getProperty("java.home"), "bin",
+                System.getProperty("os.name").toLowerCase(java.util.Locale.ROOT).contains("win")
+                        ? "java.exe" : "java").toString();
+        Process child = new ProcessBuilder(exe, "-version")
+                .redirectOutput(ProcessBuilder.Redirect.DISCARD)
+                .redirectError(ProcessBuilder.Redirect.DISCARD).start();
+        long pid = child.pid();
+        try {
+            assertTrue(child.waitFor(20, java.util.concurrent.TimeUnit.SECONDS));
+        } finally {
+            if (child.isAlive()) child.destroyForcibly();
+        }
+        String closed = "CODETRACE_RUNTIME_V1 " + UUID.randomUUID() + " " + pid
+                + " " + token("unknown") + "\nCLOSE\n";
+        Path eligible = Files.createDirectory(base.resolve("codetrace-runtime-closed"));
+        Path journal = Files.writeString(eligible.resolve(RuntimeTempFiles.JOURNAL_NAME), closed);
+        Path extra = Files.createDirectory(base.resolve("codetrace-runtime-extra"));
+        Files.writeString(extra.resolve(RuntimeTempFiles.JOURNAL_NAME), closed);
+        Path sentinel = Files.writeString(extra.resolve("personal.ctrace"), "keep");
+        Path present = Files.createDirectory(base.resolve("codetrace-runtime-present"));
+        Files.writeString(present.resolve(RuntimeTempFiles.JOURNAL_NAME), header() + "CLOSE\n");
+        boolean strong = Files.readAttributes(eligible, java.nio.file.attribute.BasicFileAttributes.class).fileKey() != null
+                && Files.readAttributes(journal, java.nio.file.attribute.BasicFileAttributes.class).fileKey() != null;
+        var result = RuntimeRecoveryInventory.cleanClosedScopes(base,
+                java.util.List.of(eligible.getFileName().toString(), extra.getFileName().toString(),
+                        present.getFileName().toString()));
+        assertEquals(strong ? 1 : 0, result.removed());
+        assertEquals(!strong, Files.exists(eligible));
+        assertTrue(Files.exists(present));
+        assertEquals("keep", Files.readString(sentinel));
+        assertThrows(java.io.IOException.class, () ->
+                RuntimeRecoveryInventory.cleanClosedScopes(base, java.util.List.of("../personal")));
+    }
+
     @Test void unlockedJournalWithPresentOwnerIsNotAnOrphan() throws Exception {
         Path folder = Files.createDirectory(temp.resolve("codetrace-runtime-present"));
         Path journal = Files.writeString(folder.resolve(RuntimeTempFiles.JOURNAL_NAME), header());

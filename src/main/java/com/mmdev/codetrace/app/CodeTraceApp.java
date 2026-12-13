@@ -862,14 +862,50 @@ public final class CodeTraceApp extends Application {
             }
         };
         inspect.setOnSucceeded(event -> {
-            ProductDialogs.information(stage, "Diagnóstico de temporales",
-                    inspect.getValue().describe());
-            setStatus("Diagnóstico completado. No se eliminaron archivos.");
+            var report = inspect.getValue();
+            var closed = report.scopes().stream()
+                    .filter(scope -> scope.status() == com.mmdev.codetrace.lifecycle.RuntimeRecoveryInventory.Status.CLOSED_EMPTY)
+                    .map(com.mmdev.codetrace.lifecycle.RuntimeRecoveryInventory.Scope::name).toList();
+            if (closed.isEmpty()) {
+                ProductDialogs.information(stage, "Diagnóstico de temporales", report.describe());
+                setStatus("Diagnóstico completado. No se eliminaron archivos.");
+                return;
+            }
+            ButtonType clean = new ButtonType("Limpiar cierres vacíos",
+                    javafx.scene.control.ButtonBar.ButtonData.OK_DONE);
+            if (ProductDialogs.confirm(stage, "Diagnóstico de temporales",
+                    report.describe() + "\n\nSe identificaron " + closed.size()
+                            + " cierres sin archivos pendientes. Puedes retirar exclusivamente sus "
+                            + "registros y carpetas vacías si se verifica su identidad. "
+                            + "Los ámbitos activos o dudosos se conservan.",
+                    clean, ButtonType.CANCEL) == clean) {
+                cleanClosedTemporaryScopes(closed);
+            } else setStatus("Diagnóstico completado. No se eliminaron archivos.");
         });
         inspect.setOnFailed(event -> showFailure("Diagnóstico de temporales",
                 "No se pudo completar el diagnóstico. No se eliminaron archivos."));
         Thread worker = new Thread(inspect, "codetrace-runtime-inventory");
         worker.setDaemon(true);
+        worker.start();
+    }
+
+    private void cleanClosedTemporaryScopes(java.util.List<String> selected) {
+        setStatus("Verificando cierres temporales vacíos...");
+        Task<com.mmdev.codetrace.lifecycle.RuntimeRecoveryInventory.CleanupReport> work = new Task<>() {
+            @Override protected com.mmdev.codetrace.lifecycle.RuntimeRecoveryInventory.CleanupReport call()
+                    throws Exception {
+                return com.mmdev.codetrace.lifecycle.RuntimeRecoveryInventory.cleanClosedScopes(
+                        Path.of(System.getProperty("java.io.tmpdir")), selected);
+            }
+        };
+        work.setOnSucceeded(event -> {
+            ProductDialogs.information(stage, "Limpieza de temporales", work.getValue().describe());
+            setStatus("Limpieza de cierres vacíos finalizada.");
+        });
+        work.setOnFailed(event -> showFailure("Limpieza de temporales",
+                "No se completó la limpieza. Consulta nuevamente el diagnóstico."));
+        Thread worker = new Thread(work, "codetrace-closed-scope-cleanup");
+        worker.setDaemon(false);
         worker.start();
     }
 
