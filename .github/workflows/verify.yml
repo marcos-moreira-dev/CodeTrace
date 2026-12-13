@@ -131,7 +131,10 @@ jobs:
             "scripts/preparar-emojis.ps1",
             "scripts/crear-icono-sesion.ps1",
             "scripts/package-windows.ps1",
-            "scripts/verificar-paquete.ps1"
+            "scripts/verificar-paquete.ps1",
+            "scripts/qa-ciclo-vida-msi.ps1",
+            "scripts/qa-ciclo-vida-exe.ps1",
+            "scripts/qa-observar-webview.ps1"
           )
           foreach ($file in $files) {
             $tokens = $null
@@ -148,6 +151,18 @@ jobs:
             throw "Screenshot capture must verify window process identity."
           }
           Write-Host "CodeTrace-only capture script checks OK."
+      - name: Observe JavaFX WebView lifecycle on Windows
+        shell: pwsh
+        run: |
+          ./scripts/qa-observar-webview.ps1
+      - name: Preserve WebView lifecycle evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: codetrace-webview-lifecycle-windows
+          path: target/qa-webview/**
+          if-no-files-found: warn
+          retention-days: 14
       - name: Preserve Windows diagnostic ZIP
         if: always()
         uses: actions/upload-artifact@v4
