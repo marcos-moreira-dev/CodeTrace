@@ -22,7 +22,7 @@ function Snapshot {
             $items.Add([pscustomobject]@{path=$item.FullName; directory=$item.PSIsContainer;
                 bytes=if($item.PSIsContainer){0}else{$item.Length};
                 modified=$item.LastWriteTimeUtc.ToString("o"); reparse=[bool]($item.Attributes -band [IO.FileAttributes]::ReparsePoint)})
-            if ($item.PSIsContainer -and $item.Name -match '(?i)javafx|webkit|webview|^\.java$' -and
+            if ($item.PSIsContainer -and $item.Name -match '(?i)javafx|webkit|webview|^\.?java$|^\.codetrace$' -and
                 -not ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
                 $queue = [System.Collections.Generic.Queue[object]]::new()
                 $queue.Enqueue(@{path=$item.FullName; depth=0})

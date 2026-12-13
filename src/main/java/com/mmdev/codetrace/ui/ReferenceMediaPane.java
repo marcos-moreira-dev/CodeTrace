@@ -146,9 +146,11 @@ public final class ReferenceMediaPane extends BorderPane {
                 message("No se puede mostrar la imagen de forma segura (límite: 8 MB).");
                 return;
             }
-            WebView web = new WebView();
-            web.setContextMenuEnabled(false);
-            web.getEngine().setJavaScriptEnabled(false);
+            WebView web = ManagedWebViews.create();
+            if (web == null) {
+                message("No se puede mostrar WebP: almacenamiento de vista previa no verificable.");
+                return;
+            }
             web.getEngine().loadContent(result.html(), "text/html");
             webImage = web;
             web.prefWidthProperty().bind(widthProperty());

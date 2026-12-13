@@ -26,7 +26,7 @@ public final class MarkdownPracticePane extends BorderPane {
     private final TypingEditor editor;
     private final Path markdownFile;
     private final Path referenceRoot;
-    private final WebView preview = new WebView();
+    private final WebView preview = ManagedWebViews.create();
     private final Button toggle = ToolbarIcons.button("Renderizado",
             ToolbarIcons.Icon.PREVIEW, "Mostrar Markdown renderizado");
     private final Button externalImages = new Button("Cargar imágenes externas");
@@ -59,8 +59,10 @@ public final class MarkdownPracticePane extends BorderPane {
         toggle.getStyleClass().add("markdown-preview-toggle");
         setTop(controls);
         setCenter(editor);
-        preview.setContextMenuEnabled(false);
-        preview.getEngine().setJavaScriptEnabled(false);
+        if (preview == null) {
+            toggle.setDisable(true);
+            toggle.setTooltip(new Tooltip("Vista renderizada no disponible: almacenamiento no verificable."));
+        }
         toggle.setOnAction(event -> toggle());
     }
 
@@ -74,6 +76,7 @@ public final class MarkdownPracticePane extends BorderPane {
     }
 
     private void toggle() {
+        if (disposed || preview == null) return;
         showingPreview = !showingPreview;
         if (!showingPreview) {
             if (renderTask != null) renderTask.cancel();
@@ -154,6 +157,6 @@ public final class MarkdownPracticePane extends BorderPane {
         disposed = true;
         showingPreview = false;
         if (renderTask != null) renderTask.cancel(true);
-        preview.getEngine().loadContent("", "text/html");
+        if (preview != null) preview.getEngine().loadContent("", "text/html");
     }
 }

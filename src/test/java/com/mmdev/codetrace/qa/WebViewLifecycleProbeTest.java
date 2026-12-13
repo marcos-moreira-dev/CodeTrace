@@ -15,7 +15,7 @@ import javafx.stage.Stage;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 
-/** Observes the actual default WebEngine profile; does not set or delete it. */
+/** Exercises the same explicit WebEngine profile policy as the product. */
 @EnabledIfSystemProperty(named = "codetrace.webviewProbe", matches = "true")
 class WebViewLifecycleProbeTest {
     @Test void localPreviewEnginesLoadAndClose() throws Exception {
@@ -27,10 +27,14 @@ class WebViewLifecycleProbeTest {
             Platform.setImplicitExit(false);
             Stage stage = new Stage();
             try {
-                var markdown = new WebView();
-                var image = new WebView();
-                markdown.getEngine().setJavaScriptEnabled(false);
-                image.getEngine().setJavaScriptEnabled(false);
+                var markdown = com.mmdev.codetrace.ui.ManagedWebViews.create();
+                var image = com.mmdev.codetrace.ui.ManagedWebViews.create();
+                assertNotNull(markdown);
+                assertNotNull(image);
+                Path expected = Path.of(System.getProperty("user.home")).toRealPath()
+                        .resolve(".codetrace/webview-profile-v1");
+                assertEquals(expected, markdown.getEngine().getUserDataDirectory().toPath());
+                assertEquals(expected, image.getEngine().getUserDataDirectory().toPath());
                 stage.setScene(new Scene(new VBox(markdown, image), 640, 480));
                 stage.show();
                 var remaining = new java.util.concurrent.atomic.AtomicInteger(2);

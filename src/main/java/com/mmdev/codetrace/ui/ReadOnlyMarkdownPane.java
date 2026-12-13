@@ -16,7 +16,7 @@ import java.nio.file.Path;
 */
 public final class ReadOnlyMarkdownPane extends BorderPane {
     private final ReferenceTextPane source;
-    private final WebView preview = new WebView();
+    private final WebView preview = ManagedWebViews.create();
     private final Path markdownFile;
     private final Path folder;
     private final String markdown;
@@ -33,8 +33,11 @@ public final class ReadOnlyMarkdownPane extends BorderPane {
         this.folder = folder;
         source = new ReferenceTextPane(markdown, markdownFile.getFileName().toString());
         setFontSettings(fontFamily, fontSize);
-        preview.setContextMenuEnabled(false);
-        preview.getEngine().setJavaScriptEnabled(false);
+        if (preview == null) {
+            rendering = false;
+            toggle.setDisable(true);
+            toggle.setTooltip(new javafx.scene.control.Tooltip("Vista renderizada no disponible: almacenamiento no verificable."));
+        }
         HBox controls = new HBox(toggle);
         controls.setPadding(new Insets(4, 8, 4, 8));
         controls.getStyleClass().add("markdown-controls");
@@ -47,12 +50,15 @@ public final class ReadOnlyMarkdownPane extends BorderPane {
                 render();
             }
         });
-        render();
+        if (preview == null) {
+            updateToggle();
+            setCenter(source);
+        } else render();
     }
 
     public void setFontSettings(String family, int size) {
         source.setFontSettings(family, size);
-        preview.setZoom(Math.max(10, Math.min(36, size)) / 14.0);
+        if (preview != null) preview.setZoom(Math.max(10, Math.min(36, size)) / 14.0);
     }
 
     public void showSearchMatch(SourceRange range) {
@@ -103,6 +109,6 @@ public final class ReadOnlyMarkdownPane extends BorderPane {
     public void dispose() {
         disposed = true;
         if (pending != null) pending.cancel(true);
-        preview.getEngine().loadContent("", "text/html");
+        if (preview != null) preview.getEngine().loadContent("", "text/html");
     }
 }
