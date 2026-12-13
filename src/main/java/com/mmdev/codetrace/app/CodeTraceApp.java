@@ -403,13 +403,13 @@ public final class CodeTraceApp extends Application {
             }
         });
         highlightTypedCharacters.getStyleClass().add("reading-highlight-checkbox");
+        // Keep the workspace vertically spacious: the native ToolBar overflow
+        // menu provides access to trailing controls on narrower windows.
         ToolBar toolbar = new ToolBar(openButton, openProjectButton, saveButton,
-                new Separator(Orientation.VERTICAL), symbols,
-                new Separator(Orientation.VERTICAL), tabsActions, consoleButton);
-        ToolBar practiceToolbar = new ToolBar(progressFilter, highlightPending,
+                new Separator(Orientation.VERTICAL), progressFilter, highlightPending,
+                new Separator(Orientation.VERTICAL), symbols, tabsActions, consoleButton,
                 new Separator(Orientation.VERTICAL), highlightTypedCharacters);
-        practiceToolbar.getStyleClass().add("practice-toolbar");
-        top.getChildren().addAll(menu, toolbar, practiceToolbar);
+        top.getChildren().addAll(menu, toolbar);
         root.setTop(top);
 
         onlySelectedFolder = com.mmdev.codetrace.ui.AppControls.checkBox("Solo esta carpeta");
