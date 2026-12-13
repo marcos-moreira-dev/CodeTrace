@@ -1,8 +1,11 @@
 #Requires -Version 5.1
 [CmdletBinding()]
-param([switch]$Installer, [switch]$IncludeFfmpeg, [switch]$LifecycleMsiCandidate, [switch]$LifecycleUpgradeCandidate)
+param([switch]$Installer, [switch]$IncludeFfmpeg, [switch]$LifecycleMsiCandidate, [switch]$LifecycleUpgradeCandidate, [switch]$LifecycleExeCandidate)
 
 $ErrorActionPreference = "Stop"
+if ($LifecycleExeCandidate -and (-not $Installer -or $LifecycleMsiCandidate -or $LifecycleUpgradeCandidate)) {
+    throw "LifecycleExeCandidate requires EXE-only QA mode."
+}
 if ($LifecycleUpgradeCandidate -and (-not $LifecycleMsiCandidate -or $Installer)) {
     throw "LifecycleUpgradeCandidate requires QA-only MSI mode."
 }
@@ -74,6 +77,12 @@ if ([string]::IsNullOrWhiteSpace($artifact) -or [string]::IsNullOrWhiteSpace($ve
 }
 # Windows installers need a numeric version (POM development versions may end in -SNAPSHOT).
 $appVersion = ($version -replace '-.*$', '')
+if ($LifecycleExeCandidate) {
+    if ($version -notmatch '-SNAPSHOT$') { throw "EXE candidate is only for development snapshots." }
+    $snapshotVersion = [version]$appVersion
+    $appVersion = "$($snapshotVersion.Major).$($snapshotVersion.Minor).$([Math]::Max(0,$snapshotVersion.Build) + 1)"
+    Write-Host "QA EXE package version: $appVersion; application JAR remains $version"
+}
 if ($appVersion -notmatch '^\d+(\.\d+){0,3}$') {
     throw "Versión inválida para el instalador Windows: $version"
 }
