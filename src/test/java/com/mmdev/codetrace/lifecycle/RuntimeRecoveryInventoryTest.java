@@ -99,10 +99,21 @@ class RuntimeRecoveryInventoryTest {
             assertTrue(Files.exists(marker), "Child JVM must publish its fixture");
             assertTrue(child.waitFor(20, java.util.concurrent.TimeUnit.SECONDS));
             assertEquals(17, child.exitValue());
-            var report = RuntimeRecoveryInventory.inspect(base);
-            assertEquals(1, report.scopes().size());
+            // The process-exit notification may precede kernel handle teardown.
+            // Require eventual classification; a permanently locked scope fails.
+            long unlockDeadline = System.nanoTime()
+                    + java.util.concurrent.TimeUnit.SECONDS.toNanos(10);
+            RuntimeRecoveryInventory.Status status;
+            do {
+                var report = RuntimeRecoveryInventory.inspect(base);
+                assertEquals(1, report.scopes().size());
+                status = report.scopes().getFirst().status();
+                if (status != RuntimeRecoveryInventory.Status.ACTIVE_OR_LOCKED
+                        && status != RuntimeRecoveryInventory.Status.OWNER_PROCESS_PRESENT) break;
+                Thread.sleep(50);
+            } while (System.nanoTime() < unlockDeadline);
             assertEquals(RuntimeRecoveryInventory.Status.EXTERNAL_CONSUMER_UNRESOLVED,
-                    report.scopes().getFirst().status());
+                    status, "The crashed JVM must eventually release its journal lease");
             assertEquals("keep", Files.readString(base.resolve("personal.ctrace")));
         } finally {
             if (child.isAlive()) {

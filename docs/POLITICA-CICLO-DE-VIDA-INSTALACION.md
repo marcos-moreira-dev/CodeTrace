@@ -30,3 +30,9 @@ QA: cubrir correctos, incorrectos, omitidos, pendientes, comentarios, tema claro
 - [Inventario de recursos y límites](CV01-INVENTARIO-RECURSOS.md).
 - [Contratos y criterios de aceptación](CV02-CONTRATOS-CICLO-DE-VIDA.md).
 El inventario estático y el diseño no autorizan borrado ni certifican un instalador. La validación dinámica Windows queda abierta. Las sesiones externas requieren protección aun cuando no se encuentren referencias locales.
+
+## Evidencia de aplicación — diciembre de 2026
+- El MSI de QA pasó instalación y desinstalación (run 49081168191), y la actualización sintética entre paquetes de la misma imagen pasó (run 49122440610). No se certifica con ello el EXE comercial ni la migración de versiones históricas reales.
+- El portable y Verify de e3db7ea pasaron; existe respaldo/restauración de preferencias globales y bibliotecas/comandos seleccionados, sin sobrescribir datos distintos. La retirada reversible interna no libera espacio físico ni autoriza eliminación.
+- La desinstalación completa no equivale a borrar documentos del usuario: la matriz CV02 prevalece. Sesiones externas, fuentes y archivos desconocidos se conservan incluso con selección completa. Las rutas históricas y los datos no verificables se mantienen e informan hasta demostrar recuperación y autoridad.
+- La publicación exige resultado MSI de ciclo de vida sobre el SHA exacto de main y ratificación explícita de revisión Windows, además de verificaciones existentes. No ratificar si quedan criterios obligatorios sin cubrir.

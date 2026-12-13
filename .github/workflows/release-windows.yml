@@ -7,6 +7,11 @@ on:
         description: "Reviewed stable version, without v (must match pom.xml)"
         required: true
         type: string
+      lifecycle_reviewed:
+        description: "I have reviewed Windows EXE, upgrade, profile safety and lifecycle acceptance evidence for this exact commit"
+        required: true
+        type: boolean
+        default: false
       publish:
         description: "I have reviewed the exact main commit and accept publication"
         required: true
@@ -23,7 +28,7 @@ concurrency:
 
 jobs:
   build-and-release:
-    if: github.ref == 'refs/heads/main' && inputs.publish
+    if: github.ref == 'refs/heads/main' && inputs.publish && inputs.lifecycle_reviewed
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
@@ -49,6 +54,13 @@ jobs:
               throw "Exact commit must pass $workflow before publication"
             }
             Write-Host "$workflow passed on $env:GITHUB_SHA"
+          }
+          # Manual lifecycle dispatch on main is supported.
+          $json = gh run list --workflow lifecycle-msi-candidate.yml --branch main --commit $env:GITHUB_SHA --limit 20 --json status,conclusion,databaseId
+          if ($LASTEXITCODE -ne 0) { throw "Cannot inspect lifecycle MSI verification" }
+          $run = @($json | ConvertFrom-Json) | Select-Object -First 1
+          if (-not $run -or $run.status -ne 'completed' -or $run.conclusion -ne 'success') {
+            throw "Exact main commit must pass lifecycle-msi-candidate.yml before publication"
           }
           gh release view "v$v" --json tagName 2>$null
           if ($LASTEXITCODE -eq 0) { throw "Release v$v already exists; refusing to overwrite" }

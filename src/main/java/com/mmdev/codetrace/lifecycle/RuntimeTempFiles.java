@@ -33,6 +33,7 @@ public final class RuntimeTempFiles {
     private FileChannel journalChannel;
     private FileLock lease;
     private boolean sealed;
+    private boolean journalFaulted;
     private final java.util.Set<UUID> externalConsumers = new java.util.HashSet<>();
 
     public RuntimeTempFiles(Path base) {
@@ -49,7 +50,7 @@ public final class RuntimeTempFiles {
     public synchronized Path create(String prefix, String suffix) throws IOException {
         if (directory == null) initialize();
         verifyDirectory();
-        if (sealed) throw new IOException("Temporary scope sealed");
+        if (sealed || journalFaulted) throw new IOException("Temporary scope unavailable");
         verifyLease();
         Path file = Files.createTempFile(directory, prefix, suffix);
         BasicFileAttributes identity = ordinary(file, false);
@@ -67,7 +68,7 @@ public final class RuntimeTempFiles {
     public synchronized UUID beginExternalConsumer() throws IOException {
         verifyDirectory();
         verifyLease();
-        if (sealed) throw new IOException("Temporary scope sealed");
+        if (sealed || journalFaulted) throw new IOException("Temporary scope unavailable");
         UUID id = UUID.randomUUID();
         append("EXTERNAL_BEGIN " + id);
         externalConsumers.add(id);
@@ -119,6 +120,11 @@ public final class RuntimeTempFiles {
     public synchronized boolean closeIfEmpty() throws IOException {
         if (directory == null) return true;
         if (!owned.isEmpty() || !externalConsumers.isEmpty()) return false;
+        if (journalFaulted) {
+            // A partial journal is evidence, not a completed scope.
+            closeLease();
+            return false;
+        }
         verifyDirectory();
         try (var children = Files.list(directory)) {
             if (children.anyMatch(path -> !path.equals(journal))) return false;
@@ -166,6 +172,7 @@ public final class RuntimeTempFiles {
             // A partial initialization is not a recoverable scope. Keep it
             // for inspection rather than removing unidentified contents.
             sealed = true;
+            journalFaulted = true;
             try { closeLease(); }
             catch (IOException cleanup) { failure.addSuppressed(cleanup); }
             throw failure;
@@ -180,15 +187,19 @@ public final class RuntimeTempFiles {
     }
 
     private void append(String line) throws IOException {
-        verifyLease();
+        if (journalFaulted) throw new IOException("Temporary ownership journal faulted");
         // A worker interrupted during cancellation must still be able to
         // record a completed reap; restore the interruption for its caller.
         boolean interrupted = Thread.interrupted();
         try {
+            verifyLease();
             ByteBuffer bytes = StandardCharsets.UTF_8.encode(line + "\n");
             journalChannel.position(journalChannel.size());
             while (bytes.hasRemaining()) journalChannel.write(bytes);
             journalChannel.force(true);
+        } catch (IOException | RuntimeException failure) {
+            journalFaulted = true;
+            throw failure;
         } finally {
             if (interrupted) Thread.currentThread().interrupt();
         }
