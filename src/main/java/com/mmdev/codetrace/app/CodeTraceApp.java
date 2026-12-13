@@ -334,9 +334,14 @@ public final class CodeTraceApp extends Application {
         dependencyMap.setOnAction(event -> openDependencyGraphForSelectedFolder());
         MenuItem temporaryInventory = new MenuItem("Diagnóstico de temporales...");
         temporaryInventory.setOnAction(event -> inspectTemporaryResources());
+        MenuItem resetPreferences = new MenuItem("Restablecer preferencias y salir...");
+        resetPreferences.setOnAction(event -> maintainPreferences(false));
+        MenuItem restorePreferences = new MenuItem("Restaurar respaldo de preferencias y salir...");
+        restorePreferences.setOnAction(event -> maintainPreferences(true));
         Menu toolsMenu = new Menu("Herramientas", null, findCurrent, findProject,
                 new javafx.scene.control.SeparatorMenuItem(), dependencyMap,
-                new javafx.scene.control.SeparatorMenuItem(), temporaryInventory, preferences);
+                new javafx.scene.control.SeparatorMenuItem(), temporaryInventory, preferences,
+                resetPreferences, restorePreferences);
 
         MenuBar menu = new MenuBar(
                 fileMenu, practiceMenu, viewMenu, toolsMenu, helpMenu);
@@ -739,6 +744,57 @@ public final class CodeTraceApp extends Application {
         java.io.File chosen = chooser.showDialog(stage);
         if (chosen != null) {
             activateReference(chosen.toPath().toAbsolutePath().normalize());
+        }
+    }
+
+    private void maintainPreferences(boolean restore) {
+        // No active project or project-specific state may be changed.
+        if (reference != null || dirty) {
+            ProductDialogs.warning(stage, "Preferencias",
+                    "Guarda tu proyecto y vuelve a abrir CodeTrace sin ningún proyecto activo.");
+            return;
+        }
+        ButtonType proceed = new ButtonType(restore ? "Restaurar y salir" : "Respaldar, restablecer y salir",
+                javafx.scene.control.ButtonBar.ButtonData.OK_DONE);
+        if (ProductDialogs.confirm(stage, "Preferencias de CodeTrace",
+                "Esta operación afecta únicamente las preferencias globales conocidas de CodeTrace. "
+                        + "Las sesiones, bibliotecas, comandos y exclusiones por proyecto se conservan. "
+                        + "Cierra primero las demás instancias, incluidas versiones anteriores. "
+                        + (restore ? "Solo se restaurarán valores ausentes o idénticos."
+                        : "Se creará un respaldo verificado en una carpeta de tu elección.")
+                        + " CodeTrace se cerrará al finalizar.",
+                proceed, ButtonType.CANCEL) != proceed) return;
+        try {
+            var maintenance = com.mmdev.codetrace.lifecycle.ProfilePreferencesMaintenance.current();
+            if (restore) {
+                FileChooser chooser = new FileChooser();
+                chooser.setTitle("Elegir respaldo de preferencias");
+                chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(
+                        "Respaldo de preferencias CodeTrace", "*.properties"));
+                java.io.File selected = chooser.showOpenDialog(stage);
+                if (selected == null) return;
+                maintenance.restore(selected.toPath());
+            } else {
+                DirectoryChooser chooser = new DirectoryChooser();
+                chooser.setTitle("Guardar respaldo de preferencias");
+                java.io.File selected = chooser.showDialog(stage);
+                if (selected == null) return;
+                Path backup = maintenance.backupAndReset(selected.toPath());
+                ProductDialogs.information(stage, "Preferencias respaldadas",
+                        "Respaldo verificado: " + backup);
+            }
+            // No project is active. Do not reapply old settings in this JVM.
+            referenceRequest++;
+            consolePane.stop();
+            referenceChecks.cancel();
+            catalogueScanner.cancel();
+            sessionLoader.cancel();
+            tree.cancelPendingWork();
+            stopwatch.dispose();
+            closeAllTabs();
+            javafx.application.Platform.exit();
+        } catch (IOException | java.util.prefs.BackingStoreException | RuntimeException failure) {
+            showFailure("Preferencias", failure.getMessage());
         }
     }
 
