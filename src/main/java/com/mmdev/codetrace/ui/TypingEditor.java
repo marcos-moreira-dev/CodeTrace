@@ -69,6 +69,7 @@ public final class TypingEditor extends BorderPane {
     private long incorrectTypedEvents;
     private boolean synchronizingLine;
     private boolean highlightPending;
+    private boolean highlightTypedCharacters = true;
     private Runnable onPracticePolicyChanged = () -> {};
     private int searchFirst = -1;
     private int searchLast = -1;
@@ -177,6 +178,13 @@ public final class TypingEditor extends BorderPane {
     public void setHighlightPending(boolean enabled) {
         if (highlightPending == enabled) return;
         highlightPending = enabled;
+        lines.refresh();
+    }
+
+    /** Reading mode changes presentation only; the TypingSession is untouched. */
+    public void setHighlightTypedCharacters(boolean enabled) {
+        if (highlightTypedCharacters == enabled) return;
+        highlightTypedCharacters = enabled;
         lines.refresh();
     }
 
@@ -638,7 +646,7 @@ public final class TypingEditor extends BorderPane {
         for (int index = line.first(); index < line.last(); index++) {
             TypingSession.Cell cell = session.cell(index);
             String original = cell.expected();
-            boolean pending = highlightPending && session.isPendingTarget(index);
+            boolean pending = highlightTypedCharacters && highlightPending && session.isPendingTarget(index);
             String visible = pending && original.equals(" ") ? "·"
                     : pending && original.equals("\t") ? "→"
                     : original.equals("\t") ? "    " : original;
@@ -656,10 +664,15 @@ public final class TypingEditor extends BorderPane {
                 case PENDING -> pending ? Color.web("#594700") : syntaxColors[index];
             });
 
+            if (!highlightTypedCharacters) {
+                glyph.setFill(syntaxColors[index]);
+                glyph.setOpacity(1.0);
+            }
+
             // A delimiter is a visual hint only. Errors and explicitly
             // highlighted pending positions retain their existing colors.
             if (activeDelimiter != null && activeDelimiter.marks(sourceOffsets[index])
-                    && cell.state() != TypingSession.State.INCORRECT && !pending) {
+                    && (!highlightTypedCharacters || cell.state() != TypingSession.State.INCORRECT) && !pending) {
                 glyph.setFill(delimiterColor);
                 glyph.setOpacity(1.0);
                 glyph.setUnderline(true);
@@ -668,7 +681,7 @@ public final class TypingEditor extends BorderPane {
             // Pending and skipped comment glyphs remain template content.
             // Correct/incorrect feedback stays fully opaque; caret and tile
             // geometry are untouched even at zero relative comment opacity.
-            if (commentCells.get(index) && (cell.state() == TypingSession.State.PENDING
+            if (highlightTypedCharacters && commentCells.get(index) && (cell.state() == TypingSession.State.PENDING
                     || cell.state() == TypingSession.State.SKIPPED)) {
                 glyph.setOpacity(appearance.commentOpacity(pendingOpacity));
             }
@@ -681,7 +694,8 @@ public final class TypingEditor extends BorderPane {
             StackPane tile = new StackPane(glyph);
             tile.setAlignment(Pos.CENTER);
             tile.setMouseTransparent(true);
-            tile.getStyleClass().addAll("trace-character",
+            tile.getStyleClass().add("trace-character");
+            if (highlightTypedCharacters) tile.getStyleClass().add(
                     switch (cell.state()) {
                         case CORRECT -> "trace-correct";
                         case INCORRECT -> "trace-incorrect";
@@ -689,7 +703,7 @@ public final class TypingEditor extends BorderPane {
                         case PENDING -> "trace-pending";
                     });
             if (pending) tile.getStyleClass().add("trace-highlight-pending");
-            if (index == session.caret()) {
+            if (highlightTypedCharacters && index == session.caret()) {
                 tile.getStyleClass().add("trace-caret");
             }
             if (index >= searchFirst && index < searchLast) {
@@ -700,7 +714,7 @@ public final class TypingEditor extends BorderPane {
             rowWidth += width + 1.0;
         }
 
-        if (session.caret() == line.last()) {
+        if (highlightTypedCharacters && session.caret() == line.last()) {
             // A zero-content caret AFTER the last glyph adds no extra source
             // character and never shifts the existing letters.
             StackPane caret = new StackPane();
