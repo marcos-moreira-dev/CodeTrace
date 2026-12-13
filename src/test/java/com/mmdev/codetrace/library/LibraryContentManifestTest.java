@@ -44,6 +44,40 @@ class LibraryContentManifestTest {
         assertFalse(Files.exists(missing));
     }
 
+    @Test void manifestIsPersistedOutsideReferenceAndRepeatedOpenIsStable() throws Exception {
+        Path cache = temp.toRealPath().resolve("v26");
+        var library = new BuiltInLibrary(cache);
+        var pack = library.packs().getFirst();
+        Path folder = library.open(pack);
+        var expected = library.expectedManifest(pack);
+        byte[] snapshot = expected.encode();
+        Path metadata = cache.resolve(".codetrace-metadata");
+        try (var files = Files.list(metadata)) {
+            Path stored = files.filter(p -> p.getFileName().toString().endsWith(".manifest"))
+                    .findFirst().orElseThrow();
+            assertArrayEquals(snapshot, Files.readAllBytes(stored));
+        }
+        Path personal = Files.writeString(folder.resolve("personal.ctrace"), "keep");
+        assertEquals(folder, library.open(pack));
+        assertEquals("keep", Files.readString(personal));
+        assertTrue(library.inspect(pack).unexpected().contains("personal.ctrace"));
+        assertFalse(Files.exists(folder.resolve(".codetrace-metadata")));
+    }
+
+    @Test void concurrentMaterializationSharesOneReferenceWithoutReplacement() throws Exception {
+        Path cache = temp.toRealPath().resolve("v26");
+        var first = new BuiltInLibrary(cache);
+        var second = new BuiltInLibrary(cache);
+        var pack = first.packs().getFirst();
+        try (var executor = java.util.concurrent.Executors.newFixedThreadPool(2)) {
+            var a = executor.submit(() -> first.open(pack));
+            var b = executor.submit(() -> second.open(pack));
+            assertEquals(a.get(60, java.util.concurrent.TimeUnit.SECONDS),
+                    b.get(60, java.util.concurrent.TimeUnit.SECONDS));
+        }
+        assertTrue(first.inspect(pack).matchesExpected());
+    }
+
     @Test void versionNamesNeverGrantDeletionAuthority() throws Exception {
         Path root = temp.toRealPath();
         Files.createDirectory(root.resolve("v26"));

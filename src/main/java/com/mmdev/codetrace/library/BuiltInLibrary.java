@@ -6,7 +6,6 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -147,18 +146,32 @@ public final class BuiltInLibrary {
     }
 
     /**
-     * Prepares a complete reference pack offline. Files are intentionally
-     * restored if changed; typed progress is kept separately in the session.
+     * Prepares a complete reference pack offline. Missing bundled files can
+     * be recreated, but changed files must never be silently overwritten.
+     * Typed progress is kept separately in the session.
      */
     public Path open(Pack pack) throws IOException {
         validate(pack);
         Path folder = cacheRoot.resolve(LEARNING_LABS.equals(pack)
                 ? "learning-labs-v2" : pack.id()).toAbsolutePath().normalize();
-        Files.createDirectories(folder.getParent());
-        ensureDirectory(folder);
-        visitPack(pack, (resource, name, studyId) ->
-                materialize(folder, resource, name, studyId));
-        return folder;
+        LibraryContentManifest manifest = expectedManifest(pack);
+        return LibraryMaterialization.withLock(folder.getParent(), metadata -> {
+            var before = manifest.inspect(folder);
+            if (!before.complete() || before.files().values().stream().anyMatch(
+                    status -> status != LibraryContentManifest.Status.MATCH
+                            && status != LibraryContentManifest.Status.MISSING))
+                throw new IOException("La biblioteca contiene archivos modificados o inseguros. "
+                        + "Se conservaron sin cambios. Resguarda los archivos antes de reparar: " + folder);
+            LibraryMaterialization.ensureDirectories(folder);
+            visitPack(pack, (resource, name, studyId) ->
+                    materialize(folder, resource, name, studyId));
+            var after = manifest.inspect(folder);
+            if (!after.complete() || after.files().values().stream().anyMatch(
+                    status -> status != LibraryContentManifest.Status.MATCH))
+                throw new IOException("No se pudo verificar el contenido de la biblioteca: " + folder);
+            LibraryMaterialization.persistExpected(metadata, manifest);
+            return folder;
+        });
     }
 
     /** Expected bytes come from the same resource/adaptation path as open(). */
@@ -210,33 +223,19 @@ public final class BuiltInLibrary {
         }
     }
 
-    /** Refuse symbolic links in an extracted pack rather than following them. */
-    private static void ensureDirectory(Path directory) throws IOException {
-        if (!Files.exists(directory, LinkOption.NOFOLLOW_LINKS)) {
-            Files.createDirectory(directory);
-        }
-        if (!Files.isDirectory(directory, LinkOption.NOFOLLOW_LINKS)
-                || Files.isSymbolicLink(directory)) {
-            throw new IOException("Unsafe library directory: " + directory);
-        }
-    }
-
     private static void materialize(Path folder, String resource, String name, String studyId) throws IOException {
         Path file = folder.resolve(name).normalize();
         if (!file.startsWith(folder) || file.equals(folder))
             throw new IOException("Invalid bundled path: " + name);
-        Path parent = folder;
-        for (Path part : folder.relativize(file.getParent())) {
-            parent = parent.resolve(part);
-            ensureDirectory(parent);
-        }
-        if (Files.exists(file, LinkOption.NOFOLLOW_LINKS)
-                && !Files.isRegularFile(file, LinkOption.NOFOLLOW_LINKS)) {
-            throw new IOException("Unsafe library file: " + file);
-        }
+        LibraryMaterialization.ensureDirectories(file.getParent());
         byte[] original = materializedBytes(resource, name, studyId);
-        if (!Files.exists(file) || !Arrays.equals(original, Files.readAllBytes(file)))
-            Files.write(file, original);
+        var status = LibraryContentManifest.pathStatus(file, false);
+        if (status == LibraryContentManifest.Status.MISSING) {
+            LibraryMaterialization.publishNew(file, original);
+        } else if (status != LibraryContentManifest.Status.MATCH
+                || !Arrays.equals(original, Files.readAllBytes(file))) {
+            throw new IOException("Archivo modificado o inseguro; se conservó: " + file);
+        }
     }
 
     private static byte[] materializedBytes(String resource, String name, String studyId)

@@ -58,6 +58,17 @@ public record LibraryContentManifest(String catalogVersion, String pack,
         entries = Collections.unmodifiableMap(sorted);
     }
 
+    /** Deterministic expected-content snapshot, not a provenance certificate. */
+    public byte[] encode() {
+        var out = new StringBuilder("CODETRACE_EXPECTED_V1\t")
+                .append(catalogVersion).append('\t').append(pack).append('\n');
+        entries.forEach((name, entry) -> out.append(entry.sha256()).append('\t')
+                .append(entry.bytes()).append('\t')
+                .append(java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(
+                        name.getBytes(java.nio.charset.StandardCharsets.UTF_8))).append('\n'));
+        return out.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
+    }
+
     public Inspection inspect(Path packRoot) {
         Path root = packRoot.toAbsolutePath().normalize();
         var states = new TreeMap<String, Status>();

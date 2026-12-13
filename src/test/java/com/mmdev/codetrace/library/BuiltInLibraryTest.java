@@ -54,15 +54,23 @@ class BuiltInLibraryTest {
     }
 
     @Test
-    void restoresInternalReferenceWithoutTouchingOtherProjects() throws Exception {
+    void refusesToOverwriteModifiedReferenceAndRestoresOnlyMissingFiles() throws Exception {
         var library = new BuiltInLibrary(temp.resolve("cache"));
         var javaPack = library.packs().getFirst();
         Path folder = library.open(javaPack);
         Path file = folder.resolve(library.entries(javaPack).getFirst());
+        Path missing = folder.resolve(library.entries(javaPack).get(1));
         String original = Files.readString(file);
+        String originalMissing = Files.readString(missing);
         Files.writeString(file, "changed");
-        library.open(javaPack);
-        assertEquals(original, Files.readString(file));
+        Files.delete(missing);
+        assertThrows(java.io.IOException.class, () -> library.open(javaPack));
+        assertEquals("changed", Files.readString(file));
+        assertFalse(Files.exists(missing), "Preflight must refuse before recreating missing files");
+        // Explicit resolution by the owner, outside automatic materialization.
+        Files.writeString(file, original);
+        assertEquals(folder, library.open(javaPack));
+        assertEquals(originalMissing, Files.readString(missing));
         assertFalse(Files.exists(temp.resolve("external-project")));
     }
 
