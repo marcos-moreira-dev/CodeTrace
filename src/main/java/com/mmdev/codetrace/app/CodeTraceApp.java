@@ -402,10 +402,14 @@ public final class CodeTraceApp extends Application {
                 if (editor != null) editor.setHighlightTypedCharacters(enabled);
             }
         });
+        highlightTypedCharacters.getStyleClass().add("reading-highlight-checkbox");
         ToolBar toolbar = new ToolBar(openButton, openProjectButton, saveButton,
-                new Separator(Orientation.VERTICAL), progressFilter, highlightPending, highlightTypedCharacters, symbols,
+                new Separator(Orientation.VERTICAL), symbols,
                 new Separator(Orientation.VERTICAL), tabsActions, consoleButton);
-        top.getChildren().addAll(menu, toolbar);
+        ToolBar practiceToolbar = new ToolBar(progressFilter, highlightPending,
+                new Separator(Orientation.VERTICAL), highlightTypedCharacters);
+        practiceToolbar.getStyleClass().add("practice-toolbar");
+        top.getChildren().addAll(menu, toolbar, practiceToolbar);
         root.setTop(top);
 
         onlySelectedFolder = com.mmdev.codetrace.ui.AppControls.checkBox("Solo esta carpeta");
