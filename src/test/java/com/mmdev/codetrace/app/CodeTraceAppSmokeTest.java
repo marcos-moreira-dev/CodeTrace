@@ -81,6 +81,30 @@ class CodeTraceAppSmokeTest {
                 assertNotNull(stage.getScene());
                 stage.getScene().getRoot().applyCss();
                 stage.getScene().getRoot().layout();
+                // The commercial UI must not expose maintenance scaffolding.
+                // Verify actual JavaFX menu instances, not source substrings.
+                var menuBar = (javafx.scene.control.MenuBar) stage.getScene().getRoot().lookup(".menu-bar");
+                assertNotNull(menuBar);
+                assertEquals(java.util.List.of("Archivo", "Práctica", "Ver", "Herramientas", "Ayuda"),
+                        menuBar.getMenus().stream().map(javafx.scene.control.Menu::getText).toList());
+                var publicActions = java.util.Map.of(
+                        "Archivo", java.util.List.of("Abrir referencia...", "Abrir proyecto CodeTrace (.ctrace)...",
+                                "Guardar proyecto", "Guardar proyecto como...", "Salir"),
+                        "Práctica", java.util.List.of("Omitir dependencias de código", "Modo Turbo · omitir símbolos",
+                                "Modalidad del proyecto", "Biblioteca de práctica..."),
+                        "Ver", java.util.List.of("Explorador", "Consola", "Modo concentración", "Pantalla completa"),
+                        "Herramientas", java.util.List.of("Buscar en archivo...", "Buscar en proyecto...",
+                                "Mapa de estructura y dependencias...", "Preferencias..."),
+                        "Ayuda", java.util.List.of("Acerca de CodeTrace"));
+                for (var menu : menuBar.getMenus()) {
+                    assertEquals(publicActions.get(menu.getText()), menu.getItems().stream()
+                            .filter(item -> !(item instanceof javafx.scene.control.SeparatorMenuItem))
+                            .map(javafx.scene.control.MenuItem::getText).toList(), menu.getText());
+                }
+                var modesMenu = (javafx.scene.control.Menu) menuBar.getMenus().get(1).getItems().stream()
+                        .filter(item -> item instanceof javafx.scene.control.Menu).findFirst().orElseThrow();
+                assertEquals(java.util.List.of("Reconstrucción manual", "Transcripción directa"),
+                        modesMenu.getItems().stream().map(javafx.scene.control.MenuItem::getText).toList());
                 javafx.scene.control.Label statusContext = (javafx.scene.control.Label)
                         stage.getScene().getRoot().lookup(".status-context");
                 assertNotNull(statusContext);

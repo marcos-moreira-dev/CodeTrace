@@ -200,7 +200,6 @@ public final class CodeTraceApp extends Application {
     private Path reference;
     private long referenceRequest;
     private boolean closing;
-    private boolean profileMaintenanceRunning;
     private Path sessionFile;
     private AppSettings settings;
     private CheckMenuItem explorerToggle;
@@ -308,12 +307,10 @@ public final class CodeTraceApp extends Application {
         practiceModeMenu.setDisable(true);
         MenuItem bundledLibrary = new MenuItem("Biblioteca de práctica...");
         bundledLibrary.setOnAction(event -> openPracticeLibrary());
-        MenuItem libraryInventory = new MenuItem("Inventario de bibliotecas...");
-        libraryInventory.setOnAction(event -> inspectLibraryVersions());
         Menu practiceMenu = new Menu("Práctica", null,
                 skipImportsMenu, turboMenu,
                 new javafx.scene.control.SeparatorMenuItem(), practiceModeMenu,
-                bundledLibrary, libraryInventory);
+                bundledLibrary);
         MenuItem about = new MenuItem("Acerca de CodeTrace");
         about.setOnAction(event -> showAbout());
         Menu helpMenu = new Menu("Ayuda", null, about);
@@ -334,20 +331,11 @@ public final class CodeTraceApp extends Application {
         MenuItem dependencyMap = new MenuItem("Mapa de estructura y dependencias...");
         dependencyMap.setGraphic(new FontIcon("fth-map"));
         dependencyMap.setOnAction(event -> openDependencyGraphForSelectedFolder());
-        MenuItem temporaryInventory = new MenuItem("Diagnóstico de temporales...");
-        temporaryInventory.setOnAction(event -> inspectTemporaryResources());
-        MenuItem resetPreferences = new MenuItem("Restablecer preferencias y salir...");
-        resetPreferences.setOnAction(event -> maintainPreferences(false));
-        MenuItem restorePreferences = new MenuItem("Restaurar respaldo de preferencias y salir...");
-        restorePreferences.setOnAction(event -> maintainPreferences(true));
-        MenuItem backupProfile = new MenuItem("Respaldar biblioteca o comandos...");
-        backupProfile.setOnAction(event -> maintainProfileArchive(false));
-        MenuItem restoreProfile = new MenuItem("Restaurar biblioteca o comandos...");
-        restoreProfile.setOnAction(event -> maintainProfileArchive(true));
+        // Product actions only. Lifecycle inventory, recovery and raw-profile
+        // maintenance are internal services, not end-user navigation.
         Menu toolsMenu = new Menu("Herramientas", null, findCurrent, findProject,
                 new javafx.scene.control.SeparatorMenuItem(), dependencyMap,
-                new javafx.scene.control.SeparatorMenuItem(), temporaryInventory, preferences,
-                resetPreferences, restorePreferences, backupProfile, restoreProfile);
+                new javafx.scene.control.SeparatorMenuItem(), preferences);
 
         MenuBar menu = new MenuBar(
                 fileMenu, practiceMenu, viewMenu, toolsMenu, helpMenu);
@@ -660,10 +648,6 @@ public final class CodeTraceApp extends Application {
         scene.getAccelerators().put(new KeyCodeCombination(KeyCode.F3,
                 KeyCombination.SHIFT_DOWN), () -> navigateSearch(true));
         stage.setOnCloseRequest(event -> {
-            if (profileMaintenanceRunning) {
-                event.consume();
-                return;
-            }
             if (!confirmDiscard()) {
                 event.consume();
             } else {
@@ -765,192 +749,14 @@ public final class CodeTraceApp extends Application {
         }
     }
 
-    private void maintainProfileArchive(boolean restore) {
-        if (reference != null || dirty) {
-            ProductDialogs.warning(stage, "Respaldo de datos",
-                    "Guarda tu proyecto y vuelve a abrir CodeTrace sin ningún proyecto activo.");
-            return;
-        }
-        var archive = com.mmdev.codetrace.library.ProfileDataArchive.current();
-        ButtonType proceed = new ButtonType(restore ? "Restaurar archivos faltantes" : "Crear respaldo",
-                javafx.scene.control.ButtonBar.ButtonData.OK_DONE);
-        if (ProductDialogs.confirm(stage, "Respaldo de datos de CodeTrace",
-                "Cierra primero las otras instancias de CodeTrace. "
-                        + (restore ? "La restauración solo completa archivos faltantes en su ruta original. "
-                                + "No se sobrescriben archivos distintos."
-                                : "Selecciona una versión de practice-library o la carpeta commands. "
-                                + "El respaldo se verifica y no elimina el original."),
-                proceed, ButtonType.CANCEL) != proceed) return;
-        DirectoryChooser chooser = new DirectoryChooser();
-        chooser.setTitle(restore ? "Seleccionar carpeta del respaldo" : "Seleccionar versión o carpeta commands");
-        java.io.File first = chooser.showDialog(stage);
-        if (first == null) return;
-        Path destination = null;
-        if (!restore) {
-            chooser.setTitle("Elegir destino externo a .codetrace");
-            java.io.File selected = chooser.showDialog(stage);
-            if (selected == null) return;
-            destination = selected.toPath();
-        }
-        final Path backupDestination = destination;
-        if (closing || profileMaintenanceRunning) return;
-        profileMaintenanceRunning = true;
-        // Keep the UI responsive while preventing changes in this instance.
-        stage.getScene().getRoot().setDisable(true);
-        Task<Path> work = new Task<>() {
-            @Override protected Path call() throws Exception {
-                return restore ? archive.restore(first.toPath())
-                        : archive.backup(first.toPath(), backupDestination);
-            }
-        };
-        work.setOnSucceeded(event -> {
-            profileMaintenanceRunning = false;
-            stage.getScene().getRoot().setDisable(false);
-            ProductDialogs.information(stage, "Respaldo de datos",
-                    (restore ? "Restauración verificada: " : "Respaldo verificado: ") + work.getValue());
-        });
-        work.setOnFailed(event -> {
-            profileMaintenanceRunning = false;
-            stage.getScene().getRoot().setDisable(false);
-            showFailure("Respaldo de datos", work.getException().getMessage());
-        });
-        Thread worker = new Thread(work, "codetrace-profile-archive");
-        worker.setDaemon(false);
-        worker.start();
-    }
-
-    private void maintainPreferences(boolean restore) {
-        // No active project or project-specific state may be changed.
-        if (reference != null || dirty) {
-            ProductDialogs.warning(stage, "Preferencias",
-                    "Guarda tu proyecto y vuelve a abrir CodeTrace sin ningún proyecto activo.");
-            return;
-        }
-        ButtonType proceed = new ButtonType(restore ? "Restaurar y salir" : "Respaldar, restablecer y salir",
-                javafx.scene.control.ButtonBar.ButtonData.OK_DONE);
-        if (ProductDialogs.confirm(stage, "Preferencias de CodeTrace",
-                "Esta operación afecta únicamente las preferencias globales conocidas de CodeTrace. "
-                        + "Las sesiones, bibliotecas, comandos y exclusiones por proyecto se conservan. "
-                        + "Cierra primero las demás instancias, incluidas versiones anteriores. "
-                        + (restore ? "Solo se restaurarán valores ausentes o idénticos."
-                        : "Se creará un respaldo verificado en una carpeta de tu elección.")
-                        + " CodeTrace se cerrará al finalizar.",
-                proceed, ButtonType.CANCEL) != proceed) return;
-        try {
-            var maintenance = com.mmdev.codetrace.lifecycle.ProfilePreferencesMaintenance.current();
-            if (restore) {
-                FileChooser chooser = new FileChooser();
-                chooser.setTitle("Elegir respaldo de preferencias");
-                chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(
-                        "Respaldo de preferencias CodeTrace", "*.properties"));
-                java.io.File selected = chooser.showOpenDialog(stage);
-                if (selected == null) return;
-                maintenance.restore(selected.toPath());
-            } else {
-                DirectoryChooser chooser = new DirectoryChooser();
-                chooser.setTitle("Guardar respaldo de preferencias");
-                java.io.File selected = chooser.showDialog(stage);
-                if (selected == null) return;
-                Path backup = maintenance.backupAndReset(selected.toPath());
-                ProductDialogs.information(stage, "Preferencias respaldadas",
-                        "Respaldo verificado: " + backup);
-            }
-            // No project is active. Do not reapply old settings in this JVM.
-            shutdownResources();
-            javafx.application.Platform.exit();
-        } catch (IOException | java.util.prefs.BackingStoreException | RuntimeException failure) {
-            showFailure("Preferencias", failure.getMessage());
-        }
-    }
-
-    private void inspectTemporaryResources() {
-        setStatus("Consultando recursos temporales...");
-        Task<com.mmdev.codetrace.lifecycle.RuntimeRecoveryInventory.Report> inspect = new Task<>() {
-            @Override protected com.mmdev.codetrace.lifecycle.RuntimeRecoveryInventory.Report call()
-                    throws Exception {
-                return com.mmdev.codetrace.lifecycle.RuntimeRecoveryInventory.inspect(
-                        Path.of(System.getProperty("java.io.tmpdir")));
-            }
-        };
-        inspect.setOnSucceeded(event -> {
-            var report = inspect.getValue();
-            var closed = report.scopes().stream()
-                    .filter(scope -> scope.status() == com.mmdev.codetrace.lifecycle.RuntimeRecoveryInventory.Status.CLOSED_EMPTY)
-                    .map(com.mmdev.codetrace.lifecycle.RuntimeRecoveryInventory.Scope::name).toList();
-            if (closed.isEmpty()) {
-                ProductDialogs.information(stage, "Diagnóstico de temporales", report.describe());
-                setStatus("Diagnóstico completado. No se eliminaron archivos.");
-                return;
-            }
-            ButtonType clean = new ButtonType("Limpiar cierres vacíos",
-                    javafx.scene.control.ButtonBar.ButtonData.OK_DONE);
-            if (ProductDialogs.confirm(stage, "Diagnóstico de temporales",
-                    report.describe() + "\n\nSe identificaron " + closed.size()
-                            + " cierres sin archivos pendientes. Puedes retirar exclusivamente sus "
-                            + "registros y carpetas vacías si se verifica su identidad. "
-                            + "Los ámbitos activos o dudosos se conservan.",
-                    clean, ButtonType.CANCEL) == clean) {
-                cleanClosedTemporaryScopes(closed);
-            } else setStatus("Diagnóstico completado. No se eliminaron archivos.");
-        });
-        inspect.setOnFailed(event -> showFailure("Diagnóstico de temporales",
-                "No se pudo completar el diagnóstico. No se eliminaron archivos."));
-        Thread worker = new Thread(inspect, "codetrace-runtime-inventory");
-        worker.setDaemon(true);
-        worker.start();
-    }
-
-    private void cleanClosedTemporaryScopes(java.util.List<String> selected) {
-        setStatus("Verificando cierres temporales vacíos...");
-        Task<com.mmdev.codetrace.lifecycle.RuntimeRecoveryInventory.CleanupReport> work = new Task<>() {
-            @Override protected com.mmdev.codetrace.lifecycle.RuntimeRecoveryInventory.CleanupReport call()
-                    throws Exception {
-                return com.mmdev.codetrace.lifecycle.RuntimeRecoveryInventory.cleanClosedScopes(
-                        Path.of(System.getProperty("java.io.tmpdir")), selected);
-            }
-        };
-        work.setOnSucceeded(event -> {
-            ProductDialogs.information(stage, "Limpieza de temporales", work.getValue().describe());
-            setStatus("Limpieza de cierres vacíos finalizada.");
-        });
-        work.setOnFailed(event -> showFailure("Limpieza de temporales",
-                "No se completó la limpieza. Consulta nuevamente el diagnóstico."));
-        Thread worker = new Thread(work, "codetrace-closed-scope-cleanup");
-        worker.setDaemon(false);
-        worker.start();
-    }
-
-    private void inspectLibraryVersions() {
-        Path active = reference;
-        Path root = Path.of(System.getProperty("user.home"), ".codetrace", "practice-library");
-        setStatus("Consultando bibliotecas almacenadas...");
-        Task<com.mmdev.codetrace.library.LibraryRetirementPlan.Report> inspect = new Task<>() {
-            @Override protected com.mmdev.codetrace.library.LibraryRetirementPlan.Report call()
-                    throws Exception {
-                return com.mmdev.codetrace.library.LibraryRetirementPlan.inspect(root,
-                        active == null ? java.util.List.of() : java.util.List.of(active),
-                        path -> commandStore.hasStoredConfiguration(path)
-                                || ProgressExclusions.hasStoredConfiguration(path));
-            }
-        };
-        inspect.setOnSucceeded(event -> {
-            ProductDialogs.information(stage, "Inventario de bibliotecas",
-                    inspect.getValue().describe());
-            setStatus("Inventario de bibliotecas consultado. No se eliminaron archivos.");
-        });
-        inspect.setOnFailed(event -> showFailure("Inventario de bibliotecas",
-                "No se pudo completar la consulta. No se eliminaron archivos."));
-        Thread worker = new Thread(inspect, "codetrace-library-inventory");
-        worker.setDaemon(true);
-        worker.start();
-    }
-
     private void openPracticeLibrary() {
         final BuiltInLibrary library;
         try {
             library = new BuiltInLibrary();
         } catch (IOException error) {
-            showFailure("Biblioteca de práctica", error.getMessage());
+            System.err.println("[CodeTrace/library] " + error);
+            showFailure("Biblioteca de práctica",
+                    "No se pudo abrir la biblioteca. Cierra y vuelve a abrir CodeTrace para intentarlo de nuevo.");
             return;
         }
         var selection = PracticeLibraryDialog.choose(stage, library);
@@ -963,7 +769,7 @@ public final class CodeTraceApp extends Application {
                                         Path exportParent) {
         long requestId = ++referenceRequest;
         setStatus(exportParent == null ? "Abriendo biblioteca " + selectedPack.name() + "..."
-                : "Creando copia limpia de " + selectedPack.name() + "...");
+                : "Preparando una copia de " + selectedPack.name() + "...");
         Task<Path> prepare = new Task<>() {
             @Override
             protected Path call() throws Exception {
@@ -980,30 +786,31 @@ public final class CodeTraceApp extends Application {
             String first = library.entries(selectedPack).getFirst();
             openForPractice(root.resolve(first));
             setStatus(exportParent == null ? "Biblioteca de práctica · " + selectedPack.name()
-                    : "Copia limpia · " + root);
+                    : "Copia de práctica · " + selectedPack.name());
         });
         prepare.setOnFailed(event -> {
             if (requestId != referenceRequest) return;
             Throwable failure = prepare.getException();
             if (exportParent == null && failure instanceof BuiltInLibrary.LibraryConflictException) {
-                ButtonType copy = new ButtonType("Crear copia limpia",
+                System.err.println("[CodeTrace/library] " + failure);
+                ButtonType copy = new ButtonType("Abrir una copia nueva",
                         javafx.scene.control.ButtonBar.ButtonData.OK_DONE);
                 ButtonType answer = ProductDialogs.confirm(stage, "Biblioteca modificada",
-                        failure.getMessage() + "\n\nPuedes crear una referencia limpia en una "
-                                + "carpeta de tu elección y abrirla como un proyecto nuevo. "
-                                + "No se moverán ni borrarán los archivos anteriores, ni se "
-                                + "cambiarán las rutas de los proyectos guardados.",
+                        "Esta biblioteca contiene archivos que no coinciden con la copia original. "
+                                + "Puedes abrir una copia nueva sin modificar tus archivos ni "
+                                + "tus proyectos guardados.",
                         copy, ButtonType.CANCEL);
                 if (answer != copy || requestId != referenceRequest) return;
                 DirectoryChooser chooser = new DirectoryChooser();
-                chooser.setTitle("Elegir dónde guardar la copia limpia");
+                chooser.setTitle("Elegir dónde guardar la copia de práctica");
                 java.io.File folder = chooser.showDialog(stage);
                 if (folder != null && requestId == referenceRequest && confirmDiscard())
                     preparePracticeLibrary(library, selectedPack, folder.toPath());
             } else {
+                System.err.println("[CodeTrace/library] " + failure);
                 showFailure("Biblioteca de práctica",
-                        "No se pudo preparar la biblioteca: "
-                                + (failure == null ? "Error desconocido." : failure.getMessage()));
+                        "No se pudo abrir la biblioteca. Comprueba que tienes acceso a la carpeta "
+                                + "y espacio disponible; después vuelve a intentarlo.");
             }
         });
         Thread loader = new Thread(prepare, "codetrace-practice-library-loader");
